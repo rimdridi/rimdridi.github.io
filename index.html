@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La classe de Mme Rim Dridi</title>
+<meta name="claude:search" content="Bilingual French and Arabic classroom website for a primary school teacher. Visitors switch language, browse five subjects (mathematics, natural sciences, history, geography, civic education) and open lessons. Colourful, playful children's style with a sky hero, clouds and grass.">
+<meta name="description" content="Site de Mme Rim Dridi, enseignante à l'école primaire Bilal, El Menzah 6, Ariana : mathématiques, sciences naturelles, histoire, géographie et éducation civique. موقع الأستاذة ريم الدريدي.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="#"><span class="bubble" data-t="initial">R</span> <span data-t="logo">La classe de Mme Rim</span></a>
+    <nav class="menu" aria-label="Menu">
+      <a href="#about" data-t="navAbout">Qui suis-je ?</a>
+      <a href="#subjects" data-t="navSubjects">Matières</a>
+      <a href="#lessons" data-t="navLessons">Leçons</a>
+    </nav>
+    <button class="lang" id="langBtn" lang="ar">عربي</button>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+  <span class="floaty" style="top:12%;right:46%;color:var(--coral)">★</span>
+  <span class="floaty" style="top:70%;right:6%;color:var(--violet);animation-delay:-2s">🌍</span>
+  <span class="floaty" style="top:24%;left:4%;color:var(--mint);animation-delay:-3s">+</span>
+  <span class="floaty" style="top:64%;left:40%;color:var(--orange);animation-delay:-1s">π</span>
+  <span class="floaty" style="top:80%;left:30%;color:var(--blue);animation-delay:-4s">🌱</span>
+
+  <div class="wrap">
+    <div>
+      <span class="hello" data-t="hello">👋 Bonjour les champions !</span>
+      <h1 id="welcome"></h1>
+      <p class="ar-name" data-t="name">Mme Rim Dridi</p>
+      <p class="lead" data-t="lead">Enseignante à l'école primaire Bilal – El Menzah 6, Ariana. Ici, on apprend en s'amusant : leçons, exercices et jeux en mathématiques, sciences, histoire, géographie et éducation civique.</p>
+      <div class="btns">
+        <a class="btn" href="#lessons" data-t="ctaLessons">🚀 Allons aux leçons</a>
+        <a class="btn alt" href="#subjects" data-t="ctaSubjects">📚 Les matières</a>
+      </div>
+    </div>
+    <div class="teacher">
+      <span class="badge b1" data-t="badge1">École Bilal</span>
+      <span class="badge b2" data-t="badge2">5 matières</span>
+      <div class="photo-frame">
+        <div class="ring" aria-hidden="true"></div>
+        <!-- Pour mettre une photo : ajouter rim.jpg et remplacer le contenu de la div .avatar par <img src="rim.jpg" alt="Rim Dridi" width="640" height="640"> -->
+        <div class="avatar"><svg class="teach" viewBox="0 0 200 200" role="img" aria-label="Maîtresse / المعلّمة">
+          <circle cx="40" cy="45" r="5" fill="#ffc93c" class="tw"/><circle cx="165" cy="60" r="4" fill="#2ec4a6" class="tw" style="animation-delay:-1s"/><circle cx="30" cy="120" r="3" fill="#7c5cff" class="tw" style="animation-delay:-2s"/>
+          <g class="body">
+            <path d="M48 200 Q52 140 100 136 Q148 140 152 200z" fill="#ff70a6"/>
+            <path d="M88 137 L100 156 L112 137z" fill="#fff"/>
+            <rect x="92" y="118" width="16" height="22" rx="7" fill="#f2b48c"/>
+            <path d="M58 108 Q52 44 100 40 Q148 44 142 108 Q140 128 126 130 L74 130 Q60 128 58 108z" fill="#4a2c22"/>
+            <ellipse cx="100" cy="92" rx="34" ry="38" fill="#f8c7a1"/>
+            <path d="M66 84 Q72 50 100 52 Q130 52 134 84 Q118 66 98 70 Q80 72 66 84z" fill="#4a2c22"/>
+            <circle cx="100" cy="40" r="15" fill="#4a2c22"/>
+            <circle cx="112" cy="30" r="6" fill="#ffc93c"/>
+            <ellipse cx="66" cy="96" rx="6" ry="8" fill="#f2b48c"/><ellipse cx="134" cy="96" rx="6" ry="8" fill="#f2b48c"/>
+            <circle cx="66" cy="106" r="3" fill="#ffc93c"/><circle cx="134" cy="106" r="3" fill="#ffc93c"/>
+            <g class="eyes"><ellipse cx="87" cy="92" rx="4.5" ry="6" fill="#2b2350"/><ellipse cx="113" cy="92" rx="4.5" ry="6" fill="#2b2350"/><circle cx="88.5" cy="89.5" r="1.6" fill="#fff"/><circle cx="114.5" cy="89.5" r="1.6" fill="#fff"/></g>
+            <path d="M80 81 Q87 77 94 81 M106 81 Q113 77 120 81" stroke="#4a2c22" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <ellipse cx="78" cy="104" rx="6" ry="3.5" fill="#ff8fab" opacity=".6"/><ellipse cx="122" cy="104" rx="6" ry="3.5" fill="#ff8fab" opacity=".6"/>
+            <path d="M89 108 Q100 120 111 108 Q100 113 89 108z" fill="#e8505b"/>
+            <g class="book"><rect x="60" y="160" width="38" height="30" rx="3" fill="#3a86ff" transform="rotate(-8 79 175)"/><rect x="64" y="163" width="30" height="24" rx="2" fill="#fff" opacity=".9" transform="rotate(-8 79 175)"/><text x="70" y="181" font-size="11" font-weight="800" fill="#ff6b6b" transform="rotate(-8 79 175)">ABC</text></g>
+          </g>
+          <g class="wave"><path d="M146 172 Q160 150 166 128" stroke="#ff70a6" stroke-width="14" stroke-linecap="round" fill="none"/><circle cx="167" cy="122" r="9" fill="#f8c7a1"/><path d="M161 115 l-2 -8 M166 113 v-9 M171 114 l2 -8" stroke="#f8c7a1" stroke-width="4" stroke-linecap="round"/></g>
+        </svg></div>
+        <span class="mini m1" aria-hidden="true">📐</span>
+        <span class="mini m2" aria-hidden="true">🔬</span>
+        <span class="mini m3" aria-hidden="true">🗺️</span>
+      </div>
+    </div>
+  </div>
+  <svg class="grass" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 Q 180 10 360 45 T 720 45 T 1080 40 T 1440 45 V90 H0z" fill="#7ed957"/><path d="M0 65 Q 240 35 480 62 T 960 60 T 1440 58 V90 H0z" fill="#5cc23b"/></svg>
+</div>
+
+<section id="about" class="about">
+  <div class="wrap">
+    <div class="title reveal"><h2 data-t="aboutTitle">Qui suis-je ?</h2><p data-t="aboutSub">Faites connaissance avec votre maîtresse</p></div>
+    <div class="about-grid">
+      <div class="fact reveal"><span class="ico">🏫</span><h3 data-t="f1t">Mon école</h3><p data-t="f1p">École primaire Bilal, El Menzah 6, gouvernorat de l'Ariana, Tunisie</p></div>
+      <div class="fact reveal"><span class="ico">📚</span><b>5</b><h3 data-t="f2t">Matières</h3><p data-t="f2p">Mathématiques, sciences naturelles, histoire, géographie et éducation civique</p></div>
+      <div class="fact reveal"><span class="ico">💡</span><h3 data-t="f3t">Ma façon d'enseigner</h3><p data-t="f3p">Comprendre, manipuler, expérimenter et jouer pour mieux retenir</p></div>
+    </div>
+    <p class="quote reveal" data-t="quote">Apprendre, c'est explorer le monde : compter, observer la nature, voyager dans le passé, lire les cartes et devenir un bon citoyen.</p>
+  </div>
+</section>
+
+<section id="subjects">
+  <div class="wrap">
+    <div class="title reveal"><h2 data-t="subjTitle">Les matières</h2><p data-t="subjSub">Clique sur une matière pour voir ses leçons</p></div>
+    <div class="subjects-grid" id="subjectButtons"></div>
+  </div>
+</section>
+
+<section id="lessons" class="lessons">
+  <div class="wrap">
+    <div class="title reveal"><h2 data-t="lesTitle">Les leçons</h2><p id="lessonsHint"></p></div>
+    <div id="lessonList" class="cards"></div>
+  </div>
+</section>
+
+<footer>
+  <p class="stars">★ ★ ★</p>
+  <p><b data-t="logo">La classe de Mme Rim</b></p>
+  <p data-t="footer">École primaire Bilal – El Menzah 6 – Ariana – Tunisie</p>
+</footer>
+
+<script>
+const T = {
+  fr: {
+    title:"La classe de Mme Rim Dridi", initial:"R", logo:"La classe de Mme Rim",
+    navAbout:"Qui suis-je ?", navSubjects:"Matières", navLessons:"Leçons",
+    hello:"👋 Bonjour les champions !", welcome:["Bienvenue","!"], name:"Mme Rim Dridi",
+    lead:"Enseignante à l'école primaire Bilal – El Menzah 6, Ariana. Ici, on apprend en s'amusant : leçons, exercices et jeux en mathématiques, sciences, histoire, géographie et éducation civique.",
+    ctaLessons:"🚀 Allons aux leçons", ctaSubjects:"📚 Les matières", badge1:"École Bilal", badge2:"5 matières",
+    aboutTitle:"Qui suis-je ?", aboutSub:"Faites connaissance avec votre maîtresse",
+    f1t:"Mon école", f1p:"École primaire Bilal, El Menzah 6, gouvernorat de l'Ariana, Tunisie",
+    f2t:"Matières", f2p:"Mathématiques, sciences naturelles, histoire, géographie et éducation civique",
+    f3t:"Ma façon d'enseigner", f3p:"Comprendre, manipuler, expérimenter et jouer pour mieux retenir",
+    quote:"Apprendre, c'est explorer le monde : compter, observer la nature, voyager dans le passé, lire les cartes et devenir un bon citoyen.",
+    subjTitle:"Les matières", subjSub:"Clique sur une matière pour voir ses leçons",
+    lesTitle:"Les leçons", allLessons:"Toutes les leçons", lessonsOf:"Leçons de : ",
+    go:"Allons apprendre →", soon:"Bientôt… ⏳", soonTitle:"Leçons ", soonDesc:"De nouvelles leçons arrivent bientôt",
+    footer:"École primaire Bilal – El Menzah 6 – Ariana – Tunisie", other:"عربي", otherLang:"ar"
+  },
+  ar: {
+    title:"قسم الأستاذة ريم الدريدي", initial:"ر", logo:"قسم الأستاذة ريم",
+    navAbout:"من أنا؟", navSubjects:"المواد", navLessons:"الدروس",
+    hello:"👋 مرحبًا يا أبطال!", welcome:["أهلًا","وسهلًا"], name:"الأستاذة ريم الدريدي",
+    lead:"معلّمة بمدرسة بلال المنزه 6 – أريانة. هنا نتعلّم ونلعب معًا: دروس وتمارين وألعاب في الرياضيات والإيقاظ العلمي والتاريخ والجغرافيا والتربية المدنية.",
+    ctaLessons:"🚀 هيّا إلى الدروس", ctaSubjects:"📚 المواد", badge1:"مدرسة بلال", badge2:"5 مواد",
+    aboutTitle:"من أنا؟", aboutSub:"تعرّفوا على معلّمتكم",
+    f1t:"مدرستي", f1p:"مدرسة بلال الابتدائية، المنزه 6، ولاية أريانة، تونس",
+    f2t:"المواد", f2p:"الرياضيات، الإيقاظ العلمي، التاريخ، الجغرافيا والتربية المدنية",
+    f3t:"طريقتي في التعليم", f3p:"نفهم، نجرّب، نلاحظ ونلعب حتّى نتعلّم أفضل",
+    quote:"التعلّم رحلة لاكتشاف العالم: نحسب، نلاحظ الطبيعة، نسافر في الماضي، نقرأ الخرائط ونصبح مواطنين صالحين.",
+    subjTitle:"المواد", subjSub:"اضغط على مادّة لترى دروسها",
+    lesTitle:"الدروس", allLessons:"كلّ الدروس", lessonsOf:"دروس ",
+    go:"هيّا نتعلّم ←", soon:"قريبًا… ⏳", soonTitle:"دروس ", soonDesc:"دروس جديدة في الطريق",
+    footer:"مدرسة بلال الابتدائية – المنزه 6 – أريانة – تونس", other:"Français", otherLang:"fr"
+  }
+};
+const SUBJECTS = {
+  math:    {fr:"Mathématiques", of:"de mathématiques",       ar:"الرياضيات",       e:"🔢", c:"#ff6b6b"},
+  science: {fr:"Sciences naturelles", of:"de sciences naturelles", ar:"الإيقاظ العلمي",  e:"🔬", c:"#2ec4a6"},
+  history: {fr:"Histoire", of:"d'histoire",            ar:"التاريخ",         e:"🏛️", c:"#ff9f1c"},
+  geo:     {fr:"Géographie", of:"de géographie",          ar:"الجغرافيا",       e:"🗺️", c:"#3a86ff"},
+  civic:   {fr:"Éducation civique", of:"d'éducation civique",   ar:"التربية المدنية", e:"🤝", c:"#7c5cff"}
+};
+// Pour ajouter une leçon / لإضافة درس : {subject:"math", fr:{title,desc}, ar:{title,desc}, url:"lecons/..."}
+const LESSONS = [];
+
+const state = {subject:null, lang: new URLSearchParams(location.search).get("lang") || localStorage.getItem("rim-lang") || "fr"};
+if (!T[state.lang]) state.lang = "fr";
+
+function applyLang() {
+  const t = T[state.lang], ar = state.lang === "ar";
+  document.documentElement.lang = state.lang; document.documentElement.dir = ar ? "rtl" : "ltr";
+  document.title = t.title;
+  document.querySelectorAll("[data-t]").forEach(el => el.textContent = t[el.dataset.t]);
+  const w = document.getElementById("welcome");
+  w.setAttribute("aria-label", t.welcome.join(" "));
+  w.innerHTML = t.welcome.map(s => `<span>${s}</span>`).join(" ");
+  const b = document.getElementById("langBtn"); b.textContent = t.other; b.lang = t.otherLang;
+  document.querySelectorAll(".subj").forEach(s => {
+    const S = SUBJECTS[s.dataset.subject];
+    s.querySelector(".fr").textContent = S[state.lang];
+    s.querySelector(".ar").textContent = S[ar ? "fr" : "ar"];
+  });
+  localStorage.setItem("rim-lang", state.lang);
+  render();
+}
+document.getElementById("langBtn").addEventListener("click", () => { state.lang = state.lang === "fr" ? "ar" : "fr"; applyLang(); });
+
+const subjBox = document.getElementById("subjectButtons");
+for (const [key, s] of Object.entries(SUBJECTS)) {
+  const b = document.createElement("button");
+  b.className = "subj reveal"; b.style.background = s.c; b.dataset.subject = key;
+  b.setAttribute("aria-pressed", "false");
+  b.innerHTML = `<span class="e" aria-hidden="true">${s.e}</span><span class="fr"></span><span class="ar"></span>`;
+  b.addEventListener("click", () => {
+    state.subject = state.subject === key ? null : key;
+    render();
+    document.getElementById("lessons").scrollIntoView({behavior:"smooth"});
+  });
+  subjBox.appendChild(b);
+}
+
+function card(l) {
+  const s = SUBJECTS[l.subject], t = T[state.lang];
+  const el = document.createElement(l.url ? "a" : "div");
+  el.className = "card" + (l.url ? "" : " soon");
+  if (l.url) el.href = l.url;
+  el.innerHTML = `<span class="tag" style="background:${s.c}">${s.e} ${s[state.lang]}</span><h4></h4><span class="ar"></span><span class="go">${l.url ? t.go : t.soon}</span>`;
+  el.querySelector("h4").textContent = l[state.lang].title;
+  el.querySelector(".ar").textContent = l[state.lang].desc;
+  return el;
+}
+function render() {
+  const t = T[state.lang];
+  document.querySelectorAll(".subj").forEach(b => b.setAttribute("aria-pressed", b.dataset.subject === state.subject));
+  document.getElementById("lessonsHint").textContent = state.subject ? t.lessonsOf + SUBJECTS[state.subject][state.lang] : t.allLessons;
+  const list = document.getElementById("lessonList"); list.innerHTML = "";
+  const subs = state.subject ? [state.subject] : Object.keys(SUBJECTS);
+  for (const sk of subs) {
+    const ls = LESSONS.filter(l => l.subject === sk);
+    if (ls.length) ls.forEach(l => list.appendChild(card(l)));
+    else {
+      const name = SUBJECTS[sk][state.lang];
+      const ph = {title: t.soonTitle + (state.lang === "fr" ? SUBJECTS[sk].of : name), desc: t.soonDesc};
+      list.appendChild(card({subject:sk, fr:ph, ar:ph, url:""}));
+    }
+  }
+}
+applyLang();
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15});
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+</script>
+</body>
+</html>
