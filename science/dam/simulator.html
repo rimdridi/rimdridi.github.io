@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>محاكاة تفاعلية: رحلة الدم – الإيقاظ العلمي</title>
+<meta name="description" content="محاكاة تفاعلية للأطفال: رحلة الدم بين القلب والرئتين والأعضاء، تجربة توسّب الدم، ومكوّنات الدم تحت المجهر. المعلّمة ريم الدريدي.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="dars.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="../../"><span class="bubble">ر</span> <span>قسم الأستاذة ريم</span></a>
+    <nav class="crumbs" aria-label="المسار"><a href="../../">الرئيسيّة</a> › <a href="../">الإيقاظ العلمي</a> › <span>الدم</span></nav>
+  </div>
+</header>
+
+<div class="lhead">
+  <div class="wrap">
+    <span class="level">الإيقاظ العلمي – السنة السادسة ابتدائي</span>
+    <h1>المحاكاة التفاعلية 🎮</h1>
+    <p class="sub">ألاحظ، أجرّب وأكتشف</p>
+    <span class="teacher-tag">👩‍🏫 المعلّمة ريم الدريدي</span>
+  </div>
+</div>
+
+<main class="wrap">
+  <nav class="tabs" aria-label="أجزاء الدرس">
+    <a href="./">📖 الدرس</a>
+    <a href="worksheet.html">✏️ ورقة العمل</a>
+    <a href="simulator.html" aria-current="page">🎮 المحاكي</a>
+    <a href="correction.html">✅ التصحيح</a>
+  </nav>
+
+  <div class="simtabs" role="tablist">
+    <button role="tab" data-p="rihla" aria-selected="true">❤️ رحلة الدم</button>
+    <button role="tab" data-p="tube" aria-selected="false">🧪 تجربة التوسّب</button>
+    <button role="tab" data-p="micro" aria-selected="false">🔬 تحت المجهر</button>
+  </div>
+
+  <!-- ============ 1. رحلة الدم ============ -->
+  <section class="panel" id="p-rihla">
+    <div class="stage" id="stage">
+      <svg id="circ" viewBox="0 0 800 610" role="img" aria-label="رسم متحرّك لرحلة الدم بين القلب والرئتين وأعضاء الجسم">
+        <defs>
+          <linearGradient id="hg" x1="0" x2="1"><stop offset=".5" stop-color="#9b3d78"/><stop offset=".5" stop-color="#f0324a"/></linearGradient>
+          <radialGradient id="lg"><stop offset="0" stop-color="#ffd9e3"/><stop offset="1" stop-color="#f7a6bd"/></radialGradient>
+        </defs>
+
+        <!-- poumons -->
+        <g id="lungs" class="cell" data-i="lungs">
+          <path d="M400 20 V70 M400 70 Q380 80 360 95 M400 70 Q420 80 440 95" stroke="#d7c6cf" stroke-width="12" fill="none" stroke-linecap="round"/>
+          <path d="M385 80 C300 40 250 120 262 190 C270 215 340 215 380 195 C392 160 392 110 385 80z" fill="url(#lg)" stroke="#e48aa5" stroke-width="4"/>
+          <path d="M415 80 C500 40 550 120 538 190 C530 215 460 215 420 195 C408 160 408 110 415 80z" fill="url(#lg)" stroke="#e48aa5" stroke-width="4"/>
+          <g fill="#ffc2d1" stroke="#ef9ab3" stroke-width="2"><circle cx="300" cy="150" r="12"/><circle cx="322" cy="128" r="10"/><circle cx="500" cy="150" r="12"/><circle cx="478" cy="128" r="10"/><circle cx="315" cy="178" r="9"/><circle cx="485" cy="178" r="9"/></g>
+        </g>
+
+        <!-- organes -->
+        <g class="cell" data-i="muscles"><rect x="500" y="495" width="120" height="100" rx="22" fill="#ffe1d6" stroke="#f4a582" stroke-width="3"/><text x="560" y="555" font-size="40" text-anchor="middle">💪</text></g>
+        <g class="cell" data-i="gut"><rect x="340" y="495" width="120" height="100" rx="22" fill="#ffe8ef" stroke="#f08ca8" stroke-width="3"/>
+          <path d="M365 520 h70 a10 10 0 0 1 0 20 h-70 a10 10 0 0 0 0 20 h70 a10 10 0 0 1 0 20 h-70" fill="none" stroke="#f4978e" stroke-width="10" stroke-linecap="round" opacity=".8"/></g>
+        <g class="cell" data-i="kidney"><rect x="180" y="495" width="120" height="100" rx="22" fill="#f6e6ff" stroke="#c39bd3" stroke-width="3"/>
+          <path d="M215 515 c-25 0 -25 60 0 60 c10 0 12 -10 6 -20 c-6 -10 -6 -10 0 -20 c6 -10 4 -20 -6 -20z" fill="#c0504d"/><path d="M265 515 c25 0 25 60 0 60 c-10 0 -12 -10 -6 -20 c6 -10 6 -10 0 -20 c-6 -10 -4 -20 6 -20z" fill="#c0504d"/></g>
+
+        <!-- vaisseaux (remplis par le script) -->
+        <g id="vessels" fill="none" stroke-linecap="round" stroke-linejoin="round"></g>
+
+        <!-- cœur -->
+        <g class="cell" data-i="heart"><path class="heart-beat" d="M400 395 C325 350 295 305 318 262 C336 228 384 232 400 262 C416 232 464 228 482 262 C505 305 475 350 400 395z" fill="url(#hg)" stroke="#fff" stroke-width="5" opacity=".92"/></g>
+
+        <g id="fx"></g>
+        <g id="cells"></g>
+
+        <!-- étiquettes -->
+        <g font-weight="800" font-size="19" text-anchor="middle" fill="#2b2350" style="pointer-events:none">
+          <text x="400" y="330" fill="#fff" font-size="22">القلب</text>
+          <text x="200" y="110" font-size="21">الرئتان</text><line x1="225" y1="118" x2="262" y2="135" stroke="#2b2350" stroke-width="2"/>
+          <text x="560" y="490">العضلات</text>
+          <text x="400" y="490">الأمعاء الدقيقة</text>
+          <text x="240" y="490">الكليتان</text>
+          <text x="690" y="330" fill="#d62839" font-size="16">شريان ↓</text>
+          <text x="118" y="360" fill="#3d52c4" font-size="16">وريد ↑</text>
+          <text x="255" y="250" fill="#3d52c4" font-size="15">نحو الرئتين</text>
+          <text x="525" y="255" fill="#d62839" font-size="15">من الرئتين</text>
+          <text x="400" y="607" fill="#9c3d8f" font-size="15">أوعية شعرية: هنا تتمّ المبادلات</text>
+        </g>
+      </svg>
+
+      <div class="ctrl">
+        <button class="check" id="play" type="button">⏸️ توقّف</button>
+        <button class="check" id="follow" type="button" style="background:var(--blood);box-shadow:0 5px 0 #a4161a">🔍 تتبّع كرية حمراء</button>
+        <label>🐢 <input type="range" id="speed" min="0.3" max="2.5" step="0.1" value="1" aria-label="السرعة"> 🐇</label>
+        <label><input type="checkbox" id="showFx" checked> المبادلات</label>
+      </div>
+      <div class="say" id="say" aria-live="polite"><span class="ico">🩸</span><span id="sayTxt">الدم يجري دون توقّف! اضغط على «تتبّع كرية حمراء» لترافقها في رحلتها، أو انقر على عضو لتعرف دوره.</span></div>
+      <div class="legend">
+        <span><i style="background:#ff2d3c"></i>دم أحمر قانٍ (غنيّ بالأكسجين)</span>
+        <span><i style="background:#7a1f4a"></i>دم داكن (فقير بالأكسجين)</span>
+        <span><i style="background:#3a86ff"></i>أكسجين</span>
+        <span><i style="background:#8d99ae"></i>ثاني أكسيد الكربون</span>
+        <span><i style="background:#ffb703"></i>غذاء</span>
+        <span><i style="background:#52b788"></i>فضلات</span>
+      </div>
+      <p class="ctrl" style="font-weight:800">💓 دقّات القلب: <span id="beats">0</span> &nbsp; | &nbsp; 🔁 دورات الكرية: <span id="laps">0</span></p>
+    </div>
+  </section>
+
+  <!-- ============ 2. التوسّب ============ -->
+  <section class="panel" id="p-tube" hidden>
+    <div class="stage">
+      <div class="two">
+        <svg id="tubeSvg" viewBox="0 0 400 360" role="img" aria-label="أنبوب فيه دم">
+          <rect x="160" y="20" width="80" height="320" rx="40" fill="#f4f9ff" stroke="#8fa3b8" stroke-width="6"/>
+          <rect x="150" y="14" width="100" height="22" rx="8" fill="#8fa3b8"/>
+          <clipPath id="tc"><path d="M166 70 H234 V300 a34 34 0 0 1-68 0z"/></clipPath>
+          <g clip-path="url(#tc)">
+            <rect x="160" y="70" width="80" height="280" fill="#ffd166"/>
+            <rect id="tint" x="160" y="70" width="80" height="280" fill="#c1121f" opacity=".55"/>
+            <g id="tcells"></g>
+          </g>
+          <g id="tlabels" opacity="0" style="transition:opacity 1s" font-weight="800" font-size="20" fill="#2b2350">
+            <line x1="245" y1="125" x2="270" y2="125" stroke="#2b2350" stroke-width="3"/><text x="275" y="132">البلازما</text>
+            <line x1="245" y1="270" x2="270" y2="270" stroke="#2b2350" stroke-width="3"/><text x="275" y="262">الكريات</text><text x="275" y="286">الدموية</text>
+          </g>
+          <text id="clock" x="60" y="120" font-size="44" text-anchor="middle">⏱️</text>
+          <text id="clockTxt" x="60" y="160" font-size="17" font-weight="800" text-anchor="middle" fill="#5d557e"></text>
+        </svg>
+        <div>
+          <h2 style="margin-top:0">🧪 تجربة توسّب الدم</h2>
+          <p>نضع عيّنة من الدم في أنبوب فيه مادّة تمنع تخثّره، ثمّ نتركه مدّة من الزمن.</p>
+          <p><b>توقّع:</b> ماذا سيحدث للدم في الأنبوب؟ 🤔</p>
+          <div class="ctrl" style="justify-content:flex-start">
+            <button class="check" id="tubeGo" type="button">▶️ أترك الأنبوب يرتاح</button>
+            <button class="check reset" id="tubeReset" type="button">🔄 أرجّ الأنبوب</button>
+          </div>
+          <div class="info" id="tubeInfo">اضغط على «أترك الأنبوب يرتاح» وراقب جيّدا.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 3. المجهر ============ -->
+  <section class="panel" id="p-micro" hidden>
+    <div class="stage">
+      <div class="two">
+        <svg id="microSvg" viewBox="0 0 400 400" role="img" aria-label="الدم تحت المجهر: انقر على العناصر">
+          <circle cx="200" cy="200" r="192" fill="#3d3a4f"/>
+          <clipPath id="mc"><circle cx="200" cy="200" r="180"/></clipPath>
+          <g clip-path="url(#mc)">
+            <rect class="cell" data-k="plasma" x="0" y="0" width="400" height="400" fill="#ffe8a3"/>
+            <g id="mcells"></g>
+          </g>
+          <circle cx="200" cy="200" r="180" fill="none" stroke="#2b2350" stroke-width="6" style="pointer-events:none"/>
+        </svg>
+        <div>
+          <h2 style="margin-top:0">🔬 الدم تحت المجهر</h2>
+          <div class="ctrl" style="justify-content:flex-start">
+            <button class="check" id="mExplore" type="button">👆 أستكشف</button>
+            <button class="check" id="mGame" type="button" style="background:var(--violet);box-shadow:0 5px 0 #5537d6">🎯 لعبة: ابحث عن...</button>
+          </div>
+          <div class="info" id="mInfo" aria-live="polite">انقر على أيّ عنصر في الدم لتتعرّف عليه.</div>
+          <p class="score" id="mScore"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="next">
+    <a class="btn" href="worksheet.html">✏️ إلى ورقة العمل</a>
+    <a class="btn alt" href="./">📖 العودة إلى الدرس</a>
+  </div>
+</main>
+
+<footer>
+  <p class="stars">★ ★ ★</p>
+  <p>المعلّمة ريم الدريدي – مدرسة بلال، المنزه 6، أريانة</p>
+</footer>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const mk = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.append(e); return e; };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- onglets ---------- */
+const tabs = document.querySelectorAll(".simtabs button");
+function openTab(p) {
+  tabs.forEach(b => b.setAttribute("aria-selected", b.dataset.p === p));
+  document.querySelectorAll(".panel").forEach(s => s.hidden = s.id !== "p-" + p);
+  if (p !== "rihla") running = false, setPlay(); else if (!userPaused) running = true, setPlay();
+}
+tabs.forEach(b => b.onclick = () => { history.replaceState(null, "", "#" + b.dataset.p); openTab(b.dataset.p); });
+
+/* ---------- 1. رحلة الدم ---------- */
+const DARK = [122, 31, 74], BRIGHT = [255, 45, 60];
+const mix = t => `rgb(${DARK.map((d, i) => Math.round(d + (BRIGHT[i] - d) * t)).join(",")})`;
+const ORG = { muscles: 560, gut: 400, kidney: 240 };
+const V = document.getElementById("vessels");
+const seg = {};
+function vessel(id, d, kind, w) {
+  const color = { dark: "#5b6ee1", bright: "#ef476f", cap: "#b5179e" }[kind];
+  mk("path", { d, stroke: color, "stroke-width": w, opacity: kind === "cap" ? .55 : .35 }, V);
+  const p = mk("path", { d, stroke: "none" }, V);
+  seg[id] = { p, len: p.getTotalLength(), kind };
+}
+vessel("vena", "M160 470 C150 330 260 250 355 268", "dark", 18);
+vessel("heartR", "M355 268 L372 335", "dark", 0);
+vessel("pulmA", "M372 335 C335 320 320 260 330 175", "dark", 14);
+vessel("lungCap", "M330 175 C300 70 380 40 400 105 C420 40 500 70 470 175", "cap", 7);
+vessel("pulmV", "M470 175 C480 230 455 255 432 268", "bright", 14);
+vessel("heartL", "M432 268 L428 335", "bright", 0);
+vessel("aorta", "M428 335 C480 360 655 320 650 430", "bright", 18);
+for (const k in ORG) {
+  const x = ORG[k];
+  vessel("art_" + k, `M650 430 L${x + 45} 430 L${x + 45} 515`, "bright", 10);
+  vessel("cap_" + k, `M${x + 45} 515 C${x + 30} 590 ${x + 5} 590 ${x} 548 C${x - 5} 590 ${x - 30} 590 ${x - 45} 515`, "cap", 6);
+  vessel("vein_" + k, `M${x - 45} 515 L${x - 45} 470 L160 470`, "dark", 10);
+}
+const route = k => ["heartR", "pulmA", "lungCap", "pulmV", "heartL", "aorta", "art_" + k, "cap_" + k, "vein_" + k, "vena"];
+const keys = Object.keys(ORG);
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+
+const SAY = {
+  heartR: ["❤️", "الدم الداكن يدخل إلى القلب، فيدفعه القلب بقوّة نحو الرئتين."],
+  pulmA: ["➡️", "شريان ينقل الدم الداكن (الفقير بالأكسجين) من القلب إلى الرئتين."],
+  lungCap: ["🫁", "في الرئتين: تأخذ الكريات الحمراء الأكسجين 🔵 وتتخلّص من ثاني أكسيد الكربون ⚪، فيصبح الدم أحمر قانيا!"],
+  pulmV: ["⬅️", "وريد يعيد الدم الأحمر القاني من الرئتين إلى القلب."],
+  heartL: ["❤️", "القلب مضخّة: يدفع الدم الأحمر القاني نحو كلّ أعضاء الجسم."],
+  aorta: ["🚀", "الشرايين تنقل الدم من القلب إلى أعضاء الجسم."],
+  art: ["🚀", "الشريان يوصل الدم إلى العضو..."],
+  cap_muscles: ["💪", "في العضلات: يعطي الدم الأكسجين 🔵 والغذاء 🟡 للخلايا، ويأخذ منها ثاني أكسيد الكربون ⚪ والفضلات 🟢. يصبح الدم داكنا."],
+  cap_gut: ["🍎", "في الأمعاء الدقيقة: تأخذ البلازما الغذاء المهضوم 🟡 لتنقله إلى كلّ الأعضاء. وتعطي الكرية الأكسجين لخلايا الأمعاء."],
+  cap_kidney: ["🚽", "في الكليتين: يتخلّص الدم من الفضلات 🟢 التي تخرج مع البول. ويعطي الأكسجين لخلايا الكليتين."],
+  vein: ["↩️", "الأوردة تعيد الدم الداكن من الأعضاء إلى القلب... ثمّ تبدأ رحلة جديدة!"],
+  vena: ["↩️", "الأوردة تعيد الدم الداكن من الأعضاء إلى القلب... ثمّ تبدأ رحلة جديدة!"]
+};
+const INFO = {
+  heart: ["❤️", "القلب: عضلة قويّة في حجم قبضة اليد. هو مضخّة تدفع الدم داخل الأوعية الدموية دون توقّف."],
+  lungs: ["🫁", "الرئتان: فيهما ملايين الحويصلات الرئوية. هنا يأخذ الدم الأكسجين ويطرح ثاني أكسيد الكربون."],
+  muscles: ["💪", "العضلات: تحتاج إلى الأكسجين والغذاء لتعمل، وتطرح ثاني أكسيد الكربون والفضلات."],
+  gut: ["🍎", "الأمعاء الدقيقة: يُمتصّ فيها الغذاء المهضوم وينتقل إلى الدم (البلازما)."],
+  kidney: ["🫘", "الكليتان: تُصفّيان الدم من الفضلات التي تخرج مع البول."]
+};
+
+const CELLS = document.getElementById("cells"), FX = document.getElementById("fx");
+const N = 46, BASE = 85;
+const total = r => r.reduce((s, id) => s + seg[id].len, 0);
+const cells = [];
+for (let i = 0; i < N; i++) {
+  const r = route(rnd(keys));
+  let d = Math.random() * total(r), si = 0;
+  while (d > seg[r[si]].len) d -= seg[r[si]].len, si++;
+  const o2 = si >= 3 && si <= 6 ? 1 : si === 2 ? d / seg[r[si]].len : si === 7 ? 1 - d / seg[r[si]].len : 0;
+  const g = mk("g", {}, CELLS);
+  const body = mk("ellipse", { rx: 8, ry: 6, stroke: "#fff", "stroke-width": 1.5 }, g);
+  const food = mk("circle", { r: 3.5, cx: 7, cy: -6, fill: "#ffb703", visibility: "hidden" }, g);
+  const waste = mk("circle", { r: 3.5, cx: -7, cy: -6, fill: "#52b788", visibility: "hidden" }, g);
+  cells.push({ r, si, d, o2, g, body, food, waste, hasFood: si >= 8 && r[7] === "cap_gut", hasWaste: si >= 8 && r[7] !== "cap_kidney", spawned: false, laps: 0 });
+}
+const me = cells[0];
+const ring = mk("circle", { r: 16, fill: "none", stroke: "#2b2350", "stroke-width": 3, "stroke-dasharray": "5 4", visibility: "hidden" }, CELLS);
+const tag = mk("text", { "font-size": 15, "font-weight": 800, "text-anchor": "middle", fill: "#2b2350", visibility: "hidden" }, CELLS); tag.textContent = "أنا هنا!";
+
+let fx = [];
+function spawn(x1, y1, x2, y2, color) {
+  if (!showFx.checked) return;
+  fx.push({ el: mk("circle", { r: 5, fill: color }, FX), x1, y1, x2, y2, t: 0 });
+}
+
+let running = !reduce, userPaused = reduce, following = false, speed = 1, beats = 0, lastSeg = "";
+const playBtn = document.getElementById("play"), stage = document.getElementById("stage");
+const showFx = document.getElementById("showFx");
+function setPlay() { playBtn.textContent = running ? "⏸️ توقّف" : "▶️ شغّل"; stage.classList.toggle("paused", !running); }
+playBtn.onclick = () => { running = !running; userPaused = !running; setPlay(); };
+document.getElementById("speed").oninput = e => speed = +e.target.value;
+const sayIco = document.querySelector("#say .ico"), sayTxt = document.getElementById("sayTxt");
+const say = ([i, t]) => { sayIco.textContent = i; sayTxt.textContent = t; };
+document.getElementById("follow").onclick = e => {
+  following = !following; lastSeg = "";
+  e.target.textContent = following ? "👀 أوقف التتبّع" : "🔍 تتبّع كرية حمراء";
+  [ring, tag].forEach(x => x.setAttribute("visibility", following ? "visible" : "hidden"));
+  cells.forEach(c => c.g.setAttribute("opacity", following && c !== me ? .45 : 1));
+  if (following && speed > 1) speed = 1, document.getElementById("speed").value = 1;
+  if (!following) say(["🩸", "الدم يجري دون توقّف! انقر على عضو لتعرف دوره."]);
+  if (following && !running) running = true, userPaused = false, setPlay();
+};
+document.querySelectorAll("#circ .cell").forEach(g => g.addEventListener("click", () => say(INFO[g.dataset.i])));
+
+function step(c, dist) {
+  c.d += dist;
+  while (c.d > seg[c.r[c.si]].len) {
+    c.d -= seg[c.r[c.si]].len; c.si++; c.spawned = false;
+    if (c.si >= c.r.length) { c.r = route(rnd(keys)); c.si = 0; c.laps++; }
+  }
+  const id = c.r[c.si], s = seg[id], f = c.d / s.len;
+  const pt = s.p.getPointAtLength(c.d);
+  if (id === "lungCap") c.o2 = Math.max(c.o2, f);
+  else if (id.startsWith("cap_")) c.o2 = Math.min(c.o2, 1 - f);
+  if (s.kind === "cap" && f > .5 && !c.spawned) {
+    c.spawned = true;
+    const lucky = c === me && following || Math.random() < .45;
+    if (id === "lungCap") {
+      if (lucky) { spawn(pt.x, pt.y - 40, pt.x, pt.y, "#3a86ff"); spawn(pt.x, pt.y, pt.x + 20, pt.y - 45, "#8d99ae"); }
+    } else {
+      const k = id.slice(4), ox = ORG[k];
+      if (lucky) { spawn(pt.x, pt.y, ox, 545, "#3a86ff"); spawn(ox + 15, 560, pt.x, pt.y, "#8d99ae"); }
+      if (k === "gut") { c.hasFood = true; c.hasWaste = true; if (lucky) spawn(ox, 525, pt.x, pt.y, "#ffb703"); }
+      if (k === "muscles") { if (c.hasFood && lucky) spawn(pt.x, pt.y, ox - 10, 530, "#ffb703"); c.hasFood = false; c.hasWaste = true; }
+      if (k === "kidney") { if (c.hasWaste && lucky) spawn(pt.x, pt.y, ox, 640, "#52b788"); c.hasWaste = false; c.hasFood = false; }
+    }
+  }
+  c.g.setAttribute("transform", `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)})`);
+  c.body.setAttribute("fill", mix(c.o2));
+  c.food.setAttribute("visibility", c.hasFood ? "visible" : "hidden");
+  c.waste.setAttribute("visibility", c.hasWaste ? "visible" : "hidden");
+  return { pt, id };
+}
+
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  if (running) {
+    const v = BASE * speed * (following ? .7 : 1);
+    cells.forEach(c => { if (c !== me) step(c, v * dt); });
+    const { pt, id } = step(me, v * dt);
+    if (following) {
+      ring.setAttribute("cx", pt.x); ring.setAttribute("cy", pt.y);
+      tag.setAttribute("x", pt.x); tag.setAttribute("y", pt.y - 22);
+      const key = SAY[id] ? id : id.split("_")[0];
+      if (key !== lastSeg) { lastSeg = key; say(SAY[key]); }
+    }
+    beats += dt * 1.2 * speed;
+    document.getElementById("beats").textContent = Math.floor(beats);
+    document.getElementById("laps").textContent = me.laps;
+    fx = fx.filter(f => {
+      f.t += dt / 1.1;
+      if (f.t >= 1) { f.el.remove(); return false; }
+      f.el.setAttribute("cx", f.x1 + (f.x2 - f.x1) * f.t); f.el.setAttribute("cy", f.y1 + (f.y2 - f.y1) * f.t);
+      f.el.setAttribute("opacity", 1 - f.t * f.t);
+      return true;
+    });
+  }
+  requestAnimationFrame(frame);
+}
+cells.forEach(c => step(c, 0));
+setPlay();
+requestAnimationFrame(frame);
+
+/* ---------- 2. التوسّب ---------- */
+const TC = document.getElementById("tcells"), tint = document.getElementById("tint");
+const tubeInfo = document.getElementById("tubeInfo"), tlabels = document.getElementById("tlabels");
+const clockTxt = document.getElementById("clockTxt");
+let tcells = [], tubeAnim = null;
+function tubeReset() {
+  cancelAnimationFrame(tubeAnim); TC.innerHTML = ""; tcells = [];
+  for (let i = 0; i < 110; i++) {
+    const x0 = 170 + Math.random() * 60, y0 = 75 + Math.random() * 255;
+    const col = i % 6, row = Math.floor(i / 6);
+    const x1 = 172 + col * 11 + (row % 2) * 5 + Math.random() * 2, y1 = 330 - row * 7.2 + Math.random() * 2;
+    tcells.push({ el: mk("ellipse", { cx: x0, cy: y0, rx: 6, ry: 4.5, fill: "#e5383b", stroke: "#a4161a", "stroke-width": 1 }, TC), x0, y0, x1, y1, delay: Math.random() * .3 });
+  }
+  tint.setAttribute("y", 70); tint.setAttribute("height", 280); tint.setAttribute("opacity", .55);
+  tlabels.setAttribute("opacity", 0); clockTxt.textContent = "";
+  tubeInfo.textContent = "الدم في الأنبوب لونه أحمر ومتجانس. اضغط على «أترك الأنبوب يرتاح» وراقب جيّدا.";
+}
+function tubeGo() {
+  tubeReset();
+  tubeInfo.textContent = "👀 راقب... ماذا يحدث للكريات؟";
+  const start = performance.now(), dur = reduce ? 1 : 5000;
+  const ease = t => t < 0 ? 0 : t > 1 ? 1 : 1 - Math.pow(1 - t, 3);
+  (function anim(now) {
+    const t = (now - start) / dur;
+    tcells.forEach(c => { const e = ease((t - c.delay) / .7); c.el.setAttribute("cx", c.x0 + (c.x1 - c.x0) * e); c.el.setAttribute("cy", c.y0 + (c.y1 - c.y0) * e); });
+    const e = ease(t), top = 70 + (195 - 70) * e;
+    tint.setAttribute("y", top); tint.setAttribute("height", 350 - top); tint.setAttribute("opacity", .55 + .3 * e);
+    clockTxt.textContent = t < 1 ? `بعد ${Math.max(1, Math.round(e * 24))} ساعة` : "بعد يوم كامل";
+    if (t < 1) tubeAnim = requestAnimationFrame(anim);
+    else {
+      tlabels.setAttribute("opacity", 1);
+      tubeInfo.innerHTML = "✅ <b>نلاحظ</b> أنّ الدم انفصل إلى طبقتين: في الأعلى <b>سائل أصفر</b> هو البلازما، وفي الأسفل <b>راسب أحمر</b> هو الكريات الدموية.<br>🎓 <b>نستنتج</b>: الدم خليط يتكوّن من البلازما والعناصر الدموية.";
+    }
+  })(start);
+}
+document.getElementById("tubeGo").onclick = tubeGo;
+document.getElementById("tubeReset").onclick = tubeReset;
+tubeReset();
+
+/* ---------- 3. المجهر ---------- */
+const MI = {
+  red: "🔴 <b>كرية حمراء</b>: شكلها قرص مقعّر الوجهين، ليست لها نواة، وهي كثيرة جدّا. تحتوي على الهيموغلوبين الذي يعطي الدم لونه الأحمر.<br>دورها: <b>نقل الأكسجين وثاني أكسيد الكربون</b>.",
+  white: "⚪ <b>كرية بيضاء</b>: أكبر من الكرية الحمراء، لها نواة، وعددها قليل.<br>دورها: <b>الدفاع عن الجسم ضدّ الجراثيم</b> 🛡️.",
+  plat: "🟣 <b>صفيحة دموية</b>: صغيرة جدّا.<br>دورها: <b>تخثّر الدم وإيقاف النزيف</b> عند الجرح 🩹.",
+  plasma: "🟡 <b>البلازما</b>: سائل أصفر تسبح فيه العناصر الدموية.<br>دورها: <b>نقل الغذاء والفضلات</b>."
+};
+const NAME = { red: "كرية حمراء", white: "كرية بيضاء", plat: "صفيحة دموية", plasma: "البلازما" };
+const MC = document.getElementById("mcells");
+const spots = [];
+const free = (x, y, r) => Math.hypot(x - 200, y - 200) < 165 - r && spots.every(s => Math.hypot(s[0] - x, s[1] - y) > s[2] + r + 6);
+function place(r) { for (let i = 0; i < 400; i++) { const x = 30 + Math.random() * 340, y = 30 + Math.random() * 340; if (free(x, y, r)) { spots.push([x, y, r]); return [x, y]; } } return null; }
+function addCell(k) {
+  const r = k === "white" ? 34 : k === "red" ? 22 : 7, p = place(r); if (!p) return;
+  const g = mk("g", { class: "cell", "data-k": k, transform: `translate(${p[0].toFixed(0)} ${p[1].toFixed(0)}) rotate(${Math.random() * 180 | 0})` }, MC);
+  if (k === "red") { mk("ellipse", { rx: 22, ry: 18, fill: "#ef233c", stroke: "#a4161a", "stroke-width": 2 }, g); mk("ellipse", { rx: 10, ry: 8, fill: "#c1121f", opacity: .6 }, g); }
+  if (k === "white") { mk("circle", { r: 34, fill: "#fbfbff", stroke: "#c8c3e8", "stroke-width": 3 }, g); mk("path", { d: "M-14 -6 q6 -14 16 -6 q10 -8 14 6 q-4 14 -14 8 q-10 10 -16 -8z", fill: "#9d7bff" }, g); }
+  if (k === "plat") mk("circle", { r: 7, fill: "#8e6cff", stroke: "#5f3dc4", "stroke-width": 1.5 }, g);
+}
+["white", "white"].forEach(addCell);
+for (let i = 0; i < 16; i++) addCell("red");
+for (let i = 0; i < 10; i++) addCell("plat");
+
+const mInfo = document.getElementById("mInfo"), mScore = document.getElementById("mScore");
+let game = false, target = "", stars = 0, tries = 0;
+function newTarget() {
+  target = rnd(["red", "white", "plat", "plasma"].filter(k => k !== target));
+  mInfo.innerHTML = `🎯 ابحث عن: <b>${NAME[target]}</b> وانقر عليها!`;
+}
+document.getElementById("microSvg").addEventListener("click", e => {
+  const el = e.target.closest("[data-k]"); if (!el) return;
+  const k = el.dataset.k;
+  if (!game) { mInfo.innerHTML = MI[k]; return; }
+  tries++;
+  if (k === target) {
+    stars++; el.classList.remove("found"); void el.getBBox(); el.classList.add("found");
+    mInfo.innerHTML = `🌟 أحسنت! هذه ${NAME[k]}.`;
+    setTimeout(newTarget, 1100);
+  } else mInfo.innerHTML = `❌ لا، هذه <b>${NAME[k]}</b>. ابحث عن <b>${NAME[target]}</b>.`;
+  mScore.textContent = `⭐ ${stars} / ${tries}`;
+});
+document.getElementById("mExplore").onclick = () => { game = false; mScore.textContent = ""; mInfo.textContent = "انقر على أيّ عنصر في الدم لتتعرّف عليه."; };
+document.getElementById("mGame").onclick = () => { game = true; stars = tries = 0; mScore.textContent = "⭐ 0 / 0"; newTarget(); };
+
+/* ouvrir l'onglet demandé dans l'adresse (#tube, #micro) */
+const h = location.hash.slice(1);
+openTab(["rihla", "tube", "micro"].includes(h) ? h : "rihla");
+</script>
+</body>
+</html>
