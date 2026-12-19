@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدرس: متوازي الأضلاع وحالاته الخاصّة – الأستاذة ريم الدريدي</title>
+<meta name="description" content="درس متوازي الأضلاع والمستطيل والمعيّن والمربّع: الأضلاع والزوايا والأقطار. الأستاذة ريم الدريدي.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../lesson.css">
+<script src="shapes.js"></script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="../../"><span class="bubble">ر</span> قسم الأستاذة ريم</a>
+    <nav class="crumbs" aria-label="المسار"><a href="../../">الرئيسيّة</a> › <a href="../">الرياضيات</a> › <span>متوازي الأضلاع</span></nav>
+  </div>
+</header>
+
+<div class="l-hero">
+  <span class="kicker">🔢 الرياضيات · السنة السادسة</span>
+  <h1>متوازي الأضلاع وحالاته الخاصّة</h1>
+  <p>المستطيل · المعيّن · المربّع</p>
+  <span class="by">إعداد الأستاذة ريم الدريدي</span>
+  <nav class="tabs" aria-label="أجزاء الدرس">
+    <a href="./" aria-current="page">📖 الدرس</a>
+    <a href="worksheet.html">✏️ ورقة العمل</a>
+    <a href="simulator.html">🎮 المحاكي</a>
+    <a href="correction.html">✅ التصحيح</a>
+  </nav>
+</div>
+
+<main class="page">
+
+  <h2><span class="n">1</span> ألاحظ من حولي</h2>
+  <div class="grid4">
+    <div class="box" style="text-align:center"><div style="font-size:48px">🚪</div>الباب<br><b>مستطيل</b></div>
+    <div class="box" style="text-align:center"><div style="font-size:48px">🪁</div>الطائرة الورقيّة<br><b>معيّن</b></div>
+    <div class="box" style="text-align:center"><div style="font-size:48px">🧩</div>مربّعات الشطرنج<br><b>مربّع</b></div>
+    <div class="box" style="text-align:center"><div style="font-size:48px">🧱</div>بلاط مائل<br><b>متوازي أضلاع</b></div>
+  </div>
+  <p class="tip">كلّ هذه الأشكال <b>رباعيّات</b>: لها 4 أضلاع و4 رؤوس و4 زوايا وقطران. هيّا نتعرّف على كلّ واحد منها!</p>
+
+  <h2><span class="n">2</span> متوازي الأضلاع</h2>
+  <div class="box c-blue fig-row">
+    <div>
+      <p class="def">متوازي الأضلاع رباعيّ فيه كلّ ضلعين متقابلين متوازيان.</p>
+      <ul>
+        <li><b>الأضلاع:</b> كلّ ضلعين متقابلين متوازيان ومتقايسان: (أب) // (دج) و(أد) // (بج).</li>
+        <li><b>الزوايا:</b> كلّ زاويتين متقابلتين متقايستان، ومجموع زاويتين متتاليتين يساوي °180.</li>
+        <li><b>القطران:</b> [أج] و[بد] يتقاطعان في منتصفهما م.</li>
+      </ul>
+    </div>
+    <svg data-shape="parallelogram" data-par role="img" aria-label="متوازي أضلاع أ ب ج د"></svg>
+  </div>
+  <p class="tip">🎨 في الرسم: الزاويتان بنفس اللون متقايستان، والضلعان اللذان عليهما نفس عدد الخطوط الحمراء متقايسان.</p>
+
+  <h2><span class="n" style="background:var(--mint)">3</span> المستطيل</h2>
+  <div class="box c-mint fig-row">
+    <div>
+      <p class="def">المستطيل متوازي أضلاع زواياه الأربع قائمة.</p>
+      <ul>
+        <li><b>الأضلاع:</b> المتقابلة متوازية ومتقايسة (الطول والعرض).</li>
+        <li><b>الزوايا:</b> الأربع قائمة (°90).</li>
+        <li><b>القطران:</b> <u>متقايسان</u> ويتقاطعان في منتصفهما.</li>
+      </ul>
+    </div>
+    <svg data-shape="rectangle" role="img" aria-label="مستطيل أ ب ج د"></svg>
+  </div>
+
+  <h2><span class="n" style="background:var(--violet)">4</span> المعيّن</h2>
+  <div class="box c-violet fig-row">
+    <div>
+      <p class="def">المعيّن متوازي أضلاع أضلاعه الأربعة متقايسة.</p>
+      <ul>
+        <li><b>الأضلاع:</b> الأربعة متقايسة، والمتقابلة متوازية.</li>
+        <li><b>الزوايا:</b> كلّ زاويتين متقابلتين متقايستان.</li>
+        <li><b>القطران:</b> <u>متعامدان</u>، يتقاطعان في منتصفهما وينصّفان الزوايا.</li>
+      </ul>
+    </div>
+    <svg data-shape="rhombus" role="img" aria-label="معيّن أ ب ج د"></svg>
+  </div>
+
+  <h2><span class="n" style="background:var(--orange)">5</span> المربّع</h2>
+  <div class="box c-orange fig-row">
+    <div>
+      <p class="def">المربّع مستطيل ومعيّن في آن واحد.</p>
+      <ul>
+        <li><b>الأضلاع:</b> الأربعة متقايسة، والمتقابلة متوازية.</li>
+        <li><b>الزوايا:</b> الأربع قائمة (°90).</li>
+        <li><b>القطران:</b> <u>متقايسان ومتعامدان</u> ويتقاطعان في منتصفهما.</li>
+      </ul>
+    </div>
+    <svg data-shape="square" role="img" aria-label="مربّع أ ب ج د"></svg>
+  </div>
+
+  <h2><span class="n" style="background:var(--pink)">6</span> عائلة متوازي الأضلاع</h2>
+  <div class="box" style="text-align:center">
+    <svg viewBox="0 0 520 250" style="width:100%;max-width:560px" role="img" aria-label="المربّع مستطيل ومعيّن، والمستطيل والمعيّن متوازيا أضلاع">
+      <g font-weight="800" font-size="20" text-anchor="middle">
+        <path d="M260 62 L130 128 M260 62 L390 128 M130 160 L260 200 M390 160 L260 200" stroke="#5d557e" stroke-width="3" fill="none" stroke-dasharray="7 6"/>
+        <rect x="175" y="14" width="170" height="48" rx="24" fill="#3a86ff"/><text x="260" y="45" fill="#fff">متوازي الأضلاع</text>
+        <rect x="55" y="120" width="150" height="44" rx="22" fill="#2ec4a6"/><text x="130" y="149" fill="#fff">المستطيل</text>
+        <rect x="315" y="120" width="150" height="44" rx="22" fill="#7c5cff"/><text x="390" y="149" fill="#fff">المعيّن</text>
+        <rect x="195" y="196" width="130" height="44" rx="22" fill="#ff9f1c"/><text x="260" y="225" fill="#fff">المربّع</text>
+        <text x="105" y="92" font-size="15" fill="#2ec4a6">مع زوايا قائمة</text>
+        <text x="425" y="92" font-size="15" fill="#7c5cff">مع أضلاع متقايسة</text>
+      </g>
+    </svg>
+    <p style="margin:6px 0 0">كلّ مستطيل هو متوازي أضلاع، وكلّ معيّن هو متوازي أضلاع، والمربّع هو في نفس الوقت مستطيل ومعيّن.</p>
+  </div>
+
+  <h2><span class="n" style="background:var(--blue)">7</span> ألخّص في جدول</h2>
+  <div style="overflow-x:auto">
+  <table class="tbl">
+    <thead><tr><th>الخاصيّة</th><th>متوازي الأضلاع</th><th>المستطيل</th><th>المعيّن</th><th>المربّع</th></tr></thead>
+    <tbody>
+      <tr><td>الأضلاع المتقابلة متوازية</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td></tr>
+      <tr><td>الأضلاع المتقابلة متقايسة</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td></tr>
+      <tr><td>الأضلاع الأربعة متقايسة</td><td class="no">✘</td><td class="no">✘</td><td class="yes">✔</td><td class="yes">✔</td></tr>
+      <tr><td>الزوايا الأربع قائمة</td><td class="no">✘</td><td class="yes">✔</td><td class="no">✘</td><td class="yes">✔</td></tr>
+      <tr><td>القطران يتقاطعان في المنتصف</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td><td class="yes">✔</td></tr>
+      <tr><td>القطران متقايسان</td><td class="no">✘</td><td class="yes">✔</td><td class="no">✘</td><td class="yes">✔</td></tr>
+      <tr><td>القطران متعامدان</td><td class="no">✘</td><td class="no">✘</td><td class="yes">✔</td><td class="yes">✔</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="remember">
+    أتعرّف على الشكل من <b>قطريه</b>:<br>
+    • قطران يتقاطعان في منتصفهما ← <b>متوازي أضلاع</b><br>
+    • ... ومتقايسان ← <b>مستطيل</b><br>
+    • ... ومتعامدان ← <b>معيّن</b><br>
+    • ... ومتقايسان ومتعامدان ← <b>مربّع</b>
+  </div>
+
+  <h2><span class="n" style="background:var(--mint)">8</span> أختبر نفسي</h2>
+  <div class="box" id="quiz"></div>
+  <p class="feedback" id="quizScore" aria-live="polite"></p>
+
+  <div class="actions">
+    <a class="btn" href="worksheet.html">✏️ إلى ورقة العمل</a>
+    <a class="btn alt" href="simulator.html">🎮 ألعب بالمحاكي</a>
+  </div>
+</main>
+
+<footer>
+  <p class="stars">★ ★ ★</p>
+  <p><b>قسم الأستاذة ريم الدريدي</b></p>
+  <p>مدرسة بلال الابتدائية – المنزه 6 – أريانة – تونس</p>
+</footer>
+
+<script>
+const Q = [
+  ["كلّ مستطيل هو متوازي أضلاع.", true],
+  ["قطرا متوازي الأضلاع متقايسان دائمًا.", false],
+  ["قطرا المعيّن متعامدان.", true],
+  ["المربّع هو مستطيل وهو معيّن أيضًا.", true],
+  ["زوايا المعيّن قائمة دائمًا.", false],
+  ["في متوازي الأضلاع، الزاويتان المتقابلتان متقايستان.", true]
+];
+const box = document.getElementById("quiz"); let score = 0, done = 0;
+Q.forEach(([q, a], i) => {
+  const row = document.createElement("div");
+  row.style.cssText = "display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0;padding-bottom:8px;border-bottom:2px dashed #e3f0ff";
+  row.innerHTML = `<span style="flex:1;min-width:220px"><b>${i + 1}.</b> ${q}</span>
+    <button class="btn small mint" data-v="1">صحيح</button><button class="btn small" data-v="0">خطأ</button><span class="r" style="font-size:26px;width:30px"></span>`;
+  row.querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    const good = (b.dataset.v === "1") === a;
+    row.querySelector(".r").textContent = good ? "✅" : "❌";
+    row.querySelectorAll("button").forEach(x => x.disabled = true);
+    if (good) score++; done++;
+    if (done === Q.length) document.getElementById("quizScore").innerHTML =
+      `<span class="${score >= 5 ? "ok" : "ko"}">نتيجتك: ${score} / ${Q.length} ${score === Q.length ? "🏆 ممتاز يا بطل!" : score >= 4 ? "👏 أحسنت!" : "💪 أعد قراءة الدرس وحاول من جديد"}</span>`;
+  }));
+  box.appendChild(row);
+});
+</script>
+</body>
+</html>

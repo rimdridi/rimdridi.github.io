@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحاكي: متوازي الأضلاع – الأستاذة ريم الدريدي</title>
+<meta name="description" content="محاكي تفاعلي: أحرّك رؤوس متوازي الأضلاع وأكتشف خاصيّات الأضلاع والزوايا والأقطار.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<link rel="stylesheet" href="../../style.css">
+<link rel="stylesheet" href="../../lesson.css">
+<style>
+.sim{display:grid;grid-template-columns:1fr 300px;gap:18px;align-items:start}
+.board{background:#fff;border-radius:var(--r);box-shadow:0 6px 0 rgba(43,35,80,.08);padding:8px;touch-action:none}
+.board svg{width:100%;height:auto;display:block;user-select:none}
+.handle{cursor:grab}
+.handle:active{cursor:grabbing}
+.panel .box{margin:0 0 14px;padding:16px 18px}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mode{border:3px solid var(--ink);background:#fff;border-radius:14px;padding:6px;font-weight:800;font-size:17px;cursor:pointer;transition:transform .15s}
+.mode:hover{transform:scale(1.04)}
+.mode[aria-pressed=true]{background:var(--ink);color:#fff}
+.toggles label{display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer}
+.toggles input{width:20px;height:20px;accent-color:var(--violet)}
+.meas{font-size:17px;margin:0;line-height:1.9}
+.meas b{color:var(--blue)}
+.name{font-size:26px;font-weight:800;text-align:center;border-radius:16px;padding:8px;color:#fff;background:var(--blue);transition:background .3s}
+.props{list-style:none;padding:0;margin:8px 0 0;font-size:16px}
+.props li{padding:2px 0}
+.props li.y::before{content:"✅ "}.props li.n::before{content:"⬜ ";opacity:.5}
+.props li.n{color:#9a94b5}
+.challenge{text-align:center}
+.challenge .goal{font-size:22px;font-weight:800;color:var(--coral);margin:6px 0}
+@keyframes party{0%{transform:scale(1)}50%{transform:scale(1.15) rotate(-3deg)}100%{transform:scale(1)}}
+.party{animation:party .6s 2}
+@media (max-width:860px){.sim{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="logo" href="../../"><span class="bubble">ر</span> قسم الأستاذة ريم</a>
+    <nav class="crumbs" aria-label="المسار"><a href="../../">الرئيسيّة</a> › <a href="../">الرياضيات</a> › <a href="./">متوازي الأضلاع</a> › <span>المحاكي</span></nav>
+  </div>
+</header>
+
+<div class="l-hero">
+  <span class="kicker">🎮 المحاكي</span>
+  <h1>أحرّك الرؤوس وأكتشف!</h1>
+  <p>أسحب النقطتين ب و د بالفأرة أو بإصبعي لأغيّر الشكل، والنقطة أ لأحرّكه كلّه. النقطة ج تتبعها وحدها.</p>
+  <nav class="tabs" aria-label="أجزاء الدرس">
+    <a href="./">📖 الدرس</a>
+    <a href="worksheet.html">✏️ ورقة العمل</a>
+    <a href="simulator.html" aria-current="page">🎮 المحاكي</a>
+    <a href="correction.html">✅ التصحيح</a>
+  </nav>
+</div>
+
+<main class="page" style="max-width:1150px">
+  <div class="sim">
+    <div class="board"><svg id="svg" viewBox="0 0 640 460" role="img" aria-label="لوحة المحاكي: رباعيّ أ ب ج د يمكن تحريك رؤوسه"></svg></div>
+
+    <div class="panel">
+      <div class="box">
+        <h3>1. أختار الشكل</h3>
+        <div class="modes" role="group" aria-label="نوع الشكل">
+          <button class="mode" data-mode="para" aria-pressed="true">متوازي أضلاع</button>
+          <button class="mode" data-mode="rect" aria-pressed="false">مستطيل</button>
+          <button class="mode" data-mode="rhom" aria-pressed="false">معيّن</button>
+          <button class="mode" data-mode="sq" aria-pressed="false">مربّع</button>
+        </div>
+      </div>
+      <div class="box toggles">
+        <h3>2. أُظهر</h3>
+        <label><input type="checkbox" id="tDiag" checked> القطرين والمنتصف م</label>
+        <label><input type="checkbox" id="tAng" checked> قيس الزوايا</label>
+        <label><input type="checkbox" id="tLen" checked> أطوال الأضلاع</label>
+      </div>
+      <div class="box">
+        <div class="name" id="name">متوازي أضلاع</div>
+        <ul class="props" id="props"></ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2" style="margin-top:6px">
+    <div class="box">
+      <h3>📏 القيسات</h3>
+      <p class="meas" id="meas"></p>
+    </div>
+    <div class="box challenge">
+      <h3>🏆 التحدّي</h3>
+      <p style="margin:0">في وضع «متوازي أضلاع»، أحرّك الرؤوس حتّى أصنع:</p>
+      <p class="goal" id="goal"></p>
+      <p class="feedback" id="cfb" aria-live="polite"></p>
+      <button class="btn small" id="newGoal">🎲 تحدٍّ جديد</button>
+      <p style="margin:8px 0 0;font-size:16px;color:var(--soft)">النقاط تلتصق بالمربّعات الصغيرة لتسهيل العمل. النجوم: <b id="stars">0</b> ⭐</p>
+    </div>
+  </div>
+
+  <div class="remember">
+    ألاحظ في المحاكي: مهما حرّكت الرؤوس، يبقى القطران يتقاطعان في منتصفهما م، وتبقى الزاويتان المتقابلتان متقايستين، ومجموع زاويتين متتاليتين °180.
+  </div>
+</main>
+
+<footer>
+  <p class="stars">★ ★ ★</p>
+  <p><b>قسم الأستاذة ريم الدريدي</b></p>
+  <p>مدرسة بلال الابتدائية – المنزه 6 – أريانة – تونس</p>
+</footer>
+
+<script>
+const U = 40;                 // 1 صم = 40 وحدة على اللوحة
+const W = 640, H = 460;
+const svg = document.getElementById("svg");
+const NS = "http://www.w3.org/2000/svg";
+let mode = "para";
+let P = {A:[160,120], B:[440,120], D:[80,320]};   // C = B + D - A
+const COL = {A:"#ff6b6b", B:"#3a86ff", C:"#9a94b5", D:"#2ec4a6"};
+const LB = {A:"أ", B:"ب", C:"ج", D:"د"};
+
+const v = {
+  sub:(a,b)=>[a[0]-b[0],a[1]-b[1]], add:(a,b)=>[a[0]+b[0],a[1]+b[1]], mul:(a,k)=>[a[0]*k,a[1]*k],
+  len:a=>Math.hypot(a[0],a[1]), dot:(a,b)=>a[0]*b[0]+a[1]*b[1], rot:a=>[-a[1],a[0]]
+};
+const unit = a => v.mul(a, 1/(v.len(a)||1));
+const C = () => v.add(P.B, v.sub(P.D, P.A));
+const clamp = p => [Math.min(W-20,Math.max(20,p[0])), Math.min(H-20,Math.max(20,p[1]))];
+const snap = p => [Math.round(p[0]/(U/2))*(U/2), Math.round(p[1]/(U/2))*(U/2)];
+const fmt = x => (Math.round(x*10)/10).toString().replace(".", ",");
+
+// contraintes selon le mode
+function constrain(moved) {
+  const AB = v.sub(P.B, P.A), n = unit(v.rot(AB)), L = v.len(AB);
+  if (mode === "rect") {
+    const AD = v.sub(P.D, P.A); let h = v.dot(AD, n);
+    if (Math.abs(h) < U) h = h < 0 ? -U : U;
+    P.D = v.add(P.A, v.mul(n, h));
+  } else if (mode === "rhom") {
+    let d = unit(v.sub(P.D, P.A));
+    const cr = Math.abs(d[0]*unit(AB)[1]-d[1]*unit(AB)[0]);
+    if (cr < .2) d = unit(v.add(v.mul(unit(AB), .5), v.mul(n, .87)));   // éviter un losange aplati
+    P.D = v.add(P.A, v.mul(d, L));
+  } else if (mode === "sq") {
+    const AD = v.sub(P.D, P.A); const s = v.dot(AD, n) < 0 ? -1 : 1;
+    P.D = v.add(P.A, v.mul(n, s*L));
+  }
+}
+function fits() { // garder C dans la planche
+  const c = C(); return c[0] > 15 && c[0] < W-15 && c[1] > 15 && c[1] < H-15;
+}
+
+function angleAt(p, a, b) {
+  const u = unit(v.sub(a, p)), w = unit(v.sub(b, p));
+  return Math.acos(Math.max(-1, Math.min(1, v.dot(u, w)))) * 180 / Math.PI;
+}
+function el(tag, attrs, parent = svg) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  parent.appendChild(e); return e;
+}
+function tick(p, q, n, color) {
+  const m = v.mul(v.add(p, q), .5), u = unit(v.sub(q, p)), w = v.rot(u); let d = "";
+  for (let i = 0; i < n; i++) { const o = v.add(m, v.mul(u, (i-(n-1)/2)*6)); d += `M${v.add(o, v.mul(w, 8))}L${v.add(o, v.mul(w, -8))}`; }
+  el("path", {d, stroke: color, "stroke-width": 3, fill: "none"});
+}
+
+function draw() {
+  svg.innerHTML = "";
+  // quadrillage (1 صم)
+  let g = "";
+  for (let x = 0; x <= W; x += U/2) g += `M${x} 0V${H}`;
+  for (let y = 0; y <= H; y += U/2) g += `M0 ${y}H${W}`;
+  el("path", {d: g, stroke: "#eef3fa", "stroke-width": 1});
+  g = "";
+  for (let x = 0; x <= W; x += U) g += `M${x} 0V${H}`;
+  for (let y = 0; y <= H; y += U) g += `M0 ${y}H${W}`;
+  el("path", {d: g, stroke: "#dce6f3", "stroke-width": 1});
+
+  const Q = {A: P.A, B: P.B, C: C(), D: P.D}, K = ["A", "B", "C", "D"];
+  const M = v.mul(v.add(Q.A, Q.C), .5);
+  const pts = K.map(k => Q[k].join(",")).join(" ");
+  el("polygon", {points: pts, fill: "#e9f3ff", stroke: "none"});
+
+  const side = K.map((k, i) => v.len(v.sub(Q[K[(i+1)%4]], Q[k])) / U);
+  const ang = K.map((k, i) => angleAt(Q[k], Q[K[(i+1)%4]], Q[K[(i+3)%4]]));
+  const d1 = v.len(v.sub(Q.C, Q.A)) / U, d2 = v.len(v.sub(Q.D, Q.B)) / U;
+  const perpDiag = Math.abs(v.dot(unit(v.sub(Q.C, Q.A)), unit(v.sub(Q.D, Q.B)))) < .012;
+  const right = Math.abs(ang[0] - 90) < .6;
+  const allEq = Math.abs(side[0] - side[1]) < .03;
+  const eqDiag = Math.abs(d1 - d2) < .03;
+
+  // زوايا
+  if (document.getElementById("tAng").checked) K.forEach((k, i) => {
+    const p = Q[k], a = Q[K[(i+1)%4]], b = Q[K[(i+3)%4]];
+    const u = unit(v.sub(a, p)), w = unit(v.sub(b, p));
+    if (right) {
+      const s = 16; el("path", {d: `M${v.add(p, v.mul(u, s))}L${v.add(v.add(p, v.mul(u, s)), v.mul(w, s))}L${v.add(p, v.mul(w, s))}`, fill: "none", stroke: "#ff6b6b", "stroke-width": 2.5});
+    } else {
+      const r = 28, cr = u[0]*w[1] - u[1]*w[0];
+      el("path", {d: `M${p}L${v.add(p, v.mul(u, r))}A${r} ${r} 0 0 ${cr > 0 ? 1 : 0} ${v.add(p, v.mul(w, r))}Z`, fill: i % 2 ? "#3a86ff" : "#ff9f1c", opacity: .35});
+    }
+    const bis = unit(v.add(u, w)), t = v.add(p, v.mul(bis, 50));
+    const tx = el("text", {x: t[0], y: t[1] + 6, "text-anchor": "middle", "font-size": 17, "font-weight": 800, fill: i % 2 ? "#2563c9" : "#d97a00"});
+    tx.textContent = Math.round(ang[i]) + "°";
+  });
+
+  // أقطار
+  if (document.getElementById("tDiag").checked) {
+    el("path", {d: `M${Q.A}L${Q.C}M${Q.B}L${Q.D}`, stroke: "#7c5cff", "stroke-width": 2.5, "stroke-dasharray": "8 6"});
+    tick(Q.A, M, 1, "#7c5cff"); tick(M, Q.C, 1, "#7c5cff");
+    tick(Q.B, M, eqDiag ? 1 : 2, "#7c5cff"); tick(M, Q.D, eqDiag ? 1 : 2, "#7c5cff");
+    if (perpDiag) { const u = unit(v.sub(Q.A, M)), w = unit(v.sub(Q.B, M)), s = 12; el("path", {d: `M${v.add(M, v.mul(u, s))}L${v.add(v.add(M, v.mul(u, s)), v.mul(w, s))}L${v.add(M, v.mul(w, s))}`, fill: "none", stroke: "#7c5cff", "stroke-width": 2}); }
+    el("circle", {cx: M[0], cy: M[1], r: 5, fill: "#7c5cff"});
+    const t = el("text", {x: M[0] + 14, y: M[1] - 10, "font-size": 18, "font-weight": 800, fill: "#7c5cff"}); t.textContent = "م";
+  }
+
+  el("polygon", {points: pts, fill: "none", stroke: "#1f4e79", "stroke-width": 4, "stroke-linejoin": "round"});
+  // codage des côtés égaux
+  K.forEach((k, i) => tick(Q[k], Q[K[(i+1)%4]], allEq ? 1 : (i % 2 ? 2 : 1), "#ff6b6b"));
+
+  // أطوال
+  if (document.getElementById("tLen").checked) K.forEach((k, i) => {
+    const p = Q[k], q = Q[K[(i+1)%4]], m = v.mul(v.add(p, q), .5);
+    const out = unit(v.sub(m, M)), t = v.add(m, v.mul(out, 26));
+    el("rect", {x: t[0] - 34, y: t[1] - 15, width: 68, height: 28, rx: 14, fill: "#fff", stroke: "#ffd6d6"});
+    const tx = el("text", {x: t[0], y: t[1] + 6, "text-anchor": "middle", "font-size": 16, "font-weight": 800, fill: "#c94848"}); tx.textContent = fmt(side[i]) + " صم";
+  });
+
+  // رؤوس
+  K.forEach(k => {
+    const p = Q[k], out = unit(v.sub(p, M)), t = v.add(p, v.mul(out, 30));
+    const lt = el("text", {x: t[0], y: t[1] + 8, "text-anchor": "middle", "font-size": 24, "font-weight": 800, fill: "#1f4e79"}); lt.textContent = LB[k];
+    if (k === "C") { el("circle", {cx: p[0], cy: p[1], r: 9, fill: "#fff", stroke: COL.C, "stroke-width": 4}); return; }
+    const locked = (mode === "sq" && k === "D");
+    const c = el("circle", {cx: p[0], cy: p[1], r: 13, fill: COL[k], stroke: "#fff", "stroke-width": 4, class: locked ? "" : "handle", tabindex: locked ? -1 : 0, role: "slider", "aria-label": "النقطة " + LB[k] + (locked ? "" : " (أسحبها أو أستعمل الأسهم)")});
+    if (!locked) { c.dataset.k = k; c.addEventListener("pointerdown", startDrag); c.addEventListener("keydown", keyMove); }
+    if (!locked) el("circle", {cx: p[0], cy: p[1], r: 24, fill: COL[k], opacity: .15, "pointer-events": "none"});
+  });
+
+  // nom + propriétés
+  let name, bg;
+  if (right && allEq) { name = "🟧 مربّع"; bg = "#ff9f1c"; }
+  else if (right) { name = "🟩 مستطيل"; bg = "#2ec4a6"; }
+  else if (allEq) { name = "🔷 معيّن"; bg = "#7c5cff"; }
+  else { name = "▱ متوازي أضلاع"; bg = "#3a86ff"; }
+  const nm = document.getElementById("name"); nm.textContent = name; nm.style.background = bg;
+  current = right && allEq ? "sq" : right ? "rect" : allEq ? "rhom" : "para";
+  const props = [
+    ["الأضلاع المتقابلة متوازية ومتقايسة", true],
+    ["الأضلاع الأربعة متقايسة", allEq],
+    ["الزوايا الأربع قائمة", right],
+    ["القطران يتقاطعان في المنتصف م", true],
+    ["القطران متقايسان", eqDiag],
+    ["القطران متعامدان", perpDiag]
+  ];
+  document.getElementById("props").innerHTML = props.map(([t, ok]) => `<li class="${ok ? "y" : "n"}">${t}</li>`).join("");
+
+  const am = v.len(v.sub(M, Q.A)) / U, bm = v.len(v.sub(M, Q.B)) / U;
+  document.getElementById("meas").innerHTML =
+    `<b>الأضلاع:</b> أب = ${fmt(side[0])} · بج = ${fmt(side[1])} · جد = ${fmt(side[2])} · دأ = ${fmt(side[3])} صم<br>` +
+    `<b>الزوايا:</b> أ = ${Math.round(ang[0])}° · ب = ${Math.round(ang[1])}° · ج = ${Math.round(ang[2])}° · د = ${Math.round(ang[3])}°<br>` +
+    `<b>مجموع زاويتين متتاليتين:</b> أ + ب = ${Math.round(ang[0]) + Math.round(ang[1])}°<br>` +
+    `<b>القطران:</b> أج = ${fmt(d1)} صم · بد = ${fmt(d2)} صم<br>` +
+    `<b>المنتصف:</b> أم = مج = ${fmt(am)} صم · بم = مد = ${fmt(bm)} صم`;
+  checkGoal();
+}
+let current = "para";
+
+// السحب
+let drag = null;
+function toLocal(e) { const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const r = pt.matrixTransform(svg.getScreenCTM().inverse()); return [r.x, r.y]; }
+function startDrag(e) { e.preventDefault(); drag = e.target.dataset.k; svg.setPointerCapture(e.pointerId); }
+function moveTo(k, p) {
+  const old = {A: P.A, B: P.B, D: P.D};
+  p = clamp(p);
+  if (mode === "para") p = snap(p);
+  if (k === "A") { const d = v.sub(p, P.A); P.A = p; P.B = v.add(P.B, d); P.D = v.add(P.D, d); }   // أ تحرّك كامل الشكل
+  else P[k] = p;
+  if (mode !== "para") constrain(k);
+  const ok = [P.A, P.B, P.D].every(q => q[0] > 15 && q[0] < W-15 && q[1] > 15 && q[1] < H-15) && fits() && v.len(v.sub(P.B, P.A)) >= U && v.len(v.sub(P.D, P.A)) >= U;
+  if (!ok) Object.assign(P, old);
+  draw();
+  if (drag) { const h = svg.querySelector(`[data-k="${k}"]`); if (h) h.focus({preventScroll: true}); }
+}
+svg.addEventListener("pointermove", e => { if (drag) moveTo(drag, toLocal(e)); });
+svg.addEventListener("pointerup", () => drag = null);
+svg.addEventListener("pointercancel", () => drag = null);
+function keyMove(e) {
+  const s = U/2, k = e.target.dataset.k, d = {ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s]}[e.key];
+  if (!d) return; e.preventDefault(); moveTo(k, v.add(P[k], d));
+  const h = svg.querySelector(`[data-k="${k}"]`); if (h) h.focus();
+}
+
+// les modes
+document.querySelectorAll(".mode").forEach(b => b.addEventListener("click", () => {
+  mode = b.dataset.mode;
+  document.querySelectorAll(".mode").forEach(x => x.setAttribute("aria-pressed", x === b));
+  const presets = {
+    para: {A: [160, 120], B: [440, 120], D: [80, 320]},
+    rect: {A: [140, 100], B: [460, 100], D: [140, 340]},
+    rhom: {A: [320, 40], B: [480, 220], D: [160, 220]},
+    sq:   {A: [200, 100], B: [440, 100], D: [200, 340]}
+  };
+  P = JSON.parse(JSON.stringify(presets[mode]));
+  if (mode === "rhom") { const L = v.len(v.sub(P.B, P.A)); P.D = v.add(P.A, v.mul(unit(v.sub(P.D, P.A)), L)); }
+  draw();
+}));
+["tDiag", "tAng", "tLen"].forEach(id => document.getElementById(id).addEventListener("change", draw));
+
+// التحدّي
+const GOALS = {rect: "🟩 مستطيلًا", rhom: "🔷 معيّنًا", sq: "🟧 مربّعًا", para: "▱ متوازي أضلاع ليس مستطيلًا ولا معيّنًا"};
+let goal = "rect", won = false, stars = 0;
+function newGoal() {
+  const ks = Object.keys(GOALS).filter(k => k !== current);
+  goal = ks[Math.floor(Math.random() * ks.length)]; won = false;
+  document.getElementById("goal").textContent = GOALS[goal];
+  document.getElementById("cfb").textContent = "";
+}
+function checkGoal() {
+  if (won || mode !== "para" || current !== goal) return;
+  won = true; stars++;
+  document.getElementById("stars").textContent = stars;
+  const f = document.getElementById("cfb");
+  f.innerHTML = '<span class="ok">🎉 برافو! نجحت في التحدّي</span>';
+  const n = document.getElementById("name"); n.classList.remove("party"); void n.offsetWidth; n.classList.add("party");
+}
+document.getElementById("newGoal").addEventListener("click", () => {
+  if (mode !== "para") document.querySelector('.mode[data-mode="para"]').click();
+  newGoal();
+});
+draw(); newGoal();
+</script>
+</body>
+</html>
