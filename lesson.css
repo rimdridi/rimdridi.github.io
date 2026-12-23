@@ -170,3 +170,25 @@ footer a{color:#fff}
 .sheet .ex{white-space:nowrap}
 @media (max-width:760px){.tbl{display:block;overflow-x:auto}}
 .sheet h2{display:block}
+
+/* ===== ركن الفضوليّين ===== */
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.dcard{background:var(--c);color:#fff;text-decoration:none;border-radius:var(--r);padding:22px;display:flex;flex-direction:column;gap:4px;box-shadow:0 8px 0 rgba(0,0,0,.14);transition:transform .25s}
+.dcard:hover{transform:translateY(-7px) rotate(-1deg)}
+.dcard .e{font-size:62px;line-height:1.1}
+.dcard b{font-size:25px;line-height:1.3}
+.dcard .k2{align-self:flex-start;background:#fff;color:var(--ink);font-weight:800;font-size:15px;border-radius:99px;padding:0 12px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.facts div{background:#fff;border-radius:20px;padding:16px 18px;border-top:6px solid var(--c)}
+.pick{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.pick button{font:inherit;font-weight:800;font-size:17px;min-height:44px;padding:4px 14px;border-radius:999px;border:3px solid #cfd8ea;background:#fff;color:var(--ink);cursor:pointer}
+.pick button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:12px 0}
+.nums div{background:var(--sky2);border-radius:16px;padding:10px;text-align:center;font-size:16px}
+.nums b{display:block;font-size:22px}
+.ctrl input[type=range]{width:180px;height:32px;accent-color:var(--c)}
+.ctrl input[type=number]{font:inherit;font-weight:800;width:90px;min-height:44px;border:3px solid #cfd8ea;border-radius:14px;text-align:center}
+.nums .ch{flex-wrap:nowrap}
+.nums .ch button{padding:4px 0;width:44px}
+.nums .ch b{min-width:14px}
+.l-hero{padding-inline:16px}

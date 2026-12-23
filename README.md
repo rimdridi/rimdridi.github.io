@@ -11,4 +11,5 @@ https://rimdridi.github.io/ : cours, rappels, exercices, corrections et simulati
 - `data.js` : matières, leçons, programme et activités (le seul fichier à modifier au quotidien).
 - `<matière>/<leçon>/content.js` : cours, rappel et exercices d'une leçon. Le corrigé est produit à partir de ce fichier.
 - `<matière>/<leçon>/sim.js` : simulation de la leçon.
+- `decouvertes/<page>/app.js` : pages du coin des curieux (liste dans `data.js`, `discover`).
 - `site.js`, `lesson.js`, `style.css`, `lesson.css` : affichage commun.

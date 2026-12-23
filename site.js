@@ -34,6 +34,8 @@ window.UI = (() => {
       </div></article>`;
   }
 
+  const discCard = d => `<a class="dcard" href="${root}decouvertes/${d.id}/" style="--c:${d.c}"><span class="e" aria-hidden="true">${d.icon}</span><span class="k2">${esc(d.kind)}</span><b>${esc(d.title)}</b><span>${esc(d.desc)}</span></a>`;
+
   const header = (crumbs = "") => `<header class="topbar"><div class="wrap">
     <a class="logo" href="${root}"><span class="bubble">ر</span> قسم الأستاذة ريم</a>
     ${crumbs ? `<nav class="crumbs" aria-label="المسار"><a href="${root}">الرئيسيّة</a> › ${crumbs}</nav>` : ""}</div></header>`;
@@ -53,6 +55,6 @@ window.UI = (() => {
       <main class="page"><div class="llist">${ls.map(card).join("")}</div><p class="tip">⏳ دروس جديدة في الطريق…</p>${plan(key)}</main>` + footer();
   }
 
-  return {S, root, esc, level, day, abs, partUrl, seen, mark, card, header, footer, subjectPage};
+  return {S, root, esc, level, day, abs, partUrl, seen, mark, card, discCard, header, footer, subjectPage};
 })();
 if (document.body?.dataset.subject) UI.subjectPage(document.body.dataset.subject);

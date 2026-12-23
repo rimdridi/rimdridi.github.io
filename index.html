@@ -16,7 +16,7 @@ a.subj .nb{display:inline-block;margin-top:8px;background:#fff;color:var(--ink);
 #search{font:inherit;display:block;width:min(460px,100%);margin:0 auto 18px;border:3px solid var(--ink);border-radius:999px;padding:6px 22px;background:#fff;color:var(--ink)}
 .filters.lvl{margin:-14px 0 28px}
 .news{list-style:none;padding:0;margin:0 auto;max-width:760px;display:grid;gap:12px}
-.news li{background:#fff;border-radius:20px;padding:14px 20px;display:flex;gap:14px;align-items:center;border-inline-start:8px solid var(--c)}
+.news li{background:var(--sky2);border-radius:20px;padding:14px 20px;display:flex;gap:14px;align-items:center;border-inline-start:8px solid var(--c)}
 .news .e{font-size:34px}
 .news small{display:block;color:var(--soft);font-weight:700}
 @media (max-width:640px){.menu a{padding:5px 9px;font-size:17px}}
@@ -30,6 +30,7 @@ a.subj .nb{display:inline-block;margin-top:8px;background:#fff;color:var(--ink);
     <nav class="menu" aria-label="القائمة">
       <a href="#subjects">المواد</a>
       <a href="#lessons">الدروس</a>
+      <a href="#discover">ركن الفضوليّين</a>
       <a href="#news">الأنشطة</a>
       <a href="#about">من أنا؟</a>
     </nav>
@@ -108,7 +109,14 @@ a.subj .nb{display:inline-block;margin-top:8px;background:#fff;color:var(--ink);
   </div>
 </section>
 
-<section id="news">
+<section id="discover">
+  <div class="wrap">
+    <div class="title reveal"><h2>ركن الفضوليّين</h2><p>لمن يحبّ العلوم والثقافة والتاريخ: ألعب وأكتشف</p></div>
+    <div class="dgrid" id="dg"></div>
+  </div>
+</section>
+
+<section id="news" class="lessons">
   <div class="wrap">
     <div class="title reveal"><h2>آخر الأنشطة</h2><p>ماذا يوجد من جديد في قسمنا؟</p></div>
     <ul class="news" id="nl"></ul>
@@ -157,6 +165,8 @@ function list() {
 chips("fs", "subject", [["", "كلّ المواد"], ...subs.map(([k, s]) => [k, s.e + " " + s.name])]);
 chips("fl", "level", [["", "كلّ المستويات"], ...[...new Set(S.lessons.map(l => String(l.level)))].sort().map(n => [n, level(n)])]);
 $("search").oninput = list; list();
+
+$("dg").innerHTML = S.discover.map(UI.discCard).join("");
 
 $("nl").innerHTML = [...S.activities].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8).map(a => {
   const s = S.subjects[a.subject] || {e: "📌", c: "#7c5cff"}, t = esc(a.text);
