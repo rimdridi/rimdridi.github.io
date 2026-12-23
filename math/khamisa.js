@@ -94,7 +94,7 @@ window.K5 = (() => {
   const pv = (heads, rows, hi = -1) => `<table class="tbl pv"><tr>${heads.map(h => `<th>${h}</th>`).join("")}</tr>${rows.map(r => `<tr>${[...r].map((x, i) => `<td${i === hi ? ' class="hi"' : ""}>${x === " " ? "" : x}</td>`).join("")}</tr>`).join("")}</table>`;
 
   // جدول تحويل متحرّك : وحدات من الأكبر إلى الأصغر، وper عدد الخانات لكلّ وحدة
-  const conv = (title, {units, per, ex}) => {
+  const conv = (title, {units, per, ex, whole = false}) => { // whole : بلا أعداد عشريّة، 4785 دسم² = 47 م² و85 دسم²
     const n = units.length, C = n * per, cw = 740 / C, hue = ["#ffe3a3", "#cfe3ff", "#c9f0dc", "#ffd0c2", "#e3d6ff", "#fff3bf", "#d6f0ff"];
     const L = lab(title, 270, [sel("i", "من", units, ex[0][1]) + sel("j", "إلى", units, ex[0][2]), btn("go", "🔁 أحوّل") + btn("rd", "🎲 مثال آخر", "blue")], "جدول تحويل"); let v = ex[0][0], stop = () => {}, m = 0;
     const last = i => (i + 1) * per - 1, res = (i, j) => +(v * (10 ** per) ** (j - i)).toPrecision(12);
@@ -103,13 +103,14 @@ window.K5 = (() => {
       const c = cells(), lo = Math.min(...c.map(x => x[0])), hi = Math.max(...c.map(x => x[0])), full = {}; c.forEach(([p, ch]) => full[p] = [ch, I]);
       const pos = from + (to - from) * t, mv = to > from ? 1 : -1; for (let p = hi + 1; p <= last(to); p++) if (last(from) + (last(to) - last(from)) * t >= p) full[p] = ["0", RED]; for (let p = lo - 1; p >= last(to); p--) if (last(from) + (last(to) - last(from)) * t <= p) full[p] = ["0", RED];
       const mark = 30 + (last(from) + (last(to) - last(from)) * t + 1) * cw, need = Math.max(hi, ...Object.keys(full).map(Number)) * 1 > last(from) + (last(to) - last(from)) * t + .01;
-      L.svg(`<rect width="800" height="270" fill="#f4fbff"/>${units.map((u, i) => `<rect x="${30 + i * per * cw}" y="30" width="${per * cw}" height="56" fill="${hue[i % 7]}" stroke="${I}" stroke-width="3"/>${T(30 + (i + .5) * per * cw, 66, u, i === to && t === 1 ? RED : I, 24)}`).join("")}${Array.from({length: C}, (_, p) => `<rect x="${30 + p * cw}" y="86" width="${cw}" height="96" fill="#fff" stroke="${(p + 1) % per ? "#c8c2dc" : I}" stroke-width="2"/>${full[p] ? T(30 + (p + .5) * cw, 150, full[p][0], full[p][1], Math.min(46, cw * .8)) : ""}`).join("")}<rect x="30" y="86" width="740" height="96" fill="none" stroke="${I}" stroke-width="3"/><path d="M${mark} 188l-16 30h32z" fill="${RED}"/>${T(Math.min(700, Math.max(100, mark)), 250, "موضع الفاصلة", RED, 22)}${need ? `<circle cx="${mark}" cy="158" r="8" fill="${RED}"/>` : ""}`);
+      L.svg(`<rect width="800" height="270" fill="#f4fbff"/>${units.map((u, i) => `<rect x="${30 + i * per * cw}" y="30" width="${per * cw}" height="56" fill="${hue[i % 7]}" stroke="${I}" stroke-width="3"/>${T(30 + (i + .5) * per * cw, 66, u, i === to && t === 1 ? RED : I, 24)}`).join("")}${Array.from({length: C}, (_, p) => `<rect x="${30 + p * cw}" y="86" width="${cw}" height="96" fill="#fff" stroke="${(p + 1) % per ? "#c8c2dc" : I}" stroke-width="2"/>${full[p] ? T(30 + (p + .5) * cw, 150, full[p][0], full[p][1], Math.min(46, cw * .8)) : ""}`).join("")}<rect x="30" y="86" width="740" height="96" fill="none" stroke="${I}" stroke-width="3"/><path d="M${mark} 188l-16 30h32z" fill="${RED}"/>${T(Math.min(700, Math.max(100, mark)), 250, whole ? "خانة الآحاد" : "موضع الفاصلة", RED, 22)}${need && !whole ? `<circle cx="${mark}" cy="158" r="8" fill="${RED}"/>` : ""}`);
     };
+    const mixed = (i, j) => { const x = res(i, j), q = Math.floor(x), k = (10 ** per) ** (i - j); return !whole || x === q ? `= ${f(x)} ${units[j]}` : q ? `= ${f(q)} ${units[j]} و${f(v - q * k)} ${units[i]}` : `أقلّ من 1 ${units[j]}`; };
     const ready = () => { stop(); const i = +L.$(".i").value; draw(i, i, 0); L.say(`أكتب ${f(v)} ${units[i]} في الجدول: رقم الآحاد في خانة ${units[i]}. أتوقّع القيس بـ ${units[+L.$(".j").value]}.`); };
     const fit = () => { const c = cells().map(x => x[0]); return Math.min(...c) >= 0 && Math.max(...c) < C; };
     const chg = () => { if (!fit()) { const i = +L.$(".i").value; v = R([2, 5, 7]); L.$(".i").value = i; } ready(); }; L.$(".i").onchange = L.$(".j").onchange = chg;
     L.$(".rd").onclick = () => { m = (m + 1) % ex.length; v = ex[m][0]; L.$(".i").value = ex[m][1]; L.$(".j").value = ex[m][2]; ready(); };
-    L.$(".go").onclick = () => { stop(); const i = +L.$(".i").value, j = +L.$(".j").value; stop = anim(1600, k => draw(i, j, ease(k)), () => L.say(`✅ ${f(v)} ${units[i]} = ${f(res(i, j))} ${units[j]}. ${i === j ? "نفس الوحدة." : j > i ? `أضرب في ${f((10 ** per) ** (j - i))}: الوحدة أصغر، إذن العدد أكبر.` : `أقسم على ${f((10 ** per) ** (i - j))}: الوحدة أكبر، إذن العدد أصغر.`}`)); }; ready();
+    L.$(".go").onclick = () => { stop(); const i = +L.$(".i").value, j = +L.$(".j").value; stop = anim(1600, k => draw(i, j, ease(k)), () => L.say(`${whole && res(i, j) % 1 ? "" : "✅ "}${f(v)} ${units[i]} ${mixed(i, j)}. ${i === j ? "نفس الوحدة." : j > i ? `أضرب في ${f((10 ** per) ** (j - i))}: الوحدة أصغر، إذن العدد أكبر.` : `أقسم على ${f((10 ** per) ** (i - j))}: الوحدة أكبر، إذن العدد أصغر.`}`)); }; ready();
   };
 
   // شبكة بمحورين : (5ي ، 2أ) يمين 5 وأمام 2

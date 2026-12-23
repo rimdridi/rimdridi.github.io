@@ -114,6 +114,10 @@ window.SITE = {
     {id: "muwassit", subject: "math", level: 5, icon: "📍", title: "الموسّط العمودي لقطعة مستقيم", desc: "أرسمه بالبركار أو بالكوس، وأكتشف سرّ نقاطه المتساوية البعد.", date: "2026-12-24", dir: "math/muwassit/", draft: true},
     {id: "qisma-3", subject: "math", level: 5, icon: "➗", title: "القسمة على عدد ذي 3 أرقام فأكثر", desc: "عدد أرقام الخارج، الصفر في الخارج، والتحقّق، خطوة بخطوة.", date: "2026-12-24", dir: "math/qisma-3/", draft: true},
     {id: "taamud", subject: "math", level: 5, icon: "📐", title: "المستقيمات المتعامدة والمستقيمات المتوازية", desc: "الرسم بالكوس وبالبركار، والبعد الثابت بين متوازيين.", date: "2026-12-24", dir: "math/taamud/", draft: true},
+    {id: "misaha-5", subject: "math", level: 5, icon: "🟧", title: "وحدات قيس المساحة: المتر المربّع وأجزاؤه ومضاعفاته", desc: "من المم² إلى الكم² بالأعداد الصحيحة: 100 مرّة من وحدة إلى أخرى.", date: "2026-12-24", dir: "math/misaha-5/", draft: true},
+    {id: "qiyas-zawaya", subject: "math", level: 5, icon: "📏", title: "رسم الزوايا وقيسها", desc: "المنقلة والدرجة، أنواع الزوايا، المتمّمة والمكمّلة.", date: "2026-12-24", dir: "math/qiyas-zawaya/", draft: true},
+    {id: "munassif", subject: "math", level: 5, icon: "🍕", title: "رسم منصّف الزاوية", desc: "أقسم الزاوية إلى نصفين بالبركار أو بالمنقلة أو بالطيّ.", date: "2026-12-24", dir: "math/munassif/", draft: true},
+    {id: "filahiyya", subject: "math", level: 5, icon: "🌾", title: "وحدات القيس الفلاحيّة", desc: "الهكتار والآر والسنتيار: مساحات الحقول والضيعات.", date: "2026-12-24", dir: "math/filahiyya/", draft: true},
     {id: "tanasub", subject: "math", level: 5, icon: "⚖️", title: "التناسب الطردي وخصائصه", desc: "معامل التناسب والجدول والمستقيم، والبحث عن القيمة المجهولة.", date: "2026-12-23", dir: "math/tanasub/", draft: true},
     {id: "qabiliyya", subject: "math", level: 6, icon: "➗", title: "قابليّة القسمة على 2 و3 و5 و9", desc: "قواعد سريعة: رقم الآحاد ومجموع الأرقام، مع آلة الفحص وقطار الأعداد.", date: "2026-12-23", dir: "math/qabiliyya/", draft: true},
     {id: "utla", subject: "math", level: 5, icon: "🏖️", title: "كرّاس العطلة: وضعيّات للمراجعة", desc: "6 وضعيّات مع الإصلاح: وحدات المساحة، المستطيل، المال والتقسيط.", date: "2026-12-23", dir: "math/utla/", draft: true},
@@ -372,6 +376,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "🧮 السنة الخامسة: دروس الفترة الثالثة: وحدات المساحة، قيس الزوايا، منصّف الزاوية، الوحدات الفلاحيّة", url: "annee-5/#kitab-math"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "4 دروس للسنة الخامسة: الدائرة والقرص، الموسّط العمودي، القسمة على عدد ذي 3 أرقام، التعامد والتوازي", url: "annee-5/#kitab-math"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "5 دروس للسنة الخامسة: الأعداد ذات 7 أرقام، مقارنتها، الشبكة، التناظر المحوري، الجمع والطرح والضرب", url: "annee-5/#kitab-math"},
     {date: "2026-12-24", type: "جديد", subject: "math", text: "برنامج كتاب الرياضيات للسنة الخامسة، مع رابط كلّ درس", url: "annee-5/#kitab-math"},
