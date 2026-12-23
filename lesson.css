@@ -264,3 +264,4 @@ footer a{color:#fff}
 .fiche h1 small{display:block;font-size:.6em;font-weight:700}
 @media print{.psign{display:block;text-align:center;font-weight:800;color:#1f4e79;margin:0 0 8px}}
 @media print{.page h2{break-after:avoid}}
+.eq{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}

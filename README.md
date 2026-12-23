@@ -9,7 +9,7 @@ https://rimdridi.github.io/ : cours, rappels, exercices, corrections et simulati
 
 ## Signature automatique
 Le nom de l'enseignante est défini une seule fois, dans `data.js` (`teacher`). `site.js` l'ajoute à toutes les pages et à toutes les impressions.
-Toute nouvelle page doit donc charger `data.js` puis `site.js`. Les feuilles `fiche-*.html` portent le nom dans leur propre mise en page.
+Toute nouvelle page doit donc charger `data.js` puis `site.js`. Les feuilles `fiche-*.html` portent le nom dans leur propre mise en page (`waraqa.js` + `waraqa.css` pour les feuilles illustrées, qui lisent aussi `teacher`).
 
 ## Organisation
 - `data.js` : matières, leçons, programme et activités (le seul fichier à modifier au quotidien).

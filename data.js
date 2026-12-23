@@ -43,12 +43,13 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "nisba", subject: "math", level: 6, icon: "💯", title: "النسبة المائوية", desc: "توظيف التناسب لحساب الجزء والنسبة والكلّ، والتخفيض والزيادة والربح.", date: "2026-12-23", dir: "math/nisba/", draft: true},
     {id: "aghdhiya", subject: "science", level: 6, icon: "🥗", title: "الأغذية وأصنافها ودورها في الجسم", desc: "أغذية البناء والطاقة والوقاية، وشروط التغذية السليمة، وتركيب وجبة متوازنة.", date: "2026-12-23", dir: "science/aghdhiya/", draft: true},
     {id: "istiqlal", subject: "history", level: 6, icon: "🕊️", title: "تونس من الحماية إلى الاستقلال", desc: "معاهدة باردو، الحركة الوطنيّة، الاستقلال وإعلان الجمهوريّة.", date: "2026-12-23", dir: "history/istiqlal/", draft: true},
     {id: "kharita", subject: "geography", level: 6, icon: "🧭", title: "أقرأ الخريطة: الاتّجاهات والسلّم", desc: "عناصر الخريطة، الجهات الأصليّة والفرعيّة وحساب المسافات بالسلّم.", date: "2026-12-23", dir: "geography/kharita/", draft: true},
     {id: "intikhab", subject: "civics", level: 6, icon: "🗳️", title: "أنتخب من يمثّلني", desc: "معنى الانتخاب، شروطه ومراحله، وانتخاب مندوب القسم.", date: "2026-12-23", dir: "civics/intikhab/", draft: true},
     {id: "muhit", subject: "math", level: 6, icon: "⭕", title: "محيط الدائرة وأجزاء القرص", desc: "القطر والشعاع، حساب المحيط، نصف القرص وربعه وثلاثة أرباعه.", date: "2026-12-23", dir: "math/muhit/", draft: true},
-    {id: "kusur", subject: "math", level: 6, icon: "🍰", title: "الأعداد الكسريّة", desc: "قراءة الكسور وتصنيفها، المقارنة والترتيب، الجمع والطرح.", date: "2026-12-23", dir: "math/kusur/", draft: true},
+    {id: "kusur", subject: "math", level: 6, icon: "🍰", title: "الأعداد الكسريّة", desc: "قراءة الكسور وتصنيفها، المقارنة والترتيب، الحصر، الجمع والطرح.", date: "2026-12-23", dir: "math/kusur/", draft: true},
     {id: "amaliyyat", subject: "math", level: 6, icon: "🧮", title: "العمليّات على الأعداد الصحيحة والعشريّة", desc: "الجمع والطرح والضرب والقسمة بالوضع العمودي.", date: "2026-12-23", dir: "math/amaliyyat/", draft: true},
     {id: "masail", subject: "math", level: 6, icon: "📝", title: "مسائل الثلاثي الأوّل", desc: "المضاعفات، المحيط والمساحة، السلّم، الزمن وحساب الأجزاء برسم بياني.", date: "2026-12-23", dir: "math/masail/", draft: true},
     {id: "kutla", subject: "math", level: 5, icon: "🚚", title: "وحدات الكتلة: الشاحنة والحمولة", desc: "التحويل بين الطنّ والقنطار والكيلوغرام وحلّ مسائل الحمولة.", date: "2026-12-23", dir: "math/kutla/", draft: true},
@@ -79,6 +80,9 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-23", type: "درس جديد", subject: "math", text: "نُشر درس «النسبة المائوية»", url: "math/nisba/"},
+    {date: "2026-12-23", type: "أوراق عمل", subject: "math", text: "ورقتان جديدتان في الكسور: الأقراص وحصر الكسر", url: "math/kusur/worksheet.html"},
+    {date: "2026-12-23", type: "أوراق عمل", subject: "science", text: "أوراق ملوّنة للطباعة في درس الدم", url: "science/dam/"},
     {date: "2026-12-23", type: "درس جديد", subject: "science", text: "نُشر درس «الأغذية وأصنافها ودورها في الجسم»", url: "science/aghdhiya/"},
     {date: "2026-12-23", type: "جديد", text: "ركن الروبوتيك: أركّب روبوت أردوينو وأبرمجه", url: "decouvertes/robot/"},
     {date: "2026-12-23", type: "جديد", text: "افتُتح «ركن الفضوليّين»: الفضاء، النبات، الطاقة، التراث والحضارات", url: "decouvertes/"},

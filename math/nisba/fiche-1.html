@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>ورقة الدرس: النسبة المائوية – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💯</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="formules.js"></script>
+<script>
+{
+  const {b, two} = WQ, {part, rate, whole, table} = NISBA, e = (t, r1, r2, c, z) => `<p style="font-weight:800">${t}</p>${table(r1, r2, "")}<p style="text-align:center"><span class="eq">${c}</span></p><p class="con">${z}</p>`;
+  WARAQA({
+    subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "النسبة المائوية", back: ["./", "الدرس"],
+    body: b("ما هي النسبة المائوية؟", two(`<p class="sand">النسبة المائوية نسبة <b>مقامها 100</b>. قولنا «25 %» يعني 25 من كلّ 100. وهي حالة خاصّة من <b>التناسب</b>: أضع المقادير في جدول تناسب ثمّ أستعمل الضرب والقسمة (أو الرابع المتناسب).</p>`, table(["100", "العدد الكامل"], ["النسبة", "الجزء المقابل"], ""), "1fr 280px"))
+      + b("1. حساب جزء من الكلّ", two(part, e("مثال: 20 % من 350", ["100", "350"], ["20", "؟"], "350 × 20 ÷ 100 = 70", "20 % من 350 هي 70"), "1fr 1.4fr"))
+      + b("2. حساب النسبة المائوية", two(rate, e("مثال: ما نسبة 45 من 180؟", ["180", "100"], ["45", "؟"], "45 × 100 ÷ 180 = 25", "النسبة هي 25 %"), "1fr 1.4fr"), "", "v")
+      + b("3. حساب الكلّ", two(whole, e("مثال: 15 % من عدد هو 90. ما هو العدد؟", ["100", "؟"], ["15", "90"], "90 × 100 ÷ 15 = 600", "العدد هو 600"), "1fr 1.4fr")),
+    memo: ["تخفيض: أطرح من الثمن. زيادة أو ربح: أجمع إلى الثمن.", "50 % هي النصف، 25 % هي الربع، 10 % هي العُشر."]
+  });
+}
+</script>
+</body>
+</html>

@@ -17,6 +17,15 @@ window.UI = (() => {
   const seen = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
   const mark = (id, part) => { try { const s = seen(); s[id] = [...new Set([...(s[id] || []), part])]; localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
 
+  // العمليّات تُقرأ من اليسار إلى اليمين داخل النصّ العربي : 160 ÷ 8 = 20
+  const N = "\\(?\\d+(?: \\d{3})*(?:,\\d+)?(?: ?%)?\\)?", Q = "\\{\\w+\\/\\w+\\}";
+  const EQ = new RegExp(`(?:${Q}|${N})(?:\\s*[+−×÷=]\\s*(?:${Q}|${N}|\\.{3,}|؟))+`, "g");
+  const eq = t => String(t).replace(EQ, m => `<bdi dir="ltr" class="eq">${m}</bdi>`);
+  function eqDom(el) {
+    const w = document.createTreeWalker(el, 4), a = []; while (w.nextNode()) a.push(w.currentNode);
+    a.forEach(n => { const p = n.parentElement; if (!p || !/\d\s*[+−×÷=]/.test(n.data) || p.closest('svg,script,style,select,textarea,pre,code,button,bdi,[dir=ltr],.mono')) return; const h = eq(esc(n.data)); if (h.includes("<bdi")) { const t = document.createElement("template"); t.innerHTML = h; n.replaceWith(t.content); } });
+  }
+
   function card(l) {
     const s = S.subjects[l.subject], done = seen()[l.id] || [], total = Object.keys(S.parts).length;
     const parts = Object.entries(S.parts).map(([k, p]) => {
@@ -66,8 +75,13 @@ window.UI = (() => {
     const h = D.querySelector(".l-hero"); if (h && !h.querySelector(".by")) (h.querySelector("p") || h.lastElementChild).insertAdjacentHTML("afterend", `<span class="by">${by}</span>`);
     const m = D.querySelector("main"); if (m && !D.querySelector(".sheet,.fiche")) m.insertAdjacentHTML("beforebegin", `<p class="psign">${by} · ${T.school}</p>`);
   }
-  document.readyState === "loading" ? addEventListener("DOMContentLoaded", sign) : sign();
+  function watch() {
+    const m = document.querySelector("main"); if (!m) return; eqDom(m);
+    new MutationObserver(r => new Set(r.map(x => x.target.nodeType === 1 ? x.target : x.target.parentElement)).forEach(e => e?.isConnected && eqDom(e))).observe(m, {childList: true, subtree: true, characterData: true});
+  }
+  const init = () => { sign(); watch(); };
+  document.readyState === "loading" ? addEventListener("DOMContentLoaded", init) : init();
 
-  return {S, by, root, esc, level, day, abs, partUrl, seen, mark, card, discCard, header, footer, subjectPage};
+  return {S, by, eq, root, esc, level, day, abs, partUrl, seen, mark, card, discCard, header, footer, subjectPage};
 })();
 if (document.body?.dataset.subject) UI.subjectPage(document.body.dataset.subject);

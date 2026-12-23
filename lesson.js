@@ -5,7 +5,7 @@
    Types d'exercice : fill, tf, mcq, order, match, num, open. Dans les textes, {3/4} s'affiche en fraction. */
 (() => {
   const {S, root} = UI, raw = UI.esc,
-    esc = t => raw(t).replace(/\{(\w+)\/(\w+)\}/g, '<span class="fr"><i>$1</i><i>$2</i></span>'),
+    esc = t => UI.eq(raw(t)).replace(/\{(\w+)\/(\w+)\}/g, '<span class="fr"><i>$1</i><i>$2</i></span>'),
     B = document.body, id = B.dataset.lesson, part = B.dataset.part;
   const L = S.lessons.find(l => l.id === id), C = window.LESSON || {};
   if (!L) return;
@@ -37,7 +37,7 @@
     match: x => { const w = x.opts || mix([...new Set(x.items.map(i => i[1]))]); return x.items.map(i => `<div class="qrow"><b class="q">${esc(i[0])}</b>${sel(w, i[1], i[0])}</div>`).join(""); },
     num: x => x.items.map(([q, a, u]) => `<div class="qrow"><span class="q">${esc(q)}</span><span><input type="text" inputmode="decimal" autocomplete="off" data-n="${a}" aria-label="${raw(q)}"> ${esc(u)}</span></div>`).join(""),
     order: x => `<div class="ord" data-n="${x.items.length}"><ol class="slots" aria-live="polite"></ol><div class="pool">${mix(x.items).map(t => `<button type="button" data-i="${x.items.indexOf(t)}">${esc(t)}</button>`).join("")}</div></div>`,
-    open: x => x.items.map(i => `<p class="q">${esc(i[0])}</p><textarea rows="2" aria-label="${esc(i[0])}"></textarea>`).join("")
+    open: x => x.items.map(i => `<p class="q">${esc(i[0])}</p><textarea rows="2" aria-label="${raw(i[0])}"></textarea>`).join("")
   };
   const solve = {
     fill: x => `<ol>${x.items.map(i => `<li>${esc(i[0])} <span class="answer">${esc(i[1])}</span> ${esc(i[2])}</li>`).join("")}</ol>`,
@@ -76,7 +76,7 @@
 
   if (part === "cours" && C.cours) {
     const col = ["coral", "blue", "mint", "violet", "orange"];
-    main.innerHTML = C.cours.map(([t, h], i) => `<h2><span class="n" style="background:var(--${col[i % 5]})">${i + 1}</span> ${esc(t)}</h2><div class="box c-${col[i % 5]}">${h.replace(/\{(\w+)\/(\w+)\}/g, '<span class="fr"><i>$1</i><i>$2</i></span>')}</div>`).join("")
+    main.innerHTML = C.cours.map(([t, h], i) => `<h2><span class="n" style="background:var(--${col[i % 5]})">${i + 1}</span> ${esc(t)}</h2><div class="box c-${col[i % 5]}">${UI.eq(h).replace(/\{(\w+)\/(\w+)\}/g, '<span class="fr"><i>$1</i><i>$2</i></span>')}</div>`).join("")
       + `<div class="remember"><ul>${C.recap.points.slice(0, 3).map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`;
   }
 
