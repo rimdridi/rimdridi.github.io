@@ -59,6 +59,10 @@ window.SITE = {
     {id: "sullam", subject: "math", level: 6, icon: "🗺️", title: "توظيف التناسب في السلّم", desc: "البعد الحقيقي والبعد على التصميم والسلّم: أقرأ خريطة وأرسم تصميمًا.", date: "2026-12-23", dir: "math/sullam/", draft: true},
     {id: "kusur-mutasawiya", subject: "math", level: 6, icon: "🟰", title: "كتابة عدد كسري بطرق مختلفة والمقارنة", desc: "كسور متساوية، اختزال، توحيد المقامات، ثمّ مقارنة الأعداد الكسريّة وترتيبها.", date: "2026-12-23", dir: "math/kusur-mutasawiya/", draft: true},
     {id: "amaliyyat-kusur", subject: "math", level: 6, icon: "🧁", title: "الجمع والطرح والضرب على الأعداد الكسريّة", desc: "مقامات مختلفة، ضرب كسر في عدد صحيح، حساب كسر من كمّيّة والبحث عن الكلّ.", date: "2026-12-23", dir: "math/amaliyyat-kusur/", draft: true},
+    {id: "misahat-qurs", subject: "math", level: 6, icon: "🟠", title: "مساحة القرص الدائري", desc: "الشعاع × الشعاع × 3,14: من تقطيع القرص إلى القانون، ونصف القرص والتاج.", date: "2026-12-23", dir: "math/misahat-qurs/", draft: true},
+    {id: "sura", subject: "math", level: 6, icon: "🚴", title: "معدّل السرعة والمسافة والزمن", desc: "التناسب بين المسافة والزمن: أحسب السرعة والمسافة والمدّة وساعة الوصول.", date: "2026-12-23", dir: "math/sura/", draft: true},
+    {id: "mujassamat", subject: "math", level: 6, icon: "📦", title: "متوازي المستطيلات والمكعّب", desc: "الأوجه والأحرف والرؤوس، ونشر المجسّم وطيّه وصنعه من الورق المقوّى.", date: "2026-12-23", dir: "math/mujassamat/", draft: true},
+    {id: "misaha-janibiyya", subject: "math", level: 6, icon: "🎁", title: "المساحة الجانبيّة والمساحة الجمليّة", desc: "كم ورقًا لتغليف العلبة؟ محيط القاعدة × الارتفاع، ثمّ أضيف القاعدتين.", date: "2026-12-23", dir: "math/misaha-janibiyya/", draft: true},
     {id: "mawarid", subject: "geography", level: 6, icon: "⚡", title: "الموارد المنجميّة والطاقيّة وظروف الصناعة في تونس", desc: "الفسفاط والنفط والغاز، تشجيع الصناعة والاقتصاد في الطاقة.", date: "2026-12-23", dir: "geography/mawarid/", draft: true},
     {id: "sinaa-tunis", subject: "geography", level: 6, icon: "🏭", title: "توزّع الصناعة في تونس وتطوّر منتجاتها", desc: "الأقطاب الصناعيّة على الساحل، الصناعات التحويليّة والصناعات التقليديّة.", date: "2026-12-23", dir: "geography/sinaa-tunis/", draft: true},
     {id: "siyaha-manatiq", subject: "geography", level: 6, icon: "🏖️", title: "السياحة في تونس: الظروف والمناطق", desc: "البحر والصحراء والآثار: لماذا يأتي السيّاح؟ وإلى أين؟", date: "2026-12-23", dir: "geography/siyaha-manatiq/", draft: true},
@@ -295,6 +299,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-23", type: "دروس جديدة", subject: "math", text: "4 دروس للسنة السادسة: مساحة القرص، معدّل السرعة، المجسّمات ونشرها، المساحة الجانبيّة والجمليّة", url: "math/#kitab"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "math", text: "4 دروس للسنة السادسة: المضاعفات المشتركة، السلّم، الكسور المتساوية، العمليّات على الكسور", url: "math/#kitab"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "geography", text: "جغرافيا المغرب العربي: 10 دروس من الموقع إلى المبادلات التجاريّة", url: "geography/#plan"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "geography", text: "اكتملت دروس جغرافيا البلاد التونسيّة: الموارد والصناعة والسياحة والتجارة الخارجيّة", url: "geography/#plan"},
