@@ -66,7 +66,8 @@ window.UI = (() => {
     return `<li>${l ? `✅ <a href="${esc(partUrl(l, "cours") || "")}">${esc(x.t)}</a>` : `⏳ ${esc(x.t)} <small>(قريبًا)</small>`}${x.p ? ` <small>· الكتاب ص ${x.p}</small>` : ""}</li>`; }).join("")}</ul></div>`).join("");
 
   function subjectPage(key) {
-    const s = S.subjects[key], ls = S.lessons.filter(l => l.subject === key && has(l, 6));
+    const s = S.subjects[key], order = (S.plan?.[key] || []).flatMap(u => u.items).filter(x => x.p).map(x => x.lesson), pos = l => (order.indexOf(l.id) + 1) || 99, // ترتيب الكتاب
+      ls = S.lessons.filter(l => l.subject === key && has(l, 6)).sort((a, b) => pos(a) - pos(b));
     document.body.innerHTML = header(`<span>${s.name}</span>`) + `
       <div class="l-hero"><span class="kicker">${s.e} ${s.name} · ${level(6)}</span><h1>دروس ${s.name}</h1><p>${s.sub}</p>
         <nav class="tabs" aria-label="المواد">${Object.entries(S.subjects).map(([k, x]) => `<a href="${root}${k}/"${k === key ? ' aria-current="page"' : ""}>${x.e} ${x.name}</a>`).join("")}<a href="${root}annee-5/">5️⃣ السنة الخامسة</a></nav></div>
@@ -93,9 +94,14 @@ window.UI = (() => {
     const h = D.querySelector(".l-hero"); if (h && !h.querySelector(".by")) (h.querySelector("p") || h.lastElementChild).insertAdjacentHTML("afterend", `<span class="by">${by}</span>`);
     const m = D.querySelector("main"); if (m && !D.querySelector(".sheet,.fiche")) m.insertAdjacentHTML("beforebegin", `<p class="psign">${by} · ${T.school}</p>`);
   }
+  // 17 564 406 : فراغ غير فاصل بين مجموعات الأرقام، وإلّا انقلب ترتيبها داخل النصّ العربي
+  function nbDom(el) {
+    const w = document.createTreeWalker(el, 4);
+    while (w.nextNode()) { const n = w.currentNode; if (/\d \d{3}/.test(n.data) && !n.parentElement?.closest("svg,script,style,select,textarea,pre,code,.mono")) { const t = n.data.replace(/(?<!\d)\d{1,3}(?: \d{3})+(?!\d)/g, x => x.replace(/ /g, "\u00a0")); if (t !== n.data) n.data = t; } }
+  }
   function watch() {
-    const m = document.querySelector("main"); if (!m) return; eqDom(m);
-    new MutationObserver(r => new Set(r.map(x => x.target.nodeType === 1 ? x.target : x.target.parentElement)).forEach(e => e?.isConnected && eqDom(e))).observe(m, {childList: true, subtree: true, characterData: true});
+    const m = document.querySelector("main"); if (!m) return; eqDom(m); nbDom(m);
+    new MutationObserver(r => new Set(r.map(x => x.target.nodeType === 1 ? x.target : x.target.parentElement)).forEach(e => e?.isConnected && (eqDom(e), nbDom(e)))).observe(m, {childList: true, subtree: true, characterData: true});
   }
   const init = () => { sign(); watch(); };
   document.readyState === "loading" ? addEventListener("DOMContentLoaded", init) : init();

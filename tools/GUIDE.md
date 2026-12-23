@@ -31,6 +31,7 @@ Modèle complet (matières sociales) : `history/uthmani/`. Modèle de maths : `m
 - **Toujours 3 ou 6 propositions** : points 6, cards 6 (réponses toutes différentes), quiz 6 (vrai/faux mélangés), steps 6, sort 6, exercises 6 de 3 items; fiche : rev 3, explore 3, conclude 3, practice 6, integ 3, assess 3 (et mental 6 en maths).
 - Chiffres et institutions : vérifier dans une source actuelle, noter l'année dans le texte. Les manuels sont anciens.
 - Le nom de l'enseignante est ajouté automatiquement (`teacher` dans `data.js`, par `site.js` et `waraqa.js`). Ne pas l'écrire à la main.
+- Grands nombres : écrire `17 564 406` avec des espaces simples, `site.js` et `waraqa.js` corrigent l’ordre d’affichage.
 - Titres `short` courts (une ligne sur la feuille A4).
 
 ### Types d'exercices

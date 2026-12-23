@@ -28,6 +28,9 @@ window.WARAQA = ({subject, level, title, name, back, answers, body, memo}) => {
   document.body.innerHTML = `<nav class="bar"><button type="button" onclick="print()">🖨️ أطبع الورقة</button>${answers ? `<button type="button" class="s" id="s" aria-pressed="false">👁️ أظهر الإجابات</button>` : ""}<a href="${back[0]}">↩️ ${back[1]}</a></nav>
     <div class="scroll"><main class="a4"><div class="in"><header class="top">${fig("leaf")}<div class="tt"><span class="pill">${subject} – ${level}</span><h1>${title}</h1>${name ? `<span class="pill nm">الاسم واللقب: ................................ القسم: ............</span>` : ""}</div><div class="who"><b>المعلّمة<br>${T.name}</b>${fig("teacher")}</div></header>
     ${body}${memo ? `<section class="mem">${fig("leaf2")}<h2>أحفظ وأتذكّر</h2>${memo.map(t => `<p>${t}</p>`).join("")}${fig("leaf2")}</section>` : ""}<p class="sig">إعداد ${T.title} ${T.name} · ${T.school}</p></div></main></div>`;
+  // 17 564 406 : فراغ غير فاصل حتّى لا ينقلب ترتيب مجموعات الأرقام
+  const w = document.createTreeWalker(document.querySelector(".a4"), 4);
+  while (w.nextNode()) { const n = w.currentNode; if (!n.parentElement.closest("svg,style,script")) n.data = n.data.replace(/(?<!\d)\d{1,3}(?: \d{3})+(?!\d)/g, x => x.replace(/ /g, "\u00a0")); }
   const s = document.getElementById("s");
   if (s) s.onclick = () => { const on = document.body.classList.toggle("sol"); s.setAttribute("aria-pressed", on); s.textContent = on ? "🙈 أخفي الإجابات" : "👁️ أظهر الإجابات"; };
   // une seule page, bien remplie : on cherche la plus grande taille de texte qui tient dans la hauteur
