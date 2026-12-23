@@ -1,0 +1,19 @@
+/* أحرّك المغناطيس فوق الأجسام: أتوقّع ثمّ أكتشف */
+{
+  const {T, E, b} = LAB, O = [["مسمار حديد", 1, "nail"], ["خشب", 0, "🪵"], ["مشبك فولاذ", 1, "📎"], ["علبة ألومنيوم", 0, "🥫"], ["دبّوس فولاذ", 1, "📌"], ["ممحاة", 0, "eraser"], ["سلك نحاس", 0, "wire"], ["مفتاح فولاذ", 1, "🔑"]].map((o, i) => ({n: o[0], y: o[1], e: o[2], x: 70 + i * 94, h: 0, seen: 0}));
+  let x = 400, tx = 400, paper = "none", told = 0;
+  const m = LAB({t: "ماذا يجذب المغناطيس؟", h: 390, label: "مغناطيس يتحرّك فوق ثمانية أجسام", bg: "#f3f0ff", svg: `<rect y="318" width="800" height="72" fill="#d9b98a"/><g class="g"></g>`,
+    ctrl: `<label>أحرّك المغناطيس: <input type="range" dir="ltr" class="r" min="50" max="750" value="400"></label>` + b("none", "✋ مباشرة", "") + b("paper", "📄 عبر ورقة", "blue") + b("far", "↕️ من بعيد"), say: "أتوقّع أوّلًا: أيّ الأجسام سينجذب؟ ثمّ أحرّك المغناطيس، أو أضغط على الرسم."});
+  m.on(".r", e => tx = +e.value); m.$("svg").addEventListener("pointerdown", e => { const r = e.currentTarget.getBoundingClientRect(); tx = Math.max(50, Math.min(750, (e.clientX - r.left) / r.width * 800)); m.$(".r").value = tx; });
+  m.pick("[data-v]", v => { paper = v; m.say({none: "المغناطيس قريب من الأجسام.", paper: "بيننا ورقة: هل يمرّ التأثير؟ أجرّب!", far: "المغناطيس بعيد جدًّا: ماذا ألاحظ؟"}[v]); })("none"); m.say("أتوقّع أوّلًا: أيّ الأجسام سينجذب؟ ثمّ أحرّك المغناطيس، أو أضغط على الرسم.");
+  const draw = o => o.e === "nail" ? `<path d="M-30 0H26l10 0" stroke="#5c6680" stroke-width="9" stroke-linecap="round"/><path d="M-32-13v26" stroke="#5c6680" stroke-width="9" stroke-linecap="round"/>` : o.e === "eraser" ? `<rect x="-28" y="-14" width="56" height="28" rx="6" fill="#ff8fb3" stroke="#2b2350" stroke-width="3"/><rect x="2" y="-14" width="26" height="28" rx="6" fill="#5b8def" stroke="#2b2350" stroke-width="3"/>` : o.e === "wire" ? `<path d="M-32 6q8-26 16 0t16 0 16 0 12-10" stroke="#d2773a" stroke-width="8" fill="none" stroke-linecap="round"/>` : E(0, 16, o.e, 50);
+  m.loop((t, d) => {
+    x += (tx - x) * Math.min(1, d * 7); const my = paper === "far" ? 62 : 118, top = my + 74, py = paper === "paper" ? 206 : 0;
+    O.forEach((o, i) => { const dx = Math.abs(o.x - x), near = dx < 66 && paper !== "far"; o.h += ((near && o.y ? 1 : 0) - o.h) * Math.min(1, d * 9);
+      if (dx < 40 && paper !== "far" && o.seen !== 1) { o.seen = 1; const k = O.filter(q => q.seen).length; m.say(k === 8 && !told ? (told = 1, "🏆 اختبرتُ كلّ الأجسام: ينجذب الحديد والفولاذ فقط. النحاس والألومنيوم معدنان ولا ينجذبان!") : o.y ? `✅ ${o.n}: ينجذب${paper === "paper" ? "، حتّى عبر الورقة!" : "!"}` : `❌ ${o.n}: لا ينجذب.`); } });
+    m.$(".g").innerHTML = O.map(o => { const y = 296 - o.h * (296 - (py ? py + 26 : top + 20)), xx = o.x + (x - o.x) * o.h * .75; return `<ellipse cx="${o.x}" cy="322" rx="34" ry="6" fill="#000" opacity="${.16 - o.h * .1}"/><g transform="translate(${xx} ${y}) rotate(${Math.sin(t * 9) * 4 * o.h})">${draw(o)}</g>${T(o.x, 352, o.n.split(" ")[0], 16)}${T(o.x, 374, o.n.split(" ")[1] || "", 15)}${o.seen ? E(o.x + 30, 262, o.y ? "✅" : "❌", 20) : ""}`; }).join("")
+      + (py ? `<rect x="20" y="${py - 5}" width="760" height="10" rx="4" fill="#fff" stroke="#8a83a3" stroke-width="3"/>` : "")
+      + `<g transform="translate(${x} ${my})">${paper !== "far" ? [0, 1, 2].map(k => { const u = (t * .7 + k / 3) % 1; return `<path d="M${-46 + u * 8} ${84 + u * 34}Q0 ${104 + u * 46} ${46 - u * 8} ${84 + u * 34}" fill="none" stroke="#7c5cff" stroke-width="3" opacity="${(1 - u) * .6}"/>`; }).join("") : ""}<path d="M-66 72V0A66 66 0 0 1 66 0V72H26V2A26 26 0 0 0-26 2V72Z" fill="#e4572e" stroke="#2b2350" stroke-width="5"/><path d="M-66 44H-26V72H-66ZM26 44H66V72H26Z" fill="#dfe3ee" stroke="#2b2350" stroke-width="5"/></g>`
+      + (paper === "far" ? T(400, 210, "بعيد جدًّا: التأثير ضعيف ولا يكفي", 22, "#7c5cff") : "");
+  });
+}

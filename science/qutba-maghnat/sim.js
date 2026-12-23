@@ -1,0 +1,26 @@
+/* مغناطيسان على عربتين: أقلب وأقرّب. ثمّ كسر المغناطيس والمشابك عند القطبين */
+{
+  const {T, E, b} = LAB; let mode = "two", f1 = 0, f2 = 0, x1 = 150, x2 = 650, v1 = 0, v2 = 0, r1 = 0, r2 = 0, n = 1, gap = 0, seen = {}, last = "", hold = 1;
+  const m = LAB({t: "مختبر الأقطاب", h: 380, label: "مغناطيسان فوق عربتين", bg: "#f3f0ff", svg: `<g class="g"></g>`,
+    ctrl: b("two", "🧲🧲 مغناطيسان", "") + b("clip", "📎 أين الأقوى؟", "blue") + b("cut", "✂️ أكسره", "mint") + `<button type="button" class="btn small alt fl" data-k="2">🔄 أقلب الأيمن</button><button type="button" class="btn small alt fl" data-k="1">🔄 أقلب الأيسر</button><button type="button" class="btn small go">🖐️ أتركهما</button>`, say: "شمال أحمر وجنوب أزرق. أتوقّع: تجاذب أم تنافر؟ ثمّ أضغط على «أتركهما»."});
+  const back = () => { hold = 1; x1 = 235; x2 = 565; v1 = v2 = 0; last = ""; };
+  m.pick("[data-v]", v => { if (v === "cut" && mode === v) return; mode = v; n = 1; gap = 0; back(); m.all(".fl,.go").forEach(e => e.hidden = v !== "two"); m.say({two: "شمال أحمر وجنوب أزرق. أتوقّع: تجاذب أم تنافر؟ ثمّ أضغط على «أتركهما».", clip: "✅ المشابك تتجمّع عند القطبين، والوسط يكاد يكون فارغًا.", cut: ""}[v]); })("two");
+  m.on('[data-v="cut"]', () => { if (mode === "cut") { n = n === 4 ? 1 : n * 2; gap = 0; m.say(n === 1 ? "مغناطيس واحد: قطبان." : `🎉 ${n === 2 ? "قطعتان" : "4 قطع"}: لكلّ قطعة قطب شمالي وقطب جنوبي! المجموع ${n * 2} أقطاب.`); } });
+  m.on(".fl", e => { if (+e.dataset.k === 1) f1 = 1 - f1; else f2 = 1 - f2; back(); m.say("قلبتُه! ماذا سيحدث الآن؟"); }); m.on(".go", () => { back(); hold = 0; });
+  const bar = (x, y, w, h, r, s = 24) => `<g transform="translate(${x} ${y}) scale(${Math.cos(r)} 1)"><rect x="${-w / 2}" y="${-h / 2}" width="${w / 2}" height="${h}" fill="#e4572e"/><rect x="0" y="${-h / 2}" width="${w / 2}" height="${h}" fill="#2f8fe0"/><rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="6" fill="none" stroke="#2b2350" stroke-width="5"/></g>${Math.abs(Math.cos(r)) > .5 ? T(x - w / 4 * Math.sign(Math.cos(r)), y + s / 3, s > 20 ? "شمال" : "ش", s, "#fff") + T(x + w / 4 * Math.sign(Math.cos(r)), y + s / 3, s > 20 ? "جنوب" : "ج", s, "#fff") : ""}`;
+  m.loop((t, d) => {
+    r1 += (f1 * Math.PI - r1) * Math.min(1, d * 7); r2 += (f2 * Math.PI - r2) * Math.min(1, d * 7); gap += (1 - gap) * Math.min(1, d * 4); let s = "";
+    if (mode === "two") {
+      const same = f1 !== f2; // يسار: طرفه الأيمن جنوب إذا لم يُقلب، يمين: طرفه الأيسر شمال إذا لم يُقلب
+      if (!hold) { const D = Math.max(20, x2 - x1 - 180), F = (same ? -1 : 1) * 16000 / D; v1 += F * d; v2 -= F * d; const k = Math.exp(-d * (same ? 1.1 : .5)); v1 *= k; v2 *= k; x1 += v1 * d; x2 += v2 * d; if (x2 - x1 < 182) { x1 = 309; x2 = 491; v1 = v2 = 0; } x1 = Math.max(100, x1); x2 = Math.min(700, x2);
+        const r = same ? "rep" : "att"; if (!last && (same ? x1 < 130 : x2 - x1 < 184)) { last = r; seen[f1 + "" + f2] = 1; const all = Object.keys(seen).length === 4; m.say(all ? "🏆 جرّبتُ الوضعيّات الأربع: المختلفان يتجاذبان والمتماثلان يتنافران!" : same ? "⚠️ تنافر! قطبان متماثلان: كلّ واحد يدفع الآخر." : "✅ تجاذب! قطبان مختلفان: شمال وجنوب."); } }
+      const L = f1 ? "شمال" : "جنوب", R = f2 ? "جنوب" : "شمال", cx = (x1 + x2) / 2, gapW = x2 - x1 - 180;
+      s += `<rect y="286" width="800" height="94" fill="#d9b98a"/>` + [x1, x2].map(x => `<rect x="${x - 84}" y="232" width="168" height="24" rx="8" fill="#ffc93c" stroke="#2b2350" stroke-width="4"/>${[-50, 50].map(o => `<g transform="translate(${x + o} 268) rotate(${x * 2.4})"><circle r="20" fill="#4a4368" stroke="#2b2350" stroke-width="4"/><path d="M-13 0h26M0-13v26" stroke="#fff" stroke-width="4"/></g>`).join("")}`).join("") + bar(x1, 200, 180, 62, r1) + bar(x2, 200, 180, 62, r2)
+        + (gapW > 30 ? [0, 1, 2].map(k => { const u = (t * .9 + k / 3) % 1, w = gapW / 2 - 6; return same ? `<path d="M${cx - 6 - u * w} 170q-10 30 0 60M${cx + 6 + u * w} 170q10 30 0 60" stroke="#d62839" stroke-width="5" fill="none" opacity="${1 - u}"/>` : `<path d="M${x1 + 92 + u * w} ${200 - 8}l10 8-10 8M${x2 - 92 - u * w} ${200 - 8}l-10 8 10 8" stroke="#237a35" stroke-width="5" fill="none" opacity="${1 - u * .5}"/>`; }).join("") : "")
+        + `<rect x="230" y="30" width="340" height="78" rx="18" fill="#fff" stroke="#2b2350" stroke-width="4"/>${T(400, 62, `المتقابلان: ${L} و${R}`, 22)}${T(400, 94, hold ? "ماذا تتوقّع؟" : same ? "تنافر" : "تجاذب", 24, hold ? "#7c5cff" : same ? "#d62839" : "#237a35")}` + T(400, 350, `وضعيّات جرّبتها: ${Object.keys(seen).length} من 4`, 20);
+    } else if (mode === "clip") {
+      s += bar(400, 130, 480, 80, 0, 34) + [...Array(26)].map((_, i) => { const side = i % 2 ? 1 : -1, k = Math.floor(i / 2), col = k % 4, row = Math.floor(k / 4), x = 400 + side * (232 - col * 26), y = 186 + row * 34 + Math.sin(t * 3 + i) * 2; return i < 25 ? E(x, y + 14 + (1 - gap) * 160, "📎", 34) : ""; }).join("") + E(400, 212 + (1 - gap) * 160, "📎", 34) + T(180, 340, "كثيرة", 24, "#e4572e") + T(620, 340, "كثيرة", 24, "#2f8fe0") + T(400, 340, "مشبك واحد", 22);
+    } else { const w = 480 / n, g = n > 1 ? 34 * gap : 0; for (let i = 0; i < n; i++) s += bar(400 + (i - (n - 1) / 2) * (w + g), 170 + Math.sin(t * 2 + i) * 3, w, 80, 0, n === 4 ? 20 : 28); s += T(400, 280, `${n} × 2 = ${n * 2}`, 34) + T(400, 320, "لكلّ جزء قطبان دائمًا", 24, "#7c5cff"); }
+    m.$(".g").innerHTML = s;
+  });
+}

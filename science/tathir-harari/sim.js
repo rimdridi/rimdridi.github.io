@@ -1,0 +1,24 @@
+/* نموذج مبسّط: تيّار أشدّ، حرارة أعلى. القيم تقريبيّة للمقارنة فقط */
+{
+  const {T, E, b, mix} = LAB, W = {thin: ["سلك مقاوم رقيق", 1, 5], thick: ["سلك نحاسي غليظ", .06, 11], plastic: ["خيط بلاستيك", 0, 5]}; let on = 0, n = 1, w = "thin", temp = 20, max = 0;
+  const m = LAB({t: "ماذا يفعل التيّار بالسلك؟", h: 400, label: "دارة كهربائيّة ومحرار", bg: "#fff8e8", svg: `<g class="g"></g>`,
+    ctrl: `<button type="button" class="btn small sw">🔘 أغلق القاطعة</button>${[1, 2, 3].map(i => `<button type="button" class="btn small mint nb" data-n="${i}">🔋 ×${i}</button>`).join("")}` + b("thin", "〰️ مقاوم رقيق", "") + b("thick", "➖ نحاس غليظ", "blue") + b("plastic", "🧵 بلاستيك"), say: "أختار السلك وعدد الأعمدة، ثمّ أغلق القاطعة وأراقب المحرار."});
+  const talk = () => { max = 0; m.say(!on ? "القاطعة مفتوحة: لا يمرّ التيّار والسلك يبرد." : w === "plastic" ? "❌ البلاستيك عازل: لا يمرّ التيّار ولا يسخن شيء." : w === "thick" ? "يمرّ التيّار، والسلك النحاسي الغليظ يسخن قليلًا فقط: لذلك نستعمله للتوصيل." : `يمرّ التيّار في السلك الرقيق فيسخن… ${n === 3 ? "ثلاثة أعمدة: تيّار أشدّ!" : ""}`); };
+  m.on(".sw", () => { on = 1 - on; m.$(".sw").textContent = on ? "⭕ أفتح القاطعة" : "🔘 أغلق القاطعة"; talk(); });
+  m.on(".nb", e => { n = +e.dataset.n; talk(); }); m.pick("[data-v]", v => { w = v; talk(); })("thin"); m.say("أختار السلك وعدد الأعمدة، ثمّ أغلق القاطعة وأراقب المحرار.");
+  m.loop((t, d) => {
+    const flow = on && w !== "plastic", goal = 20 + (flow ? W[w][1] * [0, 60, 150, 270][n] : 0); temp += (goal - temp) * Math.min(1, d * .8);
+    if (flow && w === "thin" && !max && temp > goal - 6) { max = 1; m.say(["", "✅ سخن السلك: هذا هو التأثير الحراري للتيّار.", "✅ عمودان: حرارة أعلى من قبل بكثير.", "⚠️ السلك ساخن جدًّا ويكاد يحمرّ: يحرق! لا نلمسه أبدًا."][n]); }
+    const h = Math.min(1, (temp - 20) / 270), col = w === "plastic" ? "#4fb0c6" : w === "thick" ? "#c8743a" : mix("#8a83a3", "#ff4d1c", h * 1.15), br = flow ? [0, .35, .7, 1][n] : 0;
+    // مسار الدارة (عكس عقارب الساعة على الشاشة): محيط مستطيل 90..530 × 110..320
+    const path = q => { const L = 1300, z = (q % 1) * L; return z < 440 ? [530 - z, 320] : z < 650 ? [90, 320 - (z - 440)] : z < 1090 ? [90 + z - 650, 110] : [530, 110 + z - 1090]; };
+    m.$(".g").innerHTML = `<rect x="90" y="110" width="440" height="210" fill="none" stroke="#2b2350" stroke-width="8" rx="6"/><path d="M200 110H350" stroke="#fff8e8" stroke-width="16"/>`
+      + (h > .05 ? `<ellipse cx="275" cy="106" rx="${80 + h * 40}" ry="${24 + h * 40}" fill="#ff9f1c" opacity="${h * .35}"/>` : "") + `<path d="M198 110${w === "thin" ? "l10-18 20 36 20-36 20 36 20-36 20 36 20-36 10 18h14" : "H352"}" fill="none" stroke="${col}" stroke-width="${W[w][2]}" stroke-linejoin="round" stroke-linecap="round"/>`
+      + (h > .12 ? [0, 1, 2, 3].map(i => `<path d="M${215 + i * 40} ${80 - (t * 26 + i * 8) % 26}q-10-12 0-24t0-22" stroke="#ff7b1c" stroke-width="5" fill="none" stroke-linecap="round" opacity="${h}"/>`).join("") : "") + T(275, 160, W[w][0], 20)
+      + `<circle cx="450" cy="110" r="${40 + br * 46}" fill="#ffd23f" opacity="${br * .45}"/><circle cx="450" cy="110" r="34" fill="${mix("#eef0f6", "#fff2a0", br)}" stroke="#2b2350" stroke-width="5"/><path d="M430 122q6-34 12-10t12 0 12-10 4 20" stroke="${mix("#8a83a3", "#ff7b1c", br)}" stroke-width="4" fill="none"/>`
+      + `<path d="M530 180V250" stroke="#fff8e8" stroke-width="14"/><circle cx="530" cy="176" r="8" fill="#2b2350"/><circle cx="530" cy="254" r="8" fill="#2b2350"/><path d="M530 254L${on ? 530 : 575} ${on ? 176 : 190}" stroke="#e4572e" stroke-width="10" stroke-linecap="round"/>`
+      + [...Array(n)].map((_, i) => `<g transform="translate(${310 + (i - (n - 1) / 2) * 104} 320)"><rect x="-46" y="-24" width="92" height="48" rx="8" fill="#2f8fe0" stroke="#2b2350" stroke-width="4"/><rect x="46" y="-10" width="9" height="20" fill="#2b2350"/><text x="26" y="9" font-size="26" font-weight="800" text-anchor="middle" fill="#fff">+</text><text x="-26" y="9" font-size="28" font-weight="800" text-anchor="middle" fill="#fff">−</text></g>`).join("")
+      + (flow ? [...Array(16)].map((_, i) => { const [x, y] = path(1 - ((i / 16 + t * .045 * n) % 1)); return `<circle cx="${x}" cy="${y}" r="7" fill="#ffd23f" stroke="#b98200" stroke-width="2"/>`; }).join("") : "")
+      + `<rect x="668" y="50" width="44" height="250" rx="22" fill="#fff" stroke="#2b2350" stroke-width="5"/><rect x="680" y="${290 - h * 225 - 12}" width="20" height="${h * 225 + 30}" rx="8" fill="#e4572e"/><circle cx="690" cy="320" r="36" fill="#e4572e" stroke="#2b2350" stroke-width="5"/>${[0, 1, 2, 3, 4].map(i => `<path d="M716 ${285 - i * 52}h14" stroke="#2b2350" stroke-width="4"/>`).join("")}${T(690, 34, "المحرار", 20)}${T(690, 385, temp < 28 ? "عادي" : temp < 60 ? "دافئ" : temp < 130 ? "ساخن" : "ساخن جدًّا!", 22, temp > 130 ? "#b3261e" : "#2b2350")}`;
+  });
+}

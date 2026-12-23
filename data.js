@@ -124,6 +124,13 @@ window.SITE = {
     {id: "silsila", subject: "science", level: 6, icon: "🦅", title: "السلسلة الغذائيّة والتوازن البيئي", desc: "من يأكل من؟ أركّب السلسلة ثمّ أرى ماذا يحدث إذا اختفت حلقة.", date: "2026-12-23", dir: "science/silsila/", draft: true},
     {id: "talawwuth-ma", subject: "science", level: 6, icon: "🏭", title: "تلوّث الماء", desc: "مصادر التلوّث ونتائجه، مع وادٍ مريض أنقذه خطوة خطوة.", date: "2026-12-23", dir: "science/talawwuth-ma/", draft: true},
     {id: "amrad-ma", subject: "science", level: 6, icon: "🚰", title: "الأمراض المنقولة بالماء", desc: "الكوليرا والتيفوئيد وبوصفّير، وورشة لترسيب الماء وترشيحه وتعقيمه.", date: "2026-12-23", dir: "science/amrad-ma/", draft: true},
+    {id: "tathir-harari", subject: "science", level: 6, icon: "🌡️", title: "التأثير الحراري للتيّار الكهربائي", desc: "لماذا تسخن المكواة ويتوهّج المصباح؟ دارة تفاعليّة ومحرار وقواعد السلامة.", date: "2026-12-23", dir: "science/tathir-harari/", draft: true},
+    {id: "tathir-kimyai", subject: "science", level: 6, icon: "🫧", title: "التأثير الكيميائي للتيّار الكهربائي", desc: "التيّار يحلّل الماء إلى هيدروجين وأكسجين: تجربة افتراضيّة آمنة.", date: "2026-12-23", dir: "science/tathir-kimyai/", draft: true},
+    {id: "maghnat", subject: "science", level: 6, icon: "🧲", title: "المغناطيس وما يجذبه", desc: "أتوقّع ثمّ أجرّب ثمانية أجسام: هل تنجذب كلّ المعادن؟", date: "2026-12-23", dir: "science/maghnat/", draft: true},
+    {id: "qutba-maghnat", subject: "science", level: 6, icon: "↔️", title: "قطبا المغناطيس", desc: "شمال وجنوب، تجاذب وتنافر، وماذا يحدث إذا انكسر المغناطيس؟", date: "2026-12-23", dir: "science/qutba-maghnat/", draft: true},
+    {id: "bousla", subject: "science", level: 6, icon: "🧭", title: "البوصلة", desc: "لماذا تتّجه الإبرة نحو الشمال؟ أقود المركب إلى الجزيرة حسب الجهات.", date: "2026-12-23", dir: "science/bousla/", draft: true},
+    {id: "tathir-maghnatisi", subject: "science", level: 6, icon: "🏗️", title:"التأثير المغناطيسي للتيّار", desc: "أصنع مغناطيسًا كهربائيًّا أشغّله وأوقفه وأزيد قوّته.", date: "2026-12-23", dir: "science/tathir-maghnatisi/", draft: true},
+    {id: "wazn", subject: "science", level: 6, icon: "⚖️", title: "الوزن والكتلة", desc: "نفس الجسم على الأرض والقمر والمرّيخ: ما الذي يتغيّر؟", date: "2026-12-23", dir: "science/wazn/", draft: true},
     {id: "aghdhiya", subject: "science", level: 6, icon: "🥗", title: "الأغذية وأصنافها ودورها في الجسم", desc: "أغذية البناء والطاقة والوقاية، وشروط التغذية السليمة، وتركيب وجبة متوازنة.", date: "2026-12-23", dir: "science/aghdhiya/", draft: true},
     {id: "istiqlal", subject: "history", level: 6, icon: "🕊️", title: "تونس من الحماية إلى الاستقلال", desc: "معاهدة باردو، الحركة الوطنيّة، الاستقلال وإعلان الجمهوريّة.", date: "2026-12-23", dir: "history/istiqlal/", draft: true},
     {id: "kharita", subject: "geography", level: 6, icon: "🧭", title: "أقرأ الخريطة: الاتّجاهات والسلّم", desc: "عناصر الخريطة، الجهات الأصليّة والفرعيّة وحساب المسافات بالسلّم.", date: "2026-12-23", dir: "geography/kharita/", draft: true},
@@ -305,6 +312,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-23", type: "دروس جديدة", subject: "science", text: "علوم السنة السادسة: 7 دروس في تأثيرات التيّار الكهربائي والمغناطيس والبوصلة والوزن", url: "science/#plan"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "math", text: "4 دروس للسنة السادسة: مساحة القرص، معدّل السرعة، المجسّمات ونشرها، المساحة الجانبيّة والجمليّة", url: "math/#kitab"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "math", text: "4 دروس للسنة السادسة: المضاعفات المشتركة، السلّم، الكسور المتساوية، العمليّات على الكسور", url: "math/#kitab"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "science", text: "علوم السنة السادسة: 6 دروس في الزهرة والتأبير ودورة النبات والسلسلة الغذائيّة وتلوّث الماء", url: "science/#plan"},
