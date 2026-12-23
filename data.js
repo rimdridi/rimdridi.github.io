@@ -29,8 +29,7 @@ window.SITE = {
 
   // أوراق مفردة خاصّة بالسنة الخامسة (تظهر في صفحة annee-5/ فقط)
   sheets5: [
-    {subject: "math",    icon: "🍰", title: "الكسور: تدريبات السنة الخامسة", desc: "ورقة تمارين ملوّنة مع الإجابات.", url: "math/kusur/fiche-6.html"},
-    {subject: "science", icon: "🩸", title: "تركيبة الدم",                   desc: "ورقة تلخيص ملوّنة للسنة الخامسة.", url: "science/dam/fiche-2.html"}
+    {subject: "math",    icon: "🍰", title: "الكسور: تدريبات السنة الخامسة", desc: "ورقة تمارين ملوّنة مع الإجابات.", url: "math/kusur/fiche-6.html"}
   ],
 
   // أجزاء كلّ درس، بالترتيب
