@@ -8,7 +8,7 @@ const head = (t, e, css) => `<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>
 const js = a => a.map(s => `<script src="${s}"></script>`).join("\n");
 for (const id of process.argv.slice(2)) {
   const L = S.lessons.find(l => l.id === id); if (!L) { console.error("غير موجود في data.js:", id); process.exitCode = 1; continue; }
-  const D = path.join(R, L.dir); fs.mkdirSync(D, {recursive: true}); const mgh = /\bMGH\b/.test(fs.readFileSync(path.join(D, "content.js"), "utf8")) ? ["../maghrib.js"] : [], w = (f, t) => fs.writeFileSync(path.join(D, f), t);
+  const D = path.join(R, L.dir); fs.mkdirSync(D, {recursive: true}); const mgh = /\bMGH\b/.test(fs.readFileSync(path.join(D, "content.js"), "utf8")) ? ["../maghrib.js"] : fs.existsSync(path.join(D, "../adawat.js")) ? ["../adawat.js"] : [], w = (f, t) => fs.writeFileSync(path.join(D, f), t);
   for (const [f, part, pre, e] of P) {
     const m = part === "mudhakkira", sim = part === "simulation";
     w(f + ".html", head(pre + L.title, e || L.icon, ["style.css", "lesson.css"]) + `<body data-lesson="${id}" data-part="${part}">\n<main class="page"${m ? ' style="max-width:1150px"' : ""}>${sim ? '<div id="sim"></div>' : ""}</main>\n`

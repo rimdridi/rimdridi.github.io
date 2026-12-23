@@ -55,6 +55,11 @@ window.SITE = {
     {id: "zaman", subject: "math", level: 6, icon: "⏰", title: "العمليّات على الأعداد التي تقيس الزمن", desc: "الجمع والطرح والضرب بالساعات والدقائق والثواني، وحساب المدّة وساعة الوصول.", date: "2026-12-23", dir: "math/zaman/", draft: true},
     {id: "mgh-mawqi", subject: "geography", level: 6, icon: "🌍", title: "المغرب العربي: الموقع والمساحة والبلدان", desc: "خمسة بلدان وعواصمها وأعلامها وحدودها، وميزان يقارن المساحات.", date: "2026-12-23", dir: "geography/mgh-mawqi/", draft: true},
     {id: "mgh-tabia", subject: "geography", level: 6, icon: "⛰️", title: "الخصائص الطبيعيّة للمغرب العربي", desc: "الجبال والسهول والمناخات الثلاثة والنبات، ورحلة من البحر إلى الصحراء.", date: "2026-12-23", dir: "geography/mgh-tabia/", draft: true},
+    {id: "baladiyya", subject: "civics", level: 6, icon: "🏛️", title: "البلديّة", desc: "تعريفها ومجلسها وإدارتها ووظائفها، مع يوم في مكتب رئيس البلديّة.", date: "2026-12-23", dir: "civics/baladiyya/", draft: true},
+    {id: "wilaya", subject: "civics", level: 6, icon: "🏢", title: "الولاية", desc: "الوالي والمجلس الجهوي وواجبات الولاية، مع جولة في الجهة.", date: "2026-12-23", dir: "civics/wilaya/", draft: true},
+    {id: "idara", subject: "civics", level: 6, icon: "🤝", title: "علاقات المواطن بالإدارة", desc: "الخدمات العموميّة واحترام المؤسّسات والموظّفين والمكاسب.", date: "2026-12-23", dir: "civics/idara/", draft: true},
+    {id: "hukuma", subject: "civics", level: 6, icon: "🧑‍💼", title: "رئيس الحكومة", desc: "التنسيق بين الوزارات والمسؤوليّة أمام رئيس الجمهوريّة.", date: "2026-12-23", dir: "civics/hukuma/", draft: true},
+    {id: "raiis", subject: "civics", level: 6, icon: "🇹🇳", title: "رئيس الجمهوريّة ومهامّه", desc: "أربع مهامّ كبرى، ورحلة قانون من الفكرة إلى التطبيق.", date: "2026-12-23", dir: "civics/raiis/", draft: true},
     {id: "uthmani", subject: "history", level: 6, icon: "⛵", title: "الصراع العثماني الإسباني وانتصاب الأتراك بتونس", desc: "من بربروس سنة 1534 إلى سنان باشا سنة 1574، مع خريطة المتوسّط.", date: "2026-12-23", dir: "history/uthmani/", draft: true},
     {id: "muthallath", subject: "math", level: 6, icon: "🔺", title: "مساحة المثلّث", desc: "القاعدة والارتفاع: المثلّث نصف المستطيل.", date: "2026-12-23", dir: "math/muthallath/", draft: true},
     {id: "mutawazi", subject: "math", level: 6, icon: "🔷", title: "مساحة متوازي الأضلاع والمعيّن", desc: "أقصّ وألصق، وقطرا المعيّن، والبحث عن بُعد مجهول.", date: "2026-12-23", dir: "math/mutawazi/", draft: true},
@@ -201,12 +206,12 @@ window.SITE = {
     ],
     civics: [
       {e: "🏛️", unit: "هياكل قريبة من المواطن", items: [
-        {t: "البلديّة: تعريفها وتنظيمها الإداري ووظائفها", p: 197},
-        {t: "الولاية: تعريفها وواجباتها نحو المواطن", p: 207},
-        {t: "علاقات المواطن بالإدارة: الخدمات العموميّة واحترام المؤسّسات", p: 218}]},
+        {t: "البلديّة: تعريفها وتنظيمها الإداري ووظائفها", p: 197, lesson: "baladiyya"},
+        {t: "الولاية: تعريفها وواجباتها نحو المواطن", p: 207, lesson: "wilaya"},
+        {t: "علاقات المواطن بالإدارة: الخدمات العموميّة واحترام المؤسّسات", p: 218, lesson: "idara"}]},
       {e: "🗳️", unit: "هياكل وطنيّة والانتخابات", items: [
-        {t: "رئيس الحكومة (في الكتاب: الوزير الأوّل)", p: 241},
-        {t: "رئيس الجمهوريّة ومهامّه", p: 249},
+        {t: "رئيس الحكومة (في الكتاب: الوزير الأوّل)", p: 241, lesson: "hukuma"},
+        {t: "رئيس الجمهوريّة ومهامّه", p: 249, lesson: "raiis"},
         {t: "الانتخابات: مفهومها وشروط الناخب وأنواعها", p: 265, lesson: "intikhab"}]}
     ]
   },
@@ -215,6 +220,7 @@ window.SITE = {
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
     {date: "2026-12-23", type: "دروس جديدة", subject: "math", text: "الفترة الأولى من كتاب الرياضيات: وحدات المساحة، التعامد والتوازي، حساب الزمن", url: "math/#kitab"},
+    {date: "2026-12-23", type: "دروس جديدة", subject: "civics", text: "اكتمل برنامج التربية المدنيّة للسنة السادسة: 5 دروس جديدة", url: "civics/"},
     {date: "2026-12-23", type: "جديد", subject: "math", text: "برنامج كتاب الرياضيات للسنة السادسة، مع رابط كلّ درس", url: "math/#kitab"},
     {date: "2026-12-23", type: "درس جديد", subject: "history", text: "نُشر درس «الصراع العثماني الإسباني وانتصاب الأتراك بتونس»", url: "history/uthmani/"},
     {date: "2026-12-23", type: "جديد", text: "برنامج السنة السادسة في التاريخ والجغرافيا والتربية المدنيّة", url: "history/#plan"},
