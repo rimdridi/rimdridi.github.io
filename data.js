@@ -60,6 +60,9 @@ window.SITE = {
     {id: "muashirat", subject: "geography", level: 6, icon: "📊", title: "المؤشّرات الديمغرافيّة والاجتماعيّة في تونس", desc: "الولادات والوفيات وأمل الحياة والأمّيّة: كيف تغيّرت البلاد؟", date: "2026-12-23", dir: "geography/muashirat/", draft: true},
     {id: "zuruf-filaha", subject: "geography", level: 6, icon: "🚜", title: "ظروف النشاط الفلاحي في البلاد التونسيّة", desc: "المناخ والأمطار والماء، وتعصير الفلاحة ودور الفلّاحين.", date: "2026-12-23", dir: "geography/zuruf-filaha/", draft: true},
     {id: "intaj-filahi", subject: "geography", level: 6, icon: "🌾", title: "توزّع الإنتاج الفلاحي وتطوّره في تونس", desc: "خريطة الحبوب والزيتون والقوارص والتمور والصيد البحري، وتذبذب الإنتاج.", date: "2026-12-23", dir: "geography/intaj-filahi/", draft: true},
+    {id: "mgh-kathafa", subject: "geography", level: 6, icon: "👥", title: "توزّع السكّان والمدن الكبرى بالمغرب العربي", desc: "عدد السكّان والكثافة السكّانيّة والمدن الكبرى، بأرقام حديثة.", date: "2026-12-23", dir: "geography/mgh-kathafa/", draft: true},
+    {id: "mgh-awamil", subject: "geography", level: 6, icon: "🧭", title: "لماذا يتوزّع السكّان بهذا الشكل؟", desc: "العوامل الطبيعيّة والتاريخيّة والاقتصاديّة، وأختار مكانًا لمدينتي.", date: "2026-12-23", dir: "geography/mgh-awamil/", draft: true},
+    {id: "mgh-filaha", subject: "geography", level: 6, icon: "🌾", title: "المجال الفلاحي بالمغرب العربي", desc: "الزراعات الكبرى والسقويّة وتربية الماشية والواحات والصيد البحري.", date: "2026-12-23", dir: "geography/mgh-filaha/", draft: true},
     {id: "mgh-mawqi", subject: "geography", level: 6, icon: "🌍", title: "المغرب العربي: الموقع والمساحة والبلدان", desc: "خمسة بلدان وعواصمها وأعلامها وحدودها، وميزان يقارن المساحات.", date: "2026-12-23", dir: "geography/mgh-mawqi/", draft: true},
     {id: "mgh-tabia", subject: "geography", level: 6, icon: "⛰️", title: "الخصائص الطبيعيّة للمغرب العربي", desc: "الجبال والسهول والمناخات الثلاثة والنبات، ورحلة من البحر إلى الصحراء.", date: "2026-12-23", dir: "geography/mgh-tabia/", draft: true},
     {id: "baladiyya", subject: "civics", level: 6, icon: "🏛️", title: "البلديّة", desc: "تعريفها ومجلسها وإدارتها ووظائفها، مع يوم في مكتب رئيس البلديّة.", date: "2026-12-23", dir: "civics/baladiyya/", draft: true},
@@ -224,10 +227,10 @@ window.SITE = {
         {t: "الموقع والمساحة والتقسيم السياسي", p: 75, lesson: "mgh-mawqi"},
         {t: "الخصائص الطبيعيّة", p: 79, lesson: "mgh-tabia"}]},
       {e: "👥", unit: "توزّع السكّان بالمغرب العربي", items: [
-        {t: "توزّع الكثافات السكّانيّة والمدن الكبرى", p: 90},
-        {t: "عوامل توزّع السكّان الجغرافي", p: 93}]},
+        {t: "توزّع الكثافات السكّانيّة والمدن الكبرى", p: 90, lesson: "mgh-kathafa"},
+        {t: "عوامل توزّع السكّان الجغرافي", p: 93, lesson: "mgh-awamil"}]},
       {e: "🌾", unit: "المجال الفلاحي بالمغرب العربي", items: [
-        {t: "خصائص المجال الفلاحي", p: 98},
+        {t: "خصائص المجال الفلاحي", p: 98, lesson: "mgh-filaha"},
         {t: "الإنتاج الفلاحي والأمن الغذائي", p: 101}]},
       {e: "🏭", unit: "المجال الصناعي بالمغرب العربي", items: [
         {t: "خريطة الموارد المنجميّة والطاقيّة", p: 108},
