@@ -14,7 +14,7 @@
 <script src="../../ashkal.js"></script>
 <script>
 {
-  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="ltr" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
+  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="rtl" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
   WARAQA({
     subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "أتدرّب: متوازي الأضلاع والمعيّن", name: true, answers: true, back: ["worksheet.html", "التمارين"],
     body: b("1. أحسب المساحة", col(3, ASH.para(9, 4, 2, "9 صم", "4 صم", 230) + d(`${e("9 × 4 = 36")} صم²`, "l"), ASH.rhomb(12, 7, "12 صم", "7 صم", 230) + d(`${e("12 × 7 ÷ 2 = 42")} صم²`, "l"), ASH.para(6, 6, 3, "6 صم", "6 صم", 210) + d(`${e("6 × 6 = 36")} صم²`, "l")))

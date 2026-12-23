@@ -14,7 +14,7 @@
 <script src="../../handasa.js"></script>
 <script>
 {
-  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
   GEO.sheet({
     title: "وحدات المساحة", back: ["./", "الدرس"],
     body: b("جدول وحدات المساحة", sand("كلّ وحدة تساوي <b>100 مرّة</b> الوحدة التي تليها، لذلك نضع <b>رقمين</b> في كلّ وحدة.") + `<table style="direction:ltr" class="tall"><tr>${["كم²", "هم² (هآ)", "دكم² (آر)", "م²", "دسم²", "صم²", "مم²"].map(u => `<th colspan="2" style="direction:rtl">${u}</th>`).join("")}</tr>${[[5, 3, 4, 5], [3, 0, 7, 5, 0, 0], [2, 2, 5, 0, 0, 0]].map(([s, ...v]) => `<tr>${Array.from({length: 14}, (_, i) => `<td style="width:7.14%"><b>${v[i - s] ?? "&nbsp;"}</b></td>`).join("")}</tr>`).join("")}</table>` + col(3, c("345 م² = 3,45 آر"), c("0,75 هآ = 7500 م²"), c("25 هآ = 2500 آر")))

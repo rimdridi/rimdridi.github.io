@@ -14,7 +14,7 @@
 <script src="../../handasa.js"></script>
 <script>
 {
-  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
   GEO.sheet({
     title: "أتدرّب: المساحة الجانبيّة", name: true, answers: true, back: ["worksheet.html", "التمارين"],
     body: b("1. أحسب", col(2, G.box(8, 5, 6, "8 صم", "5 صم", "6 صم", 270), `<p>محيط القاعدة: ${d("(8 + 5) × 2 = 26 صم")}</p><p>المساحة الجانبيّة: ${d("26 × 6 = 156 صم²")}</p><p>مساحة القاعدة: ${d("8 × 5 = 40 صم²")}</p><p>المساحة الجمليّة: ${d("156 + 40 × 2 = 236 صم²")}</p>`))

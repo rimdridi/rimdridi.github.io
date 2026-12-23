@@ -14,7 +14,7 @@
 <script src="../../ashkal.js"></script>
 <script>
 {
-  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="ltr" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
+  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="rtl" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
   WARAQA({
     subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "مساحة شبه المنحرف", back: ["./", "الدرس"],
     body: b("عناصر شبه المنحرف", col(2, `<p class="sand">رباعي له ضلعان متوازيان: <b>القاعدة الكبرى</b> و<b>القاعدة الصغرى</b>. <b>الارتفاع</b> هو البعد العمودي بينهما.</p>`, ASH.trap(10, 6, 5, 2, "القاعدة الكبرى", "القاعدة الصغرى", "الارتفاع", 320)))

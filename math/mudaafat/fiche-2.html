@@ -14,7 +14,7 @@
 <script src="../../handasa.js"></script>
 <script>
 {
-  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
   GEO.sheet({
     title: "أتدرّب: المضاعفات المشتركة", name: true, answers: true, back: ["worksheet.html", "التمارين"],
     body: b("1. أحيط بالأصفر مضاعفات 6، وبالأزرق مضاعفات 8. ما الأعداد التي لها لونان؟", `<table style="font-weight:800">${[0, 1, 2, 3].map(r => `<tr>${Array.from({length: 12}, (_, i) => `<td>${r * 12 + i + 1}</td>`).join("")}</tr>`).join("")}</table>${q("", "24 و48")}`)

@@ -147,4 +147,4 @@ html[dir=ltr] .quote::before{right:auto;left:20px;content:"“"}
 .teach{animation:sway 4s ease-in-out infinite;transform-origin:50% 100%}
 .logo .bubble{overflow:hidden;background:#ffe3ee;border:3px solid var(--coral)}.logo .bubble{position:relative}.logo .bubble img{position:absolute;left:-15px;top:-6px;width:68px;height:68px;max-width:none}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-.eq{direction:ltr;unicode-bidi:isolate;display:inline-block;max-width:100%}
+.eq{direction:rtl;unicode-bidi:isolate;display:inline-block;max-width:100%}

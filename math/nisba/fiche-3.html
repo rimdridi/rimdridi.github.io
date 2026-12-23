@@ -13,7 +13,7 @@
 <script src="../../waraqa.js"></script>
 <script>
 {
-  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="ltr" style="font-size:1.25em;font-weight:800">${t}</bdi>`;
+  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="rtl" style="font-size:1.25em;font-weight:800">${t}</bdi>`;
   const disc = (p, c, s = 96) => { const a = 2 * Math.PI * p / 100, x = 50 + 46 * Math.sin(a), y = 50 - 46 * Math.cos(a); return `<svg viewBox="0 0 100 100" width="${s}" height="${s}" role="img" aria-label="${p} % من القرص ملوّن"><circle cx="50" cy="50" r="46" fill="#e9f3ff"/><path d="M50 50V4A46 46 0 ${p > 50 ? 1 : 0} 1 ${x} ${y}Z" fill="${c}" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="46" fill="none" stroke="#2b2350" stroke-width="3"/></svg>`; };
   WARAQA({
     subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "النسبة والكسر والعدد العشري", name: true, answers: true, back: ["./", "الدرس"],

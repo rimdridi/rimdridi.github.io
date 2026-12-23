@@ -14,7 +14,7 @@
 <script src="../../handasa.js"></script>
 <script>
 {
-  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
   GEO.sheet({
     title: "المضاعفات المشتركة", back: ["./", "الدرس"],
     body: b("مضاعفات 4 ومضاعفات 6", (() => { const ch = (n, k) => `<p>مضاعفات ${n}: ${Array.from({length: k}, (_, i) => `<b style="display:inline-block;min-width:46px;text-align:center;margin:2px;padding:2px 6px;border-radius:10px;border:2px solid ${i * n % 12 ? "#d5cfe6" : "#d99a00"};background:${i * n % 12 ? "#fff" : "#ffdf7e"}">${i * n}</b>`).join("")}</p>`; return ch(4, 10) + ch(6, 7) + sand("المضاعفات <b>المشتركة</b> للعددين 4 و6: 0 و12 و24 و36..."); })())

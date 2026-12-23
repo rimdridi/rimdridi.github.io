@@ -18,7 +18,7 @@
     const [n, d, m, e] = ["n1", "d1", "n2", "d2"].map(i => +$("#" + i).value), max = Math.max(1, Math.ceil(n / d), Math.ceil(m / e));
     if (mode === "pizza") { $("#g").setAttribute("viewBox", "0 0 840 340"); $("#g").innerHTML = pies(n, d, "#e34f4f", 85, Math.max(1, Math.ceil(n / d))) + pies(m, e, "#3a86ff", 255, Math.max(1, Math.ceil(m / e))); } else { $("#g").setAttribute("viewBox", "0 0 840 180"); $("#g").innerHTML = bar(n, d, "#ff6b6b", 12, max) + bar(m, e, "#3a86ff", 108, max); }
     const c = Math.sign(n * e - m * d); let t = `${fr(n, d)} ${kind(n, d)}، و${fr(m, e)} ${kind(m, e)}.<br>${fr(n, d)} ${c < 0 ? "أصغر من" : c > 0 ? "أكبر من" : "يساوي"} ${fr(m, e)}`;
-    t += d === e ? `<br>الجمع: <bdi dir="ltr">${fr(n, d)} + ${fr(m, e)} = ${fr(n + m, d)}</bdi>${c >= 0 ? ` &nbsp; الطرح: <bdi dir="ltr">${fr(n, d)} − ${fr(m, e)} = ${fr(n - m, d)}</bdi>` : ""}` : "<br>للجمع والطرح أختار نفس المقام للكسرين.";
+    t += d === e ? `<br>الجمع: <bdi dir="rtl">${fr(n, d)} + ${fr(m, e)} = ${fr(n + m, d)}</bdi>${c >= 0 ? ` &nbsp; الطرح: <bdi dir="rtl">${fr(n, d)} − ${fr(m, e)} = ${fr(n - m, d)}</bdi>` : ""}` : "<br>للجمع والطرح أختار نفس المقام للكسرين.";
     $("#s").innerHTML = t;
   };
   box.querySelectorAll(".ctrl select").forEach(s => s.onchange = draw);
@@ -34,7 +34,7 @@
     const n = +$("#n3").value, d = +$("#d3").value, q = Math.floor(n / d), r = n % d; if (n / d > 5) return $("#s3").textContent = "الكسر أكبر من 5: يخرج الضفدع من البركة! أختار بسطًا أصغر أو مقامًا أكبر.";
     road(); $("#jump").disabled = true; let i = 0;
     tm = setInterval(() => { frog(++i / d); $("#s3").innerHTML = `القفزة ${i}: ${fr(i, d)}`; if (i < n) return; clearInterval(tm); $("#jump").disabled = false;
-      $("#s3").innerHTML = r ? `✅ ${fr(n, d)} أكبر من ${q} وأصغر من ${q + 1}.<br><bdi dir="ltr">${fr(n, d)} = ${q ? q + " + " : ""}${fr(r, d)}</bdi>` : `✅ توقّف الضفدع على العدد الصحيح ${q}: <bdi dir="ltr">${fr(n, d)} = ${q}</bdi>`; }, 330);
+      $("#s3").innerHTML = r ? `✅ ${fr(n, d)} أكبر من ${q} وأصغر من ${q + 1}.<br><bdi dir="rtl">${fr(n, d)} = ${q ? q + " + " : ""}${fr(r, d)}</bdi>` : `✅ توقّف الضفدع على العدد الصحيح ${q}: <bdi dir="rtl">${fr(n, d)} = ${q}</bdi>`; }, 330);
   };
   road(); draw(); ask();
 }

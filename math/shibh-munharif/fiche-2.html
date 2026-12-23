@@ -14,7 +14,7 @@
 <script src="../../handasa.js"></script>
 <script>
 {
-  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
   GEO.sheet({
     title: "أتدرّب: شبه المنحرف", name: true, answers: true, back: ["worksheet.html", "التمارين"],
     body: b("1. ألوّن أشباه المنحرف فقط، ثمّ أرسم ارتفاع كلّ واحد", `<style>.sv{visibility:hidden}.sol .sv{visibility:visible}</style>` + col(3, ...[[[40, 160], [270, 160], [190, 40], [80, 40], 1], [[30, 160], [220, 160], [270, 40], [80, 40], 0], [[60, 160], [270, 160], [180, 40], [60, 40], 1], [[40, 150], [270, 160], [220, 60], [90, 25], 0], [[60, 160], [240, 160], [240, 40], [60, 40], 0], [[110, 160], [190, 160], [270, 40], [30, 40], 1]].map(v => G.fig(300, 190, G.poly(v.slice(0, 4), "#fff") + (v[4] ? `<g class="sv">${G.poly(v.slice(0, 4), "#a8e6c4") + G.L([150, 40], [150, 160], G.RED, 3, 1) + G.sq([150, 160], 0)}</g>` : ""), "رباعي", 190))))

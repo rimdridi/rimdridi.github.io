@@ -13,7 +13,7 @@ body{margin:0;background:#e9e2f3;color:#2b2350;font:500 14px/1.45 "Baloo Bhaijaa
 .top h1{margin:6px 0 0;background:#f7a8c8;border:2px solid #d9689a;border-radius:12px;font-size:28px;line-height:1.5;font-weight:800;box-shadow:0 5px 0 #e58bb2}
 .g2{display:grid;gap:12px;flex:1 1 auto}.nm{margin-top:9px;font-size:14px}
 .fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.2;font-weight:800;margin:0 3px;font-size:1.05em}.fr i{font-style:normal;padding:0 5px;min-width:1.4em;text-align:center}.fr i:first-child{border-bottom:2px solid}
-.eq{direction:ltr;unicode-bidi:isolate;display:inline-block;font-weight:700}
+.eq{direction:rtl;unicode-bidi:isolate;display:inline-block;font-weight:700}
 .b{position:relative;border:2px solid #cf8fc0;border-radius:18px;background:#fffdfb;padding:40px 14px 10px;flex:1 1 auto}
 .b>h2{position:absolute;top:-2px;inset-inline-start:-2px;margin:0;background:#fbb6d0;border:2px solid #d9689a;border-radius:16px;font-size:17px;line-height:1.5;font-weight:800;padding:2px 18px}
 .b.v{background:#f1ebff}.b p,.b ul,.b ol{margin:4px 0}.b ul,.b ol{padding-inline-start:22px}

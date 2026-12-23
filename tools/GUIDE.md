@@ -30,6 +30,7 @@ Modèle complet (matières sociales) : `history/uthmani/`. Modèle de maths : `m
 - Arabe simple, à la première personne (« ألاحظ، أرتّب »), chiffres 0-9, virgule décimale, noms de mois tunisiens (جانفي… ديسمبر).
 - **Toujours 3 ou 6 propositions** : points 6, cards 6 (réponses toutes différentes), quiz 6 (vrai/faux mélangés), steps 6, sort 6, exercises 6 de 3 items; fiche : rev 3, explore 3, conclude 3, practice 6, integ 3, assess 3 (et mental 6 en maths).
 - Chiffres et institutions : vérifier dans une source actuelle, noter l'année dans le texte. Les manuels sont anciens.
+- **Calculs de droite à gauche, comme dans le manuel** : premier terme à droite, puis l'opérateur, le terme suivant, « = », et le résultat à gauche. Les chiffres d'un nombre gardent leur ordre. Écrire dans l'ordre logique (`18 ÷ 6 = 3`, `2 < 5`), avec une espace de chaque côté de l'opérateur : `site.js`, `handasa.js` et `waraqa.js` font le reste, y compris dans les `<text>` des SVG, et le navigateur retourne `<` et `>`. Ne jamais mettre `dir="ltr"` autour d'un calcul ; pour isoler : `<bdi dir="rtl">`. Avec des lettres latines ou π, entourer l'opérateur de `&rlm;`. Les opérations posées (`.mono`) et les tableaux de numération restent en `ltr`, signe à gauche.
 - Le nom de l'enseignante est ajouté automatiquement (`teacher` dans `data.js`, par `site.js` et `waraqa.js`). Ne pas l'écrire à la main.
 - Grands nombres : écrire `17 564 406` avec des espaces simples, `site.js` et `waraqa.js` corrigent l’ordre d’affichage.
 - Titres `short` courts (une ligne sur la feuille A4).
@@ -49,5 +50,6 @@ Modèle complet (matières sociales) : `history/uthmani/`. Modèle de maths : `m
 ```
 python3 -m http.server 8123        # à la racine, dans un autre terminal
 node tools/check.js <id> ...       # --shots DOSSIER pour les captures
+node tools/ittijah.js [page ...]   # sens des calculs, sur tout le site par défaut
 ```
 Contrôle : nombre de propositions, erreurs JavaScript, liens cassés, débordement sur téléphone et ordinateur, corrigé automatique, simulation, feuille sur une seule page. Regarder ensuite soi-même quelques captures (cours, fiche-1, fiche-2, simulateur).

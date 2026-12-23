@@ -14,7 +14,7 @@
 <script src="../../handasa.js"></script>
 <script>
 {
-  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
   GEO.sheet({
     title: "أتدرّب: المجسّمات ونشرها", name: true, answers: true, back: ["worksheet.html", "التمارين"],
     body: b("1. أكتب أسماء العناصر وعددها", col(2, G.box(6, 3, 4, "6 صم", "3 صم", "4 صم", 300), `<p>عدد الأوجه: ${m("6")}</p><p>عدد الأحرف: ${m("12")}</p><p>عدد الرؤوس: ${m("8")}</p><p>مجموع أطوال الأحرف: ${m("52")} صم</p><p>بعدا القاعدة: ${m("6 صم و3 صم")}</p><p>بعدا الوجه الأمامي: ${m("6 صم و4 صم")}</p>`))

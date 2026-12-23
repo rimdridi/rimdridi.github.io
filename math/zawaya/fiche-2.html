@@ -14,7 +14,7 @@
 <script src="../../handasa.js"></script>
 <script>
 {
-  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
   GEO.sheet({
     title: "أتدرّب: بناء الزوايا", name: true, answers: true, back: ["worksheet.html", "التمارين"],
     body: b("1. أبني بالمسطرة والبركار", `<style>.sv{visibility:hidden}.sol .sv{visibility:visible}</style>` + col(2, ...[[60, "60°"], [120, "120°"], [45, "45°"], [30, "30°"]].map(([a, n]) => { const O = [a > 90 ? 150 : 60, 165]; return c(`زاوية ${n}`) + G.fig(330, 190, G.L(O, G.pt(...O, a > 90 ? 160 : 240, 0)) + G.P(O, "م", -18, 8) + `<g class="sv">${G.L(O, G.pt(...O, 155, a), G.BLUE) + G.ang(O, 38, 0, a, n)}</g>`, "نصف مستقيم", 320); })))

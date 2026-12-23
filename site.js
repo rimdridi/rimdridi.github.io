@@ -19,12 +19,13 @@ window.UI = (() => {
   const seen = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
   const mark = (id, part) => { try { const s = seen(); s[id] = [...new Set([...(s[id] || []), part])]; localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
 
-  // العمليّات تُقرأ من اليسار إلى اليمين داخل النصّ العربي : 160 ÷ 8 = 20
+  // العمليّات تُقرأ من اليمين إلى اليسار كما في الكتاب المدرسي : الحدّ الأوّل على اليمين والنتيجة على اليسار
   const N = "\\(?\\d+(?:[ \u00a0]\\d{3})*(?:,\\d+)?(?: ?%|°)?\\)?", Q = "\\{\\w+\\/\\w+\\}";
   const EQ = new RegExp(`(?:${Q}|${N}|\\.{3,}(?=\\s*[+−×÷=]\\s*\\d))(?:\\s*(?:[+−×÷=<>]|&lt;|&gt;)\\s*(?:${Q}|${N}|\\.{3,}|؟))+`, "g");
+  const GLUE = /([\d)°%])([+−×÷=])(?=[\d(])/g; // بلا فراغ تبقى «5+3» من اليسار إلى اليمين
   // قوس بلا نظيره : إن كان في الطرف نتركه خارج العزل، وإلّا فالعبارة تبدأ بكلمة عربيّة وتُقرأ من اليمين
   const eq = t => String(t).replace(EQ, m => {
-    const wrap = x => `<bdi dir="ltr" class="eq">${x}</bdi>`, o = m.split("(").length - m.split(")").length;
+    const wrap = x => `<bdi dir="rtl" class="eq">${x.replace(GLUE, "$1 $2 ")}</bdi>`, o = m.split("(").length - m.split(")").length;
     if (!o) return wrap(m);
     if (o === -1 && m.endsWith(")")) return wrap(m.slice(0, -1)) + ")";
     if (o === 1 && m.startsWith("(")) return "(" + wrap(m.slice(1));
@@ -33,6 +34,16 @@ window.UI = (() => {
   function eqDom(el) {
     const w = document.createTreeWalker(el, 4), a = []; while (w.nextNode()) a.push(w.currentNode);
     a.forEach(n => { const p = n.parentElement; if (!p || !/\d\s*[+−×÷=<>]|\.\s*[+−×÷=]\s*\d/.test(n.data) || p.closest('svg,script,style,select,textarea,pre,code,button,bdi,[dir=ltr],.mono')) return; const h = eq(esc(n.data)); if (h.includes("<bdi")) { const t = document.createElement("template"); t.innerHTML = h; n.replaceWith(t.content); } });
+  }
+
+  // نصوص الرسوم : العمليّة من اليمين إلى اليسار أيضًا، دون أن يتغيّر مكانها
+  const OP = /\d[^\d+−×÷=<>]{0,14}[+−×÷=<>]\s*[\d(؟.]/;
+  function svgDom(el) {
+    const up = el.closest?.("svg text"); (up ? [up] : el.querySelectorAll("svg text")).forEach(t => {
+      if (!OP.test(t.textContent)) return; const c = getComputedStyle(t);
+      if (c.direction === "ltr") { const a = {start: "end", end: "start"}[c.textAnchor]; t.style.direction = "rtl"; t.style.unicodeBidi = "embed"; if (a) t.style.textAnchor = a; }
+      const w = document.createTreeWalker(t, 4); while (w.nextNode()) { const n = w.currentNode, x = n.data.replace(GLUE, "$1 $2 ").replace(/(?<![\d,])\d{1,3}(?: \d{3})+(?!\d)/g, v => v.replace(/ /g, "\u00a0")); if (x !== n.data) n.data = x; }
+    });
   }
 
   function card(l) {
@@ -101,8 +112,8 @@ window.UI = (() => {
     while (w.nextNode()) { const n = w.currentNode; if (/\d \d{3}/.test(n.data) && !n.parentElement?.closest("svg,script,style,select,textarea,pre,code,.mono")) { const t = n.data.replace(/(?<!\d)\d{1,3}(?: \d{3})+(?!\d)/g, x => x.replace(/ /g, "\u00a0")); if (t !== n.data) n.data = t; } }
   }
   function watch() {
-    const m = document.querySelector("main"); if (!m) return; eqDom(m); nbDom(m);
-    new MutationObserver(r => new Set(r.map(x => x.target.nodeType === 1 ? x.target : x.target.parentElement)).forEach(e => e?.isConnected && (eqDom(e), nbDom(e)))).observe(m, {childList: true, subtree: true, characterData: true});
+    const m = document.querySelector("main"); if (!m) return; eqDom(m); nbDom(m); svgDom(m);
+    new MutationObserver(r => new Set(r.map(x => x.target.nodeType === 1 ? x.target : x.target.parentElement)).forEach(e => e?.isConnected && (eqDom(e), nbDom(e), svgDom(e)))).observe(m, {childList: true, subtree: true, characterData: true});
   }
   const init = () => { sign(); watch(); };
   document.readyState === "loading" ? addEventListener("DOMContentLoaded", init) : init();

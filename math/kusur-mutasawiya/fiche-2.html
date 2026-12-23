@@ -14,7 +14,7 @@
 <script src="../../handasa.js"></script>
 <script>
 {
-  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
   GEO.sheet({
     title: "أتدرّب: الكسور المتساوية", name: true, answers: true, back: ["worksheet.html", "التمارين"],
     body: b("1. ألوّن لأحصل على كسور متساوية، ثمّ أكمل", col(3, ...[[1, 2, 5, 10], [3, 4, 6, 8], [2, 3, 6, 9]].map(([n, k, a, z]) => G.fig(304, 40, G.bar(n, k, 2, 2, 300, 36), "شريط ملوّن", 230) + `<div style="position:relative">${G.fig(304, 40, G.bar(0, z, 2, 2, 300, 36), "شريط للتلوين", 230)}</div><p style="text-align:center">{${n}/${k}} = <span class="fr"><i>${m(a)}</i><i>${z}</i></span></p>`)))

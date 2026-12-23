@@ -1,6 +1,6 @@
 /* python3 -m http.server 8123 (من جذر المستودع) ثمّ: node tools/check.js [--shots DIR] <id> ...   (بلا أسماء: كلّ الدروس المبنيّة بـ derasat.js)
-   يتثبّت من: عدد الاقتراحات، أخطاء الصفحات، عرض الهاتف والحاسوب، الإصلاح الآلي للتمارين، المحاكي، الورقة في صفحة واحدة. */
-const fs = require("fs"), path = require("path"), {chromium} = require("playwright"), R = path.join(__dirname, "..");
+   يتثبّت من: عدد الاقتراحات، أخطاء الصفحات، عرض الهاتف والحاسوب، الإصلاح الآلي للتمارين، المحاكي، الورقة في صفحة واحدة، العمليّات من اليمين إلى اليسار (ittijah.js). */
+const fs = require("fs"), path = require("path"), {chromium} = require("playwright"), ittijah = require("./ittijah.js"), R = path.join(__dirname, "..");
 let a = process.argv.slice(2), shots = ""; if (a[0] === "--shots") { shots = a[1]; a = a.slice(2); fs.mkdirSync(shots, {recursive: true}); }
 global.window = {}; eval(fs.readFileSync(R + "/data.js", "utf8")); const S = window.SITE, LS = S.lessons.filter(l => a.length ? a.includes(l.id) : fs.existsSync(`${R}/${l.dir}simulator.html`) && fs.readFileSync(`${R}/${l.dir}simulator.html`, "utf8").includes("DR.sim"));
 (async () => {
@@ -16,6 +16,7 @@ global.window = {}; eval(fs.readFileSync(R + "/data.js", "utf8")); const S = win
       if (f === "worksheet") er.push(...await p.evaluate(() => { document.querySelectorAll("select[data-a]").forEach(s => s.value = s.dataset.a); document.querySelectorAll("input[data-n]").forEach(s => s.value = s.dataset.n); document.querySelectorAll(".ch").forEach(s => s.children[+s.dataset.a].click()); document.querySelectorAll(".ord").forEach(o => { for (let i = 0; i < +o.dataset.n; i++) o.querySelector(`.pool [data-i="${i}"]`).click(); }); return [...document.querySelectorAll(".chk")].map(b => { b.click(); return b.closest(".exo").querySelector(".feedback").textContent; }).filter(t => !t.includes("🏆")); }));
       if (f === "simulator") for (let i = 0; i < 90; i++) await p.evaluate(() => { const e = [...document.querySelectorAll("#sim button:not(:disabled)")]; e[Math.floor(Math.random() * e.length)].click(); });
       er.push(...await p.evaluate(() => { const o = [], W = document.documentElement.clientWidth; if (/undefined|NaN|\[object/.test(document.body.innerText)) o.push("BADTEXT"); if (document.documentElement.scrollWidth > W + 1) o.push("OVERFLOW " + document.documentElement.scrollWidth); const a = document.querySelector(".a4"); if (a && a.scrollHeight > a.clientHeight + 2) o.push("ONE PAGE? " + a.scrollHeight + ">" + a.clientHeight); return o; }));
+      er.push(...(await p.evaluate(ittijah)).map(x => "LTR " + x));
       if (er.length) bad(L.id, f, w, er);
       if (shots) await p.screenshot({path: `${shots}/${L.id}-${f}-${w}.png`, fullPage: !sheet || true}); await p.close();
     }

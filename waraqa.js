@@ -31,6 +31,8 @@ window.WARAQA = ({subject, level, title, name, back, answers, body, memo}) => {
   // 17 564 406 : فراغ غير فاصل حتّى لا ينقلب ترتيب مجموعات الأرقام
   const w = document.createTreeWalker(document.querySelector(".a4"), 4);
   while (w.nextNode()) { const n = w.currentNode; if (!n.parentElement.closest("svg,style,script")) n.data = n.data.replace(/(?<!\d)\d{1,3}(?: \d{3})+(?!\d)/g, x => x.replace(/ /g, "\u00a0")); }
+  // العمليّات داخل الرسوم تُقرأ من اليمين إلى اليسار (نفس قاعدة site.js)
+  document.querySelectorAll(".a4 svg text").forEach(t => { const c = getComputedStyle(t); if (c.direction === "ltr" && /\d[^\d+−×÷=<>]{0,14}[+−×÷=<>]\s*[\d(؟.]/.test(t.textContent)) { const a = {start: "end", end: "start"}[c.textAnchor]; t.style.direction = "rtl"; t.style.unicodeBidi = "embed"; if (a) t.style.textAnchor = a; } });
   const s = document.getElementById("s");
   if (s) s.onclick = () => { const on = document.body.classList.toggle("sol"); s.setAttribute("aria-pressed", on); s.textContent = on ? "🙈 أخفي الإجابات" : "👁️ أظهر الإجابات"; };
   // une seule page, bien remplie : on cherche la plus grande taille de texte qui tient dans la hauteur

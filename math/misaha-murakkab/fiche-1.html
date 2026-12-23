@@ -14,7 +14,7 @@
 <script src="../../ashkal.js"></script>
 <script>
 {
-  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="ltr" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
+  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="rtl" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
   WARAQA({
     subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "مساحة شكل مركّب", back: ["./", "الدرس"],
     body: (() => { const cutL = (w = 300) => ASH.draw({s: [{p: [[0, 0], [6, 0], [6, 6], [0, 6]], f: "#ffd98a"}, {p: [[6, 0], [10, 0], [10, 3], [6, 3]], f: "#9cc7ff"}], t: [[3, -.8, "6 م", ASH.BLUE], [-.9, 3, "6 م", ASH.BLUE], [8, -.8, "4 م", ASH.BLUE], [10.9, 1.5, "3 م", ASH.RED], [3, 3, "1"], [8, 1.5, "2"]]}, w);

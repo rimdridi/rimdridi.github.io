@@ -14,7 +14,7 @@
 <script src="../../ashkal.js"></script>
 <script>
 {
-  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="ltr" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
+  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="rtl" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
   WARAQA({
     subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "أتدرّب: مساحة شكل مركّب", name: true, answers: true, back: ["worksheet.html", "التمارين"],
     body: b("1. أحسب المساحة بطريقتين", col(2, ASH.draw({s: [{p: [[0, 0], [12, 0], [12, 4], [5, 4], [5, 9], [0, 9]], f: "#ffd98a"}], l: [[5, 0, 5, 4, "g"]], t: [[2.5, -.9, "5 م", ASH.BLUE], [-1.1, 4.5, "9 م", ASH.BLUE], [8.5, -.9, "7 م", ASH.BLUE], [13.1, 2, "4 م", ASH.RED]]}, 290), q("أفكّك وأجمع:", `${e("9 × 5 + 7 × 4 = 73")} م²`) + q("أكمل وأطرح:", `${e("12 × 9 − 7 × 5 = 73")} م²`)))

@@ -14,7 +14,7 @@
 <script src="../../handasa.js"></script>
 <script>
 {
-  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
   GEO.sheet({
     title: "أتدرّب: التعامد والتوازي", name: true, answers: true, back: ["worksheet.html", "التمارين"],
     body: b("1. أبني الموسّط العمودي لـ [أ ب]، ومنصّف الزاوية م", `<style>.sv{visibility:hidden}.sol .sv{visibility:visible}</style>` + col(2, G.fig(300, 230, G.L([40, 120], [260, 120]) + G.P([40, 120], "أ", -16, -8) + G.P([260, 120], "ب", 16, -8) + `<g class="sv">${G.A([40, 120], 140, 30, 50) + G.A([40, 120], 140, -50, -30) + G.A([260, 120], 140, 130, 150) + G.A([260, 120], 140, 210, 230) + G.L([150, 15], [150, 222], G.BLUE) + G.sq([150, 120], 0)}</g>`, "قطعة مستقيم", 300), (() => { const O = [50, 200], p = G.pt(...O, 110, 0), r = G.pt(...O, 110, 50); return G.fig(300, 230, G.L(O, G.pt(...O, 230, 0)) + G.L(O, G.pt(...O, 220, 50)) + G.P(O, "م", -18, 4) + `<g class="sv">${G.A(O, 110, -6, 56) + G.A(p, 110, 53, 77) + G.A(r, 110, -27, -3) + G.L(O, G.pt(...O, 230, 25), G.BLUE)}</g>`, "زاوية", 300); })()))

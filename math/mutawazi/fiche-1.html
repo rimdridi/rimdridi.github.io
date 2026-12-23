@@ -14,7 +14,7 @@
 <script src="../../ashkal.js"></script>
 <script>
 {
-  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="ltr" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
+  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="rtl" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
   WARAQA({
     subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "متوازي الأضلاع والمعيّن", back: ["./", "الدرس"],
     body: b("مساحة متوازي الأضلاع", `<p>أقصّ المثلّث وألصقه في الجهة الأخرى فأحصل على <b>مستطيل</b>.</p>${col(2, ASH.draw({s: [{p: [[0, 0], [3, 0], [3, 5]], f: "#ffb8a8"}, {p: [[3, 0], [9, 0], [12, 5], [3, 5]], f: "#cfe3ff"}], l: [[3, 0, 3, 5, "h"]], t: [[4.5, -.8, "9 صم", ASH.BLUE], [4.3, 2.5, "5 صم", ASH.RED]]}, 300), ASH.draw({s: [{p: [[3, 0], [9, 0], [12, 5], [3, 5]], f: "#cfe3ff"}, {p: [[9, 0], [12, 0], [12, 5]], f: "#ffb8a8"}], t: [[7.5, -.8, "9 صم", ASH.BLUE], [2.1, 2.5, "5 صم", ASH.RED]]}, 260))}${big("المساحة = القاعدة × الارتفاع")}<p style="text-align:center">${e("9 × 5 = 45")} صم²</p>`)

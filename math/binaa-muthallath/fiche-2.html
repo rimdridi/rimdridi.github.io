@@ -14,7 +14,7 @@
 <script src="../../handasa.js"></script>
 <script>
 {
-  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
   GEO.sheet({
     title: "أتدرّب: بناء المثلّث", name: true, answers: true, back: ["worksheet.html", "التمارين"],
     body: b("1. أبني مثلّثًا أ ب ج", `<style>.sv{visibility:hidden}.sol .sv{visibility:visible}</style>` + col(2, c("أ ب = 6 صم، أ ج = 4 صم، ب ج = 5 صم") + G.fig(320, 240, G.L([40, 210], [280, 210]) + G.P([40, 210], "أ", -16, 10) + G.P([280, 210], "ب", 18, 10) + `<g class="sv">${G.A([40, 210], 160, 32, 72, G.VIO) + G.A([280, 210], 200, 124, 156, G.GREEN) + G.L([40, 210], [130, 77.7], G.BLUE) + G.L([280, 210], [130, 77.7], G.BLUE)}</g>`, "ضلع", 330), c("أ ب = 6 صم، الزاوية أ 60°، الزاوية ب 60°") + G.fig(320, 240, G.L([40, 220], [280, 220]) + G.P([40, 220], "أ", -16, 10) + G.P([280, 220], "ب", 18, 10) + `<g class="sv">${G.L([40, 220], [160, 12.2], G.BLUE) + G.L([280, 220], [160, 12.2], G.BLUE) + G.ang([40, 220], 40, 0, 60) + G.ang([280, 220], 40, 120, 180)}</g>`, "ضلع", 330)))

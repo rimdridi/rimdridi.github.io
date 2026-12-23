@@ -14,7 +14,7 @@
 <script src="../../handasa.js"></script>
 <script>
 {
-  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
   GEO.sheet({
     title: "أتدرّب: حساب الزمن", name: true, answers: true, back: ["worksheet.html", "التمارين"],
     body: b("1. أحوّل", col(2, ...[["3 س و20 دق", "200", "دق"], ["4 دق و15 ث", "255", "ث"], ["2,5 س", "150", "دق"], ["145 دق", "2 س و25 دق", ""]].map(([x, y, u]) => `<p>${x} = ${m(y)} ${u}</p>`)))

@@ -14,7 +14,7 @@
 <script src="../../handasa.js"></script>
 <script>
 {
-  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
   GEO.sheet({
     title: "العمليّات على الكسور", back: ["./", "الدرس"],
     body: b("أجمع وأطرح", col(2, big("نفس المقام") + c("{3/7} + {2/7} = {5/7}") + c("{7/9} − {4/9} = {3/9} = {1/3}"), big("مقامان مختلفان: أوحّدهما") + c("{1/2} + {1/3} = {3/6} + {2/6} = {5/6}") + G.fig(604, 44, G.bar(3, 6, 2, 2, 600, 40, "#ff9f8a") + `<g opacity=".95">${[3, 4].map(i => `<rect x="${2 + i * 100}" y="2" width="100" height="40" fill="#7cc6ff" stroke="#2b2350" stroke-width="2.5"/>`).join("")}</g>`, "ثلاثة أسداس وسدسان", 330)))

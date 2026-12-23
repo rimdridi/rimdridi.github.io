@@ -13,7 +13,7 @@
 <script src="../../waraqa.js"></script>
 <script>
 {
-  const {d, b, fr} = WQ, I = "#2b2350", L = t => `<bdi dir="ltr" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), af = (n, k) => `<span class="fr ans"><i>${m(n)}</i><i>${m(k)}</i></span>`;
+  const {d, b, fr} = WQ, I = "#2b2350", L = t => `<bdi dir="rtl" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), af = (n, k) => `<span class="fr ans"><i>${m(n)}</i><i>${m(k)}</i></span>`;
   // الأجزاء المطلوب تلوينها تظهر ملوّنة مع الإجابات فقط (class f)
   const grid = (n, k, c, w) => { const r = k / c; return `<svg viewBox="0 0 ${c * 36 + 4} ${r * 36 + 4}" width="${w}" role="img" aria-label="شكل من ${k} أجزاء متساوية">${Array.from({length: k}, (_, i) => `<rect${i < n ? ' class="f"' : ""} x="${2 + i % c * 36}" y="${2 + Math.floor(i / c) * 36}" width="36" height="36" fill="#fff" stroke="${I}" stroke-width="3"/>`).join("")}</svg>`; };
   const pt = (i, k) => `${50 + 46 * Math.sin(2 * Math.PI * i / k)} ${50 - 46 * Math.cos(2 * Math.PI * i / k)}`;

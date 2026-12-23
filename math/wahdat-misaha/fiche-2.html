@@ -14,7 +14,7 @@
 <script src="../../handasa.js"></script>
 <script>
 {
-  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
   GEO.sheet({
     title: "أتدرّب: وحدات المساحة", name: true, answers: true, back: ["worksheet.html", "التمارين"],
     body: b("1. أحوّل", col(2, ...[["6 م²", "600", "دسم²"], ["900 صم²", "9", "دسم²"], ["4,07 دكم²", "407", "م²"], ["1250 م²", "12,5", "دكم²"], ["3,6 هآ", "360", "آر"], ["9500 م²", "0,95", "هآ"]].map(([x, y, u]) => `<p>${x} = ${m(y)} ${u}</p>`)))

@@ -10,10 +10,10 @@
       <g transform="translate(530 40)">${Array.from({length: 100}, (_, i) => { const col = Math.floor(i / 10), r = i % 10; return `<rect x="${col * 22}" y="${r * 22}" width="22" height="22" fill="${i < b * 10 ? "#ff8a8a" : i < p ? "#ffc266" : "#fff"}" stroke="${I}" stroke-width="1.5"/>`; }).join("")}<rect width="220" height="220" fill="none" stroke="${I}" stroke-width="4"/></g>${T(640, 296, `الجزء الملوّن: 0,${b}${c}`, I, 21)}`;
     $("#s").textContent = `${a} آحاد و${b} أعشار و${c} أجزاء من مئة و${d} أجزاء من ألف: العدد ${f(n / 1000)}`;
     const parts = [a, ...(b ? [F(b, 10)] : []), ...(c ? [F(c, 100)] : []), ...(d ? [F(d, 1000)] : [])], sum = [a, ...(b ? ["0," + b] : []), ...(c ? ["0,0" + c] : []), ...(d ? ["0,00" + d] : [])];
-    $("#eqs").innerHTML = [`${f(n / 1000)} = ${sum.join(" + ")}`, `${f(n / 1000)} = ${parts.join(" + ")}`, ...(dec ? [`${f(n / 1000)} = ${F(n / 10 ** (3 - dec), den)}`] : [])].map(t => `<bdi dir="ltr" style="background:#fff3cf;border-radius:14px;padding:6px 16px">${t}</bdi>`).join("");
+    $("#eqs").innerHTML = [`${f(n / 1000)} = ${sum.join(" + ")}`, `${f(n / 1000)} = ${parts.join(" + ")}`, ...(dec ? [`${f(n / 1000)} = ${F(n / 10 ** (3 - dec), den)}`] : [])].map(t => `<bdi dir="rtl" style="background:#fff3cf;border-radius:14px;padding:6px 16px">${t}</bdi>`).join("");
   };
   box.querySelectorAll("[data-i]").forEach(e => e.oninput = () => { D[+e.dataset.i] = Math.round(+e.value); draw(); }); draw();
-  const L = t => `<bdi dir="ltr">${t}</bdi>`;
+  const L = t => `<bdi dir="rtl">${t}</bdi>`;
   ASH.quiz($("#z"), "أكتب العدد العشري", i => {
     const a = R([1, 2, 4, 6, 8]), b = R([2, 3, 5, 7]), c = R([1, 4, 6, 9]);
     return [{q: L(`${a} + ${F(b, 10)} + ${F(c, 100)}`) + " = ؟", a: (a * 100 + b * 10 + c) / 100, how: `${b} أعشار و${c} أجزاء من مئة: العدد ${a},${b}${c}`},

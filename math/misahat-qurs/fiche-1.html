@@ -14,7 +14,7 @@
 <script src="../../handasa.js"></script>
 <script>
 {
-  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
   GEO.sheet({
     title: "مساحة القرص", back: ["./", "الدرس"],
     body: b("الدائرة خطّ والقرص سطح", col(2, G.fig(240, 170, `<circle cx="120" cy="85" r="72" fill="none" stroke="#2b2350" stroke-width="4"/>` + G.L([48, 85], [192, 85], G.BLUE) + G.P([120, 85]) + G.T(120, 70, "القطر", G.BLUE, 20), "دائرة", 200) + c("المحيط = القطر × 3,14") + c("وحدة طول: صم، م"), G.fig(240, 170, `<circle cx="120" cy="85" r="72" fill="#ffe3a3" stroke="#2b2350" stroke-width="4"/>` + G.L([120, 85], [192, 85], G.RED) + G.P([120, 85]) + G.T(156, 72, "الشعاع", G.RED, 19), "قرص", 200) + c("المساحة = الشعاع × الشعاع × 3,14") + c("وحدة مربّعة: صم²، م²")))

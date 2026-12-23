@@ -14,7 +14,7 @@
 <script src="../../handasa.js"></script>
 <script>
 {
-  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
   GEO.sheet({
     title: "الكسور المتساوية", back: ["./", "الدرس"],
     body: b("نفس الجزء، كتابات مختلفة", [[2, 3], [4, 6], [8, 12]].map(([n, k]) => `<div style="display:grid;grid-template-columns:60px 1fr;align-items:center"><b>{${n}/${k}}</b>${G.fig(604, 40, G.bar(n, k, 2, 2, 600, 36), "شريط", 600)}</div>`).join("") + col(2, big("أضرب الحدّين في نفس العدد") + c("{3/5} = {6/10} (في 2)"), big("أقسم الحدّين على نفس العدد") + c("{12/18} = {2/3} (على 6)")))

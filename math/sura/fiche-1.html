@@ -14,7 +14,7 @@
 <script src="../../handasa.js"></script>
 <script>
 {
-  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
   GEO.sheet({
     title: "معدّل السرعة", back: ["./", "الدرس"],
     body: b("ما هو معدّل السرعة؟", sand("هو المسافة المقطوعة في <b>وحدة زمن واحدة</b>. 60 كم/س تعني 60 كيلومترًا في كلّ ساعة.") + G.fig(620, 130, `<path d="M20 84H600" stroke="#5b5f77" stroke-width="26"/><path d="M30 84H600" stroke="#fff" stroke-width="3" stroke-dasharray="16 12"/>` + [0, 1, 2, 3].map(i => `<path d="M${40 + i * 180} 62V104" stroke="#2b2350" stroke-width="4"/>` + G.T(40 + i * 180, 126, `${i * 60} كم`, G.BLUE, 19) + G.T(40 + i * 180, 52, i ? `${i} س` : "الانطلاق", G.RED, 19)).join(""), "طريق مدرّج", 600))

@@ -1,7 +1,7 @@
 /* 1) الفاصلة المتحرّكة. 2) آلة التحويل إلى كسر عشري (6 كسور). 3) مسابقة */
 {
   const box = document.getElementById("sim"), $ = s => box.querySelector(s), {f, R, I} = ASH, T = (x, y, s, c = I, z = 22) => `<text x="${x}" y="${y}" font-size="${z}" font-weight="800" text-anchor="middle" fill="${c}" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${s}</text>`;
-  const F = (a, b) => `<span class="fr"><i>${a}</i><i>${b}</i></span>`, L = t => `<bdi dir="ltr">${t}</bdi>`;
+  const F = (a, b) => `<span class="fr"><i>${a}</i><i>${b}</i></span>`, L = t => `<bdi dir="rtl">${t}</bdi>`;
   box.innerHTML = `<h2>الفاصلة المتحرّكة</h2><div class="stage"><svg viewBox="0 0 800 250" id="g" role="img" aria-label="أرقام البسط والفاصلة تتحرّك"></svg><div class="ctrl"><label>البسط: <input type="number" id="n" min="1" max="9999" step="1" value="347" inputmode="numeric" style="width:120px"></label></div><div class="pick">${[10, 100, 1000].map(d => `<button type="button" data-d="${d}">المقام ${d}</button>`).join("")}</div><div class="say" id="s" aria-live="polite"></div></div>
     <h2>آلة الكسور العشريّة</h2><div class="stage"><div class="pick" id="fs"></div><svg viewBox="0 0 800 270" id="m" role="img" aria-label="قرص مقسّم وشبكة من مئة مربّع"></svg><p class="feedback" id="q"></p><div class="pick" id="ks">${[2, 4, 5, 10, 25].map(k => `<button type="button" data-k="${k}">× ${k}</button>`).join("")}</div><div class="say" id="s2" aria-live="polite"></div></div><div id="z"></div>`;
   let d = 100;

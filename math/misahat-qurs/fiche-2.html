@@ -14,7 +14,7 @@
 <script src="../../handasa.js"></script>
 <script>
 {
-  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
   GEO.sheet({
     title: "أتدرّب: مساحة القرص", name: true, answers: true, back: ["worksheet.html", "التمارين"],
     body: b("1. أحسب مساحة كلّ قرص", col(3, ...[[1, "4 صم", "4 × 4 × 3,14 = 50,24 صم²"], [0, "12 صم", "6 × 6 × 3,14 = 113,04 صم²"], [1, "7 صم", "7 × 7 × 3,14 = 153,86 صم²"]].map(([r, t, a]) => G.fig(200, 150, `<circle cx="100" cy="75" r="66" fill="#ffe3a3" stroke="#2b2350" stroke-width="4"/>` + (r ? G.L([100, 75], [166, 75], G.RED) + G.T(133, 64, t, G.RED, 20) : G.L([34, 75], [166, 75], G.BLUE) + G.T(100, 62, t, G.BLUE, 20)) + G.P([100, 75]), "قرص", 180) + d(a, "l"))))
