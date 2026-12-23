@@ -65,6 +65,11 @@ window.SITE = {
     {id: "muashirat", subject: "geography", level: 6, icon: "📊", title: "المؤشّرات الديمغرافيّة والاجتماعيّة في تونس", desc: "الولادات والوفيات وأمل الحياة والأمّيّة: كيف تغيّرت البلاد؟", date: "2026-12-23", dir: "geography/muashirat/", draft: true},
     {id: "zuruf-filaha", subject: "geography", level: 6, icon: "🚜", title: "ظروف النشاط الفلاحي في البلاد التونسيّة", desc: "المناخ والأمطار والماء، وتعصير الفلاحة ودور الفلّاحين.", date: "2026-12-23", dir: "geography/zuruf-filaha/", draft: true},
     {id: "intaj-filahi", subject: "geography", level: 6, icon: "🌾", title: "توزّع الإنتاج الفلاحي وتطوّره في تونس", desc: "خريطة الحبوب والزيتون والقوارص والتمور والصيد البحري، وتذبذب الإنتاج.", date: "2026-12-23", dir: "geography/intaj-filahi/", draft: true},
+    {id: "mgh-ghidha", subject: "geography", level: 6, icon: "🍞", title: "الإنتاج الفلاحي والأمن الغذائي", desc: "تطوّر الإنتاج، العجز والتبعيّة الغذائيّة، وحلول لتحقيق الأمن الغذائي.", date: "2026-12-23", dir: "geography/mgh-ghidha/", draft: true},
+    {id: "mgh-mawarid", subject: "geography", level: 6, icon: "⛏️", title: "الموارد المنجميّة والطاقيّة بالمغرب العربي", desc: "الفسفاط والحديد والنفط والغاز: أين توجد؟ وكيف نحافظ عليها؟", date: "2026-12-23", dir: "geography/mgh-mawarid/", draft: true},
+    {id: "mgh-sinaa", subject: "geography", level: 6, icon: "🏭", title: "المجال الصناعي بالمغرب العربي", desc: "صناعات تجهيزيّة واستهلاكيّة، والمدن الصناعيّة، وأسباب تركّزها على الساحل.", date: "2026-12-23", dir: "geography/mgh-sinaa/", draft: true},
+    {id: "mgh-naql", subject: "geography", level: 6, icon: "🚆", title: "شبكات النقل والمواصلات بالمغرب العربي", desc: "الطرقات والسكك الحديديّة والموانئ والمطارات، ومخطّط رحلات متحرّك.", date: "2026-12-23", dir: "geography/mgh-naql/", draft: true},
+    {id: "mgh-tijara", subject: "geography", level: 6, icon: "🚢", title: "المبادلات التجاريّة لبلدان المغرب العربي", desc: "الصادرات والواردات والميزان التجاري والشركاء.", date: "2026-12-23", dir: "geography/mgh-tijara/", draft: true},
     {id: "mgh-kathafa", subject: "geography", level: 6, icon: "👥", title: "توزّع السكّان والمدن الكبرى بالمغرب العربي", desc: "عدد السكّان والكثافة السكّانيّة والمدن الكبرى، بأرقام حديثة.", date: "2026-12-23", dir: "geography/mgh-kathafa/", draft: true},
     {id: "mgh-awamil", subject: "geography", level: 6, icon: "🧭", title: "لماذا يتوزّع السكّان بهذا الشكل؟", desc: "العوامل الطبيعيّة والتاريخيّة والاقتصاديّة، وأختار مكانًا لمدينتي.", date: "2026-12-23", dir: "geography/mgh-awamil/", draft: true},
     {id: "mgh-filaha", subject: "geography", level: 6, icon: "🌾", title: "المجال الفلاحي بالمغرب العربي", desc: "الزراعات الكبرى والسقويّة وتربية الماشية والواحات والصيد البحري.", date: "2026-12-23", dir: "geography/mgh-filaha/", draft: true},
@@ -244,13 +249,13 @@ window.SITE = {
         {t: "عوامل توزّع السكّان الجغرافي", p: 93, lesson: "mgh-awamil"}]},
       {e: "🌾", unit: "المجال الفلاحي بالمغرب العربي", items: [
         {t: "خصائص المجال الفلاحي", p: 98, lesson: "mgh-filaha"},
-        {t: "الإنتاج الفلاحي والأمن الغذائي", p: 101}]},
+        {t: "الإنتاج الفلاحي والأمن الغذائي", p: 101, lesson: "mgh-ghidha"}]},
       {e: "🏭", unit: "المجال الصناعي بالمغرب العربي", items: [
-        {t: "خريطة الموارد المنجميّة والطاقيّة", p: 108},
-        {t: "خصائص المجال الصناعي", p: 111}]},
+        {t: "خريطة الموارد المنجميّة والطاقيّة", p: 108, lesson: "mgh-mawarid"},
+        {t: "خصائص المجال الصناعي", p: 111, lesson: "mgh-sinaa"}]},
       {e: "🚢", unit: "النقل والمواصلات والمبادلات التجاريّة بالمغرب العربي", items: [
-        {t: "شبكات النقل والمواصلات", p: 118},
-        {t: "المبادلات التجاريّة", p: 123}]},
+        {t: "شبكات النقل والمواصلات", p: 118, lesson: "mgh-naql"},
+        {t: "المبادلات التجاريّة", p: 123, lesson: "mgh-tijara"}]},
       {e: "🧑‍🤝‍🧑", unit: "البلاد التونسيّة: السكّان", items: [
         {t: "التوزّع الجغرافي للسكّان والأدفاق الهجريّة", p: 131, lesson: "sukkan-tunis"},
         {t: "المؤشّرات الديمغرافيّة والاجتماعيّة", p: 138, lesson: "muashirat"}]},
@@ -281,6 +286,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-23", type: "دروس جديدة", subject: "geography", text: "جغرافيا المغرب العربي: 10 دروس من الموقع إلى المبادلات التجاريّة", url: "geography/#plan"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "geography", text: "اكتملت دروس جغرافيا البلاد التونسيّة: الموارد والصناعة والسياحة والتجارة الخارجيّة", url: "geography/#plan"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "math", text: "3 دروس بناء هندسي للسنة السادسة: الزوايا، المثلّث، شبه المنحرف", url: "math/#kitab"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "math", text: "الفترة الأولى من كتاب الرياضيات: وحدات المساحة، التعامد والتوازي، حساب الزمن", url: "math/#kitab"},
