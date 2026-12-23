@@ -53,6 +53,9 @@ window.SITE = {
     {id: "wahdat-misaha", subject: "math", level: 6, icon: "🟩", title: "وحدات قيس المساحة", desc: "من المم² إلى الكم²، والآر والهكتار: التحويل بالجدول وحلّ مسائل الأراضي.", date: "2026-12-23", dir: "math/wahdat-misaha/", draft: true},
     {id: "binaat", subject: "math", level: 6, icon: "📏", title: "التعامد والتوازي ومنصّف الزاوية", desc: "الموسّط العمودي والمستقيم الموازي ومنصّف الزاوية بالمسطرة والبركار والكوس.", date: "2026-12-23", dir: "math/binaat/", draft: true},
     {id: "zaman", subject: "math", level: 6, icon: "⏰", title: "العمليّات على الأعداد التي تقيس الزمن", desc: "الجمع والطرح والضرب بالساعات والدقائق والثواني، وحساب المدّة وساعة الوصول.", date: "2026-12-23", dir: "math/zaman/", draft: true},
+    {id: "zawaya", subject: "math", level: 6, icon: "📐", title: "بناء الزوايا: 90 و60 و45 و30 و15 و120", desc: "أبني زوايا مضبوطة بالمسطرة والبركار فقط، بالمثلّث المتقايس الأضلاع والمنصّف.", date: "2026-12-23", dir: "math/zawaya/", draft: true},
+    {id: "binaa-muthallath", subject: "math", level: 6, icon: "🔺", title: "بناء مثلّث حسب أقيسة الأضلاع والزوايا", desc: "ثلاث حالات: ثلاثة أضلاع، ضلعان وزاوية، ضلع وزاويتان. ومتى يكون البناء ممكنًا؟", date: "2026-12-23", dir: "math/binaa-muthallath/", draft: true},
+    {id: "shibh-munharif", subject: "math", level: 6, icon: "🔶", title: "شبه المنحرف: أتعرّفه وأرسمه", desc: "رباعي له ضلعان متوازيان فقط: القاعدتان والارتفاع، والقائم والمتقايس الضلعين.", date: "2026-12-23", dir: "math/shibh-munharif/", draft: true},
     {id: "sukkan-tunis", subject: "geography", level: 6, icon: "👨‍👩‍👧", title: "توزّع السكّان والهجرة في البلاد التونسيّة", desc: "خريطة الكثافات، أسباب التفاوت، والهجرة الداخليّة والخارجيّة.", date: "2026-12-23", dir: "geography/sukkan-tunis/", draft: true},
     {id: "muashirat", subject: "geography", level: 6, icon: "📊", title: "المؤشّرات الديمغرافيّة والاجتماعيّة في تونس", desc: "الولادات والوفيات وأمل الحياة والأمّيّة: كيف تغيّرت البلاد؟", date: "2026-12-23", dir: "geography/muashirat/", draft: true},
     {id: "zuruf-filaha", subject: "geography", level: 6, icon: "🚜", title: "ظروف النشاط الفلاحي في البلاد التونسيّة", desc: "المناخ والأمطار والماء، وتعصير الفلاحة ودور الفلّاحين.", date: "2026-12-23", dir: "geography/zuruf-filaha/", draft: true},
@@ -262,6 +265,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-23", type: "دروس جديدة", subject: "math", text: "3 دروس بناء هندسي للسنة السادسة: الزوايا، المثلّث، شبه المنحرف", url: "math/#kitab"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "math", text: "الفترة الأولى من كتاب الرياضيات: وحدات المساحة، التعامد والتوازي، حساب الزمن", url: "math/#kitab"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "civics", text: "اكتمل برنامج التربية المدنيّة للسنة السادسة: 5 دروس جديدة", url: "civics/"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "geography", text: "جغرافيا البلاد التونسيّة: السكّان والمؤشّرات والفلاحة والصيد البحري", url: "geography/#plan"},
