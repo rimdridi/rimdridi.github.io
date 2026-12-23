@@ -118,6 +118,11 @@ window.SITE = {
     {id: "qiyas-zawaya", subject: "math", level: 5, icon: "📏", title: "رسم الزوايا وقيسها", desc: "المنقلة والدرجة، أنواع الزوايا، المتمّمة والمكمّلة.", date: "2026-12-24", dir: "math/qiyas-zawaya/", draft: true},
     {id: "munassif", subject: "math", level: 5, icon: "🍕", title: "رسم منصّف الزاوية", desc: "أقسم الزاوية إلى نصفين بالبركار أو بالمنقلة أو بالطيّ.", date: "2026-12-24", dir: "math/munassif/", draft: true},
     {id: "filahiyya", subject: "math", level: 5, icon: "🌾", title: "وحدات القيس الفلاحيّة", desc: "الهكتار والآر والسنتيار: مساحات الحقول والضيعات.", date: "2026-12-24", dir: "math/filahiyya/", draft: true},
+    {id: "ashari-5", subject: "math", level: 5, icon: "🔍", title: "الأعداد العشريّة: تكوينها وكتابتها وتفكيكها", desc: "الأعشار والأجزاء المائويّة والألفيّة، وعدسة تكبّر المستقيم المدرّج.", date: "2026-12-24", dir: "math/ashari-5/", draft: true},
+    {id: "muqarana-ashari", subject: "math", level: 5, icon: "🐸", title: "مقارنة الأعداد العشريّة وترتيبها وحصرها", desc: "رتبة برتبة، والعدد الأطول ليس دائمًا الأكبر.", date: "2026-12-24", dir: "math/muqarana-ashari/", draft: true},
+    {id: "jam-ashari", subject: "math", level: 5, icon: "🧺", title: "جمع الأعداد العشريّة وطرحها", desc: "الفاصلة تحت الفاصلة، ودكّان الحيّ لحساب الثمن والباقي.", date: "2026-12-24", dir: "math/jam-ashari/", draft: true},
+    {id: "wahdat-zaman", subject: "math", level: 5, icon: "⏰", title: "وحدات قيس الزمن: الساعة والدقيقة والثانية", desc: "قراءة الساعة والتحويل: 60 وليس 10.", date: "2026-12-24", dir: "math/wahdat-zaman/", draft: true},
+    {id: "jam-zaman", subject: "math", level: 5, icon: "🚆", title: "الجمع والطرح على الأعداد التي تقيس الزمن", desc: "المدّة وساعة الانطلاق وساعة الوصول، مع رحلة القطار.", date: "2026-12-24", dir: "math/jam-zaman/", draft: true},
     {id: "tanasub", subject: "math", level: 5, icon: "⚖️", title: "التناسب الطردي وخصائصه", desc: "معامل التناسب والجدول والمستقيم، والبحث عن القيمة المجهولة.", date: "2026-12-23", dir: "math/tanasub/", draft: true},
     {id: "qabiliyya", subject: "math", level: 6, icon: "➗", title: "قابليّة القسمة على 2 و3 و5 و9", desc: "قواعد سريعة: رقم الآحاد ومجموع الأرقام، مع آلة الفحص وقطار الأعداد.", date: "2026-12-23", dir: "math/qabiliyya/", draft: true},
     {id: "utla", subject: "math", level: 5, icon: "🏖️", title: "كرّاس العطلة: وضعيّات للمراجعة", desc: "6 وضعيّات مع الإصلاح: وحدات المساحة، المستطيل، المال والتقسيط.", date: "2026-12-23", dir: "math/utla/", draft: true},
@@ -375,6 +380,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "🔢 السنة الخامسة: دروس الفترة الرابعة: الأعداد العشريّة ومقارنتها وجمعها وطرحها، وحدات الزمن وعمليّاته", url: "annee-5/#kitab-math"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "🧮 السنة الخامسة: دروس الفترة الثالثة: وحدات المساحة، قيس الزوايا، منصّف الزاوية، الوحدات الفلاحيّة", url: "annee-5/#kitab-math"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "4 دروس للسنة الخامسة: الدائرة والقرص، الموسّط العمودي، القسمة على عدد ذي 3 أرقام، التعامد والتوازي", url: "annee-5/#kitab-math"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "5 دروس للسنة الخامسة: الأعداد ذات 7 أرقام، مقارنتها، الشبكة، التناظر المحوري، الجمع والطرح والضرب", url: "annee-5/#kitab-math"},

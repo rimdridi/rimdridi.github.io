@@ -1,0 +1,31 @@
+/* 1) بطولة قفز الضفادع. 2) أحصر العدد. 3) جدول الأطوال بالفاصلة. 4) مسابقة */
+{
+  const {T, I, R, f, RED, BLUE, GREEN, VIO, opts, shuf} = GEO, {lab, btn, box, conv, anim, ease} = K5, s2 = v => String(v).replace(".", ",");
+  {
+    const L = lab("بطولة قفز الضفادع", 380, [btn("go", "🐸 أقفز") + btn("cmp", "🔍 أقارن رتبة برتبة", "blue") + btn("nw", "🎲 قفزتان أخريان", "alt")], "ضفدعان يقفزان"), P = [[2.7, 2.65], [3.08, 3.8], [1.9, 1.875], [3.125, 3.2], [2.41, 2.4], [2.98, 3.1]]; let a, b, k = 0, c = -1, stop = () => {};
+    const X = v => 60 + v * 165, row = (y, v, col, t, n) => { const x = X(v * k), h = Math.sin(Math.PI * k) * 60; return `<path d="M60 ${y}H760" stroke="${col}" stroke-width="10" stroke-linecap="round" opacity=".25"/>${k === 1 ? `<path d="M60 ${y}H${x}" stroke="${col}" stroke-width="10" stroke-linecap="round"/>` : ""}<text x="${x}" y="${y - h - 4}" font-size="46" text-anchor="middle">🐸</text>${T(Math.min(x + 66, 740), y - 16, `${s2(v)} م`, col, 24)}`; };
+    const D = v => { const [p, q = ""] = String(v).split("."); return [p, ...q.padEnd(3, "0")]; }, tab = () => { const A = D(a), B = D(b), at = A.findIndex((x, i) => x !== B[i]); return [A, B].map((r, j) => r.map((d, i) => { const x = 270 + i * 80 + (i ? 20 : 0), y = 290 + j * 56, on = i <= c; return `<rect x="${x - 32}" y="${y - 34}" width="64" height="48" rx="10" fill="${on ? i === at ? "#ffd0c2" : "#c9f0dc" : "#fff"}" stroke="${I}" stroke-width="2.5"/>${T(x, y, d, i > (String(j ? b : a).split(".")[1] || "").length ? "#b0a8c8" : I, 32)}`; }).join("") + T(320, 296 + j * 56, ",", RED, 40)).join(""); };
+    const draw = () => L.svg(`<rect width="800" height="380" fill="#e8f8ff"/><rect y="${230}" width="800" height="150" fill="#fdfaf0"/>${[0, 1, 2, 3, 4].map(i => `<path d="M${X(i)} 20V205" stroke="#a9cfe0" stroke-width="2" stroke-dasharray="5 6"/>${T(X(i), 224, i, "#5b7f90", 18)}`).join("")}${row(90, a, "#1f9d55", "", 0)}${row(185, b, "#d2452d", "", 1)}${tab()}`);
+    const nw = () => { stop(); [a, b] = R(P.filter(p => p[0] !== a && p[1] !== a)); if (Math.random() < .5) [a, b] = [b, a]; k = 0; c = -1; draw(); L.say(`قفزة أولى ${s2(a)} م، وقفزة ثانية ${s2(b)} م. من يفوز؟ أتوقّع ثمّ أضغط.`); };
+    L.$(".go").onclick = () => { stop(); stop = anim(1300, t => { k = ease(t); if (t === 1) k = 1; draw(); }, () => L.say(`🏅 الضفدع ${a > b ? "الأوّل" : "الثاني"} يفوز بقفزة ${s2(Math.max(a, b))} م.`)); };
+    L.$(".cmp").onclick = () => { stop(); const A = D(a), B = D(b), at = A.findIndex((x, i) => x !== B[i]), N = ["الجزء الصحيح", "الأعشار", "الأجزاء المائويّة", "الأجزاء الألفيّة"]; c = c >= at ? 0 : c + 1; draw(); L.say(c < at ? `${N[c]}: ${A[c]} و${B[c]} متساويان. أنتقل إلى الرتبة التالية.` : `${N[c]}: ${A[c]} ${+A[c] > +B[c] ? "أكبر من" : "أصغر من"} ${B[c]}. إذن الأكبر هو ${s2(Math.max(a, b))} ✅`); }; L.$(".nw").onclick = nw; nw();
+  }
+  {
+    const L = lab("أحصر العدد", 260, [btn("in", "🔍 أكبّر") + btn("nw", "🎲 عدد آخر", "blue")], "مستقيم مدرّج يُكبَّر لحصر عدد"); let v, z = 0, lo = 0, w = 10, stop = () => {};
+    const tgt = k => k === 0 ? [Math.floor(v / 10) * 10, 10] : k === 1 ? [Math.floor(v), 1] : [Math.floor(v * 10 + 1e-9) / 10, .1], fm = (x, d) => x.toFixed(d).replace(".", ",");
+    const draw = () => { const X = x => 60 + (x - lo) / w * 680, st = w > 3 ? 1 : w > .3 ? .1 : .01, d = st === 1 ? 0 : st === .1 ? 1 : 2, a = Math.ceil(lo / st - 1e-6), b = Math.floor((lo + w) / st + 1e-6), g = Math.floor(v / st + 1e-6); let s = ""; for (let i = a; i <= b; i++) s += `<path d="M${X(i * st)} ${i % 10 ? 128 : 118}v${i % 10 ? 24 : 44}" stroke="${I}" stroke-width="3"/>${T(X(i * st), 190, fm(i * st, d), i === g || i === g + 1 ? BLUE : I, i === g || i === g + 1 ? 24 : 16)}`; L.svg(`<rect width="800" height="260" fill="#f6fff4"/><rect x="${X(g * st)}" y="122" width="${st / w * 680}" height="36" fill="#38a3ff" opacity=".3"/><path d="M30 140H770" stroke="${I}" stroke-width="5"/>${s}<path d="M${X(v)} 134l-11 -30h22Z" fill="${RED}"/>${T(X(v), 88, s2(v), RED, 34)}`); };
+    const say = () => { const st = [1, .1, .01][z], d = z, g = Math.floor(v / st + 1e-6); L.say(g * st === v || Math.abs(g * st - v) < 1e-6 ? `${s2(v)} موجود بالضبط على التدريجة.` : `${fm(g * st, d)} أصغر من ${s2(v)}، و${fm((g + 1) * st, d)} أكبر منه: ${z ? "حصر إلى العُشر" : "حصر بين عددين صحيحين متتاليين"}.`); };
+    const nw = () => { stop(); v = +(1 + Math.random() * 18).toFixed(2); if (Math.round(v * 100) % 10 === 0) v = +(v + .03).toFixed(2); z = 0; [lo, w] = tgt(0); draw(); say(); };
+    L.$(".in").onclick = () => { stop(); const a = lo, b = w; z = (z + 1) % 3; const [c, d] = tgt(z); stop = anim(1100, k => { const e = ease(k); w = b * (d / b) ** e; const u = b === d ? 1 : (b - w) / (b - d); lo = a + (c - a) * u; if (k === 1) { lo = c; w = d; } draw(); }, say); }; L.$(".nw").onclick = nw; nw();
+  }
+  conv("جدول الأطوال مع الفاصلة", {units: ["كم", "هم", "دكم", "م", "دسم", "صم", "مم"], per: 1, ex: [[3.45, 3, 5], [2.35, 0, 3], [480, 5, 3], [75, 6, 5], [860, 3, 0], [1.2, 3, 6]]});
+  GEO.quiz(box(), "مسابقة المقارنة", i => {
+    const [a, b] = R([[4.6, 4.58], [7.1, 7.09], [2.3, 2.125], [9.02, 9.018]]), x = R([3.7, 12.4, 28.6]);
+    if (i === 0) return {q: "ما الأكبر؟", ...opts([s2(a), s2(b), s2(Math.floor(a) + .001)]), how: "أقارن الأعشار ثمّ الأجزاء المائويّة.", tip: "لا أعدّ الأرقام، بل أقارن الرتب."};
+    if (i === 1) return {q: `ما العدد الصحيح الذي يأتي بعد ${s2(x)}؟`, a: Math.ceil(x), u: "", how: `${s2(x)} بين ${Math.floor(x)} و${Math.ceil(x)}`, tip: "أحصره بين عددين صحيحين."};
+    if (i === 2) { const t = R([1, 4, 7]); return {q: `أيّ عدد يقع بين 5,${t} و5,${t + 1}؟`, ...opts([`5,${t}6`, `5,0${t}`, `5,${t + 1}5`]), how: `5,${t}0 ثمّ 5,${t}6 ثمّ 5,${t + 1}0`, tip: "أكمل بصفر: أصبحت أجزاء مائويّة."}; }
+    if (i === 3) { const k = R([1.35, 2.4, 3.08]); return {q: `${s2(k)} م كم صم؟`, a: Math.round(k * 100), u: "صم", how: `${s2(k)} × 100 = ${Math.round(k * 100)}`, tip: "1 م = 100 صم."}; }
+    if (i === 4) return {q: "ما الأصغر؟", ...opts(["0,09", "0,9", "0,19"]), how: "9 أجزاء مائويّة أصغر من 19 ومن 90.", tip: "أكمل 0,9 بصفر."};
+    const g = R([350, 80, 625]); return {q: `${g} غ كم كغ؟`, a: g / 1000, u: "كغ", how: `${g} ÷ 1000 = ${s2(g / 1000)}`, tip: "1 كغ = 1000 غ."};
+  });
+}

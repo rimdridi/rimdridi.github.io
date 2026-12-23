@@ -5,19 +5,20 @@
    K5.grid : شبكة بمحورين   K5.clock : ساعة   K5.prot : منقلة   K5.sheet(1|2|3) : أوراق A4 من content.js وmudhakkira.js */
 window.K5 = (() => {
   const {I, RED, BLUE, GREEN, VIO, GREY, f, pt, T, fig, R} = GEO;
-  document.head.append(Object.assign(document.createElement("style"), {textContent: ".pv{direction:ltr}.pv td{font-weight:800!important;font-size:1.15em;text-align:center!important}.pv th{font-size:.82em;padding:5px 2px!important}.pv td.hi{background:#fff0a8}.k5two{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;align-items:center}.a4 .tbl{font-size:.95em}.a4 .k{background:#fff3bf;border-radius:8px;padding:0 6px;font-weight:800}.a4 .tip{background:#e8fff9;border-radius:12px;padding:5px 12px;margin:5px 0}.a4 .k5two{gap:10px}.a4 .b svg{max-height:210px}.a4 .b>svg{max-height:260px}.a4 svg[aria-label^='عمليّة']{max-height:150px}.a4 .fr{font-size:.95em}@media(max-width:600px){.pv th{font-size:.66em}.pv td,.pv th{padding:6px 1px!important}.k5l{white-space:normal!important}}"}));
+  document.head.append(Object.assign(document.createElement("style"), {textContent: ".k5l{direction:rtl!important}.pv{direction:ltr}.pv td{font-weight:800!important;font-size:1.15em;text-align:center!important}.pv th{font-size:.82em;padding:5px 2px!important}.pv td.hi{background:#fff0a8}.k5two{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;align-items:center}.a4 .tbl{font-size:.95em}.a4 .k{background:#fff3bf;border-radius:8px;padding:0 6px;font-weight:800}.a4 .tip{background:#e8fff9;border-radius:12px;padding:5px 12px;margin:5px 0}.a4 .k5two{gap:10px}.a4 .b svg{max-height:210px}.a4 .b>svg{max-height:260px}.a4 svg[aria-label^='عمليّة']{max-height:150px}.a4 .fr{font-size:.95em}@media(max-width:600px){.pv th{font-size:.66em}.pv td,.pv th{padding:6px 1px!important}.k5l{white-space:normal!important}}"}));
 
   // 17 564 406 : فراغ غير فاصل بين مجموعات الأرقام (خارج الرسوم)
   const nb = s => s.split(/(<svg[\s\S]*?<\/svg>)/).map(p => p.startsWith("<svg") ? p : p.replace(/(?<![\d,])\d{1,3}(?: \d{3})+(?!\d)/g, x => x.replace(/ /g, "\u00a0"))).join("");
   const deep = v => typeof v === "string" ? nb(v) : Array.isArray(v) ? v.map(deep) : v && typeof v === "object" ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, deep(x)])) : v;
   const lesson = o => ({sheets: [["ورقة الدرس الملوّنة", "fiche-1.html"], ["ورقة التمارين الملوّنة", "fiche-2.html"], ["ورقة إضافيّة: أتدرّب وأقيّم", "fiche-3.html"]], ...deep(o)});
 
-  // نصّ (أو HTML) للأوراق : عزل العمليّات والمقارنات من اليسار إلى اليمين، ثمّ الكسور
+  // نصّ (أو HTML) للأوراق : كتابة العمليّات والمقارنات من اليمين إلى الشمال كما في الكتاب المدرسي، ثمّ الكسور
   const N = "\\(?\\d+(?:[ \\u00a0]\\d{3})*(?:,\\d+)?(?: ?%|°)?\\)?", Q = "\\{\\w+\\/\\w+\\}", EQ = new RegExp(`(?:${Q}|${N}|\\.{3,}(?=\\s*[+−×÷=]\\s*\\d))(?:\\s*(?:[+−×÷=]|&lt;|&gt;)\\s*(?:${Q}|${N}|\\.{3,}|؟))+`, "g");
-  const iso = s => s.replace(EQ, m => { const w = x => `<bdi dir="ltr" class="eq">${x}</bdi>`, o = m.split("(").length - m.split(")").length; return !o ? w(m) : o === -1 && m.endsWith(")") ? w(m.slice(0, -1)) + ")" : o === 1 && m[0] === "(" ? "(" + w(m.slice(1)) : m; }).replace(/\{(\w+)\/(\w+)\}/g, '<span class="fr"><i>$1</i><i>$2</i></span>');
+  // الحدّ الأوّل على اليمين والنتيجة على الشمال. الفراغ حول + و− ضروري، وإلّا بقي الرقمان من اليسار إلى اليمين
+  const eq = t => `<bdi dir="rtl" class="eq k5l">${nb(String(t)).replace(/\s*(&lt;|&gt;|[+−×÷=])\s*/g, " $1 ").trim()}</bdi>`;
+  const iso = s => s.replace(EQ, m => { const w = eq, o = m.split("(").length - m.split(")").length; return !o ? w(m) : o === -1 && m.endsWith(")") ? w(m.slice(0, -1)) + ")" : o === 1 && m[0] === "(" ? "(" + w(m.slice(1)) : m; }).replace(/\{(\w+)\/(\w+)\}/g, '<span class="fr"><i>$1</i><i>$2</i></span>');
   const html = h => nb(h).replace(/<svg[\s\S]*?<\/svg>|<bdi[\s\S]*?<\/bdi>|<[^>]*>|[^<]+/g, s => s[0] === "<" ? s : iso(s));
   const fx = t => iso(nb(String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")));
-  const ltr = t => `<bdi dir="ltr" class="eq k5l" style="white-space:nowrap">${t}</bdi>`;
 
   /* ===== العمليّات بالوضع العمودي ===== */
   const dec = v => (String(v).split(".")[1] || "").length, int = (v, d) => Math.round(v * 10 ** d), str = (v, d) => { const s = String(v).padStart(d + 1, "0"); return d ? s.slice(0, -d) + "," + s.slice(-d) : s; };
@@ -85,7 +86,7 @@ window.K5 = (() => {
     el.innerHTML = `<h2>${title}</h2><div class="stage"><div class="opt">${list.map((x, i) => `<button type="button" data-l="${i}">${x[0]}</button>`).join("")}</div><p class="feedback qq" style="font-size:clamp(19px,5vw,28px);margin:8px 0"></p><div style="min-height:300px;display:grid;place-items:center"><svg role="img" aria-label="عمليّة بالوضع العمودي" style="background:#fffdf6;border-radius:18px;direction:ltr"></svg></div><div class="ctrl">${btn("pv", "السابق", "alt")}${btn("pl", "▶️ أشاهد الحلّ")}${btn("nx", "الخطوة التالية", "blue")}${btn("nw", "🎲 عمليّة جديدة", "alt")}</div><div class="say" aria-live="polite"></div></div>`;
     const $ = s => el.querySelector(s), stop = () => { clearInterval(timer); timer = 0; $(".pl").textContent = "▶️ أشاهد الحلّ"; };
     const show = () => { const n = S.ms.length - 1; $("svg").innerHTML = drawOp(S, k); $(".say").innerHTML = fx(`${S.ms[k]}${k === n ? " ✅" : ""}`); $(".pv").disabled = !k; $(".nx").disabled = k === n; };
-    const make = () => { stop(); const a = list[L][1](); S = build(...a); k = 0; const s = $("svg"), z = Math.min(1.5, 430 / S.h); s.setAttribute("viewBox", `0 0 ${S.w} ${S.h}`); s.style.width = `min(100%,${Math.round(S.w * Math.max(.9, z))}px)`; $(".qq").innerHTML = ltr((a[0] === "÷" ? [a[1], a[2]] : a.slice(1)).map(f).join(` ${a[0]} `) + " = ؟"); el.querySelectorAll("[data-l]").forEach((b, j) => b.setAttribute("aria-pressed", j === L)); show(); };
+    const make = () => { stop(); const a = list[L][1](); S = build(...a); k = 0; const s = $("svg"), z = Math.min(1.5, 430 / S.h); s.setAttribute("viewBox", `0 0 ${S.w} ${S.h}`); s.style.width = `min(100%,${Math.round(S.w * Math.max(.9, z))}px)`; $(".qq").innerHTML = eq((a[0] === "÷" ? [a[1], a[2]] : a.slice(1)).map(f).join(` ${a[0]} `) + " = ؟"); el.querySelectorAll("[data-l]").forEach((b, j) => b.setAttribute("aria-pressed", j === L)); show(); };
     el.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { L = +b.dataset.l; make(); }); $(".nw").onclick = make; $(".pv").onclick = () => { stop(); k--; show(); }; $(".nx").onclick = () => { stop(); k++; show(); };
     $(".pl").onclick = () => { if (timer) return stop(); if (k === S.ms.length - 1) k = 0; show(); $(".pl").textContent = "⏸️ أوقف"; timer = setInterval(() => { k++; show(); if (k === S.ms.length - 1) stop(); }, 2300); }; make();
   };
@@ -148,6 +149,36 @@ window.K5 = (() => {
     };
     WARAQA({...base, title: "أتدرّب: " + short, name: true, answers: true, back: ["worksheet.html", "التمارين"], body: C.exercises.map((x, i) => b(`${i + 1}. ${fx(tt(x.title)[0])}`, tt(x.title)[1] + (x.fig || "") + V[x.type](x))).join(""), memo: null});
   };
+  /* ===== العمليّات على أعداد تقيس الزمن (بالثواني) : الساعات على اليمين ثمّ الدقائق ثمّ الثواني ===== */
+  const tcol = (o, A, B) => {
+    const sp = x => [Math.floor(x / 3600), Math.floor(x % 3600 / 60), x % 60], a = sp(A), b = o === "×" ? null : sp(B), U = ["س", "دق", "ث"], NM = ["الساعات", "الدقائق", "الثواني"], ms = [], it = [], res = o === "+" ? A + B : o === "−" ? A - B : A * B, z = sp(res), raw = o === "×" ? a.map(x => x * B) : a.map((x, i) => o === "+" ? x + b[i] : x - b[i]);
+    const on = [0, 1, 2].filter(i => a[i] || (b && b[i]) || z[i] || raw[i]), lo = Math.min(...on), hi = Math.max(...on), J = [0, 1, 2].filter(i => i >= lo && i <= hi), w = 60 + J.length * 116, X = i => w - 58 - (i - lo) * 116, two = (v, i) => i > lo && v < 10 ? "0" + v : String(v); let k = 0, y = 2, last = 2;
+    const put = (i, r, t, c, s = 34) => it.push({k, x: X(i), y: 44 + r * 50, t, c, s}), row = (v, r, c = I) => J.forEach(i => put(i, r, two(v[i], i), c)), cut = (i, r) => it.push({k, cut: 1, x: X(i), y: 44 + r * 50}), line = r => it.push({k, line: 1, y: 60 + r * 50});
+    J.forEach(i => put(i, 0, U[i], BLUE, 26)); row(a, 1); it.push({k, x: 24, y: 44 + 100, t: o, c: BLUE, s: 34});
+    if (o === "×") it.push({k, x: X(lo) / 2 + X(hi) / 2, y: 144, t: String(B), c: I, s: 34}); else if (b) row(b, 2); line(2); ms.push(o === "×" ? `أضرب كلّ وحدة في ${B}.` : "أضع الثواني تحت الثواني، والدقائق تحت الدقائق، والساعات تحت الساعات.");
+    if (o === "−") { // التصحيحات الحمراء تُكتب فوق المطروح منه، سطر لكلّ تصحيح
+      const c = [...a], lv = [0, 0, 0], fx2 = (i, v) => { cut(i, 1 - lv[i]); lv[i]++; put(i, 1 - lv[i], two(v, i), RED, 28); };
+      for (const i of [...J].reverse()) {
+        if (c[i] < b[i]) { let q = i - 1; while (!c[q]) q--; for (; q < i; q++) { k++; const u = c[q], v = c[q + 1]; fx2(q, --c[q]); fx2(q + 1, c[q + 1] += 60); ms.push(`${q + 1 === i ? `${NM[i]}: ${v} لا تكفي لأطرح ${b[i]}. ` : ""}آخذ 1 ${U[q]}، أي 60 ${U[q + 1]}: يبقى ${u - 1} ${U[q]}، ويصبح عندي ${v} + 60 = ${v + 60} ${U[q + 1]}.`); } }
+        k++; put(i, 3, two(c[i] - b[i], i), GREEN); ms.push(`${NM[i]}: ${c[i]} − ${b[i]} = ${c[i] - b[i]}`);
+      }
+      const n = Math.max(...lv); last = 3 + n; it.forEach(e => { if (e.y > 50) e.y += n * 50; else if (e.t && !U.includes(e.t) || e.cut) e.y += n * 50; });
+    } else {
+      const c = [...raw]; last = 3; for (const i of [...J].reverse()) { k++; put(i, 3, two(raw[i], i), VIO); ms.push(o === "×" ? `${NM[i]}: ${a[i]} × ${B} = ${raw[i]}` : `${NM[i]}: ${a[i]} + ${b[i]} = ${raw[i]}`); }
+      for (const i of [...J].reverse()) if (i && c[i] >= 60) { const q = Math.floor(c[i] / 60), v = c[i], m = c[i - 1]; k++; last++; cut(i, last - 1); c[i] = v % 60; c[i - 1] += q; if (i - 1 >= lo) { cut(i - 1, last - 1); } J.forEach(j => put(j, last, two(c[j], j), j === i || j === i - 1 ? RED : "#b0a8c8")); ms.push(`${v} ${U[i]} أكبر من 60: ${v} ${U[i]} = ${q} ${U[i - 1]}${v % 60 ? ` و${v % 60} ${U[i]}` : ""}. أضيف ${q} إلى ${NM[i - 1]}: ${m} + ${q} = ${m + q}.`); }
+    }
+    ms[k] = ms[k].replace(/\.?$/, ".") + ` الناتج: ${hms(res)}`; const h = 62 + last * 50;
+    return {ms, w, h, res, svg: (n = 1e9) => it.filter(e => e.k <= n ).map(e => e.line ? `<path d="M8 ${e.y}H${w - 8}" stroke="${I}" stroke-width="3"/>` : e.cut ? `<path d="M${e.x - 24} ${e.y - 2}L${e.x + 24} ${e.y - 20}" stroke="${RED}" stroke-width="3"/>` : `<text x="${e.x}" y="${e.y}" font-size="${e.s}" font-weight="800" fill="${e.c}" text-anchor="middle">${e.t}</text>`).join("")};
+  };
+  const tfig = (...a) => { const s = tcol(...a); return fig(s.w, s.h, s.svg(), "عمليّة على أعداد تقيس الزمن", Math.min(300, s.w)); };
+  const tSim = (title, list) => {
+    const el = box(); let S, k = 0, l = 0, timer = 0; el.innerHTML = `<h2>${title}</h2><div class="stage"><div class="opt">${list.map((x, i) => `<button type="button" data-l="${i}">${x[0]}</button>`).join("")}</div><p class="feedback qq" style="font-size:clamp(17px,4.6vw,26px);margin:8px 0"></p><div style="min-height:300px;display:grid;place-items:center"><svg role="img" aria-label="عمليّة على الزمن" style="background:#fffdf6;border-radius:16px;width:min(100%,460px);max-height:420px"></svg></div><div class="ctrl">${btn("pv", "السابق", "alt")}${btn("pl", "▶️ أشاهد الحلّ")}${btn("nx", "الخطوة التالية", "blue")}${btn("nw", "🎲 عمليّة أخرى")}</div><div class="say" aria-live="polite"></div></div>`;
+    const $ = s => el.querySelector(s), stop = () => { clearInterval(timer); timer = 0; $(".pl").textContent = "▶️ أشاهد الحلّ"; }, show = () => { const n = S.ms.length - 1; $("svg").innerHTML = S.svg(k); $(".say").innerHTML = fx(S.ms[k] + (k === n ? " ✅" : "")); $(".pv").disabled = !k; $(".nx").disabled = k === n; };
+    const make = () => { stop(); const a = list[l][1](); S = tcol(...a); k = 0; $("svg").setAttribute("viewBox", `0 0 ${S.w} ${S.h}`); $(".qq").textContent = `${hms(a[1])} ${a[0]} ${a[0] === "×" ? a[2] : hms(a[2])} = ؟`; el.querySelectorAll("[data-l]").forEach((b, j) => b.setAttribute("aria-pressed", j === l)); show(); };
+    el.querySelectorAll("[data-l]").forEach(b => b.onclick = () => { l = +b.dataset.l; make(); }); $(".nw").onclick = make; $(".pv").onclick = () => { stop(); k--; show(); }; $(".nx").onclick = () => { stop(); k++; show(); };
+    $(".pl").onclick = () => { if (timer) return stop(); if (k === S.ms.length - 1) k = 0; show(); $(".pl").textContent = "⏸️ أوقف"; timer = setInterval(() => { k++; show(); if (k === S.ms.length - 1) stop(); }, 2300); }; make();
+  };
+
   const lri = t => `\u2066${t}\u2069`; // عزل داخل نصّ عادي (بلا HTML)
-  return {lesson, fx, ltr, lri, build, col, box, lab, btn, rng, sel, anim, ease, opSim, pv, conv, grid, co, clock, hms, prot, words, sheet};
+  return {lesson, fx, eq, lri, tcol, tfig, tSim, build, col, box, lab, btn, rng, sel, anim, ease, opSim, pv, conv, grid, co, clock, hms, prot, words, sheet};
 })();
