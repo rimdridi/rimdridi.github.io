@@ -37,9 +37,10 @@ Modèle complet (matières sociales) : `history/uthmani/`. Modèle de maths : `m
 `fill [avant, réponse, après]` · `tf [phrase, bool, pourquoi]` · `mcq {q, opts, a, why}` · `match [gauche, réponse]` (+ `opts`) · `num [question, nombre, unité, comment]` · `order` : `items` dans le bon ordre + `notes` · `open [question, réponse]`. Les feuilles A4 impriment tous les types sauf `mcq`. `{3/4}` s'affiche en fraction.
 
 ## 4. Outils partagés
-- `derasat.js` : `DR.sim()` (voyage animé, tri, questions rapides), `DR.sheet1()` (résumé A4), `DR.sheet2()` (exercices A4), tous construits depuis `content.js`. Décors `bg` : sea city palace land desert office school factory. Titre du voyage : `simT`. Sans dates, laisser `d: ""`.
+- `derasat.js` : `DR.sim()` (voyage animé, tri, questions rapides), `DR.sheet1()` (résumé A4), `DR.sheet2()` (exercices A4), tous construits depuis `content.js`. Décors `bg` : sea city palace land desert office school factory lab garden body clinic. Titre du voyage : `simT`. Sans dates, laisser `d: ""`.
 - `kharaet.js` : `KH.draw("mag" | "tun" | "med", {fill, labels, marks, arrows})`, `KH.key`, `KH.bars` (mode d'emploi en tête du fichier). Limites simplifiées, contour du Sahara occidental en pointillés. Dans `"tun"`, l'Ariana est fusionnée avec la Manouba (`14`).
 - `geography/tunis-map.js` : `TN.map({fill, label, over, w})`, carte des 24 gouvernorats avec population 2024, superficie et densité (© OpenStreetMap, mention affichée). `geography/jeux.js` : `JX.place` (retrouver un lieu sur la carte), `JX.bars`. Le générateur les charge si la leçon s'en sert.
+- `science/makhbar.js` : `LAB({...})`, mini-moteur des simulations de sciences (scène, boutons, jauges, boucle animée), chargé avant `sim.js` par le générateur. Exemple : `science/khasais-hawa/sim.js`.
 - `fx.js` : étoiles et confettis, déclenchés par ✅ 🏆 ❌ dans `.say`. Ne pas utiliser la classe `ok` sur un bouton.
 - Couleurs, boîtes : `.tbl`, `.tip`, `.k` (mot clé), `.remember`, `.stage`, `.ctrl`, `.btn small mint|blue|alt`.
 

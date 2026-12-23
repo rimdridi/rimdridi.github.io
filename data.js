@@ -78,6 +78,9 @@ window.SITE = {
     {id: "qabiliyya", subject: "math", level: 6, icon: "➗", title: "قابليّة القسمة على 2 و3 و5 و9", desc: "قواعد سريعة: رقم الآحاد ومجموع الأرقام، مع آلة الفحص وقطار الأعداد.", date: "2026-12-23", dir: "math/qabiliyya/", draft: true},
     {id: "utla", subject: "math", level: 5, icon: "🏖️", title: "كرّاس العطلة: وضعيّات للمراجعة", desc: "6 وضعيّات مع الإصلاح: وحدات المساحة، المستطيل، المال والتقسيط.", date: "2026-12-23", dir: "math/utla/", draft: true},
     {id: "nisba", subject: "math", level: 6, icon: "💯", title: "النسبة المائوية", desc: "توظيف التناسب لحساب الجزء والنسبة والكلّ، والتخفيض والزيادة والربح.", date: "2026-12-23", dir: "math/nisba/", draft: true},
+    {id: "hawa-hayat", subject: "science", level: 6, icon: "🌬️", title: "الهواء ضروري للحياة", desc: "الإنسان والسمكة والنبتة: كلّ كائن حيّ يحتاج إلى الهواء، مع حوض أسماك متحرّك.", date: "2026-12-23", dir: "science/hawa-hayat/", draft: true},
+    {id: "khasais-hawa", subject: "science", level: 6, icon: "🎈", title: "خاصّيات الهواء", desc: "الانضغاط والانتشار والتمدّد والكتلة، مع مخبر بثلاث تجارب.", date: "2026-12-23", dir: "science/khasais-hawa/", draft: true},
+    {id: "mukawwinat-hawa", subject: "science", level: 6, icon: "🧪", title: "مكوّنات الهواء", desc: "النتروجين والأكسجين وثاني أكسيد الكربون وبخار الماء، وكيف نكشفها.", date: "2026-12-23", dir: "science/mukawwinat-hawa/", draft: true},
     {id: "aghdhiya", subject: "science", level: 6, icon: "🥗", title: "الأغذية وأصنافها ودورها في الجسم", desc: "أغذية البناء والطاقة والوقاية، وشروط التغذية السليمة، وتركيب وجبة متوازنة.", date: "2026-12-23", dir: "science/aghdhiya/", draft: true},
     {id: "istiqlal", subject: "history", level: 6, icon: "🕊️", title: "تونس من الحماية إلى الاستقلال", desc: "معاهدة باردو، الحركة الوطنيّة، الاستقلال وإعلان الجمهوريّة.", date: "2026-12-23", dir: "history/istiqlal/", draft: true},
     {id: "kharita", subject: "geography", level: 6, icon: "🧭", title: "أقرأ الخريطة: الاتّجاهات والسلّم", desc: "عناصر الخريطة، الجهات الأصليّة والفرعيّة وحساب المسافات بالسلّم.", date: "2026-12-23", dir: "geography/kharita/", draft: true},
@@ -95,8 +98,44 @@ window.SITE = {
   ],
 
   // برنامج السنة (من المخطّط السنوي للأستاذة ريم): lesson = معرّف الدرس عندما يصبح جاهزًا
-  planTitles: {mathKitab: "برنامج كتاب الرياضيات – السنة السادسة", math: "برنامج الثلاثي الثاني – السنة السادسة", history: "برنامج السنة السادسة – التاريخ", geography: "برنامج السنة السادسة – الجغرافيا", civics: "برنامج السنة السادسة – التربية المدنيّة"},
+  planTitles: {science: "برنامج السنة السادسة – الإيقاظ العلمي", mathKitab: "برنامج كتاب الرياضيات – السنة السادسة", math: "برنامج الثلاثي الثاني – السنة السادسة", history: "برنامج السنة السادسة – التاريخ", geography: "برنامج السنة السادسة – الجغرافيا", civics: "برنامج السنة السادسة – التربية المدنيّة"},
   plan: {
+    // برنامج كتاب الإيقاظ العلمي، انطلاقًا من الوحدة الثانية (ص 29)
+    science: [
+      {e: "🌬️", unit: "الهواء والتنفّس", items: [
+        {t: "الهواء ضروري لحياة الإنسان والحيوان والنبات", p: 30, lesson: "hawa-hayat"},
+        {t: "خاصّيات الهواء", p: 33, lesson: "khasais-hawa"},
+        {t: "مكوّنات الهواء", p: 38, lesson: "mukawwinat-hawa"},
+        {t: "الاحتراق في الهواء وأهمّية الأكسجين", p: 43, lesson: "ihtiraq"},
+        {t: "التبادل الغازي في مستوى الرئتين", p: 47, lesson: "tanaffus"},
+        {t: "العناصر المتدخّلة في الاحتراق والناتجة عنه", p: 52, lesson: "ihtiraq"},
+        {t: "احتراق الشمعة", p: 56, lesson: "ihtiraq"}]},
+      {e: "🩸", unit: "الدم والأمراض الجرثوميّة والتغذية", items: [
+        {t: "تركيبة الدم", p: 62, lesson: "dam"},
+        {t: "الدم ينقل الغذاء والغازات", p: 65, lesson: "dam"},
+        {t: "أهمّية الجلد في منع تسرّب الجراثيم", p: 68, lesson: "jild"},
+        {t: "التعفّن الجرثومي", p: 72, lesson: "taaffun"},
+        {t: "التلاقيح", p: 76, lesson: "talaqih"},
+        {t: "مقاومة الجسم للجراثيم والأدوية", p: 80, lesson: "muqawama"},
+        {t: "المجموعات الغذائيّة", p: 84, lesson: "aghdhiya"},
+        {t: "أغذية البناء والطاقة والوقاية", p: 87, lesson: "aghdhiya"},
+        {t: "الوجبة المتوازنة حسب السنّ والنشاط", p: 90, lesson: "wajba"},
+        {t: "أمراض ناتجة عن سوء التغذية", p: 93, lesson: "su-taghdhiya"}]},
+      {e: "🌸", unit: "التكاثر الزهري والوسط البيئي", items: [
+        {t: "الزهرة ومكوّناتها", p: 97, lesson: "zahra"},
+        {t: "التأبير والإخصاب", p: 100, lesson: "tabir"},
+        {t: "دورة حياة النبتة الزهريّة", p: 104, lesson: "dawrat-nabta"},
+        {t: "السلسلة الغذائيّة", p: 108, lesson: "silsila"},
+        {t: "تلوّث الأوساط المائيّة والمحافظة عليها", p: 112, lesson: "talawwuth-ma"},
+        {t: "الأمراض الناتجة عن تلوّث المياه", p: 115, lesson: "amrad-ma"}]},
+      {e: "⚡", unit: "الطاقة", items: [
+        {t: "التأثير الحراري للتيّار الكهربائي", p: 119, lesson: "tathir-harari"},
+        {t: "التأثير الكيميائي للتيّار الكهربائي", p: 122, lesson: "tathir-kimyai"},
+        {t: "المغنط: أنواعه وأشكاله وقدرته على الجذب", p: 126, lesson: "maghnat"},
+        {t: "قطبا المغنط", p: 129, lesson: "qutba-maghnat"},
+        {t: "البوصلة", p: 132, lesson: "bousla"},
+        {t: "التأثير المغناطيسي للتيّار الكهربائي", p: 135, lesson: "tathir-maghnatisi"},
+        {t: "وزن الأجسام والسقوط الحرّ", p: 140, lesson: "wazn"}]}],
     math: [
       {e: "📐", unit: "هندسة", items: [
         {t: "قياس محيط الدائرة", lesson: "muhit"},
@@ -226,6 +265,7 @@ window.SITE = {
     {date: "2026-12-23", type: "دروس جديدة", subject: "math", text: "الفترة الأولى من كتاب الرياضيات: وحدات المساحة، التعامد والتوازي، حساب الزمن", url: "math/#kitab"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "civics", text: "اكتمل برنامج التربية المدنيّة للسنة السادسة: 5 دروس جديدة", url: "civics/"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "geography", text: "جغرافيا البلاد التونسيّة: السكّان والمؤشّرات والفلاحة والصيد البحري", url: "geography/#plan"},
+    {date: "2026-12-23", type: "دروس جديدة", subject: "science", text: "محور الهواء: ثلاثة دروس جديدة (ضرورته، خاصّياته، مكوّناته)", url: "science/#plan"},
     {date: "2026-12-23", type: "جديد", subject: "math", text: "برنامج كتاب الرياضيات للسنة السادسة، مع رابط كلّ درس", url: "math/#kitab"},
     {date: "2026-12-23", type: "درس جديد", subject: "history", text: "نُشر درس «الصراع العثماني الإسباني وانتصاب الأتراك بتونس»", url: "history/uthmani/"},
     {date: "2026-12-23", type: "جديد", text: "برنامج السنة السادسة في التاريخ والجغرافيا والتربية المدنيّة", url: "history/#plan"},
