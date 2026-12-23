@@ -22,7 +22,7 @@
       + b("3. أكتب = أو ≠", `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;justify-items:center">${[["4,5", "=", "4,50"], ["3,07", "≠", "3,7"], ["1,2", "=", fr(120, 100)], ["0,8", "≠", fr(8, 100)], ["6", "=", "6,0"], ["2,30", "=", fr(23, 10)]].map(r => L(`<b>${r[0]}</b> ${m(r[1])} <b>${r[2]}</b>`)).join("")}</div>`)
       + b("4. أشطب الأصفار غير الضروريّة ثمّ أعيد الكتابة", `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center">${[["4,050", "4,05"], ["30,60", "30,6"], ["0,700", "0,7"], ["10,200", "10,2"]].map(r => `<span><b>${r[0]}</b><br>${m(r[1])}</span>`).join("")}</div>`)
       + b("5. وضعيّة: أطوال التلاميذ", `<p>أكتب كلّ طول بالمتر ثمّ أرتّبها من الأصغر إلى الأكبر.</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><span>أمينة 1 م و42 صم: ${m("1,42 م")}</span><span>سليم 138 صم: ${m("1,38 م")}</span><span>هدى 1 م و5 صم: ${m("1,05 م")}</span></div>${d("1,05 م ثمّ 1,38 م ثمّ 1,42 م", "l")}`); })(),
-    memo: ["3,47 = 3 + 0,4 + 0,07"]
+    memo: [e("3,47 = 3 + 0,4 + 0,07")]
   });
 }
 </script>
