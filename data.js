@@ -7,6 +7,9 @@
 window.SITE = {
   repo: "rimdridi/rimdridi.github.io",
 
+  // الإمضاء : يظهر آليًّا في كلّ صفحة وكلّ ورقة مطبوعة (signature automatique, voir site.js)
+  teacher: {name: "ريم الدريدي", title: "الأستاذة", school: "مدرسة بلال الابتدائية – المنزه 6"},
+
   subjects: {
     math:      {name: "الرياضيات",       sub: "الأعداد والأشكال الهندسيّة", e: "🔢", c: "#ff6b6b"},
     science:   {name: "الإيقاظ العلمي",  sub: "نلاحظ ونجرّب ونكتشف",       e: "🔬", c: "#2ec4a6"},
@@ -40,6 +43,7 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "aghdhiya", subject: "science", level: 6, icon: "🥗", title: "الأغذية وأصنافها ودورها في الجسم", desc: "أغذية البناء والطاقة والوقاية، وشروط التغذية السليمة، وتركيب وجبة متوازنة.", date: "2026-12-23", dir: "science/aghdhiya/", draft: true},
     {id: "istiqlal", subject: "history", level: 6, icon: "🕊️", title: "تونس من الحماية إلى الاستقلال", desc: "معاهدة باردو، الحركة الوطنيّة، الاستقلال وإعلان الجمهوريّة.", date: "2026-12-23", dir: "history/istiqlal/", draft: true},
     {id: "kharita", subject: "geography", level: 6, icon: "🧭", title: "أقرأ الخريطة: الاتّجاهات والسلّم", desc: "عناصر الخريطة، الجهات الأصليّة والفرعيّة وحساب المسافات بالسلّم.", date: "2026-12-23", dir: "geography/kharita/", draft: true},
     {id: "intikhab", subject: "civics", level: 6, icon: "🗳️", title: "أنتخب من يمثّلني", desc: "معنى الانتخاب، شروطه ومراحله، وانتخاب مندوب القسم.", date: "2026-12-23", dir: "civics/intikhab/", draft: true},
@@ -75,6 +79,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-23", type: "درس جديد", subject: "science", text: "نُشر درس «الأغذية وأصنافها ودورها في الجسم»", url: "science/aghdhiya/"},
     {date: "2026-12-23", type: "جديد", text: "ركن الروبوتيك: أركّب روبوت أردوينو وأبرمجه", url: "decouvertes/robot/"},
     {date: "2026-12-23", type: "جديد", text: "افتُتح «ركن الفضوليّين»: الفضاء، النبات، الطاقة، التراث والحضارات", url: "decouvertes/"},
     {date: "2026-12-19", type: "درس جديد", subject: "science", text: "نُشر درس «الدّم ينقل الغذاء والغازات»", url: "science/dam/"},

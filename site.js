@@ -55,6 +55,19 @@ window.UI = (() => {
       <main class="page"><div class="llist">${ls.map(card).join("")}</div><p class="tip">⏳ دروس جديدة في الطريق…</p>${plan(key)}</main>` + footer();
   }
 
-  return {S, root, esc, level, day, abs, partUrl, seen, mark, card, discCard, header, footer, subjectPage};
+  // الإمضاء : اسم المعلّمة على الشاشة وفي أعلى كلّ ورقة مطبوعة وأسفلها، حتّى في الصفحات الجديدة
+  const T = S.teacher, by = `إعداد ${T.title} ${T.name}`;
+  function sign() {
+    const D = document, add = (t, a) => D.head.append(Object.assign(D.createElement(t), a));
+    D.documentElement.style.setProperty("--teacher", `"${T.name}"`); D.documentElement.style.setProperty("--by", `"${by}"`);
+    if (!D.querySelector("meta[name=author]")) add("meta", {name: "author", content: T.name});
+    if (!D.title.includes(T.name)) D.title += ` – ${T.title} ${T.name}`;
+    add("style", {textContent: `@page{@bottom-center{content:"${by} · ${T.school}";font:700 9px Tajawal,sans-serif;color:#555}}`});
+    const h = D.querySelector(".l-hero"); if (h && !h.querySelector(".by")) (h.querySelector("p") || h.lastElementChild).insertAdjacentHTML("afterend", `<span class="by">${by}</span>`);
+    const m = D.querySelector("main"); if (m && !D.querySelector(".sheet,.fiche")) m.insertAdjacentHTML("beforebegin", `<p class="psign">${by} · ${T.school}</p>`);
+  }
+  document.readyState === "loading" ? addEventListener("DOMContentLoaded", sign) : sign();
+
+  return {S, by, root, esc, level, day, abs, partUrl, seen, mark, card, discCard, header, footer, subjectPage};
 })();
 if (document.body?.dataset.subject) UI.subjectPage(document.body.dataset.subject);

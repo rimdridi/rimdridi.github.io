@@ -58,7 +58,7 @@ body{background:var(--sky2)}
 
 /* feuille de travail imprimable (style du modèle PDF) */
 .sheet{background:#fff;border:3px double #1f4e79;outline:2px solid #1f4e79;outline-offset:4px;border-radius:14px;padding:26px 30px;margin:20px auto;position:relative;overflow:hidden;font-size:18px}
-.sheet::after{content:"ريم الدريدي";position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(80px,15vw,150px);font-weight:800;color:#1f4e79;opacity:.06;transform:rotate(-35deg);pointer-events:none}
+.sheet::after{content:var(--teacher,"ريم الدريدي");position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(80px,15vw,150px);font-weight:800;color:#1f4e79;opacity:.06;transform:rotate(-35deg);pointer-events:none}
 .sheet h1{color:#1f4e79;text-align:center;font-size:30px;margin:0;border-bottom:3px solid #1f4e79;padding-bottom:4px}
 .sheet .meta{text-align:center;margin:6px 0}
 .sheet h2{color:#1f4e79;font-size:24px;margin:22px 0 10px}
@@ -257,3 +257,10 @@ footer a{color:#fff}
   .fxbar{display:none}
 }
 @media (max-width:640px){.fxbar{margin-inline-start:auto}.topbar .wrap:has(.fxbar) .crumbs{order:3;width:100%;margin:0}}
+
+/* ===== الإمضاء الآلي (site.js) ===== */
+.psign{display:none}
+.stage::after{content:var(--by,"");display:block;text-align:center;font-size:14px;font-weight:700;color:var(--soft);margin-top:8px}
+.fiche h1 small{display:block;font-size:.6em;font-weight:700}
+@media print{.psign{display:block;text-align:center;font-weight:800;color:#1f4e79;margin:0 0 8px}}
+@media print{.page h2{break-after:avoid}}

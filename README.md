@@ -7,6 +7,10 @@ https://rimdridi.github.io/ : cours, rappels, exercices, corrections et simulati
 2. Copier la ligne obtenue.
 3. La coller dans `data.js`, juste sous le repère « ⬇️ », puis valider avec *Commit changes*.
 
+## Signature automatique
+Le nom de l'enseignante est défini une seule fois, dans `data.js` (`teacher`). `site.js` l'ajoute à toutes les pages et à toutes les impressions.
+Toute nouvelle page doit donc charger `data.js` puis `site.js`. Les feuilles `fiche-*.html` portent le nom dans leur propre mise en page.
+
 ## Organisation
 - `data.js` : matières, leçons, programme et activités (le seul fichier à modifier au quotidien).
 - `<matière>/<leçon>/content.js` : cours, rappel et exercices d'une leçon. Le corrigé est produit à partir de ce fichier.
