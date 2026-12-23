@@ -151,7 +151,6 @@ window.SITE = {
     {id: "muhit", subject: "math", level: 6, also: [5], icon: "⭕", title: "محيط الدائرة وأجزاء القرص", desc: "القطر والشعاع، حساب المحيط، نصف القرص وربعه وثلاثة أرباعه.", date: "2026-12-23", dir: "math/muhit/", draft: true},
     {id: "kusur", subject: "math", level: 6, also: [5], icon: "🍰", title: "الأعداد الكسريّة", desc: "قراءة الكسور وتصنيفها، المقارنة والترتيب، الحصر، الجمع والطرح.", date: "2026-12-23", dir: "math/kusur/", draft: true},
     {id: "amaliyyat", subject: "math", level: 6, icon: "🧮", title: "العمليّات على الأعداد الصحيحة والعشريّة", desc: "الجمع والطرح والضرب والقسمة بالوضع العمودي.", date: "2026-12-23", dir: "math/amaliyyat/", draft: true},
-    {id: "masail", subject: "math", level: 6, icon: "📝", title: "مسائل الثلاثي الأوّل", desc: "المضاعفات، المحيط والمساحة، السلّم، الزمن وحساب الأجزاء برسم بياني.", date: "2026-12-23", dir: "math/masail/", draft: true},
     {id: "kutla", subject: "math", level: 5, icon: "🚚", title: "وحدات الكتلة: الشاحنة والحمولة", desc: "التحويل بين الطنّ والقنطار والكيلوغرام وحلّ مسائل الحمولة.", date: "2026-12-23", dir: "math/kutla/", draft: true},
     {id: "darb-qisma", subject: "math", level: 5, icon: "✖️", title: "الضرب في ثلاثة أرقام والقسمة", desc: "الضرب في عدد ذي ثلاثة أرقام والقسمة على عدد ذي رقم أو رقمين.", date: "2026-12-23", dir: "math/darb-qisma/", draft: true},
     {id: "tanaffus", subject: "science", level: 6, icon: "🫁", title: "التنفّس والتبادل الغازي", desc: "الشهيق والزفير، مكوّنات الهواء، التبادل الغازي في الحويصلات الرئويّة.", date: "2026-12-23", dir: "science/tanaffus/", draft: true},
@@ -275,7 +274,7 @@ window.SITE = {
         {t: "بناء زوايا: 90 و45 و60 و30 و15 و120 درجة", p: 21, lesson: "zawaya"},
         {t: "بناء مثلّث حسب أقيسة الأضلاع والزوايا", p: 24, lesson: "binaa-muthallath"},
         {t: "شبه المنحرف: أتعرّفه وأرسمه", p: 27, lesson: "shibh-munharif"},
-        {t: "التدرّب على حلّ المسائل", p: 19, lesson: "masail"}]},
+        {t: "التدرّب على حلّ المسائل", p: 19}]},
       {e: "2️⃣", unit: "الفترة الثانية", items: [
         {t: "المضاعفات المشتركة لعددين فأكثر", p: 35, lesson: "mudaafat"},
         {t: "توظيف التناسب في السلّم", p: 38, lesson: "sullam"},
