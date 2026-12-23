@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>مساحة القرص الدائري – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🟠</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "مساحة القرص", back: ["./", "الدرس"],
+    body: b("الدائرة خطّ والقرص سطح", col(2, G.fig(240, 170, `<circle cx="120" cy="85" r="72" fill="none" stroke="#2b2350" stroke-width="4"/>` + G.L([48, 85], [192, 85], G.BLUE) + G.P([120, 85]) + G.T(120, 70, "القطر", G.BLUE, 20), "دائرة", 200) + c("المحيط = القطر × 3,14") + c("وحدة طول: صم، م"), G.fig(240, 170, `<circle cx="120" cy="85" r="72" fill="#ffe3a3" stroke="#2b2350" stroke-width="4"/>` + G.L([120, 85], [192, 85], G.RED) + G.P([120, 85]) + G.T(156, 72, "الشعاع", G.RED, 19), "قرص", 200) + c("المساحة = الشعاع × الشعاع × 3,14") + c("وحدة مربّعة: صم²، م²")))
++ b("أحسب خطوة بخطوة", tb(["المعطى", "الشعاع", "المساحة"], ["الشعاع 5 صم", "5 صم", "5 × 5 × 3,14 = 78,5 صم²"], ["القطر 8 صم", "8 ÷ 2 = 4 صم", "4 × 4 × 3,14 = 50,24 صم²"], ["المساحة 314 م²", "314 ÷ 3,14 = 100، إذن 10 م", "10 × 10 = 100"]), "", "v")
++ b("أجزاء القرص والتاج", col(3, G.fig(200, 130, `<path d="M20 115A80 80 0 0 1 180 115Z" fill="#c9f0dc" stroke="#2b2350" stroke-width="4"/>`, "نصف قرص", 170) + c("النصف: أقسم على 2"), G.fig(200, 130, `<path d="M60 115V20A95 95 0 0 1 155 115Z" fill="#cfe3ff" stroke="#2b2350" stroke-width="4"/>`, "ربع قرص", 170) + c("الربع: أقسم على 4"), G.fig(200, 130, `<circle cx="100" cy="65" r="58" fill="#ffd0c2" stroke="#2b2350" stroke-width="4"/><circle cx="100" cy="65" r="30" fill="#fff" stroke="#2b2350" stroke-width="4"/>`, "تاج", 170) + c("التاج: الكبير ناقص الصغير"))),
+    memo: ["مساحة القرص = الشعاع × الشعاع × 3,14", "إذا عرفت القطر، أقسمه على 2 أوّلًا."]
+  });
+}
+</script>
+</body>
+</html>

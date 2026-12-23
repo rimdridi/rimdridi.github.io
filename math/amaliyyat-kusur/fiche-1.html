@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>الجمع والطرح والضرب على الأعداد الكسريّة – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧁</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "العمليّات على الكسور", back: ["./", "الدرس"],
+    body: b("أجمع وأطرح", col(2, big("نفس المقام") + c("{3/7} + {2/7} = {5/7}") + c("{7/9} − {4/9} = {3/9} = {1/3}"), big("مقامان مختلفان: أوحّدهما") + c("{1/2} + {1/3} = {3/6} + {2/6} = {5/6}") + G.fig(604, 44, G.bar(3, 6, 2, 2, 600, 40, "#ff9f8a") + `<g opacity=".95">${[3, 4].map(i => `<rect x="${2 + i * 100}" y="2" width="100" height="40" fill="#7cc6ff" stroke="#2b2350" stroke-width="2.5"/>`).join("")}</g>`, "ثلاثة أسداس وسدسان", 330)))
++ b("أضرب في عدد صحيح", col(2, big("أضرب البسط، ولا يتغيّر المقام"), c("{2/5} × 3 = {6/5}") + c("{3/4} × 8 = {24/4} = 6")), "", "v")
++ b("كسر من كمّيّة، والبحث عن الكلّ", G.fig(620, 116, Array.from({length: 5}, (_, i) => `<rect x="${10 + i * 120}" y="36" width="120" height="42" fill="${i < 3 ? "#ffc93c" : "#fff"}" stroke="#2b2350" stroke-width="3"/>` + G.T(70 + i * 120, 65, "8", G.I, 22)).join("") + G.T(310, 26, "الكلّ: 40", G.BLUE, 22) + G.T(190, 106, "ثلاثة أخماس: 24", G.RED, 22), "شريط", 560) + col(2, sand("<b>أعرف الكلّ (40):</b> كم {3/5} منه؟<br>40 ÷ 5 = 8، ثمّ 8 × 3 = 24"), sand("<b>أعرف الجزء (24):</b> كم الكلّ؟<br>24 ÷ 3 = 8، ثمّ 8 × 5 = 40"))),
+    memo: ["قبل الجمع والطرح أوحّد المقامين، وفي الضرب لا ألمس المقام."]
+  });
+}
+</script>
+</body>
+</html>

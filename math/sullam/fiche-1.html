@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>توظيف التناسب في السلّم – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🗺️</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "السلّم", back: ["./", "الدرس"],
+    body: b("ما هو السلّم؟", sand("السلّم عدد كسري <b>بسطه 1</b> و<b>مقامه عدد مرّات التصغير</b>. بالسلّم {1/200}: 1 صم على التصميم يمثّل 200 صم في الحقيقة، أي 2 م.") + tb(["على التصميم (صم)", "1", "3", "4,5", "6"], ["<b>في الحقيقة (صم)</b>", "200", "600", "900", "1200"], ["<b>في الحقيقة (م)</b>", "2", "6", "9", "12"]))
++ b("ثلاث قواعد", col(3, big("البعد الحقيقي") + c("البعد على التصميم × المقام") + c("6 × 200 = 1200 صم"), big("البعد على التصميم") + c("البعد الحقيقي ÷ المقام") + c("1200 ÷ 200 = 6 صم"), big("المقام") + c("البعد الحقيقي ÷ البعد على التصميم") + c("1200 ÷ 6 = 200")), "", "v")
++ b("نفس الملعب بثلاثة سلالم", col(3, ...[[200, 210], [400, 105], [1000, 42]].map(([n, w]) => G.fig(230, 150, `<rect x="${115 - w / 2}" y="${75 - w * .3}" width="${w}" height="${w * .6}" fill="#8fd19e" stroke="#2b2350" stroke-width="3"/><path d="M115 ${75 - w * .3}v${w * .6}" stroke="#fff" stroke-width="3"/>`, "ملعب", 210) + c(`{1/${n}}`))) + c("كلّما كبر المقام صغر الرسم.")),
+    memo: ["أكتب البعدين بنفس الوحدة: 1 م = 100 صم، و1 كم = 100 000 صم."]
+  });
+}
+</script>
+</body>
+</html>

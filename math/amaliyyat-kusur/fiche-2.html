@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>أتدرّب: الجمع والطرح والضرب على الأعداد الكسريّة – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧁</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "أتدرّب: العمليّات على الكسور", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: b("1. أحسب", tb(["العمليّة", "توحيد المقامين", "النتيجة"], ["{1/4} + {2/3}", d("{3/12} + {8/12}"), d("{11/12}")], ["{5/6} − {3/8}", d("{20/24} − {9/24}"), d("{11/24}")], ["3 − {4/7}", d("{21/7} − {4/7}"), d("{17/7}")]) + `<p style="margin-top:8px">{2/7} × 3 = ${m("{6/7}")} &nbsp;&nbsp;&nbsp; {4/5} × 2 = ${m("{8/5}")} &nbsp;&nbsp;&nbsp; {3/4} × 5 = ${m("{15/4}")}</p>`)
++ b("2. كسر من كمّيّة", col(2, `<p>{3/4} العدد 28 هي ${m("21")}</p>`, `<p>{2/3} الساعة هي ${m("40")} دق</p>`, `<p>{4/5} الكم هي ${m("800")} م</p>`, `<p>{5/8} مبلغ 72 د هي ${m("45")} د</p>`))
++ b("3. أبحث عن الكلّ", `${q("{2/3} طول قماش هي 18 م. ما الطول الكامل؟", "18 ÷ 2 = 9، ثمّ 9 × 3 = 27 م")}${q("{5/9} سعة خزّان هي 60 ل. ما سعته؟", "60 ÷ 5 = 12، ثمّ 12 × 9 = 108 ل")}`)
++ b("4. وضعيّة: المرتّب", `<p>مرتّب 1200 د: {1/4} للكراء، و{5/12} للتغذية، و{1/6} للفواتير، والباقي ادّخار.</p>${q("ما المبلغ المدّخر؟", "{3/12} + {5/12} + {2/12} = {10/12}، الباقي {2/12}: 1200 ÷ 12 = 100، ثمّ 100 × 2 = 200 د")}`),
+    memo: ["كسر من كمّيّة: أقسم على المقام وأضرب في البسط."]
+  });
+}
+</script>
+</body>
+</html>

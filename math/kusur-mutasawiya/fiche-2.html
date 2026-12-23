@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>أتدرّب: كتابة عدد كسري بطرق مختلفة والمقارنة – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🟰</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "أتدرّب: الكسور المتساوية", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: b("1. ألوّن لأحصل على كسور متساوية، ثمّ أكمل", col(3, ...[[1, 2, 5, 10], [3, 4, 6, 8], [2, 3, 6, 9]].map(([n, k, a, z]) => G.fig(304, 40, G.bar(n, k, 2, 2, 300, 36), "شريط ملوّن", 230) + `<div style="position:relative">${G.fig(304, 40, G.bar(0, z, 2, 2, 300, 36), "شريط للتلوين", 230)}</div><p style="text-align:center">{${n}/${k}} = <span class="fr"><i>${m(a)}</i><i>${z}</i></span></p>`)))
++ b("2. أختزل إلى أبسط كسر", col(3, ...[["12", "16", "{3/4}"], ["18", "30", "{3/5}"], ["20", "24", "{5/6}"], ["16", "24", "{2/3}"], ["15", "30", "{1/2}"], ["27", "45", "{3/5}"]].map(([x, y, z]) => `<p style="text-align:center">{${x}/${y}} = ${m(z)}</p>`)))
++ b("3. أوحّد المقامين ثمّ أقارن: أكبر من، أصغر من، يساوي", tb(["الكسران", "بعد التوحيد", "المقارنة"], ["{2/3} و{5/6}", d("{4/6} و{5/6}"), "{2/3} " + m("أصغر من") + " {5/6}"], ["{3/5} و{1/2}", d("{6/10} و{5/10}"), "{3/5} " + m("أكبر من") + " {1/2}"], ["{4/10} و{2/5}", d("{4/10} و{4/10}"), "{4/10} " + m("يساوي") + " {2/5}"]))
++ b("4. وضعيّة: القصّة", `<p>قرأ ياسين {3/4} قصّة، وقرأت لينا {7/10} من نفس القصّة.</p>${q("من قرأ أكثر؟", "{3/4} = {15/20} و{7/10} = {14/20}، إذن ياسين قرأ أكثر.")}`),
+    memo: ["المقام المشترك هو مضاعف مشترك للمقامين."]
+  });
+}
+</script>
+</body>
+</html>

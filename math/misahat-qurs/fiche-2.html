@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>أتدرّب: مساحة القرص الدائري – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🟠</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "أتدرّب: مساحة القرص", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: b("1. أحسب مساحة كلّ قرص", col(3, ...[[1, "4 صم", "4 × 4 × 3,14 = 50,24 صم²"], [0, "12 صم", "6 × 6 × 3,14 = 113,04 صم²"], [1, "7 صم", "7 × 7 × 3,14 = 153,86 صم²"]].map(([r, t, a]) => G.fig(200, 150, `<circle cx="100" cy="75" r="66" fill="#ffe3a3" stroke="#2b2350" stroke-width="4"/>` + (r ? G.L([100, 75], [166, 75], G.RED) + G.T(133, 64, t, G.RED, 20) : G.L([34, 75], [166, 75], G.BLUE) + G.T(100, 62, t, G.BLUE, 20)) + G.P([100, 75]), "قرص", 180) + d(a, "l"))))
++ b("2. أكمل الجدول", tb(["الشعاع", "القطر", "المحيط", "المساحة"], ["10 صم", d("20 صم"), d("62,8 صم"), d("314 صم²")], [d("1 م"), "2 م", d("6,28 م"), d("3,14 م²")], [d("2 م"), d("4 م"), d("12,56 م"), "12,56 م²"]))
++ b("3. نصف قرص وتاج", `${q("نصف قرص شعاعه 6 م. ما مساحته؟", "6 × 6 × 3,14 = 113,04، ثمّ 113,04 ÷ 2 = 56,52 م²")}${q("تاج شعاعاه 5 م و3 م. ما مساحته؟", "78,5 − 28,26 = 50,24 م²")}`)
++ b("4. وضعيّة: الساحة والحوض", `<p>ساحة مربّعة ضلعها 20 م في وسطها حوض دائري شعاعه 5 م. نغطّي الباقي عشبًا بـ 8 د للمتر المربّع.</p>${q("أ) ما مساحة العشب؟", "20 × 20 = 400 و5 × 5 × 3,14 = 78,5، ثمّ 400 − 78,5 = 321,5 م²")}${q("ب) ما ثمنه؟", "321,5 × 8 = 2572 د")}`),
+    memo: ["المحيط يحيط بالقرص، والمساحة تملؤه."]
+  });
+}
+</script>
+</body>
+</html>
