@@ -43,6 +43,13 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "muthallath", subject: "math", level: 6, icon: "🔺", title: "مساحة المثلّث", desc: "القاعدة والارتفاع: المثلّث نصف المستطيل.", date: "2026-12-23", dir: "math/muthallath/", draft: true},
+    {id: "mutawazi", subject: "math", level: 6, icon: "🔷", title: "مساحة متوازي الأضلاع والمعيّن", desc: "أقصّ وألصق، وقطرا المعيّن، والبحث عن بُعد مجهول.", date: "2026-12-23", dir: "math/mutawazi/", draft: true},
+    {id: "munharif", subject: "math", level: 6, icon: "🔶", title: "مساحة شبه المنحرف", desc: "القاعدتان والارتفاع، ونسخة مقلوبة تفسّر القانون.", date: "2026-12-23", dir: "math/munharif/", draft: true},
+    {id: "muhit-murakkab", subject: "math", level: 6, icon: "🏟️", title: "محيط شكل مركّب", desc: "الخطّ الخارجي، الأضلاع الناقصة والأقواس.", date: "2026-12-23", dir: "math/muhit-murakkab/", draft: true},
+    {id: "misaha-murakkab", subject: "math", level: 6, icon: "🧩", title: "مساحة شكل مركّب", desc: "أفكّك وأجمع، أو أكمل وأطرح.", date: "2026-12-23", dir: "math/misaha-murakkab/", draft: true},
+    {id: "ashari", subject: "math", level: 6, icon: "🔢", title: "الكتابات المختلفة للأعداد العشريّة", desc: "الفاصلة والمراتب والتفكيك والكسر العشري.", date: "2026-12-23", dir: "math/ashari/", draft: true},
+    {id: "kusur-ashari", subject: "math", level: 6, icon: "🎯", title: "الأعداد الكسريّة العشريّة", desc: "المقام 10 أو 100 أو 1000، والتحويل إلى عدد عشري.", date: "2026-12-23", dir: "math/kusur-ashari/", draft: true},
     {id: "himaya", subject: "history", level: 6, icon: "📜", title: "انتصاب الحماية الفرنسيّة بتونس", desc: "الأسباب والمراحل والمقاومة ونتائج الهيمنة الاستعماريّة، مع خريطة متحرّكة.", date: "2026-12-23", dir: "history/himaya/", draft: true},
     {id: "afril1938", subject: "history", level: 6, icon: "🕯️", title: "الحركة الوطنيّة وأحداث 9 أفريل 1938", desc: "من حركة الشباب التونسي إلى عيد الشهداء: الأحزاب والزعماء والمسيرات.", date: "2026-12-23", dir: "history/afril1938/", draft: true},
     {id: "tanasub", subject: "math", level: 5, icon: "⚖️", title: "التناسب الطردي وخصائصه", desc: "معامل التناسب والجدول والمستقيم، والبحث عن القيمة المجهولة.", date: "2026-12-23", dir: "math/tanasub/", draft: true},
@@ -71,15 +78,15 @@ window.SITE = {
     math: [
       {e: "📐", unit: "هندسة", items: [
         {t: "قياس محيط الدائرة", lesson: "muhit"},
-        {t: "قياس مساحة المثلّث"},
-        {t: "قياس مساحة متوازي الأضلاع والمعيّن"},
-        {t: "قياس مساحة شبه المنحرف"},
-        {t: "قياس محيط شكل مركّب من الأشكال المدروسة"},
-        {t: "قياس مساحة شكل مركّب من الأشكال المدروسة"}]},
+        {t: "قياس مساحة المثلّث", lesson: "muthallath"},
+        {t: "قياس مساحة متوازي الأضلاع والمعيّن", lesson: "mutawazi"},
+        {t: "قياس مساحة شبه المنحرف", lesson: "munharif"},
+        {t: "قياس محيط شكل مركّب من الأشكال المدروسة", lesson: "muhit-murakkab"},
+        {t: "قياس مساحة شكل مركّب من الأشكال المدروسة", lesson: "misaha-murakkab"}]},
       {e: "🔢", unit: "حساب", items: [
-        {t: "الكتابات المختلفة للأعداد العشريّة"},
+        {t: "الكتابات المختلفة للأعداد العشريّة", lesson: "ashari"},
         {t: "تفكيك وتركيب ومقارنة وترتيب الأعداد الكسريّة", lesson: "kusur"},
-        {t: "الأعداد الكسريّة العشريّة"},
+        {t: "الأعداد الكسريّة العشريّة", lesson: "kusur-ashari"},
         {t: "توظيف التناسب في إيجاد نسبة مائوية", lesson: "nisba"}]}
     ],
     history: [
@@ -100,6 +107,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-23", type: "دروس جديدة", subject: "math", text: "اكتملت دروس برنامج الثلاثي الثاني للسنة السادسة: 7 دروس جديدة", url: "math/"},
     {date: "2026-12-23", type: "درس جديد", subject: "history", text: "نُشر درس «الحركة الوطنيّة وأحداث 9 أفريل 1938»", url: "history/afril1938/"},
     {date: "2026-12-23", type: "درس جديد", subject: "history", text: "نُشر درس «انتصاب الحماية الفرنسيّة بتونس»", url: "history/himaya/"},
     {date: "2026-12-23", type: "درس جديد", subject: "math", text: "نُشر درس «التناسب الطردي وخصائصه»", url: "math/tanasub/"},

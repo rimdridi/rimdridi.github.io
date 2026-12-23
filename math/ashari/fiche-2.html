@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>أتدرّب: كتابات العدد العشري – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔢</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../ashkal.js"></script>
+<script>
+{
+  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="ltr" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
+  WARAQA({
+    subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "أتدرّب: كتابات العدد العشري", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: (() => { const PL = (rows, sol) => `<table dir="ltr"><tr>${["العشرات", "الآحاد", "الأعشار", "من مئة", "من ألف"].map((x, i) => `<th style="background:${i < 2 ? "#dcebff" : "#ffe0c7"}">${x}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map((x, i) => `<td${i === 1 ? ' style="border-right:4px solid #d6322d"' : ""}>${sol ? d(x, "m") : `<b>${x}</b>`}</td>`).join("")}</tr>`).join("")}</table>`; const af = (n, k) => `<span class="fr ans"><i>${m(n)}</i><i>${k}</i></span>`; return b("1. أضع في الجدول: 14,205 ثمّ 9,06 ثمّ 30,7", PL([["1", "4", "2", "0", "5"], ["", "9", "0", "6", ""], ["3", "0", "7", "", ""]], 1))
+      + b("2. أكمل الجدول", `<table><tr><th>العدد العشري</th><th>عدد صحيح وكسور</th><th>كسر عشري</th></tr><tr><td>2,45</td><td>${L(`2 + ${af(4, 10)} + ${af(5, 100)}`)}</td><td>${af(245, 100)}</td></tr><tr><td>${m("7,3")}</td><td>${L(`7 + ${fr(3, 10)}`)}</td><td>${af(73, 10)}</td></tr><tr><td>${m("6,18")}</td><td>${L(`6 + ${af(1, 10)} + ${af(8, 100)}`)}</td><td>${fr(618, 100)}</td></tr><tr><td>${m("5,009")}</td><td>${L(`5 + ${fr(9, 1000)}`)}</td><td>${af(5009, 1000)}</td></tr></table>`)
+      + b("3. أكتب = أو ≠", `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;justify-items:center">${[["4,5", "=", "4,50"], ["3,07", "≠", "3,7"], ["1,2", "=", fr(120, 100)], ["0,8", "≠", fr(8, 100)], ["6", "=", "6,0"], ["2,30", "=", fr(23, 10)]].map(r => L(`<b>${r[0]}</b> ${m(r[1])} <b>${r[2]}</b>`)).join("")}</div>`)
+      + b("4. أشطب الأصفار غير الضروريّة ثمّ أعيد الكتابة", `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center">${[["4,050", "4,05"], ["30,60", "30,6"], ["0,700", "0,7"], ["10,200", "10,2"]].map(r => `<span><b>${r[0]}</b><br>${m(r[1])}</span>`).join("")}</div>`)
+      + b("5. وضعيّة: أطوال التلاميذ", `<p>أكتب كلّ طول بالمتر ثمّ أرتّبها من الأصغر إلى الأكبر.</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><span>أمينة 1 م و42 صم: ${m("1,42 م")}</span><span>سليم 138 صم: ${m("1,38 م")}</span><span>هدى 1 م و5 صم: ${m("1,05 م")}</span></div>${d("1,05 م ثمّ 1,38 م ثمّ 1,42 م", "l")}`); })(),
+    memo: ["3,47 = 3 + 0,4 + 0,07"]
+  });
+}
+</script>
+</body>
+</html>

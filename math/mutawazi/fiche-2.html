@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>أتدرّب: متوازي الأضلاع والمعيّن – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔷</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../ashkal.js"></script>
+<script>
+{
+  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="ltr" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
+  WARAQA({
+    subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "أتدرّب: متوازي الأضلاع والمعيّن", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: b("1. أحسب المساحة", col(3, ASH.para(9, 4, 2, "9 صم", "4 صم", 230) + d(`${e("9 × 4 = 36")} صم²`, "l"), ASH.rhomb(12, 7, "12 صم", "7 صم", 230) + d(`${e("12 × 7 ÷ 2 = 42")} صم²`, "l"), ASH.para(6, 6, 3, "6 صم", "6 صم", 210) + d(`${e("6 × 6 = 36")} صم²`, "l")))
+      + b("2. أكمل الجدولين", col(2, `<table><tr><th colspan="3">متوازي الأضلاع</th></tr><tr><th>القاعدة</th><th>الارتفاع</th><th>المساحة</th></tr><tr><td>6,5 م</td><td>8 م</td><td>${m("52 م²")}</td></tr><tr><td>12 م</td><td>${m("6 م")}</td><td>72 م²</td></tr><tr><td>${m("9 م")}</td><td>5 م</td><td>45 م²</td></tr></table>`, `<table><tr><th colspan="3">المعيّن</th></tr><tr><th>القطر 1</th><th>القطر 2</th><th>المساحة</th></tr><tr><td>14 صم</td><td>6 صم</td><td>${m("42 صم²")}</td></tr><tr><td>10 صم</td><td>${m("7 صم")}</td><td>35 صم²</td></tr><tr><td>${m("8 صم")}</td><td>6 صم</td><td>24 صم²</td></tr></table>`))
+      + b("3. المحيط أم المساحة؟", col(2, ASH.draw({s: [{p: [[0, 0], [10, 0], [13.3, 5], [3.3, 5]], f: "#cfe3ff"}], l: [[3.3, 0, 3.3, 5, "h"]], r: [[3.3, 0, 1, 1]], t: [[5, -.9, "10 صم", ASH.BLUE], [4.8, 2.5, "5 صم", ASH.RED], [.6, 3, "6 صم"]]}, 290), q("المحيط:", `${e("(10 + 6) × 2 = 32")} صم`) + q("المساحة:", `${e("10 × 5 = 50")} صم²`)))
+      + b("4. وضعيّة: الممرّ المزخرف", `<p>ممرّ على شكل متوازي أضلاع قاعدته 15 م وارتفاعه 2 م، في وسطه زخرفة على شكل معيّن قطراه 3 م و2 م. نبلّط الباقي بـ 24 د للمتر المربّع.</p>${q("أ) ما المساحة التي نبلّطها؟", `${e("15 × 2 = 30")}، ${e("3 × 2 ÷ 2 = 3")}، ثمّ ${e("30 − 3 = 27")} م²`)}${q("ب) ما ثمن البلاط؟", `${e("27 × 24 = 648")} د`)}`),
+    memo: ["متوازي الأضلاع: القاعدة × الارتفاع. المعيّن: القطر × القطر ÷ 2."]
+  });
+}
+</script>
+</body>
+</html>

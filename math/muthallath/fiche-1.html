@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>مساحة المثلّث – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔺</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../ashkal.js"></script>
+<script>
+{
+  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="ltr" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
+  WARAQA({
+    subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "مساحة المثلّث", back: ["./", "الدرس"],
+    body: b("القاعدة والارتفاع", `<p class="sand">الارتفاع قطعة <b>عموديّة</b> على القاعدة أو على امتدادها، تنطلق من الرأس المقابل.</p>${col(3, ASH.tri(8, 5, 3, "القاعدة", "الارتفاع", 230) + '<p style="text-align:center">حادّ الزوايا</p>', ASH.tri(7, 5, 0, "القاعدة", "الارتفاع", 230) + '<p style="text-align:center">قائم</p>', ASH.tri(5, 5, 8, "القاعدة", "الارتفاع", 230) + '<p style="text-align:center">منفرج</p>')}`)
+      + b("المثلّث نصف المستطيل", col(2, ASH.draw({s: [{p: [[0, 0], [8, 0], [8, 5], [0, 5]], f: "#e9eefb"}, {p: [[0, 0], [8, 0], [3, 5]], f: "#ffd0c2"}], l: [[3, 0, 3, 5, "h"]], t: [[4, -.7, "8 صم", ASH.BLUE], [3.9, 2, "5 صم", ASH.RED]]}, 300), big("مساحة المثلّث = القاعدة × الارتفاع ÷ 2") + `<p>المستطيل: ${e("8 × 5 = 40")} صم²</p><p>المثلّث: ${e("40 ÷ 2 = 20")} صم²</p>`), "", "v")
+      + b("أبحث عن بُعد مجهول", col(2, `<div class="sand"><b>الارتفاع</b> = المساحة × 2 ÷ القاعدة<br>المساحة 24 م² والقاعدة 8 م: ${e("24 × 2 ÷ 8 = 6")} م</div>`, `<div class="sand"><b>القاعدة</b> = المساحة × 2 ÷ الارتفاع<br>المساحة 24 م² والارتفاع 6 م: ${e("24 × 2 ÷ 6 = 8")} م</div>`)),
+    memo: ["لا أنسى القسمة على 2، والضلع المائل ليس ارتفاعًا."]
+  });
+}
+</script>
+</body>
+</html>

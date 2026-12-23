@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>متوازي الأضلاع والمعيّن – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔷</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../ashkal.js"></script>
+<script>
+{
+  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="ltr" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
+  WARAQA({
+    subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "متوازي الأضلاع والمعيّن", back: ["./", "الدرس"],
+    body: b("مساحة متوازي الأضلاع", `<p>أقصّ المثلّث وألصقه في الجهة الأخرى فأحصل على <b>مستطيل</b>.</p>${col(2, ASH.draw({s: [{p: [[0, 0], [3, 0], [3, 5]], f: "#ffb8a8"}, {p: [[3, 0], [9, 0], [12, 5], [3, 5]], f: "#cfe3ff"}], l: [[3, 0, 3, 5, "h"]], t: [[4.5, -.8, "9 صم", ASH.BLUE], [4.3, 2.5, "5 صم", ASH.RED]]}, 300), ASH.draw({s: [{p: [[3, 0], [9, 0], [12, 5], [3, 5]], f: "#cfe3ff"}, {p: [[9, 0], [12, 0], [12, 5]], f: "#ffb8a8"}], t: [[7.5, -.8, "9 صم", ASH.BLUE], [2.1, 2.5, "5 صم", ASH.RED]]}, 260))}${big("المساحة = القاعدة × الارتفاع")}<p style="text-align:center">${e("9 × 5 = 45")} صم²</p>`)
+      + b("مساحة المعيّن", col(2, ASH.draw({s: [{p: [[0, 0], [10, 0], [10, 6], [0, 6]], f: "#fff"}, {p: [[0, 3], [5, 6], [10, 3], [5, 0]], f: "#cbb8ff"}], l: [[0, 3, 10, 3, "b"], [5, 0, 5, 6, "h"]], t: [[2.8, 2.3, "10 صم", ASH.BLUE], [6.3, 4.4, "6 صم", ASH.RED]]}, 300), `<p>المعيّن <b>نصف</b> المستطيل الذي بُعداه هما القطران.</p>${big("المساحة = القطر الكبير × القطر الصغير ÷ 2")}<p style="text-align:center">${e("10 × 6 ÷ 2 = 30")} صم²</p>`), "", "v")
+      + b("أبحث عن بُعد مجهول", `<table><tr><th>أبحث عن</th><th>القانون</th><th>مثال</th></tr><tr><td>ارتفاع متوازي الأضلاع</td><td>المساحة ÷ القاعدة</td><td>${e("56 ÷ 8 = 7")}</td></tr><tr><td>قاعدة متوازي الأضلاع</td><td>المساحة ÷ الارتفاع</td><td>${e("56 ÷ 7 = 8")}</td></tr><tr><td>أحد قطري المعيّن</td><td>المساحة × 2 ÷ القطر الآخر</td><td>${e("24 × 2 ÷ 6 = 8")}</td></tr></table>`),
+    memo: ["الارتفاع عمودي: لا أستعمل الضلع المائل في حساب المساحة."]
+  });
+}
+</script>
+</body>
+</html>

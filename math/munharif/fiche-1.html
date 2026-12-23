@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>مساحة شبه المنحرف – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔶</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../ashkal.js"></script>
+<script>
+{
+  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="ltr" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
+  WARAQA({
+    subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "مساحة شبه المنحرف", back: ["./", "الدرس"],
+    body: b("عناصر شبه المنحرف", col(2, `<p class="sand">رباعي له ضلعان متوازيان: <b>القاعدة الكبرى</b> و<b>القاعدة الصغرى</b>. <b>الارتفاع</b> هو البعد العمودي بينهما.</p>`, ASH.trap(10, 6, 5, 2, "القاعدة الكبرى", "القاعدة الصغرى", "الارتفاع", 320)))
+      + b("من أين جاء القانون؟", `<p>شبه منحرف مع نسخة مقلوبة منه يكوّنان متوازي أضلاع قاعدته مجموع القاعدتين.</p>${ASH.draw({s: [{p: [[0, 0], [8, 0], [6, 4], [2, 4]], f: "#c9f0dc"}, {p: [[8, 0], [12, 0], [14, 4], [6, 4]], f: "#ffe3a3"}], l: [[2, 0, 2, 4, "h"]], t: [[4, -.9, "8 صم", ASH.BLUE], [10, -.9, "4 صم", ASH.BLUE], [3.3, 2, "4 صم", ASH.RED]]}, 360)}${big("المساحة = (القاعدة الكبرى + القاعدة الصغرى) × الارتفاع ÷ 2")}`, "", "v")
+      + b("طريقتي في 3 خطوات", col(3, `<div class="sand"><b>1. أجمع القاعدتين</b><br>${e("8 + 4 = 12")}</div>`, `<div class="sand"><b>2. أضرب في الارتفاع</b><br>${e("12 × 4 = 48")}</div>`, `<div class="sand"><b>3. أقسم على 2</b><br>${e("48 ÷ 2 = 24")} صم²</div>`))
+      + b("أبحث عن الارتفاع", `<p><b>الارتفاع = المساحة × 2 ÷ مجموع القاعدتين</b></p><p>المساحة 36 م² والقاعدتان 7 م و5 م: ${e("36 × 2 ÷ 12 = 6")} م</p>`),
+    memo: ["أجمع القاعدتين أوّلًا، ثمّ أضرب، ثمّ أقسم على 2."]
+  });
+}
+</script>
+</body>
+</html>

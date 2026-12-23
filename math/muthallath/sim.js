@@ -1,0 +1,16 @@
+/* 1) أحرّك الرأس : المساحة لا تتغيّر. 2) مسابقة من 6 مثلّثات */
+{
+  const box = document.getElementById("sim"), $ = s => box.querySelector(s), {f, R, I} = ASH, T = (x, y, s, c = I, z = 22) => `<text x="${x}" y="${y}" font-size="${z}" font-weight="800" text-anchor="middle" fill="${c}" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${s}</text>`;
+  box.innerHTML = `<h2>أحرّك رأس المثلّث</h2><div class="stage"><svg viewBox="0 0 800 340" id="g" role="img" aria-label="مثلّث داخل مستطيل"></svg><div class="ctrl"><label>القاعدة: <input type="range" id="b" min="4" max="12" value="8"></label><label>الارتفاع: <input type="range" id="h" min="2" max="6" value="5"></label><label>الرأس: <input type="range" id="a" min="0" max="100" value="35"></label></div><div class="ctrl"><button class="btn small mint" id="k">🧩 أقارن بالمستطيل</button></div><div class="say" id="s" aria-live="polite"></div></div><div id="z"></div>`;
+  let on = false, moved = false;
+  const draw = () => {
+    const b = +$("#b").value, h = +$("#h").value, a = $("#a").value / 100 * b, u = 44, x = 400 - b * u / 2, y = 290, X = v => x + v * u, Y = v => y - v * u;
+    $("#g").innerHTML = `<rect width="800" height="340" fill="#fff8ec"/>${Array.from({length: 19}, (_, i) => `<path d="M${x % u + i * u} 0V340" stroke="#f0e2c8" stroke-width="2"/>`).join("")}${Array.from({length: 8}, (_, i) => `<path d="M0 ${y % u + i * u}H800" stroke="#f0e2c8" stroke-width="2"/>`).join("")}
+      ${on ? `<g class="pop"><path d="M${X(0)} ${Y(0)}V${Y(h)}H${X(a)}Z" fill="#bfe3ff"/><path d="M${X(b)} ${Y(0)}V${Y(h)}H${X(a)}Z" fill="#c9f0dc"/><rect x="${X(0)}" y="${Y(h)}" width="${b * u}" height="${h * u}" fill="none" stroke="#3a86ff" stroke-width="4" stroke-dasharray="9 6"/></g>` : ""}
+      <path d="M${X(0)} ${Y(0)}H${X(b)}L${X(a)} ${Y(h)}Z" fill="#ff9f8a" stroke="${I}" stroke-width="5" stroke-linejoin="round"/><path d="M${X(a)} ${Y(0)}V${Y(h)}" stroke="#d6322d" stroke-width="5" stroke-dasharray="10 6"/><circle cx="${X(a)}" cy="${Y(h)}" r="10" fill="#ffc93c" stroke="${I}" stroke-width="4"/>${T(400, 326, `القاعدة ${b} صم`, "#1f5fc4")}${T(X(a) + (a > b / 2 ? -40 : 40), Y(h * .45), `${h} صم`, "#d6322d")}`;
+    $("#s").textContent = on ? `المستطيل: ${b} × ${h} = ${b * h} صم². المثلّث نصفه: ${b * h} ÷ 2 = ${f(b * h / 2)} صم²` : `المساحة: ${b} × ${h} ÷ 2 = ${f(b * h / 2)} صم²${moved ? ". حرّكتُ الرأس فقط، فلم تتغيّر المساحة!" : ""}`;
+    $("#k").textContent = on ? "🧩 أخفي المستطيل" : "🧩 أقارن بالمستطيل";
+  };
+  $("#k").onclick = () => { on = !on; draw(); }; $("#a").oninput = () => { moved = true; draw(); }; $("#b").oninput = $("#h").oninput = () => { moved = false; draw(); }; draw();
+  ASH.quiz($("#z"), "مسابقة المثلّثات", i => { const b = R([4, 6, 8, 10, 12]), h = R([3, 5, 6, 7, 9]), a = [b * .3, 0, b * 1.4, b * .5, b, b * .7][i]; if (i === 4) { const S = b * h / 2; return {fig: ASH.tri(b, h, a, `${b} صم`, "؟", 320), q: `المساحة ${f(S)} صم² والقاعدة ${b} صم. ما هو الارتفاع؟`, a: h, u: "صم", how: `${f(S)} × 2 ÷ ${b} = ${h}`, tip: "أضاعف المساحة ثمّ أقسم على القاعدة."}; } return {fig: ASH.tri(b, h, a, `${b} صم`, `${h} صم`, 320), q: "أحسب مساحة المثلّث.", a: b * h / 2, u: "صم²", how: `${b} × ${h} ÷ 2 = ${f(b * h / 2)}`, tip: "هل قسمتُ على 2؟"}; });
+}

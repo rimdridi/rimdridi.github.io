@@ -1,0 +1,29 @@
+/* 1) النملة تدور حول الشكل. 2) مسابقة */
+{
+  const box = document.getElementById("sim"), $ = s => box.querySelector(s), {f, R, I} = ASH, T = (x, y, s, c = I, z = 22) => `<text x="${x}" y="${y}" font-size="${z}" font-weight="800" text-anchor="middle" fill="${c}" stroke="#fff" stroke-width="5" stroke-linejoin="round" paint-order="stroke">${s}</text>`;
+  const A = (x, y, r, a, b) => ASH.arc(x, y, r, a, b);
+  const SH = [
+    {n: "حرف L", e: [[[0, 0], [10, 0], 10], [[10, 0], [10, 3], 3], [[10, 3], [6, 3], 4], [[6, 3], [6, 6], 3], [[6, 6], [0, 6], 6], [[0, 6], [0, 0], 6]], in: [], w: 10, h: 6},
+    {n: "بيت", e: [[[0, 0], [6, 0], 6], [[6, 0], [6, 4], 4], [[6, 4], [3, 8], 5], [[3, 8], [0, 4], 5], [[0, 4], [0, 0], 4]], in: [[0, 4, 6, 4]], w: 6, h: 8},
+    {n: "حديقة", e: [[[0, 0], [10, 0], 10], [...A(10, 2, 2, -90, 90), 6.28], [[10, 4], [0, 4], 10], [[0, 4], [0, 0], 4]], in: [[10, 0, 10, 4]], w: 12, h: 4}];
+  box.innerHTML = `<h2>النملة تدور حول الشكل</h2><div class="stage"><div class="pick">${SH.map((s, i) => `<button type="button" data-g="${i}">${s.n}</button>`).join("")}</div><svg viewBox="0 0 800 360" id="g" role="img" aria-label="نملة تمشي على الخطّ الخارجي"></svg><div class="ctrl"><button class="btn small mint" id="go">🐜 تمشي ضلعًا</button><button class="btn small alt" id="re">🔄 من البداية</button></div><div class="say" id="s" aria-live="polite"></div></div><div id="z"></div>`;
+  let g = 0, k = 0, raf = 0;
+  const geo = () => { const s = SH[g], u = Math.min(620 / s.w, 270 / s.h); return {s, u, X: v => 400 - s.w * u / 2 + v * u, Y: v => 318 - v * u}; };
+  const pts = e => e.slice(0, -1);
+  const draw = (p = 0) => {
+    const {s, X, Y} = geo(), D = a => "M" + a.map(q => `${X(q[0]).toFixed(1)} ${Y(q[1]).toFixed(1)}`).join("L"), all = s.e.flatMap(pts);
+    let pos = pts(s.e[Math.min(k, s.e.length - 1)])[0], trail = []; if (k >= s.e.length) pos = pts(s.e[0])[0];
+    if (p && k < s.e.length) { const a = pts(s.e[k]), t = p * (a.length - 1), i = Math.min(a.length - 2, Math.floor(t)), r = t - i; pos = [a[i][0] + (a[i + 1][0] - a[i][0]) * r, a[i][1] + (a[i + 1][1] - a[i][1]) * r]; trail = [...a.slice(0, i + 1), pos]; }
+    const cx = s.w / 2, cy = s.h / 2;
+    $("#g").innerHTML = `<rect width="800" height="360" fill="#f4fbe9"/><path d="${D(all)}Z" fill="#fff0c9" stroke="#b9b2cc" stroke-width="5" stroke-linejoin="round"/>${s.in.map(l => `<path d="${D([[l[0], l[1]], [l[2], l[3]]])}" stroke="#8a83a3" stroke-width="4" stroke-dasharray="9 7"/>`).join("")}${s.e.slice(0, k).concat(trail.length > 1 ? [[...trail, 0]] : []).map(e => `<path d="${D(pts(e))}" stroke="#e34f4f" stroke-width="9" fill="none" stroke-linecap="round"/>`).join("")}${s.e.map((e, i) => { const a = pts(e), m = a.length > 2 ? a[20] : [(a[0][0] + a[1][0]) / 2, (a[0][1] + a[1][1]) / 2], q = a[a.length - 1], dx = q[0] - a[0][0], dy = q[1] - a[0][1], L = Math.hypot(dx, dy); return T(X(m[0]) + dy / L * 36, Y(m[1]) + dx / L * 26 + 7, `${f(e[e.length - 1])} م`, i < k ? "#d6322d" : I, 20); }).join("")}<text x="${X(pos[0])}" y="${Y(pos[1]) + 10}" font-size="36" text-anchor="middle">🐜</text>`;
+  };
+  const say = () => { const L = SH[g].e.map(e => e[e.length - 1]), n = L.length, sum = L.slice(0, k).reduce((a, b) => a + b, 0); $("#s").textContent = !k ? "تنطلق النملة وتدور حول الشكل من الخارج. أضغط لتمشي ضلعًا بعد ضلع." : k < n ? `قطعت حتّى الآن: ${k > 1 ? L.slice(0, k).map(f).join(" + ") + " = " : ""}${f(sum)} م` : `🎉 دارت دورة كاملة! المحيط: ${L.map(f).join(" + ")} = ${f(sum)} م${SH[g].in.length ? ". لم تمش على الخطّ المتقطّع لأنّه داخل الشكل." : ""}`; $("#go").disabled = k >= n; };
+  const start = i => { cancelAnimationFrame(raf); raf = 0; g = i; k = 0; box.querySelectorAll("[data-g]").forEach((b, j) => b.setAttribute("aria-pressed", j === i)); draw(); say(); };
+  $("#go").onclick = () => { if (raf || k >= SH[g].e.length) return; const t0 = performance.now(); const tick = t => { const p = Math.min(1, Math.max(.001, (t - t0) / 900)); if (p < 1) { draw(p); raf = requestAnimationFrame(tick); } else { raf = 0; k++; draw(); say(); } }; raf = requestAnimationFrame(tick); };
+  $("#re").onclick = () => start(g); box.querySelectorAll("[data-g]").forEach(b => b.onclick = () => start(+b.dataset.g)); start(0);
+  ASH.quiz($("#z"), "مسابقة المحيطات", i => {
+    if (i % 3 === 0) { const a = R([8, 10, 12]), b = R([6, 7, 8]), c = R([3, 4]), d = R([2, 3]); return {fig: ASH.draw({s: [{p: [[0, 0], [a, 0], [a, d], [a - c, d], [a - c, b], [0, b]]}], t: [[a / 2, -.8, `${a} م`, ASH.BLUE], [-.9, b / 2, `${b} م`, ASH.BLUE], [a - c / 2, d + .8, `${c} م`, ASH.RED], [a + .9, d / 2, `${d} م`, ASH.RED]]}, 320), q: "أحسب محيط الشكل.", a: 2 * (a + b), u: "م", how: `${a} + ${d} + ${c} + ${b - d} + ${a - c} + ${b} = ${2 * (a + b)}`, tip: "أجد الضلعين الناقصين بالطرح أوّلًا."}; }
+    if (i % 3 === 1) { const c = R([4, 5, 6]), l = R([5, 7]); return {fig: ASH.draw({s: [{p: [[0, 0], [c, 0], [c, c], [0, c]], f: "#cfe3ff"}, {p: [[0, c], [c, c], [c / 2, c + Math.sqrt(l * l - c * c / 4)]], f: "#ffd0c2"}], t: [[c / 2, -.8, `${c} م`, ASH.BLUE], [-.2, c + 2.3, `${l} م`, ASH.RED], [c + .2, c + 2.3, `${l} م`, ASH.RED]]}, 300), q: "مربّع فوقه مثلّث. أحسب المحيط.", a: 3 * c + 2 * l, u: "م", how: `${c} × 3 + ${l} × 2 = ${3 * c + 2 * l}`, tip: "الضلع المشترك لا يُحسب."}; }
+    const w = R([2, 4, 6]), L = R([8, 10, 12]); return {fig: ASH.draw({s: [{p: [[0, 0], [L, 0], ...ASH.arc(L, w / 2, w / 2, -90, 90), [0, w]], f: "#c9f0dc"}], l: [[L, 0, L, w, "g"]], t: [[L / 2, -.9, `${L} م`, ASH.BLUE], [-.9, w / 2, `${w} م`, ASH.BLUE]]}, 340), q: "مستطيل مع نصف قرص. أحسب المحيط (π = 3,14).", a: Math.round((2 * L + w + w * 1.57) * 100) / 100, u: "م", how: `القوس: ${w} × 3,14 ÷ 2 = ${f(w * 1.57)}، ثمّ ${L} + ${L} + ${w} + ${f(w * 1.57)} = ${f(2 * L + w + w * 1.57)}`, tip: "أحسب القوس أوّلًا، ولا أحسب الخطّ المتقطّع."};
+  });
+}

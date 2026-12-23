@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>أتدرّب: الكسور العشريّة – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../ashkal.js"></script>
+<script>
+{
+  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="ltr" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
+  WARAQA({
+    subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "أتدرّب: الكسور العشريّة", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: (() => { const grid = (n, w = 120) => `<svg viewBox="0 0 204 204" width="${w}" style="direction:ltr" role="img" aria-label="${n} مربّعًا ملوّنًا من 100">${Array.from({length: 100}, (_, i) => `<rect x="${2 + Math.floor(i / 10) * 20}" y="${2 + i % 10 * 20}" width="20" height="20" fill="${i < n ? "#ff9f9f" : "#fff"}" stroke="#2b2350" stroke-width="1.5"/>`).join("")}</svg>`, af = (n, k) => `<span class="fr ans"><i>${m(n)}</i><i>${k}</i></span>`; return b("1. أحوّط الكسور العشريّة", `<div style="display:flex;justify-content:space-around">${[[7, 10, 1], [5, 6], [31, 100, 1], [10, 3], [4, 1000, 1], [100, 7]].map(r => `<span class="rg${r[2] ? " y" : ""}">${fr(r[0], r[1])}</span>`).join("")}</div>`)
+      + b("2. أكتب الجزء الملوّن كسرًا عشريًّا ثمّ عددًا عشريًّا", `<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center">${[20, 45, 7, 83].map(n => `<div>${grid(n, 104)}<br>${L(`${af(n, 100)} = ${m("0," + String(n).padStart(2, "0"))}`)}</div>`).join("")}</div>`)
+      + b("3. أكتب عددًا عشريًّا", `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;justify-items:center">${[[8, 10, "0,8"], [246, 100, "2,46"], [5, 100, "0,05"], [73, 10, "7,3"], [19, 1000, "0,019"], [1500, 1000, "1,5"]].map(r => L(`${fr(r[0], r[1])} = ${m(r[2])}`)).join("")}</div>`)
+      + b("4. أحوّل إلى كسر عشري", `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;justify-items:center">${[[1, 2, 10], [4, 5, 10], [3, 25, 100], [9, 50, 100], [3, 4, 100], [3, 8, 1000]].map(r => L(`${fr(r[0], r[1])} = ${af(r[0] * r[2] / r[1], r[2])}`)).join("")}</div>`)
+      + b("5. وضعيّة: رحلة الدرّاج", `<p>قطع درّاج ${fr(3, 10)} من مسافة 200 كم صباحًا و${fr(45, 100)} منها بعد الزوال.</p>${q("أ) ما المسافة التي قطعها في كلّ فترة؟", `${e("200 ÷ 10 × 3 = 60")} كم و ${e("200 ÷ 100 × 45 = 90")} كم`)}${q("ب) كم كيلومترًا بقي؟", `${e("200 − 60 − 90 = 50")} كم`)}`); })(),
+    memo: ["أضرب البسط والمقام في نفس العدد."]
+  });
+}
+</script>
+</body>
+</html>

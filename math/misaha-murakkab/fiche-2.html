@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>أتدرّب: مساحة شكل مركّب – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../ashkal.js"></script>
+<script>
+{
+  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="ltr" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
+  WARAQA({
+    subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "أتدرّب: مساحة شكل مركّب", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: b("1. أحسب المساحة بطريقتين", col(2, ASH.draw({s: [{p: [[0, 0], [12, 0], [12, 4], [5, 4], [5, 9], [0, 9]], f: "#ffd98a"}], l: [[5, 0, 5, 4, "g"]], t: [[2.5, -.9, "5 م", ASH.BLUE], [-1.1, 4.5, "9 م", ASH.BLUE], [8.5, -.9, "7 م", ASH.BLUE], [13.1, 2, "4 م", ASH.RED]]}, 290), q("أفكّك وأجمع:", `${e("9 × 5 + 7 × 4 = 73")} م²`) + q("أكمل وأطرح:", `${e("12 × 9 − 7 × 5 = 73")} م²`)))
+      + b("2. أحسب مساحة الجزء الملوّن", col(3, ASH.draw({s: [{p: [[0, 0], [10, 0], [10, 6], [0, 6]], f: "#cfe3ff"}, {p: [[0, 6], [10, 6], [5, 9]], f: "#ffd0c2"}], l: [[5, 6, 5, 9, "h"]], t: [[5, -1, "10 م", ASH.BLUE], [-1.2, 3, "6 م", ASH.BLUE], [6.6, 7, "3 م", ASH.RED]]}, 220) + d(`${e("60 + 15 = 75")} م²`, "l"), ASH.draw({s: [{p: [[0, 0], [8, 0], [8, 8], [0, 8]], f: "#c9f0dc"}, {p: [[1, 4], [4, 6], [7, 4], [4, 2]], f: "#fff"}], l: [[1, 4, 7, 4, "b"], [4, 2, 4, 6, "h"]], t: [[4, -1, "8 صم", ASH.BLUE]]}, 200) + '<p style="text-align:center">قطرا المعيّن: 6 صم و4 صم</p>' + d(`${e("64 − 12 = 52")} صم²`, "l"), ASH.draw({s: [{p: [[0, 0], [5, 0], [5, 5], [0, 5]], f: "#ffe3a3"}, {p: [[5, 0], [9, -2], [9, 7], [5, 5]], f: "#e3d6ff"}], l: [[5, 2.5, 9, 2.5, "h"]], t: [[2.5, -1, "5 م", ASH.BLUE], [10.1, 2.5, "9 م", ASH.BLUE], [7, 3.4, "4 م", ASH.RED]]}, 220) + d(`${e("25 + 28 = 53")} م²`, "l")))
+      + b("3. وضعيّة: دهن الجدار", `<p>جدار مستطيل طوله 7 م وارتفاعه 3 م، فيه باب 2 م × 1 م ونافذة مربّعة ضلعها 1 م. يغطّي الكيلوغرام الواحد من الطلاء 6 م²، وثمنه 14 د.</p>${q("أ) ما مساحة الدهن؟", `${e("7 × 3 = 21")}، ${e("2 × 1 + 1 × 1 = 3")}، ثمّ ${e("21 − 3 = 18")} م²`)}${q("ب) ما كتلة الطلاء وما ثمنه؟", `${e("18 ÷ 6 = 3")} كغ، ثمّ ${e("3 × 14 = 42")} د`)}`),
+    memo: ["شكل مكوّن من أجزاء: أجمع. شكل فيه جزء فارغ: أطرح."]
+  });
+}
+</script>
+</body>
+</html>

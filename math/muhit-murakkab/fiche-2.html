@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>أتدرّب: محيط شكل مركّب – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏟️</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../ashkal.js"></script>
+<script>
+{
+  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="ltr" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
+  WARAQA({
+    subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "أتدرّب: محيط شكل مركّب", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: (() => { const Lsh = (w = 300, a = "10 م", b = "6 م", c = "4 م", d2 = "3 م") => ASH.draw({s: [{p: [[0, 0], [10, 0], [10, 3], [6, 3], [6, 6], [0, 6]], f: "#ffe3a3"}], t: [[5, -.8, a, ASH.BLUE], [-.9, 3, b, ASH.BLUE], [8, 3.8, c, ASH.RED], [10.9, 1.5, d2, ASH.RED]]}, w);
+const home = (w = 260) => ASH.draw({s: [{p: [[0, 0], [6, 0], [6, 4], [0, 4]], f: "#cfe3ff"}, {p: [[0, 4], [6, 4], [3, 8]], f: "#ffd0c2"}], t: [[3, -.8, "6 م", ASH.BLUE], [-.9, 2, "4 م", ASH.BLUE], [.5, 6.4, "5 م", ASH.RED], [5.5, 6.4, "5 م", ASH.RED]]}, w);
+const half = (w = 320) => ASH.draw({s: [{p: [[0, 0], [10, 0], ...ASH.arc(10, 2, 2, -90, 90), [0, 4]], f: "#c9f0dc"}], l: [[10, 0, 10, 4, "g"]], t: [[5, -.8, "10 م", ASH.BLUE], [-.9, 2, "4 م", ASH.BLUE]]}, w);
+ return b("1. أجد الأضلاع الناقصة ثمّ أحسب المحيط", col(2, Lsh(290, "12 م", "9 م", "5 م", "4 م"), q("الضلع الأفقي العلوي:", `${e("12 − 5 = 7")} م`) + q("الضلع العمودي الداخلي:", `${e("9 − 4 = 5")} م`) + q("المحيط:", `${e("12 + 4 + 5 + 5 + 7 + 9 = 42")} م`)))
+      + b("2. أحسب محيط كلّ شكل", col(3, ASH.draw({s: [{p: [[0, 0], [6, 0], [6, 6], [0, 6]], f: "#cfe3ff"}, {p: [[0, 6], [6, 6], [3, 11.2]], f: "#ffd0c2"}], t: [[3, -.9, "6 صم", ASH.BLUE], [.1, 9.2, "6 صم", ASH.RED]]}, 200) + d(`${e("6 × 5 = 30")} صم`, "l"), ASH.draw({s: [0, 2, 4].map(x => ({p: [[x, 0], [x + 2, 0], [x + 2, 2], [x, 2]], f: "#ffe3a3"})), t: [[1, -.6, "2 م", ASH.BLUE]]}, 220) + d(`${e("(6 + 2) × 2 = 16")} م`, "l"), ASH.draw({s: [{p: [[0, 0], [10, 0], ...ASH.arc(5, 0, 5, 0, 180)], f: "#c9f0dc"}], t: [[5, -.9, "10 صم", ASH.BLUE]]}, 220) + d(`${e("15,7 + 10 = 25,7")} صم`, "l")))
+      + b("3. الملعب", col(2, ASH.draw({s: [{p: [[0, 0], [100, 0], ...ASH.arc(100, 30, 30, -90, 90), [0, 60], ...ASH.arc(0, 30, 30, 90, 270)], f: "#bfe8a8"}], l: [[0, 0, 0, 60, "g"], [100, 0, 100, 60, "g"]], t: [[50, -10, "100 م", ASH.BLUE], [14, 30, "60 م", ASH.RED]]}, 320), q("طول القوسين معًا:", `${e("60 × 3,14 = 188,4")} م`) + q("محيط الملعب:", `${e("188,4 + 200 = 388,4")} م`)))
+      + b("4. وضعيّة: سياج الحديقة", `<p>حديقة تتكوّن من مستطيل 20 م × 10 م ونصف قرص قطره 10 م على أحد العرضين. نحيطها بسياج ونترك بابًا عرضه 1,7 م. ثمن المتر 12 د.</p>${q("أ) ما محيط الحديقة؟", `${e("10 × 3,14 ÷ 2 = 15,7")} ثمّ ${e("20 + 20 + 10 + 15,7 = 65,7")} م`)}${q("ب) ما ثمن السياج؟", `${e("65,7 − 1,7 = 64")} م ثمّ ${e("64 × 12 = 768")} د`)}`); })(),
+    memo: ["نصف دائرة: القطر × 3,14 ÷ 2"]
+  });
+}
+</script>
+</body>
+</html>

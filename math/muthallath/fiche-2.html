@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>أتدرّب: مساحة المثلّث – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔺</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../ashkal.js"></script>
+<script>
+{
+  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="ltr" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
+  WARAQA({
+    subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "أتدرّب: مساحة المثلّث", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: b("1. أحسب مساحة كلّ مثلّث", col(3, ...[[9, 4, 4], [6, 7, 0], [5, 6, 8]].map(([x, y, z]) => ASH.tri(x, y, z, x + " صم", y + " صم", 220) + d(`${e(`${x} × ${y} ÷ 2 = ${ASH.f(x * y / 2)}`)} صم²`, "l"))))
+      + b("2. أرسم الارتفاع الموافق للقاعدة الملوّنة", `<style>.sv{visibility:hidden}.sol .sv{visibility:visible}</style>` + col(3, ...[[[20, 110], [180, 110], [70, 20]], [[40, 110], [170, 110], [170, 25]], [[20, 110], [110, 110], [180, 25]]].map(p => `<svg viewBox="0 0 200 130" style="width:100%;direction:ltr" role="img" aria-label="مثلّث"><path d="M${p.map(v => v.join(" ")).join("L")}Z" fill="#fff3df" stroke="#2b2350" stroke-width="3"/><path d="M${p[0].join(" ")}L${p[1].join(" ")}" stroke="#1f5fc4" stroke-width="6"/><path class="sv" d="M${p[2].join(" ")}V110H${p[1][0]}" fill="none" stroke="#d6322d" stroke-width="3" stroke-dasharray="6 4"/></svg>`)))
+      + b("3. أكمل الجدول", `<table><tr><th>القاعدة</th><th>الارتفاع</th><th>المساحة</th></tr><tr><td>12 م</td><td>5 م</td><td>${d("30 م²")}</td></tr><tr><td>7 م</td><td>${d("8 م")}</td><td>28 م²</td></tr><tr><td>${d("10 م")}</td><td>9 م</td><td>45 م²</td></tr><tr><td>2 دسم</td><td>15 صم</td><td>${d("150 صم²")}</td></tr></table>`)
+      + b("4. وضعيّة: شراع القارب", `<p>شراع على شكل مثلّث قائم، ضلعاه القائمان 4 م و6 م. ثمن المتر المربّع من القماش 18 د.</p>${q("أ) ما مساحة الشراع؟", `${e("4 × 6 ÷ 2 = 12")} م²`)}${q("ب) ما ثمن قماش 3 أشرعة؟", `${e("12 × 18 = 216")} د، ثمّ ${e("216 × 3 = 648")} د`)}`),
+    memo: ["مساحة المثلّث = القاعدة × الارتفاع ÷ 2"]
+  });
+}
+</script>
+</body>
+</html>

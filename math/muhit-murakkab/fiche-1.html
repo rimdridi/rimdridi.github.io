@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>محيط شكل مركّب – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏟️</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../ashkal.js"></script>
+<script>
+{
+  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="ltr" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
+  WARAQA({
+    subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "محيط شكل مركّب", back: ["./", "الدرس"],
+    body: (() => { const Lsh = (w = 300, a = "10 م", b = "6 م", c = "4 م", d2 = "3 م") => ASH.draw({s: [{p: [[0, 0], [10, 0], [10, 3], [6, 3], [6, 6], [0, 6]], f: "#ffe3a3"}], t: [[5, -.8, a, ASH.BLUE], [-.9, 3, b, ASH.BLUE], [8, 3.8, c, ASH.RED], [10.9, 1.5, d2, ASH.RED]]}, w);
+const home = (w = 260) => ASH.draw({s: [{p: [[0, 0], [6, 0], [6, 4], [0, 4]], f: "#cfe3ff"}, {p: [[0, 4], [6, 4], [3, 8]], f: "#ffd0c2"}], t: [[3, -.8, "6 م", ASH.BLUE], [-.9, 2, "4 م", ASH.BLUE], [.5, 6.4, "5 م", ASH.RED], [5.5, 6.4, "5 م", ASH.RED]]}, w);
+const half = (w = 320) => ASH.draw({s: [{p: [[0, 0], [10, 0], ...ASH.arc(10, 2, 2, -90, 90), [0, 4]], f: "#c9f0dc"}], l: [[10, 0, 10, 4, "g"]], t: [[5, -.8, "10 م", ASH.BLUE], [-.9, 2, "4 م", ASH.BLUE]]}, w);
+ return b("القاعدة الذهبيّة", `<p class="sand" style="text-align:center">محيط الشكل المركّب هو طول الخطّ الذي يحيط به <b>من الخارج فقط</b>.<br>الأضلاع المشتركة داخل الشكل لا تُحسب.</p>`)
+      + b("مثال 1: مستطيل ومثلّث", col(2, home(230), `<p>أدور حول الشكل:</p><p>${e("6 + 4 + 5 + 5 + 4 = 24")} م</p><p>الضلع المشترك (6 م) في الوسط لا يُحسب.</p>`))
+      + b("مثال 2: أجد الأضلاع الناقصة", col(2, Lsh(300), `<p>الأفقي العلوي: ${e("10 − 4 = 6")} م</p><p>العمودي الداخلي: ${e("6 − 3 = 3")} م</p><p>المحيط: ${e("10 + 3 + 4 + 3 + 6 + 6 = 32")} م</p>`), "", "v")
+      + b("مثال 3: مستطيل ونصف قرص", col(2, half(310), `<p>القوس: ${e("4 × 3,14 ÷ 2 = 6,28")} م</p><p>القطع: ${e("10 + 10 + 4 = 24")} م</p><p>المحيط: ${e("24 + 6,28 = 30,28")} م</p>`)); })(),
+    memo: ["ألوّن الخطّ الخارجي، ثمّ أدور حوله مرّة واحدة."]
+  });
+}
+</script>
+</body>
+</html>

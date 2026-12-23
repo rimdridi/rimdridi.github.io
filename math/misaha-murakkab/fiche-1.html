@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>مساحة شكل مركّب – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧩</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../ashkal.js"></script>
+<script>
+{
+  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="ltr" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), q = (t, ...a) => `<p style="margin-bottom:0">${t}</p>${a.map(x => d(x, "l")).join("")}`, col = (n, ...c) => `<div style="display:grid;grid-template-columns:repeat(${n},1fr);gap:12px;align-items:center">${c.map(x => `<div>${x}</div>`).join("")}</div>`, big = t => `<p class="con" style="font-size:1.2em">${t}</p>`;
+  WARAQA({
+    subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "مساحة شكل مركّب", back: ["./", "الدرس"],
+    body: (() => { const cutL = (w = 300) => ASH.draw({s: [{p: [[0, 0], [6, 0], [6, 6], [0, 6]], f: "#ffd98a"}, {p: [[6, 0], [10, 0], [10, 3], [6, 3]], f: "#9cc7ff"}], t: [[3, -.8, "6 م", ASH.BLUE], [-.9, 3, "6 م", ASH.BLUE], [8, -.8, "4 م", ASH.BLUE], [10.9, 1.5, "3 م", ASH.RED], [3, 3, "1"], [8, 1.5, "2"]]}, w);
+const subL = (w = 300) => ASH.draw({s: [{p: [[0, 0], [10, 0], [10, 6], [0, 6]], f: "#ffd98a"}, {p: [[6, 3], [10, 3], [10, 6], [6, 6]], f: "#ffffff"}], t: [[5, -.8, "10 م", ASH.BLUE], [-.9, 3, "6 م", ASH.BLUE], [8, 2.2, "4 م", ASH.RED], [10.9, 4.5, "3 م", ASH.RED], [8, 4.5, "أطرح"]]}, w);
+const house = (w = 250) => ASH.draw({s: [{p: [[0, 0], [6, 0], [6, 4], [0, 4]], f: "#cfe3ff"}, {p: [[0, 4], [6, 4], [3, 8]], f: "#ffd0c2"}], l: [[3, 4, 3, 8, "h"]], t: [[3, -.8, "6 م", ASH.BLUE], [-.9, 2, "4 م", ASH.BLUE], [3.9, 5.4, "4 م", ASH.RED]]}, w);
+const pond = (w = 320, a = "12 م", b = "8 م", c = "6 م", d2 = "4 م") => ASH.draw({s: [{p: [[0, 0], [12, 0], [12, 8], [0, 8]], f: "#bfe8a8"}, {p: [[3, 4], [6, 6], [9, 4], [6, 2]], f: "#8fd0ff"}], l: [[3, 4, 9, 4, "b"], [6, 2, 6, 6, "h"]], t: [[6, -.9, a, ASH.BLUE], [-1, 4, b, ASH.BLUE], [1.7, 4, c, ASH.BLUE], [6, 6.9, d2, ASH.RED]]}, w);
+ return b("الطريقة 1: أفكّك وأجمع", col(2, cutL(300), `<p>الجزء 1: ${e("6 × 6 = 36")} م²</p><p>الجزء 2: ${e("4 × 3 = 12")} م²</p><p><b>المساحة:</b> ${e("36 + 12 = 48")} م²</p>`))
+      + b("الطريقة 2: أكمل وأطرح", col(2, subL(300), `<p>المستطيل الكبير: ${e("10 × 6 = 60")} م²</p><p>الجزء الزائد: ${e("4 × 3 = 12")} م²</p><p><b>المساحة:</b> ${e("60 − 12 = 48")} م²</p>`), "", "v")
+      + b("مثالان آخران", col(2, house(210) + `<p style="text-align:center">${e("6 × 4 + 6 × 4 ÷ 2 = 36")} م²</p>`, pond(290) + `<p style="text-align:center">العشب: ${e("12 × 8 − 6 × 4 ÷ 2 = 84")} م²</p>`))
+      + b("القوانين التي أحتاجها", `<table><tr><th>المستطيل</th><th>المثلّث</th><th>متوازي الأضلاع</th></tr><tr><td>الطول × العرض</td><td>القاعدة × الارتفاع ÷ 2</td><td>القاعدة × الارتفاع</td></tr><tr><th>المربّع</th><th>المعيّن</th><th>شبه المنحرف</th></tr><tr><td>الضلع × الضلع</td><td>القطر × القطر ÷ 2</td><td>(الكبرى + الصغرى) × الارتفاع ÷ 2</td></tr></table>`); })(),
+    memo: ["أجزاء لا تتراكب، ثمّ أتحقّق بطريقة ثانية."]
+  });
+}
+</script>
+</body>
+</html>
