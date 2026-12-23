@@ -9,7 +9,7 @@
 <link rel="stylesheet" href="../../style.css">
 <link rel="stylesheet" href="dars.css">
 </head>
-<body>
+<body data-lesson="dam" data-part="simulation">
 
 <header class="topbar">
   <div class="wrap">
@@ -30,9 +30,10 @@
 <main class="wrap">
   <nav class="tabs" aria-label="أجزاء الدرس">
     <a href="./">📖 الدرس</a>
-    <a href="worksheet.html">✏️ ورقة العمل</a>
-    <a href="simulator.html" aria-current="page">🎮 المحاكي</a>
+    <a href="rappel.html">🔁 التذكير</a>
+    <a href="worksheet.html">✏️ التمارين</a>
     <a href="correction.html">✅ التصحيح</a>
+    <a href="simulator.html" aria-current="page">🎮 المحاكي</a>
   </nav>
 
   <div class="simtabs" role="tablist">
@@ -435,5 +436,8 @@ document.getElementById("mGame").onclick = () => { game = true; stars = tries = 
 const h = location.hash.slice(1);
 openTab(["rihla", "tube", "micro"].includes(h) ? h : "rihla");
 </script>
+<script src="../../data.js"></script>
+<script src="../../site.js"></script>
+<script src="../../lesson.js"></script>
 </body>
 </html>

@@ -4,17 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>قسم الأستاذة ريم الدريدي</title>
-<meta name="description" content="موقع الأستاذة ريم الدريدي، معلّمة بمدرسة بلال الابتدائية المنزه 6 أريانة: دروس وتمارين ومحاكيات في الرياضيات والإيقاظ العلمي والتاريخ.">
+<meta name="description" content="موقع الأستاذة ريم الدريدي، معلّمة بمدرسة بلال الابتدائية المنزه 6: دروس وتذكير وتمارين وتصحيح ومحاكيات في الرياضيات والإيقاظ العلمي والتاريخ والجغرافيا والتربية المدنيّة.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css">
 <style>
-.subjects-grid.three{grid-template-columns:repeat(3,1fr);gap:24px}
-.tip{background:#e8fff9;border-inline-start:6px solid var(--mint);border-radius:14px;padding:12px 18px}
-a.subj{text-decoration:none;display:block;padding:34px 16px 26px}
-a.subj .e{font-size:70px}
-a.subj .fr{font-size:28px}
-a.subj .ar{font-size:18px;font-weight:700;opacity:.95}
-@media (max-width:900px){.subjects-grid.three{grid-template-columns:1fr}}
+a.subj{text-decoration:none;display:block;padding:28px 12px 22px}
+a.subj .fr{font-size:25px;margin:0;line-height:1.4}
+a.subj .ar{font-size:17px;font-weight:700;opacity:.95}
+a.subj .nb{display:inline-block;margin-top:8px;background:#fff;color:var(--ink);border-radius:99px;padding:0 14px;font-size:16px}
+#search{font:inherit;display:block;width:min(460px,100%);margin:0 auto 18px;border:3px solid var(--ink);border-radius:999px;padding:6px 22px;background:#fff;color:var(--ink)}
+.filters.lvl{margin:-14px 0 28px}
+.news{list-style:none;padding:0;margin:0 auto;max-width:760px;display:grid;gap:12px}
+.news li{background:#fff;border-radius:20px;padding:14px 20px;display:flex;gap:14px;align-items:center;border-inline-start:8px solid var(--c)}
+.news .e{font-size:34px}
+.news small{display:block;color:var(--soft);font-weight:700}
+@media (max-width:640px){.menu a{padding:5px 9px;font-size:17px}}
 </style>
 </head>
 <body>
@@ -23,11 +28,10 @@ a.subj .ar{font-size:18px;font-weight:700;opacity:.95}
   <div class="wrap">
     <a class="logo" href="./"><span class="bubble">ر</span> قسم الأستاذة ريم</a>
     <nav class="menu" aria-label="القائمة">
-      <a href="#about">من أنا؟</a>
       <a href="#subjects">المواد</a>
-      <a href="math/">الرياضيات</a>
-      <a href="science/">الإيقاظ العلمي</a>
-      <a href="history/">التاريخ</a>
+      <a href="#lessons">الدروس</a>
+      <a href="#news">الأنشطة</a>
+      <a href="#about">من أنا؟</a>
     </nav>
   </div>
 </header>
@@ -45,15 +49,15 @@ a.subj .ar{font-size:18px;font-weight:700;opacity:.95}
       <span class="hello">👋 مرحبًا يا أبطال!</span>
       <h1 aria-label="أهلًا وسهلًا"><span>أهلًا</span> <span>وسهلًا</span></h1>
       <p class="ar-name">الأستاذة ريم الدريدي</p>
-      <p class="lead">معلّمة بمدرسة بلال الابتدائية – المنزه 6، أريانة. هنا نتعلّم ونلعب معًا: دروس وأوراق عمل ومحاكيات في الرياضيات والإيقاظ العلمي والتاريخ.</p>
+      <p class="lead">معلّمة بمدرسة بلال الابتدائية – المنزه 6، أريانة. هنا نتعلّم ونلعب معًا: دروس وتمارين ومحاكيات في الرياضيات والإيقاظ العلمي والتاريخ والجغرافيا والتربية المدنيّة.</p>
       <div class="btns">
-        <a class="btn" href="#subjects">🚀 هيّا إلى الدروس</a>
+        <a class="btn" href="#lessons">🚀 هيّا إلى الدروس</a>
         <a class="btn alt" href="#about">👩‍🏫 من أنا؟</a>
       </div>
     </div>
     <div class="teacher">
       <span class="badge b1">مدرسة بلال</span>
-      <span class="badge b2">3 مواد</span>
+      <span class="badge b2">5 مواد</span>
       <div class="photo-frame">
         <div class="ring" aria-hidden="true"></div>
         <div class="avatar"><svg class="teach" viewBox="0 0 200 200" role="img" aria-label="المعلّمة">
@@ -88,13 +92,26 @@ a.subj .ar{font-size:18px;font-weight:700;opacity:.95}
 
 <section id="subjects">
   <div class="wrap">
-    <div class="title reveal"><h2>المواد</h2><p>اختر مادّة لترى دروسها</p></div>
-    <div class="subjects-grid three">
-      <a class="subj reveal" href="math/" style="background:#ff6b6b"><span class="e" aria-hidden="true">🔢</span><span class="fr">الرياضيات</span><span class="ar">الأعداد والأشكال الهندسيّة</span></a>
-      <a class="subj reveal" href="science/" style="background:#2ec4a6"><span class="e" aria-hidden="true">🔬</span><span class="fr">الإيقاظ العلمي</span><span class="ar">نلاحظ ونجرّب ونكتشف</span></a>
-      <a class="subj reveal" href="history/" style="background:#ff9f1c"><span class="e" aria-hidden="true">🏛️</span><span class="fr">التاريخ</span><span class="ar">نسافر في الماضي</span></a>
-    </div>
-    <p class="tip reveal" style="max-width:760px;margin:30px auto 0;text-align:center">في كلّ درس أربعة أجزاء: 📖 الدرس · ✏️ ورقة العمل · 🎮 المحاكي · ✅ التصحيح</p>
+    <div class="title reveal"><h2>المواد</h2><p>أختار مادّة لأرى دروسها</p></div>
+    <div class="subjects-grid" id="subj"></div>
+    <p class="tip reveal" id="how" style="max-width:820px;margin:30px auto 0;text-align:center"></p>
+  </div>
+</section>
+
+<section id="lessons" class="lessons">
+  <div class="wrap">
+    <div class="title reveal"><h2>الدروس</h2><p>أختار المادّة والمستوى، أو أبحث بكلمة</p></div>
+    <input type="search" id="search" placeholder="🔍 أبحث عن درس" aria-label="أبحث عن درس">
+    <div class="filters" id="fs" role="group" aria-label="المادّة"></div>
+    <div class="filters lvl" id="fl" role="group" aria-label="المستوى"></div>
+    <div class="llist" id="list" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="title reveal"><h2>آخر الأنشطة</h2><p>ماذا يوجد من جديد في قسمنا؟</p></div>
+    <ul class="news" id="nl"></ul>
   </div>
 </section>
 
@@ -103,7 +120,7 @@ a.subj .ar{font-size:18px;font-weight:700;opacity:.95}
     <div class="title reveal"><h2>من أنا؟</h2><p>تعرّفوا على معلّمتكم</p></div>
     <div class="about-grid">
       <div class="fact reveal"><span class="ico">🏫</span><h3>مدرستي</h3><p>مدرسة بلال الابتدائية، المنزه 6، ولاية أريانة، تونس</p></div>
-      <div class="fact reveal"><span class="ico">📚</span><b>3</b><h3>مواد</h3><p>الرياضيات، الإيقاظ العلمي والتاريخ</p></div>
+      <div class="fact reveal"><span class="ico">📚</span><b>5</b><h3>مواد</h3><p>الرياضيات، الإيقاظ العلمي، التاريخ، الجغرافيا والتربية المدنيّة</p></div>
       <div class="fact reveal"><span class="ico">💡</span><h3>طريقتي في التعليم</h3><p>نفهم، نجرّب، نلاحظ ونلعب حتّى نتعلّم أفضل</p></div>
     </div>
     <p class="quote reveal">التعلّم رحلة لاكتشاف العالم: نحسب، نلاحظ الطبيعة ونسافر في الماضي.</p>
@@ -114,10 +131,39 @@ a.subj .ar{font-size:18px;font-weight:700;opacity:.95}
   <p class="stars">★ ★ ★</p>
   <p><b>قسم الأستاذة ريم الدريدي</b></p>
   <p>مدرسة بلال الابتدائية – المنزه 6 – أريانة – تونس</p>
+  <p><a href="suivi.html">فضاء المعلّمة</a></p>
 </footer>
 
+<script src="data.js"></script>
+<script src="site.js"></script>
 <script>
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.15});
+const {S, esc, card, level, day, abs} = UI, $ = id => document.getElementById(id);
+const subs = Object.entries(S.subjects), count = k => S.lessons.filter(l => l.subject === k).length;
+const nb = n => n === 1 ? "درس واحد" : n === 2 ? "درسان" : n < 11 ? n + " دروس" : n + " درسًا";
+$("subj").innerHTML = subs.map(([k, s]) => `<a class="subj reveal" href="${k}/" style="background:${s.c}"><span class="e" aria-hidden="true">${s.e}</span><span class="fr">${s.name}</span><span class="ar">${s.sub}</span><span class="nb">${nb(count(k))}</span></a>`).join("");
+$("how").textContent = "في كلّ درس خمسة أجزاء: " + Object.values(S.parts).map(p => p.e + " " + p.name).join(" · ");
+
+const F = {subject: "", level: ""};
+const plain = t => t.normalize("NFD").replace(/[\u064B-\u0655\u0670]/g, "").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase();
+const chips = (id, key, items) => {
+  $(id).innerHTML = items.map(([v, t]) => `<button type="button" class="chip" data-v="${v}" aria-pressed="${F[key] === v}">${t}</button>`).join("");
+  $(id).onclick = e => { const b = e.target.closest("button"); if (!b) return; F[key] = b.dataset.v; $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); list(); };
+};
+function list() {
+  const q = plain($("search").value.trim());
+  const ls = S.lessons.filter(l => (!F.subject || l.subject === F.subject) && (!F.level || String(l.level) === F.level) && plain(l.title + " " + l.desc + " " + S.subjects[l.subject].name).includes(q));
+  $("list").innerHTML = ls.map(card).join("") || '<p class="empty">لا يوجد درس مطابق. أجرّب مادّة أو كلمة أخرى.</p>';
+}
+chips("fs", "subject", [["", "كلّ المواد"], ...subs.map(([k, s]) => [k, s.e + " " + s.name])]);
+chips("fl", "level", [["", "كلّ المستويات"], ...[...new Set(S.lessons.map(l => String(l.level)))].sort().map(n => [n, level(n)])]);
+$("search").oninput = list; list();
+
+$("nl").innerHTML = [...S.activities].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 8).map(a => {
+  const s = S.subjects[a.subject] || {e: "📌", c: "#7c5cff"}, t = esc(a.text);
+  return `<li style="--c:${s.c}"><span class="e" aria-hidden="true">${s.e}</span><div><small>${esc(a.type)} · ${day(a.date)}</small>${a.url ? `<a href="${esc(abs(a.url))}">${t}</a>` : t}</div></li>`;
+}).join("");
+
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.1});
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 </script>
 </body>

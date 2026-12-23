@@ -1,1 +1,14 @@
-# rimdridi.github.io
+# Site de Rim Dridi, enseignante primaire (école Bilel, Menzeh 6)
+
+https://rimdridi.github.io/ : cours, rappels, exercices, corrections et simulations en arabe.
+
+## Ajouter une leçon ou une activité
+1. Ouvrir https://rimdridi.github.io/suivi.html et remplir le formulaire.
+2. Copier la ligne obtenue.
+3. La coller dans `data.js`, juste sous le repère « ⬇️ », puis valider avec *Commit changes*.
+
+## Organisation
+- `data.js` : matières, leçons, programme et activités (le seul fichier à modifier au quotidien).
+- `<matière>/<leçon>/content.js` : cours, rappel et exercices d'une leçon. Le corrigé est produit à partir de ce fichier.
+- `<matière>/<leçon>/sim.js` : simulation de la leçon.
+- `site.js`, `lesson.js`, `style.css`, `lesson.css` : affichage commun.

@@ -35,7 +35,7 @@
 @media (max-width:860px){.sim{grid-template-columns:1fr}}
 </style>
 </head>
-<body>
+<body data-lesson="parallelogramme" data-part="simulation">
 <header class="topbar">
   <div class="wrap">
     <a class="logo" href="../../"><span class="bubble">ر</span> قسم الأستاذة ريم</a>
@@ -49,9 +49,10 @@
   <p>أسحب النقطتين ب و د بالفأرة أو بإصبعي لأغيّر الشكل، والنقطة أ لأحرّكه كلّه. النقطة ج تتبعها وحدها.</p>
   <nav class="tabs" aria-label="أجزاء الدرس">
     <a href="./">📖 الدرس</a>
-    <a href="worksheet.html">✏️ ورقة العمل</a>
-    <a href="simulator.html" aria-current="page">🎮 المحاكي</a>
+    <a href="rappel.html">🔁 التذكير</a>
+    <a href="worksheet.html">✏️ التمارين</a>
     <a href="correction.html">✅ التصحيح</a>
+    <a href="simulator.html" aria-current="page">🎮 المحاكي</a>
   </nav>
 </div>
 
@@ -330,5 +331,8 @@ document.getElementById("newGoal").addEventListener("click", () => {
 });
 draw(); newGoal();
 </script>
+<script src="../../data.js"></script>
+<script src="../../site.js"></script>
+<script src="../../lesson.js"></script>
 </body>
 </html>

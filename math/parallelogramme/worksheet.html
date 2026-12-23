@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="../../lesson.css">
 <script src="shapes.js"></script>
 </head>
-<body>
+<body data-lesson="parallelogramme" data-part="exercices">
 <header class="topbar">
   <div class="wrap">
     <a class="logo" href="../../"><span class="bubble">ر</span> قسم الأستاذة ريم</a>
@@ -24,9 +24,10 @@
   <p>أجيب على الشاشة أو أطبع الورقة وأحلّ بالقلم والمسطرة والبركار</p>
   <nav class="tabs" aria-label="أجزاء الدرس">
     <a href="./">📖 الدرس</a>
-    <a href="worksheet.html" aria-current="page">✏️ ورقة العمل</a>
-    <a href="simulator.html">🎮 المحاكي</a>
+    <a href="rappel.html">🔁 التذكير</a>
+    <a href="worksheet.html" aria-current="page">✏️ التمارين</a>
     <a href="correction.html">✅ التصحيح</a>
+    <a href="simulator.html">🎮 المحاكي</a>
   </nav>
 </div>
 
@@ -174,5 +175,8 @@ document.getElementById("c9").onclick = () => {
   document.getElementById("f9").innerHTML = ok === is.length ? '<span class="ok">🏆 برافو! كلّ الحسابات صحيحة</span>' : `<span class="ko">${ok} / ${is.length} صحيحة. حاول من جديد 💪</span>`;
 };
 </script>
+<script src="../../data.js"></script>
+<script src="../../site.js"></script>
+<script src="../../lesson.js"></script>
 </body>
 </html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ورقة عمل – الأعداد الكسرية (1)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#4b2160;--coral:#f0705f;--gold:#f6b93b;--lav:#f3eefa;--paper:#fff;--ink:#2b1a36;--mint:#2fa38f;--grid:#e6def2;--wm:rgba(75,33,96,.09);--bg:#d9d2e3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a2233}}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);font-family:'Tajawal',Tahoma,Arial,sans-serif;color:var(--ink);display:flex;justify-content:center;padding:16px}
+.scroller{max-width:100%;overflow-x:auto}
+.page{position:relative;width:794px;height:1123px;background:var(--paper);overflow:hidden;
+ background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:18px 18px}
+.frame{position:absolute;inset:14px;border:5px solid var(--plum);border-radius:26px}
+.frame::after{content:"";position:absolute;inset:6px;border:2px solid var(--coral);border-radius:20px}
+.corner{position:absolute;width:70px;height:70px;border-radius:50%}
+.c1{top:-26px;left:-26px;background:var(--coral)}
+.c2{bottom:-26px;right:-26px;background:var(--gold)}
+.c3{top:-26px;right:-26px;background:var(--gold);width:44px;height:44px}
+.c4{bottom:-26px;left:-26px;background:var(--plum);width:44px;height:44px}
+.inner{position:absolute;inset:38px 40px 36px 40px}
+.head{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:56px 56px;border:3px solid var(--plum);border-radius:14px;overflow:hidden;background:var(--lav)}
+.head>div{display:flex;align-items:center;justify-content:center;padding:4px 12px;font-weight:700;font-size:17px;text-align:center}
+.head>div:nth-child(1){border-left:3px solid var(--plum);border-bottom:3px solid var(--plum);justify-content:flex-start;gap:14px}
+.head>div:nth-child(2){border-bottom:3px solid var(--plum)}
+.head>div:nth-child(3){border-left:3px solid var(--plum)}
+.head .goal{background:var(--plum);color:#fff;border-radius:22px;font-size:15px;line-height:1.3;margin:4px 10px}
+.flag{width:62px;height:42px;flex:none}
+.ministry{line-height:1.35;font-size:16px}
+.bar{display:flex;align-items:center;justify-content:space-between;margin-top:24px;position:relative}
+.bar .t{background:var(--mint);color:#fff;border-radius:22px;padding:6px 26px 6px 40px;font-weight:800;font-size:17px;position:relative}
+.bar .t i{position:absolute;right:-6px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#fff;border:3px solid var(--mint);color:var(--mint);display:flex;align-items:center;justify-content:center;font-style:normal;font-size:24px}
+.bar .t span{padding-right:30px}
+.bar .n{background:var(--coral);color:#fff;border-radius:20px;padding:5px 20px;font-weight:800;font-size:15px}
+.bar::after{content:"";position:absolute;left:150px;right:210px;top:50%;border-top:3px dashed var(--plum);opacity:.5}
+.box{margin-top:8px;border:3px dashed var(--plum);border-radius:20px;padding:12px 10px 10px;height:790px;background:rgba(255,255,255,.7)}
+.ins{font-weight:800;font-size:17px;margin:0 8px 4px}
+.ex{display:grid;grid-template-columns:1fr 1fr;align-items:center;height:121px;border-bottom:2px dotted #c9bcd8}
+.ex:last-child{border-bottom:0}
+.eq{display:flex;align-items:center;gap:14px;justify-content:flex-start;font-weight:700;font-size:19px;direction:rtl}
+.num{width:34px;height:34px;border-radius:50%;background:var(--mint);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;flex:none}
+.eq bdo{direction:ltr;unicode-bidi:bidi-override;letter-spacing:.2px}
+.dots{display:inline-block;border-bottom:2px dotted var(--ink);width:110px;height:14px}
+.col{width:220px;margin-inline-start:auto;margin-inline-end:20px;direction:ltr;position:relative;padding-left:26px}
+.col .l{border-bottom:2px dotted var(--ink);height:26px}
+.col .l.thick{border-bottom:3px solid var(--ink)}
+.col b{position:absolute;left:0;font-size:22px;line-height:1}
+.wm{position:absolute;font-weight:800;font-size:40px;color:var(--wm);transform:rotate(-24deg);white-space:nowrap;pointer-events:none}
+.foot{position:absolute;left:0;right:0;bottom:0;height:40px;background:var(--plum);border-radius:22px;color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 24px;font-weight:700;font-size:17px}
+.foot span{background:var(--gold);color:var(--plum);border-radius:14px;padding:2px 34px;font-weight:800}
+@page{size:A4;margin:0}
+@media print{body{background:none;padding:0;display:block}.scroller{overflow:visible}.page{width:210mm;height:297mm;transform-origin:top right;zoom:.9985;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+.box{height:826px;margin-top:8px;padding:12px 16px}
+.rem{display:flex;justify-content:space-around;background:var(--lav);border:2px solid var(--plum);border-radius:14px;padding:8px;font-weight:800;font-size:17px;margin:6px 0 10px}
+.rem b{color:var(--coral)}
+.h{display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;margin:12px 0 6px}
+.h .num{width:30px;height:30px;font-size:15px}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:14px 20px;padding:0 10px}
+.it{display:flex;align-items:center;gap:8px;font-weight:700;font-size:18px}
+.it .dots{width:70px}
+table{width:100%;border-collapse:collapse;text-align:center;font-weight:700;font-size:18px}
+td,th{border:2px solid var(--plum);height:34px}
+th{background:var(--plum);color:#fff}
+.ln{border-bottom:2px dotted var(--ink);height:30px}
+
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1;font-weight:800;font-size:19px}
+.fr i{font-style:normal;padding:0 5px}.fr i:first-child{border-bottom:2px solid var(--ink)}
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 6px}
+.fgi{text-align:center;font-weight:700;font-size:17px;direction:ltr}
+.fgi svg{display:block;margin:0 auto 4px}
+.row{display:flex;align-items:center;justify-content:center;gap:8px;direction:ltr;font-weight:700;font-size:19px}
+.bx{display:inline-block;width:34px;height:30px;border:2px solid var(--plum);border-radius:6px}
+.tb td{height:46px}
+.tb th{font-size:15px}
+.m{font-weight:700;font-size:17px;line-height:1.7;padding:0 10px}
+.ln{height:28px}
+</style>
+<body><div class="noprint" style="position:fixed;bottom:14px;right:14px;z-index:9;display:flex;gap:8px"><button onclick="print()" style="font:800 17px Tajawal,sans-serif;border:0;border-radius:99px;padding:12px 22px;background:#2fa38f;color:#fff;cursor:pointer">🖨️ طباعة</button><a href="worksheet.html" style="font:800 17px Tajawal,sans-serif;border-radius:99px;padding:12px 22px;background:#4b2160;color:#fff;text-decoration:none">رجوع إلى التمارين</a></div><style>@media print{.noprint{display:none!important}}</style><div class="scroller"><div class="page">
+ <div class="frame"><i class="corner c1"></i><i class="corner c2"></i><i class="corner c3"></i><i class="corner c4"></i></div>
+ <div class="wm" style="left:150px;top:300px">ريم الدريدي</div><div class="wm" style="left:430px;top:560px">ريم الدريدي</div><div class="wm" style="left:120px;top:830px">ريم الدريدي</div>
+ <div class="inner">
+  <div class="head">
+   <div><svg class="flag" viewBox="0 0 60 40"><rect width="60" height="40" fill="#e70013"/><circle cx="30" cy="20" r="11" fill="#fff"/><circle cx="30" cy="20" r="7.5" fill="#e70013"/><circle cx="31.5" cy="20" r="6" fill="#fff"/><circle cx="32.5" cy="20" r="4.8" fill="#e70013"/><path d="M33 16.5l1 2.7 2.8.1-2.2 1.7.8 2.8-2.4-1.6-2.4 1.6.8-2.8-2.2-1.7 2.8-.1z" fill="#e70013"/></svg><div class="ministry">الجمهورية التونسية<br>وزارة التربية</div></div>
+   <div>المربّية : ريم الدريدي</div>
+   <div class="goal">أتدرّب على قراءة الكسور وكتابتها وتصنيفها</div>
+   <div>السنة : السادسة</div>
+  </div>
+  <div class="bar"><div class="t"><i>¾</i><span>الأعداد الكسرية</span></div><div class="n">ورقة العمل 1</div></div>
+  <div class="box"><div class="h"><span class="num">1</span>أكتب الكسر الممثّل للجزء الملوّن :</div><div class="fg"><div class="fgi"><svg width="122" height="32"><rect x="1" y="1" width="30" height="30" fill="#f0705f" stroke="#4b2160" stroke-width="2"/><rect x="31" y="1" width="30" height="30" fill="#f0705f" stroke="#4b2160" stroke-width="2"/><rect x="61" y="1" width="30" height="30" fill="#f0705f" stroke="#4b2160" stroke-width="2"/><rect x="91" y="1" width="30" height="30" fill="#fff" stroke="#4b2160" stroke-width="2"/></svg>= .....</div><div class="fgi"><svg width="152" height="32"><rect x="1" y="1" width="30" height="30" fill="#f0705f" stroke="#4b2160" stroke-width="2"/><rect x="31" y="1" width="30" height="30" fill="#f0705f" stroke="#4b2160" stroke-width="2"/><rect x="61" y="1" width="30" height="30" fill="#fff" stroke="#4b2160" stroke-width="2"/><rect x="91" y="1" width="30" height="30" fill="#fff" stroke="#4b2160" stroke-width="2"/><rect x="121" y="1" width="30" height="30" fill="#fff" stroke="#4b2160" stroke-width="2"/></svg>= .....</div><div class="fgi"><svg width="122" height="62"><rect x="1" y="1" width="30" height="30" fill="#f0705f" stroke="#4b2160" stroke-width="2"/><rect x="31" y="1" width="30" height="30" fill="#f0705f" stroke="#4b2160" stroke-width="2"/><rect x="61" y="1" width="30" height="30" fill="#f0705f" stroke="#4b2160" stroke-width="2"/><rect x="91" y="1" width="30" height="30" fill="#f0705f" stroke="#4b2160" stroke-width="2"/><rect x="1" y="31" width="30" height="30" fill="#f0705f" stroke="#4b2160" stroke-width="2"/><rect x="31" y="31" width="30" height="30" fill="#fff" stroke="#4b2160" stroke-width="2"/><rect x="61" y="31" width="30" height="30" fill="#fff" stroke="#4b2160" stroke-width="2"/><rect x="91" y="31" width="30" height="30" fill="#fff" stroke="#4b2160" stroke-width="2"/></svg>= .....</div><div class="fgi"><svg width="182" height="32"><rect x="1" y="1" width="30" height="30" fill="#f0705f" stroke="#4b2160" stroke-width="2"/><rect x="31" y="1" width="30" height="30" fill="#fff" stroke="#4b2160" stroke-width="2"/><rect x="61" y="1" width="30" height="30" fill="#fff" stroke="#4b2160" stroke-width="2"/><rect x="91" y="1" width="30" height="30" fill="#fff" stroke="#4b2160" stroke-width="2"/><rect x="121" y="1" width="30" height="30" fill="#fff" stroke="#4b2160" stroke-width="2"/><rect x="151" y="1" width="30" height="30" fill="#fff" stroke="#4b2160" stroke-width="2"/></svg>= .....</div></div>
+<div class="h"><span class="num">2</span>أصنّف الكسور في الجدول : &nbsp;<span dir="ltr"><span class="fr"><i>3</i><i>5</i></span> &nbsp;،&nbsp; <span class="fr"><i>7</i><i>4</i></span> &nbsp;،&nbsp; <span class="fr"><i>6</i><i>1</i></span> &nbsp;،&nbsp; <span class="fr"><i>2</i><i>9</i></span> &nbsp;،&nbsp; <span class="fr"><i>11</i><i>8</i></span> &nbsp;،&nbsp; <span class="fr"><i>15</i><i>1</i></span></span></div>
+<table class="tb"><tr><th>كسر فعلي</th><th>كسر غير فعلي</th><th>عدد صحيح مكتوب ككسر</th></tr><tr><td style="height:70px"></td><td></td><td></td></tr></table>
+<div class="h"><span class="num">3</span>أحدّد البسط والمقام :</div>
+<table class="tb"><tr><th>الكسر</th><th>البسط</th><th>المقام</th></tr><tr><td><span class="fr"><i>5</i><i>7</i></span></td><td></td><td></td></tr><tr><td><span class="fr"><i>9</i><i>4</i></span></td><td></td><td></td></tr><tr><td><span class="fr"><i>1</i><i>3</i></span></td><td></td><td></td></tr><tr><td><span class="fr"><i>12</i><i>5</i></span></td><td></td><td></td></tr></table>
+<div class="h"><span class="num">4</span>أكتب بالأرقام :</div><div class="g"><div class="it"><span>ثلاثة أرباع</span><span>=</span><span class="dots" style="width:60px"></span></div><div class="it"><span>خمسة أثمان</span><span>=</span><span class="dots" style="width:60px"></span></div><div class="it"><span>سبعة أتساع</span><span>=</span><span class="dots" style="width:60px"></span></div><div class="it"><span>أربعة أخماس</span><span>=</span><span class="dots" style="width:60px"></span></div></div></div>
+  <div class="foot">الأستاذة ريم الدريدي<span>1</span><i></i></div>
+ </div>
+</div></div></body></html>

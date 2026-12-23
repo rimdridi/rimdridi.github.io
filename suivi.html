@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>فضاء المعلّمة – قسم الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="lesson.css">
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.stats div{background:#fff;border-radius:22px;padding:16px;text-align:center;font-weight:700}
+.stats b{display:block;font-size:40px;line-height:1.1;color:var(--violet)}
+.scroll{overflow-x:auto}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form label{font-weight:800;display:block}
+.form .wide{grid-column:1/-1}
+.form input,.form select{font:inherit;display:block;width:100%;min-height:46px;border:3px solid #cfd8ea;border-radius:14px;padding:4px 14px;background:#fff;color:var(--ink)}
+.form input[type=url]{direction:ltr}
+pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:var(--ink);color:#fff;border-radius:16px;padding:16px;font:15px/1.6 ui-monospace,Consolas,monospace}
+.todo{list-style:none;padding:0!important}
+.todo li{display:flex;gap:12px;align-items:center;padding:8px 0;border-bottom:2px dashed #e3e9f3}
+.todo span{flex:1}
+.todo .done{text-decoration:line-through;color:var(--soft)}
+.todo input{width:24px;height:24px}
+.todo button{border:0;background:none;font-size:20px;cursor:pointer;min-width:44px;min-height:44px}
+@media (max-width:640px){.form{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<script src="data.js"></script>
+<script src="site.js"></script>
+<script>
+{
+  const {S, esc, level, day, abs, partUrl, header, footer} = UI, $ = id => document.getElementById(id);
+  const parts = Object.entries(S.parts), ready = S.lessons.filter(l => parts.every(([k]) => partUrl(l, k)));
+  const now = new Date(), today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, "0")).join("-");
+  const subjOpts = Object.entries(S.subjects).map(([k, s]) => `<option value="${k}">${s.name}</option>`).join("");
+  const edit = `https://github.com/${S.repo}/edit/main/data.js`;
+  document.body.insertAdjacentHTML("afterbegin", header("<span>فضاء المعلّمة</span>") + `
+  <div class="l-hero"><span class="kicker">📋 متابعة وتحيين</span><h1>فضاء المعلّمة</h1><p>أتابع دروسي، وأضيف درسًا أو نشاطًا جديدًا</p></div>
+  <main class="page">
+    <div class="stats"><div><b>${S.lessons.length}</b>دروس منشورة</div><div><b>${ready.length}</b>دروس كاملة الأجزاء</div><div><b>${S.lessons.filter(l => l.draft).length}</b>دروس للمراجعة</div><div><b>${S.activities.length}</b>أنشطة</div></div>
+
+    <h2>حالة الدروس</h2>
+    <div class="scroll"><table class="tbl"><tr><th>الدرس</th><th>المستوى</th>${parts.map(([, p]) => `<th>${p.e} ${p.name}</th>`).join("")}<th>المراجعة</th></tr>
+    ${S.lessons.map(l => `<tr><td>${S.subjects[l.subject].e} ${esc(l.title)}</td><td>${level(l.level)}</td>${parts.map(([k, p]) => { const u = partUrl(l, k); return `<td>${u ? `<a class="yes" href="${esc(u)}" aria-label="${p.name}: ${esc(l.title)}">✔</a>` : '<span class="no">ينقص</span>'}</td>`; }).join("")}<td>${l.draft ? "⏳ للمراجعة" : "✅"}</td></tr>`).join("")}</table></div>
+    <p class="tip">بعد مراجعة درس، تُحذف كلمة <span class="k" dir="ltr">, draft: true</span> من سطره في الملفّ data.js، فتختفي علامة «نموذج للمراجعة».</p>
+    ${Object.entries(S.plan || {}).map(([k, us]) => { const it = us.flatMap(u => u.items), n = it.filter(x => x.lesson).length; return `<p class="tip"><b>${S.subjects[k].name}:</b> أُنجز ${n} من ${it.length} من دروس البرنامج السنوي. <a href="${k}/">أرى البرنامج</a></p>`; }).join("")}
+
+    <h2>أضيف إلى الموقع</h2>
+    <div class="ctrl"><button class="chip" id="b-l" aria-pressed="true">📖 درس جديد</button><button class="chip" id="b-a" aria-pressed="false">📌 نشاط جديد</button></div>
+    <div class="box">
+      <form class="form" id="f-l">
+        <label class="wide">عنوان الدرس <input name="title" required></label>
+        <label>المادّة <select name="subject">${subjOpts}</select></label>
+        <label>المستوى <select name="level">${[1, 2, 3, 4, 5, 6].map(n => `<option value="${n}"${n === 6 ? " selected" : ""}>${level(n)}</option>`).join("")}</select></label>
+        <label class="wide">وصف قصير <input name="desc"></label>
+        ${parts.map(([k, p]) => `<label>${p.e} رابط ${p.name} <input type="url" name="u-${k}" placeholder="https://"></label>`).join("")}
+        <p class="wide tip" style="margin:0">الرابط يمكن أن يكون ملفّ PDF أو Google Drive مفتوحًا للجميع. الجزء الذي يبقى فارغًا يظهر للتلاميذ «قريبًا».</p>
+        <div class="wide ctrl"><button class="btn mint">أحضّر السطر</button></div>
+      </form>
+      <form class="form" id="f-a" hidden>
+        <label class="wide">نصّ النشاط <input name="text" required></label>
+        <label>النوع <input name="type" value="نشاط" required list="ty"><datalist id="ty"><option>درس جديد<option>نشاط<option>فرض<option>زيارة<option>إعلان</datalist></label>
+        <label>المادّة <select name="subject">${subjOpts}</select></label>
+        <label>التاريخ <input type="date" name="date" value="${today}" required></label>
+        <label>رابط (اختياري) <input type="url" name="url" placeholder="https://"></label>
+        <p class="wide tip" style="margin:0">الموقع عموميّ: لا أكتب أسماء التلاميذ ولا أعدادهم.</p>
+        <div class="wide ctrl"><button class="btn mint">أحضّر السطر</button></div>
+      </form>
+      <div id="out" hidden>
+        <pre id="line"></pre>
+        <ol class="steps"><li>أنسخ السطر. <button class="btn small" id="cp">📋 نسخ</button></li><li>أفتح <a href="${edit}" target="_blank" rel="noopener">الملفّ data.js على GitHub</a> (بحسابي).</li><li>ألصق السطر مباشرة تحت «<b id="mk"></b>».</li><li>أضغط على Commit changes. يتحدّث الموقع بعد دقيقة أو دقيقتين.</li></ol>
+      </div>
+    </div>
+
+    <h2>مذكّرتي</h2>
+    <div class="box"><p class="tip" style="margin-top:0">هذه المذكّرة محفوظة في هذا المتصفّح فقط، ولا يراها أحد على الموقع.</p>
+      <form class="form" id="f-t"><label class="wide">ما الذي أريد إنجازه؟ <input name="t" required></label><div class="wide ctrl"><button class="btn small blue">أضيف إلى مذكّرتي</button></div></form>
+      <ul class="todo" id="todo"></ul></div>
+  </main>` + footer());
+
+  // formulaires → ligne à coller dans data.js
+  const tab = l => { $("f-l").hidden = !l; $("f-a").hidden = l; $("b-l").setAttribute("aria-pressed", l); $("b-a").setAttribute("aria-pressed", !l); $("out").hidden = true; };
+  $("b-l").onclick = () => tab(true); $("b-a").onclick = () => tab(false);
+  const show = (o, mark) => { $("line").textContent = JSON.stringify(o) + ","; $("mk").textContent = mark; $("out").hidden = false; $("cp").textContent = "📋 نسخ"; $("out").scrollIntoView({block: "nearest"}); };
+  $("f-l").onsubmit = e => {
+    e.preventDefault(); const d = new FormData(e.target), links = {};
+    parts.forEach(([k]) => { const u = d.get("u-" + k).trim(); if (u) links[k] = u; });
+    show({id: "d" + Date.now().toString(36), subject: d.get("subject"), level: +d.get("level"), title: d.get("title").trim(), desc: d.get("desc").trim(), date: today, links}, "⬇️ أضف درسًا جديدًا هنا");
+  };
+  $("f-a").onsubmit = e => {
+    e.preventDefault(); const d = new FormData(e.target), o = {date: d.get("date"), type: d.get("type").trim(), subject: d.get("subject"), text: d.get("text").trim()};
+    if (d.get("url").trim()) o.url = d.get("url").trim();
+    show(o, "⬇️ أضف نشاطًا جديدًا هنا");
+  };
+  $("cp").onclick = async () => {
+    try { await navigator.clipboard.writeText($("line").textContent); $("cp").textContent = "✔ نُسخ"; }
+    catch { getSelection().selectAllChildren($("line")); $("cp").textContent = "السطر محدّد: Ctrl+C"; }
+  };
+
+  // mémo personnel
+  const KEY = "rim-memo"; let T = []; try { T = JSON.parse(localStorage.getItem(KEY)) || []; } catch {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(T)); } catch {} draw(); };
+  const draw = () => $("todo").innerHTML = T.map((x, i) => `<li><input type="checkbox" data-i="${i}" id="t${i}"${x.done ? " checked" : ""}><span class="${x.done ? "done" : ""}"><label for="t${i}">${esc(x.t)}</label> <small>${day(x.d)}</small></span><button data-x="${i}" aria-label="حذف">🗑️</button></li>`).join("");
+  $("f-t").onsubmit = e => { e.preventDefault(); T.unshift({t: e.target.t.value.trim(), d: today, done: false}); e.target.reset(); save(); };
+  $("todo").onchange = e => { T[e.target.dataset.i].done = e.target.checked; save(); };
+  $("todo").onclick = e => { const b = e.target.closest("[data-x]"); if (b) { T.splice(b.dataset.x, 1); save(); } };
+  draw();
+}
+</script>
+</body>
+</html>

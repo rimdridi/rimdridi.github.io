@@ -16,7 +16,7 @@ details.box summary{cursor:pointer;font-weight:800;font-size:20px;color:var(--bl
 details.box[open] summary{margin-bottom:8px}
 </style>
 </head>
-<body>
+<body data-lesson="parallelogramme" data-part="correction">
 <header class="topbar">
   <div class="wrap">
     <a class="logo" href="../../"><span class="bubble">ر</span> قسم الأستاذة ريم</a>
@@ -30,9 +30,10 @@ details.box[open] summary{margin-bottom:8px}
   <p>أحاول وحدي أوّلًا، ثمّ أقارن عملي بالتصحيح 😉</p>
   <nav class="tabs" aria-label="أجزاء الدرس">
     <a href="./">📖 الدرس</a>
-    <a href="worksheet.html">✏️ ورقة العمل</a>
-    <a href="simulator.html">🎮 المحاكي</a>
+    <a href="rappel.html">🔁 التذكير</a>
+    <a href="worksheet.html">✏️ التمارين</a>
     <a href="correction.html" aria-current="page">✅ التصحيح</a>
+    <a href="simulator.html">🎮 المحاكي</a>
   </nav>
 </div>
 
@@ -235,5 +236,8 @@ const labels = (P, M) => P.map((p, i) => ({pt: [p, "أبجد"[i], mul(n(sub(p, M
 document.getElementById("openAll").onclick = () => document.querySelectorAll("details").forEach(d => d.open = true);
 addEventListener("beforeprint", () => document.querySelectorAll("details").forEach(d => d.open = true));
 </script>
+<script src="../../data.js"></script>
+<script src="../../site.js"></script>
+<script src="../../lesson.js"></script>
 </body>
 </html>

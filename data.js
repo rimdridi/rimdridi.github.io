@@ -1,0 +1,70 @@
+/* ============================================================
+   محتوى الموقع: كلّ المواد والدروس والأنشطة في هذا الملفّ فقط.
+   Contenu du site : pour ajouter une leçon ou une activité,
+   ouvrir suivi.html, remplir le formulaire, copier la ligne,
+   puis la coller ici juste sous le repère « ⬇️ ».
+   ============================================================ */
+window.SITE = {
+  repo: "rimdridi/rimdridi.github.io",
+
+  subjects: {
+    math:      {name: "الرياضيات",       sub: "الأعداد والأشكال الهندسيّة", e: "🔢", c: "#ff6b6b"},
+    science:   {name: "الإيقاظ العلمي",  sub: "نلاحظ ونجرّب ونكتشف",       e: "🔬", c: "#2ec4a6"},
+    history:   {name: "التاريخ",         sub: "نسافر في الماضي",           e: "🏛️", c: "#ff9f1c"},
+    geography: {name: "الجغرافيا",       sub: "نقرأ الخرائط ونعرف العالم", e: "🗺️", c: "#3a86ff"},
+    civics:    {name: "التربية المدنيّة", sub: "مواطن صغير، حقوق وواجبات", e: "🤝", c: "#7c5cff"}
+  },
+
+  // أجزاء كلّ درس، بالترتيب
+  parts: {
+    cours:      {name: "الدرس",      e: "📖", file: "",                c: "#3a86ff"},
+    rappel:     {name: "التذكير",    e: "🔁", file: "rappel.html",     c: "#d97b00"},
+    exercices:  {name: "التمارين",   e: "✏️", file: "worksheet.html",  c: "#e34f4f"},
+    correction: {name: "التصحيح",    e: "✅", file: "correction.html", c: "#1f8f79"},
+    simulation: {name: "المحاكي",    e: "🎮", file: "simulator.html",  c: "#7c5cff"}
+  },
+
+  // dir   : مجلّد الدرس في الموقع (الأجزاء الخمسة موجودة فيه)
+  // links : أو روابط لكلّ جزء (PDF, Google Drive...). الجزء الناقص يظهر «قريبًا»
+  // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
+  lessons: [
+    // ⬇️ أضف درسًا جديدًا هنا
+    {id: "istiqlal", subject: "history", level: 6, icon: "🕊️", title: "تونس من الحماية إلى الاستقلال", desc: "معاهدة باردو، الحركة الوطنيّة، الاستقلال وإعلان الجمهوريّة.", date: "2026-12-23", dir: "history/istiqlal/", draft: true},
+    {id: "kharita", subject: "geography", level: 6, icon: "🧭", title: "أقرأ الخريطة: الاتّجاهات والسلّم", desc: "عناصر الخريطة، الجهات الأصليّة والفرعيّة وحساب المسافات بالسلّم.", date: "2026-12-23", dir: "geography/kharita/", draft: true},
+    {id: "intikhab", subject: "civics", level: 6, icon: "🗳️", title: "أنتخب من يمثّلني", desc: "معنى الانتخاب، شروطه ومراحله، وانتخاب مندوب القسم.", date: "2026-12-23", dir: "civics/intikhab/", draft: true},
+    {id: "muhit", subject: "math", level: 6, icon: "⭕", title: "محيط الدائرة وأجزاء القرص", desc: "القطر والشعاع، حساب المحيط، نصف القرص وربعه وثلاثة أرباعه.", date: "2026-12-23", dir: "math/muhit/", draft: true},
+    {id: "kusur", subject: "math", level: 6, icon: "🍰", title: "الأعداد الكسريّة", desc: "قراءة الكسور وتصنيفها، المقارنة والترتيب، الجمع والطرح.", date: "2026-12-23", dir: "math/kusur/", draft: true},
+    {id: "amaliyyat", subject: "math", level: 6, icon: "🧮", title: "العمليّات على الأعداد الصحيحة والعشريّة", desc: "الجمع والطرح والضرب والقسمة بالوضع العمودي.", date: "2026-12-23", dir: "math/amaliyyat/", draft: true},
+    {id: "masail", subject: "math", level: 6, icon: "📝", title: "مسائل الثلاثي الأوّل", desc: "المضاعفات، المحيط والمساحة، السلّم، الزمن وحساب الأجزاء برسم بياني.", date: "2026-12-23", dir: "math/masail/", draft: true},
+    {id: "kutla", subject: "math", level: 5, icon: "🚚", title: "وحدات الكتلة: الشاحنة والحمولة", desc: "التحويل بين الطنّ والقنطار والكيلوغرام وحلّ مسائل الحمولة.", date: "2026-12-23", dir: "math/kutla/", draft: true},
+    {id: "darb-qisma", subject: "math", level: 5, icon: "✖️", title: "الضرب في ثلاثة أرقام والقسمة", desc: "الضرب في عدد ذي ثلاثة أرقام والقسمة على عدد ذي رقم أو رقمين.", date: "2026-12-23", dir: "math/darb-qisma/", draft: true},
+    {id: "tanaffus", subject: "science", level: 6, icon: "🫁", title: "التنفّس والتبادل الغازي", desc: "الشهيق والزفير، مكوّنات الهواء، التبادل الغازي في الحويصلات الرئويّة.", date: "2026-12-23", dir: "science/tanaffus/", draft: true},
+    {id: "ihtiraq", subject: "science", level: 6, icon: "🕯️", title: "احتراق الشمعة ومكوّنات الهواء", desc: "دور الأكسجين، مناطق اللهب، الاحتراق التامّ وغير التامّ.", date: "2026-12-23", dir: "science/ihtiraq/", draft: true},
+    {id: "dam", subject: "science", level: 6, icon: "🩸", title: "الدّم ينقل الغذاء والغازات", desc: "تركيبة الدم، وظائف مكوّناته، القلب والأوعية الدمويّة ورحلة الدم في الجسم.", date: "2026-12-19", dir: "science/dam/"},
+    {id: "parallelogramme", subject: "math", level: 6, icon: "📐", title: "متوازي الأضلاع وحالاته الخاصّة", desc: "المستطيل والمعيّن والمربّع: الأضلاع والزوايا والأقطار، والبناء بالمسطرة والبركار.", date: "2026-12-19", dir: "math/parallelogramme/"}
+  ],
+
+  // برنامج السنة (من المخطّط السنوي للأستاذة ريم): lesson = معرّف الدرس عندما يصبح جاهزًا
+  plan: {
+    history: [
+      {unit: "تونس والمتوسّط من القرن 16 إلى القرن 18", items: [
+        {t: "الصراع العثماني الإسباني في المتوسّط وانتصاب العثمانيّين بتونس"},
+        {t: "الهجرة الأندلسيّة ونتائجها"},
+        {t: "البلاد التونسيّة في عهد حمّودة باشا الحسيني"}]},
+      {unit: "أزمة البلاد التونسيّة في القرن 19: محاولات الإصلاح والتحديث", items: [
+        {t: "أزمة البلاد التونسيّة في القرن 19"},
+        {t: "محاولات الإصلاح في القرن 19"}]},
+      {unit: "المقاومة التونسيّة للاحتلال الفرنسي وبناء الدولة الحديثة", items: [
+        {t: "انتصاب الحماية الفرنسيّة بتونس وردود الفعل الأولى", lesson: "istiqlal"},
+        {t: "من الحركة الوطنيّة التونسيّة إلى أحداث 9 أفريل 1938", lesson: "istiqlal"},
+        {t: "الحركة الوطنيّة والمسيرة نحو الاستقلال من 1930 إلى 1956", lesson: "istiqlal"}]}
+    ]
+  },
+
+  // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
+  activities: [
+    // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-19", type: "درس جديد", subject: "science", text: "نُشر درس «الدّم ينقل الغذاء والغازات»", url: "science/dam/"},
+    {date: "2026-12-19", type: "درس جديد", subject: "math", text: "نُشر درس «متوازي الأضلاع وحالاته الخاصّة»", url: "math/parallelogramme/"}
+  ]
+};

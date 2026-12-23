@@ -1,0 +1,58 @@
+/* site.js : outils communs + rendu de l'accueil et des pages de matière (lit data.js) */
+window.UI = (() => {
+  const S = window.SITE;
+  // racine du site, déduite de l'adresse de ce script
+  const root = new URL(".", document.currentScript.src).href;
+  const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+  const LEVELS = {1: "الأولى", 2: "الثانية", 3: "الثالثة", 4: "الرابعة", 5: "الخامسة", 6: "السادسة"};
+  const MONTHS = ["جانفي", "فيفري", "مارس", "أفريل", "ماي", "جوان", "جويلية", "أوت", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
+  const level = n => "السنة " + (LEVELS[n] || n);
+  const day = d => { const [y, m, j] = d.split("-").map(Number); return `${j} ${MONTHS[m - 1]} ${y}`; };
+  const abs = u => /^https?:/.test(u) ? u : root + u;
+  // adresse d'une partie, ou null si elle n'existe pas encore
+  const partUrl = (l, p) => l.links ? (l.links[p] ? abs(l.links[p]) : null) : root + l.dir + S.parts[p].file;
+
+  // parties déjà ouvertes par l'élève, gardées sur son appareil seulement
+  const KEY = "rim-progress";
+  const seen = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const mark = (id, part) => { try { const s = seen(); s[id] = [...new Set([...(s[id] || []), part])]; localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
+
+  function card(l) {
+    const s = S.subjects[l.subject], done = seen()[l.id] || [], total = Object.keys(S.parts).length;
+    const parts = Object.entries(S.parts).map(([k, p]) => {
+      const u = partUrl(l, k);
+      return u ? `<a href="${esc(u)}" style="background:${p.c}"${/^https?:/.test(l.links?.[k] || "") ? ' target="_blank" rel="noopener"' : ""}>${p.e} ${p.name}${done.includes(k) ? ' <span aria-label="تمّت">✔</span>' : ""}</a>`
+               : `<span class="soon">${p.e} ${p.name} · قريبًا</span>`;
+    }).join("");
+    return `<article class="lcard" style="--c:${s.c}">
+      <div class="pic" aria-hidden="true">${esc(l.icon || s.e)}</div>
+      <div>
+        <p class="tags"><span style="background:${s.c}">${s.e} ${s.name}</span><span class="lv">${level(l.level)}</span>${l.draft ? '<span class="draft">نموذج للمراجعة</span>' : ""}</p>
+        <h3>${esc(l.title)}</h3><p class="d">${esc(l.desc)}</p>
+        <div class="parts">${parts}</div>
+        ${done.length ? `<p class="prog"><i style="--w:${done.length / total * 100}%"></i> أنجزتُ ${done.length} من ${total}</p>` : ""}
+      </div></article>`;
+  }
+
+  const header = (crumbs = "") => `<header class="topbar"><div class="wrap">
+    <a class="logo" href="${root}"><span class="bubble">ر</span> قسم الأستاذة ريم</a>
+    ${crumbs ? `<nav class="crumbs" aria-label="المسار"><a href="${root}">الرئيسيّة</a> › ${crumbs}</nav>` : ""}</div></header>`;
+  const footer = () => `<footer><p class="stars">★ ★ ★</p><p><b>قسم الأستاذة ريم الدريدي</b></p>
+    <p>مدرسة بلال الابتدائية – المنزه 6 – أريانة – تونس</p><p><a href="${root}suivi.html">فضاء المعلّمة</a></p></footer>`;
+
+  // برنامج السنة : les leçons prêtes sont des liens
+  const plan = key => !S.plan?.[key] ? "" : `<h2>برنامج السنة السادسة</h2>` + S.plan[key].map((u, i) => `<div class="box"><h3>الوحدة ${i + 1}: ${esc(u.unit)}</h3><ul class="planl">${u.items.map(x => {
+    const l = S.lessons.find(l => l.id === x.lesson);
+    return `<li>${l ? `✅ <a href="${esc(partUrl(l, "cours") || "")}">${esc(x.t)}</a>` : `⏳ ${esc(x.t)}`}</li>`; }).join("")}</ul></div>`).join("");
+
+  function subjectPage(key) {
+    const s = S.subjects[key], ls = S.lessons.filter(l => l.subject === key);
+    document.body.innerHTML = header(`<span>${s.name}</span>`) + `
+      <div class="l-hero"><span class="kicker">${s.e} ${s.name}</span><h1>دروس ${s.name}</h1><p>${s.sub}</p>
+        <nav class="tabs" aria-label="المواد">${Object.entries(S.subjects).map(([k, x]) => `<a href="${root}${k}/"${k === key ? ' aria-current="page"' : ""}>${x.e} ${x.name}</a>`).join("")}</nav></div>
+      <main class="page"><div class="llist">${ls.map(card).join("")}</div><p class="tip">⏳ دروس جديدة في الطريق…</p>${plan(key)}</main>` + footer();
+  }
+
+  return {S, root, esc, level, day, abs, partUrl, seen, mark, card, header, footer, subjectPage};
+})();
+if (document.body?.dataset.subject) UI.subjectPage(document.body.dataset.subject);
