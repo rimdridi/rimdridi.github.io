@@ -47,7 +47,7 @@ pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;ba
     <div class="scroll"><table class="tbl"><tr><th>الدرس</th><th>المستوى</th>${parts.map(([, p]) => `<th>${p.e} ${p.name}</th>`).join("")}<th>المراجعة</th></tr>
     ${S.lessons.map(l => `<tr><td>${S.subjects[l.subject].e} ${esc(l.title)}</td><td>${UI.levels(l)}</td>${parts.map(([k, p]) => { const u = partUrl(l, k); return `<td>${u ? `<a class="yes" href="${esc(u)}" aria-label="${p.name}: ${esc(l.title)}">✔</a>` : '<span class="no">ينقص</span>'}</td>`; }).join("")}<td>${l.draft ? "⏳ للمراجعة" : "✅"}</td></tr>`).join("")}</table></div>
     <p class="tip">بعد مراجعة درس، تُحذف كلمة <span class="k" dir="ltr">, draft: true</span> من سطره في الملفّ data.js، فتختفي علامة «نموذج للمراجعة».</p>
-    ${Object.entries(S.plan || {}).map(([k, us]) => { const it = us.flatMap(u => u.items), n = it.filter(x => S.lessons.some(l => l.id === x.lesson)).length; return `<p class="tip"><b>${esc(S.planTitles[k] || S.subjects[k].name)}:</b> أُنجز ${n} من ${it.length} من دروس البرنامج. <a href="${k.replace("Kitab", "")}/">أرى البرنامج</a></p>`; }).join("")}
+    ${Object.entries(S.plan || {}).map(([k, us]) => { const it = us.flatMap(u => u.items), n = it.filter(x => S.lessons.some(l => l.id === x.lesson)).length; return `<p class="tip"><b>${esc(S.planTitles[k] || S.subjects[k].name)}:</b> أُنجز ${n} من ${it.length} من دروس البرنامج. <a href="${k.includes("5Kitab") ? "annee-5/#kitab-" + k.replace("5Kitab", "") : k.replace("Kitab", "") + "/"}">أرى البرنامج</a></p>`; }).join("")}
 
     <h2>أضيف إلى الموقع</h2>
     <div class="ctrl"><button class="chip" id="b-l" aria-pressed="true">📖 درس جديد</button><button class="chip" id="b-a" aria-pressed="false">📌 نشاط جديد</button></div>

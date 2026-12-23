@@ -21,7 +21,7 @@ window.UI = (() => {
 
   // العمليّات تُقرأ من اليسار إلى اليمين داخل النصّ العربي : 160 ÷ 8 = 20
   const N = "\\(?\\d+(?:[ \u00a0]\\d{3})*(?:,\\d+)?(?: ?%|°)?\\)?", Q = "\\{\\w+\\/\\w+\\}";
-  const EQ = new RegExp(`(?:${Q}|${N})(?:\\s*[+−×÷=]\\s*(?:${Q}|${N}|\\.{3,}|؟))+`, "g");
+  const EQ = new RegExp(`(?:${Q}|${N})(?:\\s*(?:[+−×÷=<>]|&lt;|&gt;)\\s*(?:${Q}|${N}|\\.{3,}|؟))+`, "g");
   // قوس بلا نظيره : إن كان في الطرف نتركه خارج العزل، وإلّا فالعبارة تبدأ بكلمة عربيّة وتُقرأ من اليمين
   const eq = t => String(t).replace(EQ, m => {
     const wrap = x => `<bdi dir="ltr" class="eq">${x}</bdi>`, o = m.split("(").length - m.split(")").length;
@@ -32,7 +32,7 @@ window.UI = (() => {
   });
   function eqDom(el) {
     const w = document.createTreeWalker(el, 4), a = []; while (w.nextNode()) a.push(w.currentNode);
-    a.forEach(n => { const p = n.parentElement; if (!p || !/\d\s*[+−×÷=]/.test(n.data) || p.closest('svg,script,style,select,textarea,pre,code,button,bdi,[dir=ltr],.mono')) return; const h = eq(esc(n.data)); if (h.includes("<bdi")) { const t = document.createElement("template"); t.innerHTML = h; n.replaceWith(t.content); } });
+    a.forEach(n => { const p = n.parentElement; if (!p || !/\d\s*[+−×÷=<>]/.test(n.data) || p.closest('svg,script,style,select,textarea,pre,code,button,bdi,[dir=ltr],.mono')) return; const h = eq(esc(n.data)); if (h.includes("<bdi")) { const t = document.createElement("template"); t.innerHTML = h; n.replaceWith(t.content); } });
   }
 
   function card(l) {
@@ -76,11 +76,12 @@ window.UI = (() => {
 
   // صفحة مستوى خاصّ (السنة الخامسة) : دروسه مرتّبة حسب المادّة، ثمّ أوراقه المفردة
   function levelPage(n) {
-    const ls = S.lessons.filter(l => has(l, n)), sh = S["sheets" + n] || [];
+    const pk = k => `${k}${n}Kitab`, order = k => (S.plan?.[pk(k)] || []).flatMap(u => u.items.map(x => x.lesson)), // ترتيب الكتاب
+      pos = l => (order(l.subject).indexOf(l.id) + 1) || 99, ls = S.lessons.filter(l => has(l, n)).sort((a, b) => pos(a) - pos(b)), sh = S["sheets" + n] || [];
     document.body.innerHTML = header(`<span>${level(n)}</span>`) + `
       <div class="l-hero"><span class="kicker">5️⃣ ${level(n)} ابتدائي</span><h1>دروس ${level(n)}</h1><p>دروس وأوراق عمل خاصّة بتلاميذ ${level(n)}</p>
         <nav class="tabs" aria-label="المستويات"><a href="${root}annee-5/" aria-current="page">5️⃣ السنة الخامسة</a><a href="${root}#lessons">6️⃣ السنة السادسة</a></nav></div>
-      <main class="page">${Object.entries(S.subjects).map(([k, s]) => { const a = ls.filter(l => l.subject === k), b = sh.filter(x => x.subject === k); return a.length + b.length ? `<h2>${s.e} ${s.name}</h2><div class="llist">${a.map(card).join("")}${b.map(x => `<article class="lcard" style="--c:${s.c}"><div class="pic" aria-hidden="true">${x.icon}</div><div><p class="tags"><span style="background:${s.c}">${s.e} ${s.name}</span><span class="lv">${level(n)}</span></p><h3>${esc(x.title)}</h3><p class="d">${esc(x.desc)}</p><div class="parts"><a href="${esc(abs(x.url))}" style="background:#e34f4f">📄 الورقة</a></div></div></article>`).join("")}</div>` : ""; }).join("")}<p class="tip">⏳ دروس جديدة في الطريق…</p></main>` + footer();
+      <main class="page">${Object.entries(S.subjects).map(([k, s]) => { const a = ls.filter(l => l.subject === k), b = sh.filter(x => x.subject === k); return a.length + b.length ? `<h2>${s.e} ${s.name}</h2>${S.plan?.[pk(k)] ? `<p class="tip">📋 <a href="#kitab-${k}">${esc(S.planTitles[pk(k)])}</a></p>` : ""}<div class="llist">${a.map(card).join("")}${b.map(x => `<article class="lcard" style="--c:${s.c}"><div class="pic" aria-hidden="true">${x.icon}</div><div><p class="tags"><span style="background:${s.c}">${s.e} ${s.name}</span><span class="lv">${level(n)}</span></p><h3>${esc(x.title)}</h3><p class="d">${esc(x.desc)}</p><div class="parts"><a href="${esc(abs(x.url))}" style="background:#e34f4f">📄 الورقة</a></div></div></article>`).join("")}</div>` : ""; }).join("")}<p class="tip">⏳ دروس جديدة في الطريق…</p>${Object.keys(S.subjects).map(k => plan(pk(k), "kitab-" + k)).join("")}</main>` + footer();
   }
 
   // الإمضاء : اسم المعلّمة على الشاشة وفي أعلى كلّ ورقة مطبوعة وأسفلها، حتّى في الصفحات الجديدة
