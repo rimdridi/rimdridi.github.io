@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>ورقة التمارين: التناسب الطردي – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="jadwal.js"></script>
+<script>
+{
+  const {d, b} = WQ, {table} = TANASUB, e = t => `<span class="eq">${t}</span>`, q = (t, a) => `<p style="margin-bottom:0">${t}</p>${d(a, "l")}`, m = v => d(v, "m");
+  WARAQA({
+    subject: "الرياضيات", level: "السنة الخامسة ابتدائي", title: "أتدرّب على التناسب", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: b("1. أكمل جدولي التناسب", `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">${table("عدد العلب", [1, 2, 5, m(7)], "الثمن (د)", [4, m(8), m(20), 28])}${table("الطول (م)", [2, 3, 6, m(10)], "الثمن (د)", [9, m("13,5"), m(27), 45])}</div>`)
+      + b("2. أكتب المعامل، ثمّ «تناسب» أو «ليس تناسبًا»", `<table><tr><th>الجدول</th><th>المعاملات</th><th>الجواب</th></tr>${[[[1, 2, 4], [5, 10, 20], "5، 5، 5", "تناسب"], [[1, 2, 3], [6, 12, 21], "6، 6، 7", "ليس تناسبًا"], [[2, 4, 6], [7, 14, 21], "3,5، 3,5، 3,5", "تناسب"]].map(r => `<tr><td>${table("الأوّل", r[0], "الثاني", r[1])}</td><td>${d(r[2])}</td><td>${d(r[3])}</td></tr>`).join("")}</table>`)
+      + b("3. أستعمل المرور بالوحدة", q("أ) 6 كغ من البرتقال بـ 15 د. ما ثمن 4 كغ؟", `${e("15 ÷ 6 = 2,5")} ثمّ ${e("2,5 × 4 = 10")} د`) + q("ب) 3 ساعات عمل بـ 24 د. ما أجرة 5 ساعات؟", `${e("24 ÷ 3 = 8")} ثمّ ${e("8 × 5 = 40")} د`))
+      + b("4. وضعيّة: كعك العيد", `<p>لإعداد كعك لـ 4 أشخاص نستعمل 300 غ من الدقيق وبيضتين و100 غ من السكّر. أكمل المقادير لـ 10 أشخاص.</p><table><tr><th>عدد الأشخاص</th><th>الدقيق (غ)</th><th>البيض</th><th>السكّر (غ)</th></tr><tr><td>4</td><td>300</td><td>2</td><td>100</td></tr><tr><td>1</td><td>${m(75)}</td><td>${m("0,5")}</td><td>${m(25)}</td></tr><tr><td>10</td><td>${m(750)}</td><td>${m(5)}</td><td>${m(250)}</td></tr></table>`)
+  });
+}
+</script>
+</body>
+</html>

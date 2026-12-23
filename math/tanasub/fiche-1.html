@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>ورقة الدرس: التناسب الطردي – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="jadwal.js"></script>
+<script>
+{
+  const {b} = WQ, {table, graph} = TANASUB, e = t => `<span class="eq">${t}</span>`;
+  WARAQA({
+    subject: "الرياضيات", level: "السنة الخامسة ابتدائي – الثلاثي الثاني", title: "التناسب الطردي وخصائصه", back: ["./", "الدرس"],
+    body: b("ما هو التناسب الطردي؟", `<p class="sand">مقداران متناسبان طرديًّا عندما أضرب الأوّل <b>دائمًا في نفس العدد</b> لأجد الثاني. هذا العدد هو <b>معامل التناسب</b>.</p><p style="text-align:center">1 كغ من البرتقال 🍊 بـ 3 د</p>${table("الكتلة (كغ)", [1, 2, 4, 5], "الثمن (د)", [3, 6, 12, 15], 3)}`)
+      + `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1 1 auto">${b("خصائص التناسب", `<ul style="list-style:'✅ '"><li><b>الضرب:</b> أضاعف الكمّيّة فيتضاعف الثمن.</li><li><b>الجمع:</b> ثمن 7 كغ = ثمن 5 كغ + ثمن 2 كغ<br>${e("15 + 6 = 21")} د</li><li><b>الرسم:</b> مستقيم يمرّ من الصفر.</li></ul>`, "", "v")}${b("مستقيم التناسب", graph(3, 5, 5, "الكتلة (كغ)", "الثمن (د)", 330))}</div>`
+      + b("كيف أجد القيمة المجهولة؟", `<p><b>4 كرّاسات بـ 10 د. ما ثمن 6 كرّاسات؟</b></p><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="sand"><b>المرور بالوحدة</b><br>${e("10 ÷ 4 = 2,5")} ثمّ ${e("2,5 × 6 = 15")} د</div><div class="sand"><b>الضرب والجمع</b><br>${e("10 ÷ 2 = 5")} ثمّ ${e("10 + 5 = 15")} د</div></div>`)
+      + b("تناسب أم لا؟", `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div style="text-align:center">${table("القوارير", [1, 2, 3], "الماء (صل)", [50, 100, 150])}✅ أضرب دائمًا في 50</div><div style="text-align:center">${table("الأكواب", [1, 2, 3], "العصير (صل)", [30, 60, 80])}❌ لأنّ ${e("3 × 30 = 90")} وليس 80</div></div>`),
+    memo: ["معامل التناسب = المقدار الثاني ÷ المقدار الأوّل."]
+  });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>الكسور: تدريبات السنة الخامسة – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍰</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script>
+{
+  const {d, b, fr} = WQ, I = "#2b2350", L = t => `<bdi dir="ltr" style="white-space:nowrap">${t}</bdi>`, m = v => d(v, "m"), af = (n, k) => `<span class="fr ans"><i>${m(n)}</i><i>${m(k)}</i></span>`;
+  // الأجزاء المطلوب تلوينها تظهر ملوّنة مع الإجابات فقط (class f)
+  const grid = (n, k, c, w) => { const r = k / c; return `<svg viewBox="0 0 ${c * 36 + 4} ${r * 36 + 4}" width="${w}" role="img" aria-label="شكل من ${k} أجزاء متساوية">${Array.from({length: k}, (_, i) => `<rect${i < n ? ' class="f"' : ""} x="${2 + i % c * 36}" y="${2 + Math.floor(i / c) * 36}" width="36" height="36" fill="#fff" stroke="${I}" stroke-width="3"/>`).join("")}</svg>`; };
+  const pt = (i, k) => `${50 + 46 * Math.sin(2 * Math.PI * i / k)} ${50 - 46 * Math.cos(2 * Math.PI * i / k)}`;
+  const pizza = `<svg viewBox="0 0 100 100" width="104" height="104" role="img" aria-label="فطيرة من 8 أجزاء متساوية، 5 منها ملوّنة">${Array.from({length: 8}, (_, i) => `<path d="M50 50L${pt(i, 8)}A46 46 0 0 1 ${pt(i + 1, 8)}Z" fill="${i < 5 ? "#ffb347" : "#fff"}" stroke="${I}" stroke-width="2.5"/>`).join("")}</svg>`;
+  const X = i => 30 + i * 53, line = `<svg viewBox="0 0 700 112" style="width:100%;height:auto;direction:ltr" role="img" aria-label="مستقيم عددي من 0 إلى 3، كلّ وحدة مقسّمة إلى 4 أجزاء"><path d="M20 70H690" stroke="${I}" stroke-width="4"/>${Array.from({length: 13}, (_, i) => `<path d="M${X(i)} ${i % 4 ? 62 : 54}V${i % 4 ? 78 : 86}" stroke="${I}" stroke-width="${i % 4 ? 2.5 : 5}"/>${i % 4 ? "" : `<text x="${X(i)}" y="106" font-size="20" font-weight="800" text-anchor="middle" fill="${I}">${i / 4}</text>`}`).join("")}<path d="M${X(7)} 28V54M${X(7) - 7} 44L${X(7)} 56L${X(7) + 7} 44" stroke="#c8322d" stroke-width="4" fill="none"/><text x="${X(7)}" y="22" font-size="20" font-weight="800" text-anchor="middle" fill="#c8322d">ب</text><g class="sv">${[3, 5, 10].map(i => `<circle cx="${X(i)}" cy="70" r="8" fill="#2ec4a6" stroke="${I}" stroke-width="2"/><text x="${X(i)}" y="48" font-size="17" font-weight="800" text-anchor="middle" fill="#14735f">${i}/4</text>`).join("")}</g></svg>`;
+  WARAQA({
+    subject: "الرياضيات", level: "السنة الخامسة ابتدائي", title: "أتدرّب على الكسور", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: `<style>.sol .f{fill:#ff9f9f}.sv{visibility:hidden}.sol .sv{visibility:visible}</style>`
+      + b("1. ألاحظ وأكتب", `<div style="display:grid;grid-template-columns:1fr 110px;gap:12px;align-items:center"><div><p>أكل الإخوة الأجزاء الملوّنة من الفطيرة.</p><p>الكسر الذي يمثّل ما أكلوه: ${af(5, 8)} والباقي: ${af(3, 8)}</p><p>في الكسر ${fr(4, 9)} البسط هو ${m(4)} والمقام هو ${m(9)} ويُقرأ ${d("أربعة أتساع")}</p></div>${pizza}</div>`)
+      + b("2. ألوّن الجزء المطلوب", `<div style="display:flex;justify-content:space-around;align-items:end;text-align:center">${[[3, 4, 4, 150], [4, 6, 3, 112], [7, 10, 5, 180]].map(g => `<div>${grid(...g)}<br>${fr(g[0], g[1])}</div>`).join("")}</div>`)
+      + b("3. المستقيم العددي", `<p>أعيّن على المستقيم: ${[3, 5, 10].map(n => fr(n, 4)).join(" ، ")} ثمّ أكتب الكسر الذي يوافق النقطة ب: ${af(7, 4)}</p>${line}`)
+      + b("4. أفكّك وأقارن وأحصر", `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;justify-items:center">${L(`${fr(7, 2)} = ${m(3)} + ${af(1, 2)}`)}${L(`${fr(13, 5)} = ${m(2)} + ${af(3, 5)}`)}${L(`1 + ${fr(5, 8)} = ${af(13, 8)}`)}${L(`${fr(4, 9)} ${m("&lt;")} 1`)}${L(`${fr(6, 6)} ${m("=")} 1`)}${L(`${fr(11, 7)} ${m("&gt;")} 1`)}${L(`${m(4)} &lt; ${fr(9, 2)} &lt; ${m(5)}`)}${L(`${m(2)} &lt; ${fr(17, 6)} &lt; ${m(3)}`)}${L(`${m(3)} &lt; ${fr(15, 4)} &lt; ${m(4)}`)}</div>`)
+      + b("5. وضعيّة: كعكات الجدّة", `<p>قسّمت الجدّة 4 كعكات متماثلة، كلّ كعكة إلى 6 أجزاء متساوية. أكل الأحفاد 15 جزءًا. ألوّن ما أكلوه ثمّ أجيب.</p><div style="display:flex;justify-content:space-around">${[6, 6, 3, 0].map(n => grid(n, 6, 6, 160)).join("")}</div><p>الجزء الواحد يمثّل ${af(1, 6)} الكعكة. ما أُكل: ${L(`${af(15, 6)} = ${m(2)} + ${af(3, 6)}`)}</p><p>عدد الأجزاء الباقية: ${m(9)} أي ${af(9, 6)}</p>`)
+  });
+}
+</script>
+</body>
+</html>
