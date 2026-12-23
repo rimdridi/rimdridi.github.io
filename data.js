@@ -50,6 +50,9 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "wahdat-misaha", subject: "math", level: 6, icon: "🟩", title: "وحدات قيس المساحة", desc: "من المم² إلى الكم²، والآر والهكتار: التحويل بالجدول وحلّ مسائل الأراضي.", date: "2026-12-23", dir: "math/wahdat-misaha/", draft: true},
+    {id: "binaat", subject: "math", level: 6, icon: "📏", title: "التعامد والتوازي ومنصّف الزاوية", desc: "الموسّط العمودي والمستقيم الموازي ومنصّف الزاوية بالمسطرة والبركار والكوس.", date: "2026-12-23", dir: "math/binaat/", draft: true},
+    {id: "zaman", subject: "math", level: 6, icon: "⏰", title: "العمليّات على الأعداد التي تقيس الزمن", desc: "الجمع والطرح والضرب بالساعات والدقائق والثواني، وحساب المدّة وساعة الوصول.", date: "2026-12-23", dir: "math/zaman/", draft: true},
     {id: "mgh-mawqi", subject: "geography", level: 6, icon: "🌍", title: "المغرب العربي: الموقع والمساحة والبلدان", desc: "خمسة بلدان وعواصمها وأعلامها وحدودها، وميزان يقارن المساحات.", date: "2026-12-23", dir: "geography/mgh-mawqi/", draft: true},
     {id: "mgh-tabia", subject: "geography", level: 6, icon: "⛰️", title: "الخصائص الطبيعيّة للمغرب العربي", desc: "الجبال والسهول والمناخات الثلاثة والنبات، ورحلة من البحر إلى الصحراء.", date: "2026-12-23", dir: "geography/mgh-tabia/", draft: true},
     {id: "uthmani", subject: "history", level: 6, icon: "⛵", title: "الصراع العثماني الإسباني وانتصاب الأتراك بتونس", desc: "من بربروس سنة 1534 إلى سنان باشا سنة 1574، مع خريطة المتوسّط.", date: "2026-12-23", dir: "history/uthmani/", draft: true},
@@ -211,6 +214,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-23", type: "دروس جديدة", subject: "math", text: "الفترة الأولى من كتاب الرياضيات: وحدات المساحة، التعامد والتوازي، حساب الزمن", url: "math/#kitab"},
     {date: "2026-12-23", type: "جديد", subject: "math", text: "برنامج كتاب الرياضيات للسنة السادسة، مع رابط كلّ درس", url: "math/#kitab"},
     {date: "2026-12-23", type: "درس جديد", subject: "history", text: "نُشر درس «الصراع العثماني الإسباني وانتصاب الأتراك بتونس»", url: "history/uthmani/"},
     {date: "2026-12-23", type: "جديد", text: "برنامج السنة السادسة في التاريخ والجغرافيا والتربية المدنيّة", url: "history/#plan"},
