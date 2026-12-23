@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>نشر جاهز للقصّ: متوازي المستطيلات – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📦</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  // نشر 6 صم × 4 صم × 3 صم بالحجم الحقيقي : الوحدة في الرسم 1 مم
+  const {b, sand} = GEO.kit, S = GEO.COL, r = (x, y, w, h, n, t) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${S[n]}" stroke="#2b2350" stroke-width=".7"/><text x="${x + w / 2}" y="${y + h / 2 + 2}" font-size="6" font-weight="800" text-anchor="middle" fill="#2b2350" style="direction:rtl">${t}</text>`;
+  // لسان اللصق على حرف من (x,y) إلى (X,Y)، نحو الخارج (dx,dy)
+  const l = (x, y, X, Y, dx, dy) => { const ux = Math.sign(X - x) * 5, uy = Math.sign(Y - y) * 5; return `<path d="M${x} ${y}L${x + ux + dx} ${y + uy + dy}L${X - ux + dx} ${Y - uy + dy}L${X} ${Y}Z" fill="#fff" stroke="#2b2350" stroke-width=".6" stroke-dasharray="2 1.4"/>`; };
+  GEO.sheet({
+    title: "أصنع علبة: نشر للقصّ", back: ["index.html", "الدرس"],
+    body: b("أقصّ وأطوي وألصق: 6 صم × 4 صم × 3 صم", `<svg class="net" viewBox="-2 -12 124 154" role="img" aria-label="نشر متوازي مستطيلات بألسنة لصق" style="display:block;margin:auto;width:124mm;height:154mm;max-width:100%">${l(30, 0, 90, 0, 0, -9)}${l(30, 0, 30, 40, -9, 0)}${l(90, 0, 90, 40, 9, 0)}${l(0, 70, 30, 70, 0, -9)}${l(0, 110, 30, 110, 0, 9)}${l(90, 70, 120, 70, 0, -9)}${l(90, 110, 120, 110, 0, 9)}${r(30, 0, 60, 40, "top", "الغطاء")}${r(30, 40, 60, 30, "back", "خلف")}${r(0, 70, 30, 40, "left", "جانب")}${r(30, 70, 60, 40, "base", "القاعدة")}${r(90, 70, 30, 40, "right", "جانب")}${r(30, 110, 60, 30, "front", "أمام")}</svg>`)
+      + sand("1. أقصّ حول الشكل مع الألسنة البيضاء. 2. أطوي حسب كلّ الخطوط. 3. ألصق الألسنة من الداخل وأغلق الغطاء. أطبع على ورق مقوّى بحجم 100% وأقيس حرف القاعدة: 6 صم."),
+    memo: ["الوجهان المتقابلان لهما نفس اللون."]
+  });
+  // الورقة تُكبَّر لتملأ الصفحة : نلغي التكبير عن النشر ليبقى حرف القاعدة 6 صم بالضبط
+  const net = document.querySelector("svg.net"), real = () => net.style.zoom = 1 / document.querySelector(".in").style.zoom;
+  real(); document.fonts.ready.then(() => setTimeout(real)); addEventListener("load", () => setTimeout(real));
+}
+</script>
+</body>
+</html>

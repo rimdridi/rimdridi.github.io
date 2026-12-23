@@ -2,7 +2,7 @@
 (() => {
 const {fig, T, I, RED, BLUE, L, P, pt, row, cap, A} = GEO;
 const disc = (x, y, r, f = "#ffe3a3") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" stroke="${I}" stroke-width="4"/>`;
-const n = 12, w = Math.PI * 60 / 6, sect = fig(420, 170, Array.from({length: n}, (_, i) => { const x = 40 + i * w / 2 + (i % 2 ? w / 2 : w / 2), up = i % 2; return up ? `<path d="M${x} 130L${x - w / 2} 70A60 60 0 0 1 ${x + w / 2} 70Z" transform="translate(0 0)" fill="#7cc6ff" stroke="${I}" stroke-width="2"/>` : `<path d="M${x} 66L${x - w / 2} 126A60 60 0 0 0 ${x + w / 2} 126Z" fill="#ffc93c" stroke="${I}" stroke-width="2"/>`; }).join("") + T(222, 162, "نصف المحيط", BLUE, 20) + T(22, 104, "ش", RED, 24), "قطاعات القرص مرتّبة في شكل يشبه المستطيل", 440);
+const n = 12, w = Math.PI * 60 / 6, sect = fig(270, 170, Array.from({length: n}, (_, i) => { const x = 40 + i * w / 2 + (i % 2 ? w / 2 : w / 2), up = i % 2; return up ? `<path d="M${x} 130L${x - w / 2} 70A60 60 0 0 1 ${x + w / 2} 70Z" transform="translate(0 0)" fill="#7cc6ff" stroke="${I}" stroke-width="2"/>` : `<path d="M${x} 66L${x - w / 2} 126A60 60 0 0 0 ${x + w / 2} 126Z" fill="#ffc93c" stroke="${I}" stroke-width="2"/>`; }).join("") + T(142, 162, "نصف المحيط", BLUE, 20) + T(22, 104, "ش", RED, 24), "قطاعات القرص مرتّبة في شكل يشبه المستطيل", 330);
 window.LESSON = {
   sheets: [["ورقة الدرس الملوّنة", "fiche-1.html"], ["ورقة التمارين الملوّنة", "fiche-2.html"]],
   cours: [
