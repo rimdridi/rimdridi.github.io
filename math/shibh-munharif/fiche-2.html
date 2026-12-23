@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>أتدرّب: شبه المنحرف: أتعرّفه وأرسمه – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔶</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "أتدرّب: شبه المنحرف", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: b("1. ألوّن أشباه المنحرف فقط، ثمّ أرسم ارتفاع كلّ واحد", `<style>.sv{visibility:hidden}.sol .sv{visibility:visible}</style>` + col(3, ...[[[40, 160], [270, 160], [190, 40], [80, 40], 1], [[30, 160], [220, 160], [270, 40], [80, 40], 0], [[60, 160], [270, 160], [180, 40], [60, 40], 1], [[40, 150], [270, 160], [220, 60], [90, 25], 0], [[60, 160], [240, 160], [240, 40], [60, 40], 0], [[110, 160], [190, 160], [270, 40], [30, 40], 1]].map(v => G.fig(300, 190, G.poly(v.slice(0, 4), "#fff") + (v[4] ? `<g class="sv">${G.poly(v.slice(0, 4), "#a8e6c4") + G.L([150, 40], [150, 160], G.RED, 3, 1) + G.sq([150, 160], 0)}</g>` : ""), "رباعي", 190))))
++ b("2. أرسم شبه منحرف: القاعدتان 8 صم و5 صم والارتفاع 4 صم", G.fig(700, 250, G.L([190, 225], [510, 225]) + `<g class="sv">${G.poly([[190, 225], [510, 225], [470, 65], [270, 65]], "#a8e6c4") + G.L([270, 65], [270, 225], G.RED, 3, 1) + G.sq([270, 225], 0) + G.T(370, 52, "5 صم", G.BLUE) + G.T(318, 150, "4 صم", G.RED)}</g>`, "القاعدة الكبرى", 640))
++ b("3. أحسب", `${q("القاعدتان 9 صم و5 صم وكلّ ضلع مائل 4 صم. ما المحيط؟", "9 + 5 + 4 + 4 = 22 صم")}${q("المحيط 30 م، والقاعدتان 12 م و7 م، وضلع مائل 6 م. ما طول الضلع الرابع؟", "12 + 7 + 6 = 25، ثمّ 30 − 25 = 5 م")}`),
+    memo: ["الارتفاع عمودي على القاعدتين، والضلع المائل ليس ارتفاعًا."]
+  });
+}
+</script>
+</body>
+</html>

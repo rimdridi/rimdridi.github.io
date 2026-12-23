@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>أتدرّب: بناء الزوايا: 90 و60 و45 و30 و15 و120 – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "أتدرّب: بناء الزوايا", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: b("1. أبني بالمسطرة والبركار", `<style>.sv{visibility:hidden}.sol .sv{visibility:visible}</style>` + col(2, ...[[60, "60°"], [120, "120°"], [45, "45°"], [30, "30°"]].map(([a, n]) => { const O = [a > 90 ? 150 : 60, 165]; return c(`زاوية ${n}`) + G.fig(330, 190, G.L(O, G.pt(...O, a > 90 ? 160 : 240, 0)) + G.P(O, "م", -18, 8) + `<g class="sv">${G.L(O, G.pt(...O, 155, a), G.BLUE) + G.ang(O, 38, 0, a, n)}</g>`, "نصف مستقيم", 320); })))
++ b("2. أكمل الجدول", tb(["الزاوية", "كيف أبنيها؟", "نوعها"], ["15°", d("منصّف 30°"), d("حادّة")], ["75°", d("60° و15°"), d("حادّة")], ["90°", d("مستقيم عمودي"), d("قائمة")], ["150°", d("90° و60°"), d("منفرجة")]))
++ b("3. وضعيّة: اللعبة الدائريّة", `<p>نقسم قرصًا إلى أجزاء متقايسة. الدورة الكاملة 360°.</p>${q("ما زاوية كلّ جزء إذا كان عدد الأجزاء 6؟ وإذا كان 8؟", "360 ÷ 6 = 60، إذن 60°. و360 ÷ 8 = 45، إذن 45°.")}`),
+    memo: ["أبني أوّلًا 60° أو 90°، ثمّ أستعمل المنصّف."]
+  });
+}
+</script>
+</body>
+</html>

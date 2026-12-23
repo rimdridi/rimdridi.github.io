@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>شبه المنحرف: أتعرّفه وأرسمه – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔶</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "شبه المنحرف", back: ["./", "الدرس"],
+    body: b("عناصر شبه المنحرف", col(2, G.fig(340, 230, G.poly([[30, 180], [310, 180], [230, 50], [100, 50]], "#c9f0dc") + G.L([100, 50], [100, 180], G.RED, 3, 1) + G.sq([100, 180], 0) + G.T(170, 212, "القاعدة الكبرى", G.BLUE, 20) + G.T(165, 34, "القاعدة الصغرى", G.BLUE, 20) + G.T(146, 122, "الارتفاع", G.RED, 20), "شبه منحرف", 340), big("رباعي له ضلعان فقط متوازيان") + "<ul><li>الضلعان المتوازيان: <b>القاعدتان</b>.</li><li>البعد بينهما: <b>الارتفاع</b>، وهو عمودي عليهما.</li></ul>"))
++ b("الأنواع", col(3, ...[[40, 270, 190, 80, "#ffe3a3", "عادي", ""], [60, 270, 180, 60, "#ffd0c2", "قائم: زاويتان قائمتان", G.sq([60, 160], 0) + G.sq([60, 40], 270)], [40, 260, 200, 100, "#cfe3ff", "متقايس الضلعين", G.T(54, 100, "=", G.RED) + G.T(248, 100, "=", G.RED) + G.L([150, 15], [150, 185], G.VIO, 3, 1)]].map(([x, y, z, w, f, n, g]) => G.fig(300, 190, G.poly([[x, 160], [y, 160], [z, 40], [w, 40]], f) + g, n, 220) + c(n))), "", "v")
++ b("كيف أرسمه؟", col(2, "<ol><li>القاعدة الكبرى.</li><li>مستقيم عمودي عليها.</li><li>نقطة على بعد الارتفاع.</li><li>مستقيم يوازي القاعدة.</li><li>القاعدة الصغرى، ثمّ أصل الأطراف.</li></ol>", tb(["الرباعي", "أزواج الأضلاع المتوازية"], ["شبه المنحرف", "1"], ["متوازي الأضلاع", "2"], ["رباعي عادي", "0"]))),
+    memo: ["زوج واحد من الأضلاع المتوازية: شبه منحرف. زوجان: متوازي أضلاع."]
+  });
+}
+</script>
+</body>
+</html>

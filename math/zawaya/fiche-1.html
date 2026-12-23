@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>بناء الزوايا: 90 و60 و45 و30 و15 و120 – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "بناء الزوايا", back: ["./", "الدرس"],
+    body: b("ثلاث زوايا للانطلاق", col(3, ...[(() => { const O = [50, 190], r = 120, Y = a => G.pt(...O, 190, a); return G.fig(270, 220, G.L(O, Y(0)) + G.A(O, r, -6, 72) + G.A(G.pt(...O, r, 0), r, 108, 134, G.GREEN) + G.L(O, Y(60), G.BLUE) + G.ang(O, 38, 0, 60, "60°"), "60 درجة", 230) + c("60°: قوسان بنفس الفتحة"); })(), G.fig(270, 220, G.L([20, 180], [250, 180]) + G.A([135, 180], 75, -8, 188) + G.A([210, 180], 120, 118, 138, G.GREEN) + G.A([60, 180], 120, 42, 62, G.GREEN) + G.L([135, 180], [135, 30], G.BLUE) + G.sq([135, 180], 0), "90 درجة", 230) + c("90°: مستقيم عمودي"), G.fig(270, 220, G.L([130, 190], [255, 190]) + G.A([130, 190], 95, -6, 130) + G.P(G.pt(130, 190, 95, 60)) + G.P(G.pt(130, 190, 95, 120)) + G.L([130, 190], G.pt(130, 190, 140, 120), G.BLUE) + G.ang([130, 190], 32, 0, 120, "120°"), "120 درجة", 230) + c("120°: مرّتان 60°")]))
++ b("المنصّف يعطي زوايا جديدة", col(2, tb(["أنطلق من", "المنصّف", "أجد"], ["90°", "90 ÷ 2", "<b>45°</b>"], ["60°", "60 ÷ 2", "<b>30°</b>"], ["30°", "30 ÷ 2", "<b>15°</b>"]), (() => { const O = [40, 190], r = 110; return G.fig(300, 210, G.L(O, G.pt(...O, 230, 0)) + G.L(O, G.pt(...O, 210, 60)) + G.A(O, r, -6, 66) + G.A(G.pt(...O, r, 0), r, 50, 72, G.GREEN) + G.A(G.pt(...O, r, 60), r, -12, 12, G.GREEN) + G.L(O, G.pt(...O, 225, 30), G.BLUE) + G.ang(O, 54, 0, 30, "30°"), "منصّف 60 درجة", 280); })()), "", "v")
++ b("أجمع زاويتين متجاورتين", col(3, big("60 + 15 = 75"), big("90 + 45 = 135"), big("90 + 60 = 150"))),
+    memo: ["60° هي زاوية المثلّث المتقايس الأضلاع: فتحة البركار لا تتغيّر."]
+  });
+}
+</script>
+</body>
+</html>

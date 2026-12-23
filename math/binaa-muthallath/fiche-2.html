@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>أتدرّب: بناء مثلّث حسب أقيسة الأضلاع والزوايا – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔺</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "أتدرّب: بناء المثلّث", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: b("1. أبني مثلّثًا أ ب ج", `<style>.sv{visibility:hidden}.sol .sv{visibility:visible}</style>` + col(2, c("أ ب = 6 صم، أ ج = 4 صم، ب ج = 5 صم") + G.fig(320, 240, G.L([40, 210], [280, 210]) + G.P([40, 210], "أ", -16, 10) + G.P([280, 210], "ب", 18, 10) + `<g class="sv">${G.A([40, 210], 160, 32, 72, G.VIO) + G.A([280, 210], 200, 124, 156, G.GREEN) + G.L([40, 210], [130, 77.7], G.BLUE) + G.L([280, 210], [130, 77.7], G.BLUE)}</g>`, "ضلع", 330), c("أ ب = 6 صم، الزاوية أ 60°، الزاوية ب 60°") + G.fig(320, 240, G.L([40, 220], [280, 220]) + G.P([40, 220], "أ", -16, 10) + G.P([280, 220], "ب", 18, 10) + `<g class="sv">${G.L([40, 220], [160, 12.2], G.BLUE) + G.L([280, 220], [160, 12.2], G.BLUE) + G.ang([40, 220], 40, 0, 60) + G.ang([280, 220], 40, 120, 180)}</g>`, "ضلع", 330)))
++ b("2. ممكن أم غير ممكن؟", tb(["الأضلاع بالصم", "مجموع الضلعين الصغيرين", "أكبر ضلع", "القرار"], ["3 و4 و5", d("7"), d("5"), d("ممكن")], ["2 و4 و7", d("6"), d("7"), d("غير ممكن")], ["5 و5 و10", d("10"), d("10"), d("غير ممكن")]))
++ b("3. أحسب ثمّ أبني على ظهر الورقة", `${q("مثلّث متقايس الأضلاع محيطه 21 صم. ما طول ضلعه؟", "21 ÷ 3 = 7 صم")}${q("مثلّث متقايس الضلعين قاعدته 6 صم ومحيطه 22 صم. ما طول كلّ من الضلعين المتقايسين؟", "22 − 6 = 16، ثمّ 16 ÷ 2 = 8 صم")}`),
+    memo: ["أكبر ضلع أصغر من مجموع الضلعين الآخرين."]
+  });
+}
+</script>
+</body>
+</html>
