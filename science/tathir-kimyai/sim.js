@@ -14,7 +14,7 @@
     if (v >= 90 && told < 2 && k === "soda") { told = 2; m.say("🏆 امتلأ أنبوب الهيدروجين: 6 تدريجات مقابل 3 للأكسجين."); }
     const bb = (x, n, sp) => f ? [...Array(n)].map((_, i) => { const u = (t * sp + i * .7549) % 1; return `<circle cx="${x + ((i * .5698 % 1) - .5) * 44}" cy="${262 - u * 170}" r="${4 + i % 3}" fill="#fff" stroke="#2f8fe0" stroke-width="2" opacity="${1 - u * .5}"/>`; }).join("") : "";
     m.$(".g").innerHTML = `<path d="M190 170H570V312Q570 334 548 334H212Q190 334 190 312Z" fill="#d6f0fb" stroke="#2b2350" stroke-width="6"/>${tube(X1, v * 2, "#ffe0ec")}${tube(X2, v, "#e2f7dc")}${bb(X1, 14, .5)}${bb(X2, 7, .5)}`
-      + `<path d="M${X1} 316V262M${X2} 316V262" stroke="#4a4368" stroke-width="14" stroke-linecap="round"/><path d="M${X1} 316V384H336M424 384H${X2}V316" fill="none" stroke="#2b2350" stroke-width="6"/><path d="M${X1} 384H110V250M110 160V" fill="none"/>`
+      + `<path d="M${X1} 316V262M${X2} 316V262" stroke="#4a4368" stroke-width="14" stroke-linecap="round"/><path d="M${X1} 316V384H336M424 384H${X2}V316" fill="none" stroke="#2b2350" stroke-width="6"/>`
       + `<rect x="336" y="360" width="88" height="46" rx="8" fill="#2f8fe0" stroke="#2b2350" stroke-width="4"/><text x="358" y="393" font-size="28" font-weight="800" text-anchor="middle" fill="#fff">−</text><text x="404" y="393" font-size="26" font-weight="800" text-anchor="middle" fill="#fff">+</text>`
       + `<path d="M${X2} 384H${on ? 700 : 560}M640 384H700" stroke="none"/><circle cx="${X2 + 100}" cy="384" r="0"/>`
       + `<g transform="translate(${X1 - 96} 384)"><path d="M96 0H40" stroke="none"/></g>`
