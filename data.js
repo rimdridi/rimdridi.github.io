@@ -110,6 +110,10 @@ window.SITE = {
     {id: "shabaka", subject: "math", level: 5, icon: "🧭", title: "إحداثيّات عقدة على الشبكة", desc: "يمين وشمال، أمام ووراء: أصل إلى الكنز انطلاقًا من الأصل.", date: "2026-12-24", dir: "math/shabaka/", draft: true},
     {id: "tanadhur", subject: "math", level: 5, icon: "🦋", title: "التناظر المحوري على الشبكة", desc: "أرسم صورة شكل بالطيّ على المحور الأفقي أو العمودي، ومحاور تناظر الأشكال.", date: "2026-12-24", dir: "math/tanadhur/", draft: true},
     {id: "jam-tarh-darb", subject: "math", level: 5, icon: "🧮", title: "الجمع والطرح والضرب على الأعداد الصحيحة", desc: "الوضع العمودي خطوة بخطوة، التقدير، والبحث عن العدد الناقص.", date: "2026-12-24", dir: "math/jam-tarh-darb/", draft: true},
+    {id: "daira", subject: "math", level: 5, icon: "⭕", title: "الدائرة والقرص الدائري", desc: "المركز والشعاع والقطر والوتر، ورسم المستطيل والمربّع والسداسي بالدائرة.", date: "2026-12-24", dir: "math/daira/", draft: true},
+    {id: "muwassit", subject: "math", level: 5, icon: "📍", title: "الموسّط العمودي لقطعة مستقيم", desc: "أرسمه بالبركار أو بالكوس، وأكتشف سرّ نقاطه المتساوية البعد.", date: "2026-12-24", dir: "math/muwassit/", draft: true},
+    {id: "qisma-3", subject: "math", level: 5, icon: "➗", title: "القسمة على عدد ذي 3 أرقام فأكثر", desc: "عدد أرقام الخارج، الصفر في الخارج، والتحقّق، خطوة بخطوة.", date: "2026-12-24", dir: "math/qisma-3/", draft: true},
+    {id: "taamud", subject: "math", level: 5, icon: "📐", title: "المستقيمات المتعامدة والمستقيمات المتوازية", desc: "الرسم بالكوس وبالبركار، والبعد الثابت بين متوازيين.", date: "2026-12-24", dir: "math/taamud/", draft: true},
     {id: "tanasub", subject: "math", level: 5, icon: "⚖️", title: "التناسب الطردي وخصائصه", desc: "معامل التناسب والجدول والمستقيم، والبحث عن القيمة المجهولة.", date: "2026-12-23", dir: "math/tanasub/", draft: true},
     {id: "qabiliyya", subject: "math", level: 6, icon: "➗", title: "قابليّة القسمة على 2 و3 و5 و9", desc: "قواعد سريعة: رقم الآحاد ومجموع الأرقام، مع آلة الفحص وقطار الأعداد.", date: "2026-12-23", dir: "math/qabiliyya/", draft: true},
     {id: "utla", subject: "math", level: 5, icon: "🏖️", title: "كرّاس العطلة: وضعيّات للمراجعة", desc: "6 وضعيّات مع الإصلاح: وحدات المساحة، المستطيل، المال والتقسيط.", date: "2026-12-23", dir: "math/utla/", draft: true},
@@ -368,6 +372,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "4 دروس للسنة الخامسة: الدائرة والقرص، الموسّط العمودي، القسمة على عدد ذي 3 أرقام، التعامد والتوازي", url: "annee-5/#kitab-math"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "5 دروس للسنة الخامسة: الأعداد ذات 7 أرقام، مقارنتها، الشبكة، التناظر المحوري، الجمع والطرح والضرب", url: "annee-5/#kitab-math"},
     {date: "2026-12-24", type: "جديد", subject: "math", text: "برنامج كتاب الرياضيات للسنة الخامسة، مع رابط كلّ درس", url: "annee-5/#kitab-math"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "science", text: "علوم السنة السادسة: 7 دروس في تأثيرات التيّار الكهربائي والمغناطيس والبوصلة والوزن", url: "science/#plan"},
