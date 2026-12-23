@@ -61,7 +61,7 @@ window.UI = (() => {
   // برنامج السنة : les leçons prêtes sont des liens
   const plan = key => !S.plan?.[key] ? "" : `<h2 id="plan">${esc(S.planTitles[key])}</h2>` + S.plan[key].map((u, i) => `<div class="box"><h3>${u.e || `الوحدة ${i + 1}:`} ${esc(u.unit)}</h3><ul class="planl">${u.items.map(x => {
     const l = S.lessons.find(l => l.id === x.lesson);
-    return `<li>${l ? `✅ <a href="${esc(partUrl(l, "cours") || "")}">${esc(x.t)}</a>` : `⏳ ${esc(x.t)} <small>(قريبًا)</small>`}</li>`; }).join("")}</ul></div>`).join("");
+    return `<li>${l ? `✅ <a href="${esc(partUrl(l, "cours") || "")}">${esc(x.t)}</a>` : `⏳ ${esc(x.t)} <small>(قريبًا)</small>`}${x.p ? ` <small>· الكتاب ص ${x.p}</small>` : ""}</li>`; }).join("")}</ul></div>`).join("");
 
   function subjectPage(key) {
     const s = S.subjects[key], ls = S.lessons.filter(l => l.subject === key);

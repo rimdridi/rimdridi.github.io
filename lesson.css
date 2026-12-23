@@ -236,8 +236,8 @@ footer a{color:#fff}
 .ftab{width:100%;border-collapse:collapse;table-layout:fixed}
 .ftab th,.ftab td{border:2px solid #7c88a8;padding:9px 11px;vertical-align:top;overflow-wrap:anywhere}
 .ftab thead th{background:#c9d4ea;vertical-align:middle}.ftab thead th:nth-child(n+4){font-size:14px;overflow-wrap:normal}
-.ftab th:nth-child(1){width:15%}.ftab th:nth-child(2){width:36%}.ftab th:nth-child(3){width:26%}.ftab th:nth-child(4){width:13%}.ftab th:nth-child(5){width:10%}
-.ftab td:nth-child(n+4){font-size:15px;text-align:center}
+.ftab th:nth-child(1){width:15%}.ftab th:nth-child(2){width:35%}.ftab th:nth-child(3){width:25%}.ftab th:nth-child(4){width:13%}.ftab th:nth-child(5){width:12%}
+.ftab td:nth-child(n+4){font-size:14px;text-align:center;padding-inline:5px}
 .ftab ol{margin:4px 0;padding-inline-start:24px}.ftab li{margin:5px 0}
 .nums2{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
 .nums2 button{width:40px;height:40px;border-radius:50%;border:3px solid #cfd8ea;background:#fff;color:var(--soft);font:inherit;font-weight:800;cursor:pointer}
