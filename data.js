@@ -49,17 +49,21 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
-    {id: "mawarid", subject: "geography", level: 6, icon: "⚡", title: "الموارد المنجميّة والطاقيّة وظروف الصناعة في تونس", desc: "الفسفاط والنفط والغاز، تشجيع الصناعة والاقتصاد في الطاقة.", date: "2026-12-23", dir: "geography/mawarid/", draft: true},
-    {id: "sinaa-tunis", subject: "geography", level: 6, icon: "🏭", title: "توزّع الصناعة في تونس وتطوّر منتجاتها", desc: "الأقطاب الصناعيّة على الساحل، الصناعات التحويليّة والصناعات التقليديّة.", date: "2026-12-23", dir: "geography/sinaa-tunis/", draft: true},
-    {id: "siyaha-manatiq", subject: "geography", level: 6, icon: "🏖️", title: "السياحة في تونس: الظروف والمناطق", desc: "البحر والصحراء والآثار: لماذا يأتي السيّاح؟ وإلى أين؟", date: "2026-12-23", dir: "geography/siyaha-manatiq/", draft: true},
-    {id: "siyaha-tatawwur", subject: "geography", level: 6, icon: "🧳", title: "تطوّر السياحة وانعكاسها على المجال والاقتصاد", desc: "من 53 ألف سائح إلى أكثر من 11 مليونًا: المنافع والمشاكل.", date: "2026-12-23", dir: "geography/siyaha-tatawwur/", draft: true},
-    {id: "tijara-tunis", subject: "geography", level: 6, icon: "🚢", title: "التجارة الخارجيّة: الصادرات والواردات والميزان التجاري", desc: "ماذا نبيع وماذا نشتري؟ ومع من؟ ولماذا يسجّل الميزان عجزًا؟", date: "2026-12-23", dir: "geography/tijara-tunis/", draft: true},
     {id: "wahdat-misaha", subject: "math", level: 6, icon: "🟩", title: "وحدات قيس المساحة", desc: "من المم² إلى الكم²، والآر والهكتار: التحويل بالجدول وحلّ مسائل الأراضي.", date: "2026-12-23", dir: "math/wahdat-misaha/", draft: true},
     {id: "binaat", subject: "math", level: 6, icon: "📏", title: "التعامد والتوازي ومنصّف الزاوية", desc: "الموسّط العمودي والمستقيم الموازي ومنصّف الزاوية بالمسطرة والبركار والكوس.", date: "2026-12-23", dir: "math/binaat/", draft: true},
     {id: "zaman", subject: "math", level: 6, icon: "⏰", title: "العمليّات على الأعداد التي تقيس الزمن", desc: "الجمع والطرح والضرب بالساعات والدقائق والثواني، وحساب المدّة وساعة الوصول.", date: "2026-12-23", dir: "math/zaman/", draft: true},
     {id: "zawaya", subject: "math", level: 6, icon: "📐", title: "بناء الزوايا: 90 و60 و45 و30 و15 و120", desc: "أبني زوايا مضبوطة بالمسطرة والبركار فقط، بالمثلّث المتقايس الأضلاع والمنصّف.", date: "2026-12-23", dir: "math/zawaya/", draft: true},
     {id: "binaa-muthallath", subject: "math", level: 6, icon: "🔺", title: "بناء مثلّث حسب أقيسة الأضلاع والزوايا", desc: "ثلاث حالات: ثلاثة أضلاع، ضلعان وزاوية، ضلع وزاويتان. ومتى يكون البناء ممكنًا؟", date: "2026-12-23", dir: "math/binaa-muthallath/", draft: true},
     {id: "shibh-munharif", subject: "math", level: 6, icon: "🔶", title: "شبه المنحرف: أتعرّفه وأرسمه", desc: "رباعي له ضلعان متوازيان فقط: القاعدتان والارتفاع، والقائم والمتقايس الضلعين.", date: "2026-12-23", dir: "math/shibh-munharif/", draft: true},
+    {id: "mudaafat", subject: "math", level: 6, icon: "🐸", title: "المضاعفات المشتركة لعددين فأكثر", desc: "أبحث عن المضاعفات المشتركة وأصغرها المخالف للصفر، ومتى يلتقي الضفدعان؟", date: "2026-12-23", dir: "math/mudaafat/", draft: true},
+    {id: "sullam", subject: "math", level: 6, icon: "🗺️", title: "توظيف التناسب في السلّم", desc: "البعد الحقيقي والبعد على التصميم والسلّم: أقرأ خريطة وأرسم تصميمًا.", date: "2026-12-23", dir: "math/sullam/", draft: true},
+    {id: "kusur-mutasawiya", subject: "math", level: 6, icon: "🟰", title: "كتابة عدد كسري بطرق مختلفة والمقارنة", desc: "كسور متساوية، اختزال، توحيد المقامات، ثمّ مقارنة الأعداد الكسريّة وترتيبها.", date: "2026-12-23", dir: "math/kusur-mutasawiya/", draft: true},
+    {id: "amaliyyat-kusur", subject: "math", level: 6, icon: "🧁", title: "الجمع والطرح والضرب على الأعداد الكسريّة", desc: "مقامات مختلفة، ضرب كسر في عدد صحيح، حساب كسر من كمّيّة والبحث عن الكلّ.", date: "2026-12-23", dir: "math/amaliyyat-kusur/", draft: true},
+    {id: "mawarid", subject: "geography", level: 6, icon: "⚡", title: "الموارد المنجميّة والطاقيّة وظروف الصناعة في تونس", desc: "الفسفاط والنفط والغاز، تشجيع الصناعة والاقتصاد في الطاقة.", date: "2026-12-23", dir: "geography/mawarid/", draft: true},
+    {id: "sinaa-tunis", subject: "geography", level: 6, icon: "🏭", title: "توزّع الصناعة في تونس وتطوّر منتجاتها", desc: "الأقطاب الصناعيّة على الساحل، الصناعات التحويليّة والصناعات التقليديّة.", date: "2026-12-23", dir: "geography/sinaa-tunis/", draft: true},
+    {id: "siyaha-manatiq", subject: "geography", level: 6, icon: "🏖️", title: "السياحة في تونس: الظروف والمناطق", desc: "البحر والصحراء والآثار: لماذا يأتي السيّاح؟ وإلى أين؟", date: "2026-12-23", dir: "geography/siyaha-manatiq/", draft: true},
+    {id: "siyaha-tatawwur", subject: "geography", level: 6, icon: "🧳", title: "تطوّر السياحة وانعكاسها على المجال والاقتصاد", desc: "من 53 ألف سائح إلى أكثر من 11 مليونًا: المنافع والمشاكل.", date: "2026-12-23", dir: "geography/siyaha-tatawwur/", draft: true},
+    {id: "tijara-tunis", subject: "geography", level: 6, icon: "🚢", title: "التجارة الخارجيّة: الصادرات والواردات والميزان التجاري", desc: "ماذا نبيع وماذا نشتري؟ ومع من؟ ولماذا يسجّل الميزان عجزًا؟", date: "2026-12-23", dir: "geography/tijara-tunis/", draft: true},
     {id: "sukkan-tunis", subject: "geography", level: 6, icon: "👨‍👩‍👧", title: "توزّع السكّان والهجرة في البلاد التونسيّة", desc: "خريطة الكثافات، أسباب التفاوت، والهجرة الداخليّة والخارجيّة.", date: "2026-12-23", dir: "geography/sukkan-tunis/", draft: true},
     {id: "muashirat", subject: "geography", level: 6, icon: "📊", title: "المؤشّرات الديمغرافيّة والاجتماعيّة في تونس", desc: "الولادات والوفيات وأمل الحياة والأمّيّة: كيف تغيّرت البلاد؟", date: "2026-12-23", dir: "geography/muashirat/", draft: true},
     {id: "zuruf-filaha", subject: "geography", level: 6, icon: "🚜", title: "ظروف النشاط الفلاحي في البلاد التونسيّة", desc: "المناخ والأمطار والماء، وتعصير الفلاحة ودور الفلّاحين.", date: "2026-12-23", dir: "geography/zuruf-filaha/", draft: true},
@@ -291,6 +295,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-23", type: "دروس جديدة", subject: "math", text: "4 دروس للسنة السادسة: المضاعفات المشتركة، السلّم، الكسور المتساوية، العمليّات على الكسور", url: "math/#kitab"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "geography", text: "جغرافيا المغرب العربي: 10 دروس من الموقع إلى المبادلات التجاريّة", url: "geography/#plan"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "geography", text: "اكتملت دروس جغرافيا البلاد التونسيّة: الموارد والصناعة والسياحة والتجارة الخارجيّة", url: "geography/#plan"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "math", text: "3 دروس بناء هندسي للسنة السادسة: الزوايا، المثلّث، شبه المنحرف", url: "math/#kitab"},
