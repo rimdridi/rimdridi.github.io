@@ -105,6 +105,11 @@ window.SITE = {
     {id: "kusur-ashari", subject: "math", level: 6, icon: "🎯", title: "الأعداد الكسريّة العشريّة", desc: "المقام 10 أو 100 أو 1000، والتحويل إلى عدد عشري.", date: "2026-12-23", dir: "math/kusur-ashari/", draft: true},
     {id: "himaya", subject: "history", level: 6, icon: "📜", title: "انتصاب الحماية الفرنسيّة بتونس", desc: "الأسباب والمراحل والمقاومة ونتائج الهيمنة الاستعماريّة، مع خريطة متحرّكة.", date: "2026-12-23", dir: "history/himaya/", draft: true},
     {id: "afril1938", subject: "history", level: 6, icon: "🕯️", title: "الحركة الوطنيّة وأحداث 9 أفريل 1938", desc: "من حركة الشباب التونسي إلى عيد الشهداء: الأحزاب والزعماء والمسيرات.", date: "2026-12-23", dir: "history/afril1938/", draft: true},
+    {id: "malayin", subject: "math", level: 5, icon: "🔢", title: "الأعداد ذات 7 أرقام فأكثر", desc: "الملايين والمليارات: التكوين والقراءة والكتابة والتفكيك والتركيب.", date: "2026-12-24", dir: "math/malayin/", draft: true},
+    {id: "muqarana", subject: "math", level: 5, icon: "⚖️", title: "مقارنة الأعداد الكبيرة وترتيبها", desc: "أقارن من اليسار رقمًا برقم، أرتّب تصاعديًّا وتنازليًّا، وأحصر عددًا.", date: "2026-12-24", dir: "math/muqarana/", draft: true},
+    {id: "shabaka", subject: "math", level: 5, icon: "🧭", title: "إحداثيّات عقدة على الشبكة", desc: "يمين وشمال، أمام ووراء: أصل إلى الكنز انطلاقًا من الأصل.", date: "2026-12-24", dir: "math/shabaka/", draft: true},
+    {id: "tanadhur", subject: "math", level: 5, icon: "🦋", title: "التناظر المحوري على الشبكة", desc: "أرسم صورة شكل بالطيّ على المحور الأفقي أو العمودي، ومحاور تناظر الأشكال.", date: "2026-12-24", dir: "math/tanadhur/", draft: true},
+    {id: "jam-tarh-darb", subject: "math", level: 5, icon: "🧮", title: "الجمع والطرح والضرب على الأعداد الصحيحة", desc: "الوضع العمودي خطوة بخطوة، التقدير، والبحث عن العدد الناقص.", date: "2026-12-24", dir: "math/jam-tarh-darb/", draft: true},
     {id: "tanasub", subject: "math", level: 5, icon: "⚖️", title: "التناسب الطردي وخصائصه", desc: "معامل التناسب والجدول والمستقيم، والبحث عن القيمة المجهولة.", date: "2026-12-23", dir: "math/tanasub/", draft: true},
     {id: "qabiliyya", subject: "math", level: 6, icon: "➗", title: "قابليّة القسمة على 2 و3 و5 و9", desc: "قواعد سريعة: رقم الآحاد ومجموع الأرقام، مع آلة الفحص وقطار الأعداد.", date: "2026-12-23", dir: "math/qabiliyya/", draft: true},
     {id: "utla", subject: "math", level: 5, icon: "🏖️", title: "كرّاس العطلة: وضعيّات للمراجعة", desc: "6 وضعيّات مع الإصلاح: وحدات المساحة، المستطيل، المال والتقسيط.", date: "2026-12-23", dir: "math/utla/", draft: true},
@@ -363,6 +368,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "5 دروس للسنة الخامسة: الأعداد ذات 7 أرقام، مقارنتها، الشبكة، التناظر المحوري، الجمع والطرح والضرب", url: "annee-5/#kitab-math"},
     {date: "2026-12-24", type: "جديد", subject: "math", text: "برنامج كتاب الرياضيات للسنة الخامسة، مع رابط كلّ درس", url: "annee-5/#kitab-math"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "science", text: "علوم السنة السادسة: 7 دروس في تأثيرات التيّار الكهربائي والمغناطيس والبوصلة والوزن", url: "science/#plan"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "math", text: "4 دروس للسنة السادسة: مساحة القرص، معدّل السرعة، المجسّمات ونشرها، المساحة الجانبيّة والجمليّة", url: "math/#kitab"},

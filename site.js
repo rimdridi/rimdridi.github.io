@@ -21,7 +21,7 @@ window.UI = (() => {
 
   // العمليّات تُقرأ من اليسار إلى اليمين داخل النصّ العربي : 160 ÷ 8 = 20
   const N = "\\(?\\d+(?:[ \u00a0]\\d{3})*(?:,\\d+)?(?: ?%|°)?\\)?", Q = "\\{\\w+\\/\\w+\\}";
-  const EQ = new RegExp(`(?:${Q}|${N})(?:\\s*(?:[+−×÷=<>]|&lt;|&gt;)\\s*(?:${Q}|${N}|\\.{3,}|؟))+`, "g");
+  const EQ = new RegExp(`(?:${Q}|${N}|\\.{3,}(?=\\s*[+−×÷=]\\s*\\d))(?:\\s*(?:[+−×÷=<>]|&lt;|&gt;)\\s*(?:${Q}|${N}|\\.{3,}|؟))+`, "g");
   // قوس بلا نظيره : إن كان في الطرف نتركه خارج العزل، وإلّا فالعبارة تبدأ بكلمة عربيّة وتُقرأ من اليمين
   const eq = t => String(t).replace(EQ, m => {
     const wrap = x => `<bdi dir="ltr" class="eq">${x}</bdi>`, o = m.split("(").length - m.split(")").length;
@@ -32,7 +32,7 @@ window.UI = (() => {
   });
   function eqDom(el) {
     const w = document.createTreeWalker(el, 4), a = []; while (w.nextNode()) a.push(w.currentNode);
-    a.forEach(n => { const p = n.parentElement; if (!p || !/\d\s*[+−×÷=<>]/.test(n.data) || p.closest('svg,script,style,select,textarea,pre,code,button,bdi,[dir=ltr],.mono')) return; const h = eq(esc(n.data)); if (h.includes("<bdi")) { const t = document.createElement("template"); t.innerHTML = h; n.replaceWith(t.content); } });
+    a.forEach(n => { const p = n.parentElement; if (!p || !/\d\s*[+−×÷=<>]|\.\s*[+−×÷=]\s*\d/.test(n.data) || p.closest('svg,script,style,select,textarea,pre,code,button,bdi,[dir=ltr],.mono')) return; const h = eq(esc(n.data)); if (h.includes("<bdi")) { const t = document.createElement("template"); t.innerHTML = h; n.replaceWith(t.content); } });
   }
 
   function card(l) {
