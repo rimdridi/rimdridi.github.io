@@ -10,13 +10,14 @@
   const L = S.lessons.find(l => l.id === id), C = window.LESSON || {};
   if (!L) return;
   UI.mark(id, part);
+  if (part === "simulation") addEventListener("load", () => { const f = document.createElement("script"); f.src = root + "fx.js"; B.append(f); });
   if (document.querySelector(".topbar")) return; // anciennes leçons : leur habillage est déjà écrit
 
   const s = S.subjects[L.subject];
   B.style.setProperty("--c", s.c);
   B.insertAdjacentHTML("afterbegin", UI.header(`<a href="${root}${L.subject}/">${s.name}</a> › <span>${esc(L.title)}</span>`) + `
     <div class="l-hero"><span class="kicker">${s.e} ${s.name} · ${UI.level(L.level)}</span><h1>${esc(L.title)}</h1>
-      <p>${{cours: "أقرأ، ألاحظ وأفهم", rappel: "أهمّ ما في الدرس في دقائق", exercices: "أجيب على الشاشة أو أطبع الورقة", correction: "أحاول أوّلًا، ثمّ أقارن إجاباتي", simulation: "ألعب، أجرّب وأكتشف"}[part]}</p>
+      <p>${{cours: "أقرأ، ألاحظ وأفهم", rappel: "أهمّ ما في الدرس في دقائق", exercices: "أجيب على الشاشة أو أطبع الورقة", correction: "أحاول أوّلًا، ثمّ أقارن إجاباتي", simulation: "ألعب، أجرّب وأكتشف", mudhakkira: "وضعيّات استكشافيّة، استنتاج وتدريبات للاختيار"}[part]}</p>
       <span class="by">إعداد الأستاذة ريم الدريدي</span>
       <nav class="tabs" aria-label="أجزاء الدرس">${Object.entries(S.parts).map(([k, p]) => `<a href="${UI.partUrl(L, k)}"${k === part ? ' aria-current="page"' : ""}>${p.e} ${p.name}</a>`).join("")}</nav></div>`);
 
@@ -118,6 +119,35 @@
       ${C.exercises.map((x, i) => `<details class="box sol"><summary>التمرين ${i + 1}: ${esc(x.title)}</summary>${x.fig || ""}${solve[x.type](x)}${x.tip ? `<p class="tip">${esc(x.tip)}</p>` : ""}</details>`).join("")}
       <div class="actions"><button class="btn blue" id="all">أفتح كلّ الإصلاح</button></div>`;
     document.getElementById("all").onclick = () => main.querySelectorAll("details").forEach(d => d.open = true);
+  }
+
+  if (part === "mudhakkira") {
+    // fiche de préparation : le modèle de tableau des مذكّرات de Rim, avec des propositions à cocher
+    const F = window.FICHE, math = L.subject === "math", sheetW = "السبّورة + كرّاسات المحاولات";
+    const T = [
+      ...(F.mental ? [["mental", "الحساب الذهني", "#fff3bf", "يقترح عمليّات ويطلب الإجابة بسرعة:", "الحساب", "الألواح"]] : []),
+      ["rev", "تعهّد المكتسبات السابقة", "#e3f0ff", "يطرح أسئلة قصيرة:", "نقل أثر التعلّم", "الألواح"],
+      ["explore", "استكشاف المفهوم: الوضعيّة الاستكشافيّة", "#ffe9d6", "يقدّم وضعيّة ويحثّ على العمل الفرقي:", "حلّ المشكلات + التشارك", sheetW],
+      ["conclude", "الاستنتاج", "#d9f2dc", "يطرح أسئلة لبناء القاعدة:", "التفاوض / بناء المعرفة", "الحوار / السبّورة"],
+      ["practice", "التدريب", "#efeaff", "يقترح تمارين فرديّة:", "تعلّم كيفيّة التعلّم", sheetW],
+      ["integ", "الإدماج", "#ffe1d9", "يقترح وضعيّة مركّبة:", "حلّ المشكلات / نقل أثر التعلّم", sheetW],
+      ["assess", "التقييم", "#f6dfee", "يقترح تمرينًا تقييميًّا:", "القدرة على الإنجاز الفردي", "كرّاسات القسم"]
+    ];
+    const dots = "............................", ed = (l, v) => `<p><b>${l}:</b> <span contenteditable="true" spellcheck="false">${esc(v || dots)}</span></p>`;
+    main.innerHTML = `<div class="tip no-print">في كلّ مرحلة 3 أو 6 اقتراحات. أختار ما يناسب قسمي بالأرقام، وأعدّل أيّ نصّ بالضغط عليه، ثمّ أطبع. التعديلات للطباعة فقط ولا تُحفظ.</div>
+      <div class="actions no-print"><button class="btn mint" id="sol" aria-pressed="false">👁️ أظهر الإجابات</button><button class="btn alt" id="one">🎲 اختيار سريع</button><button class="btn blue" onclick="print()">🖨️ أطبع المذكّرة</button></div>
+      <section class="fiche" id="fiche"><h1>مذكّرة عمل: ${s.name} · ${UI.level(L.level)}</h1>
+        <div class="fhead"><div class="fbox red">${ed("الفترة")}${ed("اليوم")}${ed("المحتوى", F.content)}</div><div class="fbox">${ed("كفاية المجال", math ? "حلّ وضعيّات مشكل دالّة" : "")}${ed("كفاية المادّة", math ? "حلّ وضعيّات مشكل دالّة إنماءً للتفكير الرياضي" : "")}${ed("الهدف المميّز", F.aim)}${ed("هدف الحصّة", F.goal)}</div></div>
+        <h2>التمشّي البيداغوجي</h2>
+        <table class="ftab"><thead><tr><th>المراحل</th><th>نشاط المعلّم</th><th>نشاط المتعلّم</th><th>المهارة المستهدفة</th><th>الوسائل</th></tr></thead><tbody>${T.map(([k, name, c, lead, skill, tools]) => `<tr data-k="${k}"><th style="background:${c}">${name}<span class="nums2 no-print" role="group" aria-label="اقتراحات ${name}">${F[k].map((_, i) => `<button type="button" aria-pressed="true" data-i="${i}">${i + 1}</button>`).join("")}</span></th>
+          <td data-l="نشاط المعلّم"><b>${lead}</b><ol>${F[k].map(([q], i) => `<li data-i="${i}" value="${i + 1}" contenteditable="true" spellcheck="false">${esc(q)}${k === "mental" && !/[؟=]/.test(q) ? " = ........" : ""}</li>`).join("")}</ol></td>
+          <td data-l="نشاط المتعلّم"><ol>${F[k].map(([, a], i) => `<li data-i="${i}" value="${i + 1}"><span class="sol2" contenteditable="true" spellcheck="false">${esc(a)}</span><span class="hid" aria-hidden="true">........................</span></li>`).join("")}</ol></td><td data-l="المهارة">${skill}</td><td data-l="الوسائل">${tools}</td></tr>`).join("")}</tbody></table>
+        <div class="fbox end">${ed("نسبة نجاح الدرس من خلال التمرين التقييمي")}${ed("القرار البيداغوجي")}</div></section>`;
+    const tog = (row, i, on) => { row.querySelector(`button[data-i="${i}"]`).setAttribute("aria-pressed", on); row.querySelectorAll(`li[data-i="${i}"]`).forEach(x => x.hidden = !on); };
+    main.querySelectorAll(".nums2 button").forEach(b => b.onclick = () => tog(b.closest("tr"), b.dataset.i, b.getAttribute("aria-pressed") !== "true"));
+    const sol = document.getElementById("sol"); sol.onclick = () => { const on = document.getElementById("fiche").classList.toggle("show"); sol.setAttribute("aria-pressed", on); sol.textContent = on ? "🙈 أخفي الإجابات" : "👁️ أظهر الإجابات"; };
+    // tirage : la moitié du calcul mental et des exercices, une proposition ailleurs, tout l'استنتاج
+    document.getElementById("one").onclick = () => main.querySelectorAll("tr[data-k]").forEach(r => { const n = F[r.dataset.k].length, k = r.dataset.k === "conclude" ? n : n === 6 ? 3 : 1, p = [...Array(n).keys()].sort(() => Math.random() - .5).slice(0, k); for (let i = 0; i < n; i++) tog(r, i, p.includes(i)); });
   }
 
   main.insertAdjacentHTML("beforeend", `<div class="actions no-print">${nx ? go(nx) : go("cours")}</div>`);

@@ -1,0 +1,22 @@
+.bot .in{animation:drop .7s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-140px)}to{opacity:1;transform:none}}
+.bot.on .whl{animation:roll 1s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes roll{to{transform:rotate(360deg)}}
+.bot.on .hd{animation:look 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes look{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.62)}}
+.bot.on .road{animation:road .5s linear infinite}
+@keyframes road{to{transform:translateX(-80px)}}
+.wv{animation:wv 1.4s linear infinite;opacity:0}
+@keyframes wv{0%{opacity:0}40%{opacity:.9}100%{opacity:0;transform:translateX(50px)}}
+.wire{fill:none;stroke-width:5;stroke-linecap:round;opacity:.22;transition:opacity .2s}
+.wire.on{opacity:1;stroke-dasharray:12 7;animation:flow .7s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-19}}
+.cmp{cursor:pointer}
+.code{direction:ltr;text-align:left;background:#1b1740;color:#e9e6ff;border-radius:16px;padding:16px;font:15px/1.65 ui-monospace,Consolas,monospace;overflow:auto;max-height:430px;white-space:pre;margin:12px 0}
+.code i{color:#8fd6a8;font-style:normal}
+.dpad{display:grid;grid-template-columns:repeat(3,64px);gap:8px;justify-content:center;direction:ltr;margin:12px 0}
+.dpad button{height:58px;font-size:24px;border:0;border-radius:16px;background:var(--violet);color:#fff;cursor:pointer;box-shadow:0 5px 0 #5537d6;touch-action:none}
+.dpad button:active{transform:translateY(4px);box-shadow:none}
+.steps2{display:flex;gap:6px;justify-content:center;margin:10px 0}
+.steps2 i{width:26px;height:10px;border-radius:9px;background:#dfe5f1}
+.steps2 i.on{background:var(--mint)}

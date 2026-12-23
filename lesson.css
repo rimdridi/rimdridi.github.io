@@ -192,3 +192,68 @@ footer a{color:#fff}
 .nums .ch button{padding:4px 0;width:44px}
 .nums .ch b{min-width:14px}
 .l-hero{padding-inline:16px}
+
+/* ===== effets des simulateurs (fx.js) ===== */
+.fxbar{display:flex;align-items:center;gap:6px;margin-inline-start:14px}
+.fxbar b{background:#fff3bf;border-radius:99px;padding:2px 14px;font-size:18px}
+.fxbar button{border:0;background:none;font-size:22px;min-width:44px;min-height:44px;cursor:pointer}
+.hop{animation:hop .6s}
+@keyframes hop{40%{transform:scale(1.5) rotate(-8deg)}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+.fxrain{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:99}
+.fxrain i{position:absolute;top:-20px;width:11px;height:16px;border-radius:3px;animation:fall 2s linear both}
+@keyframes fall{to{transform:translate(var(--x),105vh) rotate(720deg)}}
+#sim .stage{animation:rise .6s both}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+#sim .stage>svg{border-radius:18px}
+#sim .say{position:relative;padding-inline-start:78px;min-height:74px}
+#sim .say::before{content:"🦉";position:absolute;inset-inline-start:14px;top:6px;font-size:44px;line-height:1.3;animation:bob 2.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(6deg)}}
+.pop{animation:popin .5s cubic-bezier(.3,1.6,.5,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes popin{from{opacity:0;transform:scale(.2)}}
+.dropin{animation:dropin .5s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes dropin{from{opacity:0;transform:translateY(-130px)}}
+.spin{animation:spin2 1s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin2{to{transform:rotate(360deg)}}
+.sway{animation:sway2 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sway2{50%{transform:rotate(4deg)}}
+.cloudy{animation:cloudy 26s linear infinite}
+@keyframes cloudy{from{transform:translateX(-200px)}to{transform:translateX(960px)}}
+.riv{stroke-dasharray:26 18;animation:riv 1.6s linear infinite}
+@keyframes riv{to{stroke-dashoffset:-44}}
+@media (prefers-reduced-motion:reduce){#sim .stage,.say::before{animation:none!important}}
+
+/* ===== مذكّرة العمل ===== */
+.fiche{background:#fff;border:5px solid #d9534f;outline:3px solid #f5a45d;outline-offset:3px;border-radius:26px;padding:24px;margin:22px 4px;font-size:17px;line-height:1.6}
+.fiche h1{background:#6b2f2a;color:#fff;text-align:center;font-size:26px;border-radius:12px;padding:8px;margin:0 0 16px}
+.fiche h2{justify-content:center;color:#c8322d;font-size:26px;margin:18px 0 10px}
+.fhead{display:grid;grid-template-columns:1fr 2fr;gap:14px}
+.fbox{border:2px solid #56658f;border-radius:16px;padding:10px 16px;background:#f5f7fc}
+.fbox.red{background:#fbe0da;border-color:#e59b8c}
+.fbox.end{background:#dfe9f7;margin-top:16px}
+.fbox p{margin:3px 0}
+.ftab{width:100%;border-collapse:collapse;table-layout:fixed}
+.ftab th,.ftab td{border:2px solid #7c88a8;padding:9px 11px;vertical-align:top;overflow-wrap:anywhere}
+.ftab thead th{background:#c9d4ea;vertical-align:middle}
+.ftab th:nth-child(1){width:15%}.ftab th:nth-child(2){width:36%}.ftab th:nth-child(3){width:28%}.ftab th:nth-child(4){width:11%}.ftab th:nth-child(5){width:10%}
+.ftab td:nth-child(n+4){font-size:15px;text-align:center}
+.ftab ol{margin:4px 0;padding-inline-start:24px}.ftab li{margin:5px 0}
+.nums2{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.nums2 button{width:40px;height:40px;border-radius:50%;border:3px solid #cfd8ea;background:#fff;color:var(--soft);font:inherit;font-weight:800;cursor:pointer}
+.nums2 button[aria-pressed=true]{background:var(--mint);border-color:var(--mint);color:#fff}
+.sol2{display:none;color:#176b59;font-weight:700}.hid{color:#aab2c5}
+.fiche.show .sol2{display:inline}.fiche.show .hid{display:none}
+.fiche [contenteditable]:hover{background:#fffbe0}
+@media (max-width:760px){
+  .fiche{padding:12px;margin-inline:0}.fhead{grid-template-columns:1fr}.ftab thead{display:none}
+  .ftab,.ftab tbody,.ftab tr,.ftab th,.ftab td{display:block;width:auto!important}.ftab tr{margin-bottom:16px}.ftab th,.ftab td{border-bottom:0}.ftab td:last-child{border-bottom:2px solid #7c88a8}
+  .ftab td::before{content:attr(data-l) ": ";font-weight:800;color:var(--violet)}.ftab td:nth-child(n+4){text-align:start}
+}
+@media print{
+  @page{size:A4;margin:9mm}
+  .fiche{border-width:3px;outline:0;margin:0;padding:8px;font-size:11.6px;line-height:1.38;border-radius:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .fiche h1{font-size:18px;padding:4px}.fiche h2{font-size:17px;margin:8px 0 4px}.ftab td:nth-child(n+4){font-size:11px}.ftab th,.ftab td{padding:4px 6px;border-width:1px}.ftab li{margin:2px 0;break-inside:avoid}.fbox{padding:4px 10px}
+  .fxbar{display:none}
+}
+@media (max-width:640px){.fxbar{margin-inline-start:auto}.topbar .wrap:has(.fxbar) .crumbs{order:3;width:100%;margin:0}}

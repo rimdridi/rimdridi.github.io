@@ -17,6 +17,7 @@ window.SITE = {
 
   // ركن الفضوليّين : صفحات اكتشاف حرّة، خارج البرنامج. id = اسم المجلّد داخل decouvertes/
   discover: [
+    {id: "robot",         icon: "🤖", c: "#0a7c86", kind: "روبوتيك", title: "أركّب روبوتي المتنقّل", desc: "من 12 سنة: أركّب روبوت أردوينو، أوصله، أبرمجه وأجرّبه في الحلبة."},
     {id: "espace",        icon: "🪐", c: "#5a3fd6", kind: "علوم",  title: "النظام الشمسي",      desc: "كواكب تدور أمامي، أحجامها، وعمري على كلّ كوكب."},
     {id: "plante",        icon: "🌱", c: "#1f8f79", kind: "علوم",  title: "كيف تنمو النبتة؟",   desc: "أسقي بذرة الفاصولياء وأضيئها وأتابع نموّها يومًا بيوم."},
     {id: "energie",       icon: "⚡", c: "#c76a00", kind: "علوم",  title: "مدينة الطاقة",       desc: "شمس، رياح، ماء أم غاز؟ أضيء المدينة ليلًا ونهارًا."},
@@ -30,10 +31,11 @@ window.SITE = {
     rappel:     {name: "التذكير",    e: "🔁", file: "rappel.html",     c: "#d97b00"},
     exercices:  {name: "التمارين",   e: "✏️", file: "worksheet.html",  c: "#e34f4f"},
     correction: {name: "التصحيح",    e: "✅", file: "correction.html", c: "#1f8f79"},
-    simulation: {name: "المحاكي",    e: "🎮", file: "simulator.html",  c: "#7c5cff"}
+    simulation: {name: "المحاكي",    e: "🎮", file: "simulator.html",  c: "#7c5cff"},
+    mudhakkira: {name: "مذكّرة العمل", e: "📒", file: "mudhakkira.html", c: "#0a7c86"}
   },
 
-  // dir   : مجلّد الدرس في الموقع (الأجزاء الخمسة موجودة فيه)
+  // dir   : مجلّد الدرس في الموقع (الأجزاء الستّة موجودة فيه)
   // links : أو روابط لكلّ جزء (PDF, Google Drive...). الجزء الناقص يظهر «قريبًا»
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
@@ -73,6 +75,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-23", type: "جديد", text: "ركن الروبوتيك: أركّب روبوت أردوينو وأبرمجه", url: "decouvertes/robot/"},
     {date: "2026-12-23", type: "جديد", text: "افتُتح «ركن الفضوليّين»: الفضاء، النبات، الطاقة، التراث والحضارات", url: "decouvertes/"},
     {date: "2026-12-19", type: "درس جديد", subject: "science", text: "نُشر درس «الدّم ينقل الغذاء والغازات»", url: "science/dam/"},
     {date: "2026-12-19", type: "درس جديد", subject: "math", text: "نُشر درس «متوازي الأضلاع وحالاته الخاصّة»", url: "math/parallelogramme/"}

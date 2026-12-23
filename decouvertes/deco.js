@@ -23,4 +23,5 @@
     };
   };
   window.CALM = matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if (d) addEventListener("load", () => { const f = document.createElement("script"); f.src = root + "fx.js"; B.append(f); });
 }

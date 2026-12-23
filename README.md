@@ -10,6 +10,8 @@ https://rimdridi.github.io/ : cours, rappels, exercices, corrections et simulati
 ## Organisation
 - `data.js` : matières, leçons, programme et activités (le seul fichier à modifier au quotidien).
 - `<matière>/<leçon>/content.js` : cours, rappel et exercices d'une leçon. Le corrigé est produit à partir de ce fichier.
+- `<matière>/<leçon>/mudhakkira.js` : propositions de la مذكّرة العمل (3 ou 6 par étape).
 - `<matière>/<leçon>/sim.js` : simulation de la leçon.
 - `decouvertes/<page>/app.js` : pages du coin des curieux (liste dans `data.js`, `discover`).
+- `fx.js` : étoiles, sons et confettis des simulateurs.
 - `site.js`, `lesson.js`, `style.css`, `lesson.css` : affichage commun.
