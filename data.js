@@ -50,6 +50,8 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "mgh-mawqi", subject: "geography", level: 6, icon: "🌍", title: "المغرب العربي: الموقع والمساحة والبلدان", desc: "خمسة بلدان وعواصمها وأعلامها وحدودها، وميزان يقارن المساحات.", date: "2026-12-23", dir: "geography/mgh-mawqi/", draft: true},
+    {id: "mgh-tabia", subject: "geography", level: 6, icon: "⛰️", title: "الخصائص الطبيعيّة للمغرب العربي", desc: "الجبال والسهول والمناخات الثلاثة والنبات، ورحلة من البحر إلى الصحراء.", date: "2026-12-23", dir: "geography/mgh-tabia/", draft: true},
     {id: "uthmani", subject: "history", level: 6, icon: "⛵", title: "الصراع العثماني الإسباني وانتصاب الأتراك بتونس", desc: "من بربروس سنة 1534 إلى سنان باشا سنة 1574، مع خريطة المتوسّط.", date: "2026-12-23", dir: "history/uthmani/", draft: true},
     {id: "muthallath", subject: "math", level: 6, icon: "🔺", title: "مساحة المثلّث", desc: "القاعدة والارتفاع: المثلّث نصف المستطيل.", date: "2026-12-23", dir: "math/muthallath/", draft: true},
     {id: "mutawazi", subject: "math", level: 6, icon: "🔷", title: "مساحة متوازي الأضلاع والمعيّن", desc: "أقصّ وألصق، وقطرا المعيّن، والبحث عن بُعد مجهول.", date: "2026-12-23", dir: "math/mutawazi/", draft: true},
@@ -165,8 +167,8 @@ window.SITE = {
     ],
     geography: [
       {e: "🌍", unit: "مجال المغرب العربي", items: [
-        {t: "الموقع والمساحة والتقسيم السياسي", p: 75},
-        {t: "الخصائص الطبيعيّة", p: 79}]},
+        {t: "الموقع والمساحة والتقسيم السياسي", p: 75, lesson: "mgh-mawqi"},
+        {t: "الخصائص الطبيعيّة", p: 79, lesson: "mgh-tabia"}]},
       {e: "👥", unit: "توزّع السكّان بالمغرب العربي", items: [
         {t: "توزّع الكثافات السكّانيّة والمدن الكبرى", p: 90},
         {t: "عوامل توزّع السكّان الجغرافي", p: 93}]},
