@@ -15,8 +15,8 @@
 
   const s = S.subjects[L.subject];
   B.style.setProperty("--c", s.c);
-  B.insertAdjacentHTML("afterbegin", UI.header(`<a href="${root}${L.subject}/">${s.name}</a> › <span>${esc(L.title)}</span>`) + `
-    <div class="l-hero"><span class="kicker">${s.e} ${s.name} · ${UI.level(L.level)}</span><h1>${esc(L.title)}</h1>
+  B.insertAdjacentHTML("afterbegin", UI.header(`${L.level === 5 ? `<a href="${root}annee-5/">${UI.level(5)}</a>` : `<a href="${root}${L.subject}/">${s.name}</a>`} › <span>${esc(L.title)}</span>`) + `
+    <div class="l-hero"><span class="kicker">${s.e} ${s.name} · ${UI.levels(L)}</span><h1>${esc(L.title)}</h1>
       <p>${{cours: "أقرأ، ألاحظ وأفهم", rappel: "أهمّ ما في الدرس في دقائق", exercices: "أجيب على الشاشة أو أطبع الورقة", correction: "أحاول أوّلًا، ثمّ أقارن إجاباتي", simulation: "ألعب، أجرّب وأكتشف", mudhakkira: "وضعيّات استكشافيّة، استنتاج وتدريبات للاختيار"}[part]}</p>
       <span class="by">${UI.by}</span>
       <nav class="tabs" aria-label="أجزاء الدرس">${Object.entries(S.parts).map(([k, p]) => `<a href="${UI.partUrl(L, k)}"${k === part ? ' aria-current="page"' : ""}>${p.e} ${p.name}</a>`).join("")}</nav></div>`);
@@ -99,7 +99,7 @@
 
   if (part === "exercices") {
     main.innerHTML = `<div class="actions no-print"><button class="btn blue" onclick="print()">🖨️ أطبع الورقة</button>${(C.sheets || []).map(f => `<a class="btn alt" href="${f[1]}">📄 ${esc(f[0])}</a>`).join("")}</div>
-      <section class="sheet"><h1>ورقة عمل: ${esc(L.title)}</h1><p class="meta">${UI.by} · ${UI.level(L.level)} ابتدائي</p>
+      <section class="sheet"><h1>ورقة عمل: ${esc(L.title)}</h1><p class="meta">${UI.by} · ${UI.levels(L)} ابتدائي</p>
       <p class="meta">الاسم واللقب: <input type="text" aria-label="الاسم واللقب"> القسم: <input type="text" style="min-width:70px;width:90px" aria-label="القسم"></p>
       ${C.exercises.map((x, i) => `<div class="exo"><h2><span class="ex">التمرين ${i + 1}:</span> ${esc(x.title)}</h2>${x.fig || ""}${view[x.type](x)}
         ${x.type === "open" ? "" : `<div class="actions no-print"><button class="btn small mint chk">✔ أتحقّق</button></div><p class="feedback no-print" aria-live="polite"></p>`}</div>`).join("")}</section>`;
@@ -136,7 +136,7 @@
     const dots = "............................", ed = (l, v) => `<p><b>${l}:</b> <span contenteditable="true" spellcheck="false">${esc(v || dots)}</span></p>`;
     main.innerHTML = `<div class="tip no-print">في كلّ مرحلة 3 أو 6 اقتراحات. أختار ما يناسب قسمي بالأرقام، وأعدّل أيّ نصّ بالضغط عليه، ثمّ أطبع. التعديلات للطباعة فقط ولا تُحفظ.</div>
       <div class="actions no-print"><button class="btn mint" id="sol" aria-pressed="false">👁️ أظهر الإجابات</button><button class="btn alt" id="one">🎲 اختيار سريع</button><button class="btn blue" onclick="print()">🖨️ أطبع المذكّرة</button></div>
-      <section class="fiche" id="fiche"><h1>مذكّرة عمل: ${s.name} · ${UI.level(L.level)}<small>${UI.by}</small></h1>
+      <section class="fiche" id="fiche"><h1>مذكّرة عمل: ${s.name} · ${UI.levels(L)}<small>${UI.by}</small></h1>
         <div class="fhead"><div class="fbox red">${ed("الفترة")}${ed("اليوم")}${ed("المحتوى", F.content)}</div><div class="fbox">${ed("كفاية المجال", math ? "حلّ وضعيّات مشكل دالّة" : "")}${ed("كفاية المادّة", math ? "حلّ وضعيّات مشكل دالّة إنماءً للتفكير الرياضي" : "")}${F.perf ? ed("الأداء المنتظر", F.perf) : ""}${ed("الهدف المميّز", F.aim)}${ed("هدف الحصّة", F.goal)}</div></div>
         <h2>التمشّي البيداغوجي</h2>
         <table class="ftab"><thead><tr><th>المراحل</th><th>نشاط المعلّم</th><th>نشاط المتعلّم</th><th>المهارة المستهدفة</th><th>الوسائل</th></tr></thead><tbody>${T.map(([k, name, c, lead, skill, tools]) => `<tr data-k="${k}"><th style="background:${c}">${name}<span class="nums2 no-print" role="group" aria-label="اقتراحات ${name}">${F[k].map((_, i) => `<button type="button" aria-pressed="true" data-i="${i}">${i + 1}</button>`).join("")}</span></th>

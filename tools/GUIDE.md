@@ -1,0 +1,50 @@
+# دليل إضافة درس (للمساهمين) / Guide : ajouter une leçon
+
+Site statique, sans build. `main` est publié par GitHub Pages. Dépôt public : aucune donnée personnelle (téléphone, courriel…), aucune page ni image de manuel scolaire, textes et dessins toujours originaux.
+
+## 1. Travailler à plusieurs
+- `git pull --rebase origin main` avant chaque push, puis `git push origin HEAD:main`. Jamais de force-push.
+- Chacun ne touche que ses dossiers de leçon. Fichiers partagés (`data.js`, `site.js`, `lesson.js`, `derasat.js`, `kharaet.js`, `*.css`) : modifications minimes, poussées vite. En cas de conflit dans `data.js`, garder les lignes des deux côtés.
+- Une carte ou une simulation propre à une leçon va dans son dossier (`sim.js`), pas dans les fichiers partagés.
+
+## 2. Une leçon = un dossier `<matière>/<id>/`
+| Fichier | Rôle |
+|---|---|
+| `content.js` | **à écrire** : cours, rappel, exercices, étapes, tri (`window.LESSON`) |
+| `mudhakkira.js` | **à écrire** : fiche de préparation (`window.FICHE`) |
+| `sim.js` | facultatif : simulation en plus, à ajouter dans `#sim` |
+| `index, rappel, worksheet, correction, simulator, mudhakkira, fiche-1, fiche-2 .html` | **générés** par `node tools/lesson.js <id>` |
+
+Modèle complet (matières sociales) : `history/uthmani/`. Modèle de maths : `math/ashari/` (figures et quiz dans `ashkal.js`, feuilles `fiche-*.html` écrites à la main avec `waraqa.js`; le générateur ne convient pas aux maths, copier les pages du modèle).
+
+### Marche à suivre
+1. Écrire `content.js` et `mudhakkira.js` en copiant le modèle.
+2. Dans `data.js` : une ligne dans `lessons` et une dans `activities`, sous les repères « ⬇️ »; puis `lesson: "<id>"` sur la ligne correspondante de `plan` (la page de matière passe alors de ⏳ à ✅). `draft: true` tant que l'enseignante n'a pas relu.
+3. `node tools/lesson.js <id>` (après toute modification du titre ou de l'icône aussi). S'il y a un `sim.js`, le créer avant.
+4. Vérifier (section 5), pousser.
+
+### Niveaux
+`level: 6` = accueil et pages de matière. `level: 5` = page `annee-5/` seulement. `level: 6, also: [5]` = les deux. Ne jamais déplacer un dossier : des liens sont déjà imprimés.
+
+## 3. Règles de contenu
+- Arabe simple, à la première personne (« ألاحظ، أرتّب »), chiffres 0-9, virgule décimale, noms de mois tunisiens (جانفي… ديسمبر).
+- **Toujours 3 ou 6 propositions** : points 6, cards 6 (réponses toutes différentes), quiz 6 (vrai/faux mélangés), steps 6, sort 6, exercises 6 de 3 items; fiche : rev 3, explore 3, conclude 3, practice 6, integ 3, assess 3 (et mental 6 en maths).
+- Chiffres et institutions : vérifier dans une source actuelle, noter l'année dans le texte. Les manuels sont anciens.
+- Le nom de l'enseignante est ajouté automatiquement (`teacher` dans `data.js`, par `site.js` et `waraqa.js`). Ne pas l'écrire à la main.
+- Titres `short` courts (une ligne sur la feuille A4).
+
+### Types d'exercices
+`fill [avant, réponse, après]` · `tf [phrase, bool, pourquoi]` · `mcq {q, opts, a, why}` · `match [gauche, réponse]` (+ `opts`) · `num [question, nombre, unité, comment]` · `order` : `items` dans le bon ordre + `notes` · `open [question, réponse]`. Les feuilles A4 impriment tous les types sauf `mcq`. `{3/4}` s'affiche en fraction.
+
+## 4. Outils partagés
+- `derasat.js` : `DR.sim()` (voyage animé, tri, questions rapides), `DR.sheet1()` (résumé A4), `DR.sheet2()` (exercices A4), tous construits depuis `content.js`. Décors `bg` : sea city palace land desert office school factory. Titre du voyage : `simT`. Sans dates, laisser `d: ""`.
+- `kharaet.js` : `KH.draw("mag" | "tun" | "med", {fill, labels, marks, arrows})`, `KH.key`, `KH.bars` (mode d'emploi en tête du fichier). Limites simplifiées, contour du Sahara occidental en pointillés. Dans `"tun"`, l'Ariana est fusionnée avec la Manouba (`14`).
+- `fx.js` : étoiles et confettis, déclenchés par ✅ 🏆 ❌ dans `.say`. Ne pas utiliser la classe `ok` sur un bouton.
+- Couleurs, boîtes : `.tbl`, `.tip`, `.k` (mot clé), `.remember`, `.stage`, `.ctrl`, `.btn small mint|blue|alt`.
+
+## 5. Vérifier
+```
+python3 -m http.server 8123        # à la racine, dans un autre terminal
+node tools/check.js <id> ...       # --shots DOSSIER pour les captures
+```
+Contrôle : nombre de propositions, erreurs JavaScript, liens cassés, débordement sur téléphone et ordinateur, corrigé automatique, simulation, feuille sur une seule page. Regarder ensuite soi-même quelques captures (cours, fiche-1, fiche-2, simulateur).

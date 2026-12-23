@@ -1,5 +1,4 @@
-/* ============================================================
-   محتوى الموقع: كلّ المواد والدروس والأنشطة في هذا الملفّ فقط.
+/* =====================================================   محتوى الموقع: كلّ المواد والدروس والأنشطة في هذا الملفّ فقط.
    Contenu du site : pour ajouter une leçon ou une activité,
    ouvrir suivi.html, remplir le formulaire, copier la ligne,
    puis la coller ici juste sous le repère « ⬇️ ».
@@ -28,6 +27,12 @@ window.SITE = {
     {id: "civilisations", icon: "🏺", c: "#2f6fd6", kind: "تاريخ", title: "حضارات مرّت بتونس",  desc: "رحلة من الحضارة القبصيّة إلى الحسينيّين في عجلة الزمن."}
   ],
 
+  // أوراق مفردة خاصّة بالسنة الخامسة (تظهر في صفحة annee-5/ فقط)
+  sheets5: [
+    {subject: "math",    icon: "🍰", title: "الكسور: تدريبات السنة الخامسة", desc: "ورقة تمارين ملوّنة مع الإجابات.", url: "math/kusur/fiche-6.html"},
+    {subject: "science", icon: "🩸", title: "تركيبة الدم",                   desc: "ورقة تلخيص ملوّنة للسنة الخامسة.", url: "science/dam/fiche-2.html"}
+  ],
+
   // أجزاء كلّ درس، بالترتيب
   parts: {
     cours:      {name: "الدرس",      e: "📖", file: "",                c: "#3a86ff"},
@@ -40,9 +45,12 @@ window.SITE = {
 
   // dir   : مجلّد الدرس في الموقع (الأجزاء الستّة موجودة فيه)
   // links : أو روابط لكلّ جزء (PDF, Google Drive...). الجزء الناقص يظهر «قريبًا»
+  // level : المستوى الذي يُعرض فيه الدرس. 6 : الصفحة الرئيسيّة وصفحات المواد، 5 : صفحة السنة الخامسة (annee-5/) فقط
+  // also  : [5] = درس للسنة السادسة يظهر أيضًا في صفحة السنة الخامسة
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "uthmani", subject: "history", level: 6, icon: "⛵", title: "الصراع العثماني الإسباني وانتصاب الأتراك بتونس", desc: "من بربروس سنة 1534 إلى سنان باشا سنة 1574، مع خريطة المتوسّط.", date: "2026-12-23", dir: "history/uthmani/", draft: true},
     {id: "muthallath", subject: "math", level: 6, icon: "🔺", title: "مساحة المثلّث", desc: "القاعدة والارتفاع: المثلّث نصف المستطيل.", date: "2026-12-23", dir: "math/muthallath/", draft: true},
     {id: "mutawazi", subject: "math", level: 6, icon: "🔷", title: "مساحة متوازي الأضلاع والمعيّن", desc: "أقصّ وألصق، وقطرا المعيّن، والبحث عن بُعد مجهول.", date: "2026-12-23", dir: "math/mutawazi/", draft: true},
     {id: "munharif", subject: "math", level: 6, icon: "🔶", title: "مساحة شبه المنحرف", desc: "القاعدتان والارتفاع، ونسخة مقلوبة تفسّر القانون.", date: "2026-12-23", dir: "math/munharif/", draft: true},
@@ -60,8 +68,8 @@ window.SITE = {
     {id: "istiqlal", subject: "history", level: 6, icon: "🕊️", title: "تونس من الحماية إلى الاستقلال", desc: "معاهدة باردو، الحركة الوطنيّة، الاستقلال وإعلان الجمهوريّة.", date: "2026-12-23", dir: "history/istiqlal/", draft: true},
     {id: "kharita", subject: "geography", level: 6, icon: "🧭", title: "أقرأ الخريطة: الاتّجاهات والسلّم", desc: "عناصر الخريطة، الجهات الأصليّة والفرعيّة وحساب المسافات بالسلّم.", date: "2026-12-23", dir: "geography/kharita/", draft: true},
     {id: "intikhab", subject: "civics", level: 6, icon: "🗳️", title: "أنتخب من يمثّلني", desc: "معنى الانتخاب، شروطه ومراحله، وانتخاب مندوب القسم.", date: "2026-12-23", dir: "civics/intikhab/", draft: true},
-    {id: "muhit", subject: "math", level: 6, icon: "⭕", title: "محيط الدائرة وأجزاء القرص", desc: "القطر والشعاع، حساب المحيط، نصف القرص وربعه وثلاثة أرباعه.", date: "2026-12-23", dir: "math/muhit/", draft: true},
-    {id: "kusur", subject: "math", level: 6, icon: "🍰", title: "الأعداد الكسريّة", desc: "قراءة الكسور وتصنيفها، المقارنة والترتيب، الحصر، الجمع والطرح.", date: "2026-12-23", dir: "math/kusur/", draft: true},
+    {id: "muhit", subject: "math", level: 6, also: [5], icon: "⭕", title: "محيط الدائرة وأجزاء القرص", desc: "القطر والشعاع، حساب المحيط، نصف القرص وربعه وثلاثة أرباعه.", date: "2026-12-23", dir: "math/muhit/", draft: true},
+    {id: "kusur", subject: "math", level: 6, also: [5], icon: "🍰", title: "الأعداد الكسريّة", desc: "قراءة الكسور وتصنيفها، المقارنة والترتيب، الحصر، الجمع والطرح.", date: "2026-12-23", dir: "math/kusur/", draft: true},
     {id: "amaliyyat", subject: "math", level: 6, icon: "🧮", title: "العمليّات على الأعداد الصحيحة والعشريّة", desc: "الجمع والطرح والضرب والقسمة بالوضع العمودي.", date: "2026-12-23", dir: "math/amaliyyat/", draft: true},
     {id: "masail", subject: "math", level: 6, icon: "📝", title: "مسائل الثلاثي الأوّل", desc: "المضاعفات، المحيط والمساحة، السلّم، الزمن وحساب الأجزاء برسم بياني.", date: "2026-12-23", dir: "math/masail/", draft: true},
     {id: "kutla", subject: "math", level: 5, icon: "🚚", title: "وحدات الكتلة: الشاحنة والحمولة", desc: "التحويل بين الطنّ والقنطار والكيلوغرام وحلّ مسائل الحمولة.", date: "2026-12-23", dir: "math/kutla/", draft: true},
@@ -137,7 +145,7 @@ window.SITE = {
     // p : صفحة الدرس في كتاب «المواد الاجتماعيّة» للسنة السادسة
     history: [
       {e: "⛵", unit: "تونس والمتوسّط من القرن 16 إلى القرن 18", items: [
-        {t: "الصراع العثماني الإسباني على البلاد التونسيّة وانتصاب الأتراك بتونس", p: 5},
+        {t: "الصراع العثماني الإسباني على البلاد التونسيّة وانتصاب الأتراك بتونس", p: 5, lesson: "uthmani"},
         {t: "الدولة المراديّة وإنجازاتها", p: 11},
         {t: "الهجرة الأندلسيّة ونتائجها", p: 14},
         {t: "قيام الدولة الحسينيّة وأهمّ إنجازاتها (وعهد حمّودة باشا)", p: 19}]},
@@ -202,11 +210,12 @@ window.SITE = {
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
     {date: "2026-12-23", type: "جديد", subject: "math", text: "برنامج كتاب الرياضيات للسنة السادسة، مع رابط كلّ درس", url: "math/#kitab"},
+    {date: "2026-12-23", type: "درس جديد", subject: "history", text: "نُشر درس «الصراع العثماني الإسباني وانتصاب الأتراك بتونس»", url: "history/uthmani/"},
     {date: "2026-12-23", type: "جديد", text: "برنامج السنة السادسة في التاريخ والجغرافيا والتربية المدنيّة", url: "history/#plan"},
     {date: "2026-12-23", type: "دروس جديدة", subject: "math", text: "اكتملت دروس برنامج الثلاثي الثاني للسنة السادسة: 7 دروس جديدة", url: "math/"},
     {date: "2026-12-23", type: "درس جديد", subject: "history", text: "نُشر درس «الحركة الوطنيّة وأحداث 9 أفريل 1938»", url: "history/afril1938/"},
     {date: "2026-12-23", type: "درس جديد", subject: "history", text: "نُشر درس «انتصاب الحماية الفرنسيّة بتونس»", url: "history/himaya/"},
-    {date: "2026-12-23", type: "درس جديد", subject: "math", text: "نُشر درس «التناسب الطردي وخصائصه»", url: "math/tanasub/"},
+    {date: "2026-12-23", type: "درس جديد", subject: "math", text: "نُشر درس «التناسب الطردي وخصائصه» (السنة الخامسة)", url: "math/tanasub/"},
     {date: "2026-12-23", type: "مراجعة", subject: "math", text: "كرّاس العطلة للسنة الخامسة: 6 وضعيّات مع الإصلاح", url: "math/utla/"},
     {date: "2026-12-23", type: "درس جديد", subject: "math", text: "نُشر درس «قابليّة القسمة على 2 و3 و5 و9»", url: "math/qabiliyya/"},
     {date: "2026-12-23", type: "درس جديد", subject: "math", text: "نُشر درس «النسبة المائوية»", url: "math/nisba/"},

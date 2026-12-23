@@ -5,6 +5,8 @@ window.UI = (() => {
   const root = new URL(".", document.currentScript.src).href;
   const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
   const LEVELS = {1: "الأولى", 2: "الثانية", 3: "الثالثة", 4: "الرابعة", 5: "الخامسة", 6: "السادسة"};
+  const has = (l, n) => l.level === n || !!l.also?.includes(n);          // الدرس معروض في هذا المستوى؟
+  const levels = l => [l.level, ...(l.also || [])].sort().map((n, i) => i ? "و" + LEVELS[n] : level(n)).join(" ");
   const MONTHS = ["جانفي", "فيفري", "مارس", "أفريل", "ماي", "جوان", "جويلية", "أوت", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"];
   const level = n => "السنة " + (LEVELS[n] || n);
   const day = d => { const [y, m, j] = d.split("-").map(Number); return `${j} ${MONTHS[m - 1]} ${y}`; };
@@ -43,7 +45,7 @@ window.UI = (() => {
     return `<article class="lcard" style="--c:${s.c}">
       <div class="pic" aria-hidden="true">${esc(l.icon || s.e)}</div>
       <div>
-        <p class="tags"><span style="background:${s.c}">${s.e} ${s.name}</span><span class="lv">${level(l.level)}</span>${l.draft ? '<span class="draft">نموذج للمراجعة</span>' : ""}</p>
+        <p class="tags"><span style="background:${s.c}">${s.e} ${s.name}</span><span class="lv">${levels(l)}</span>${l.draft ? '<span class="draft">نموذج للمراجعة</span>' : ""}</p>
         <h3>${esc(l.title)}</h3><p class="d">${esc(l.desc)}</p>
         <div class="parts">${parts}</div>
         ${done.length ? `<p class="prog"><i style="--w:${done.length / total * 100}%"></i> أنجزتُ ${done.length} من ${total}</p>` : ""}
@@ -64,11 +66,20 @@ window.UI = (() => {
     return `<li>${l ? `✅ <a href="${esc(partUrl(l, "cours") || "")}">${esc(x.t)}</a>` : `⏳ ${esc(x.t)} <small>(قريبًا)</small>`}${x.p ? ` <small>· الكتاب ص ${x.p}</small>` : ""}</li>`; }).join("")}</ul></div>`).join("");
 
   function subjectPage(key) {
-    const s = S.subjects[key], ls = S.lessons.filter(l => l.subject === key);
+    const s = S.subjects[key], ls = S.lessons.filter(l => l.subject === key && has(l, 6));
     document.body.innerHTML = header(`<span>${s.name}</span>`) + `
-      <div class="l-hero"><span class="kicker">${s.e} ${s.name}</span><h1>دروس ${s.name}</h1><p>${s.sub}</p>
-        <nav class="tabs" aria-label="المواد">${Object.entries(S.subjects).map(([k, x]) => `<a href="${root}${k}/"${k === key ? ' aria-current="page"' : ""}>${x.e} ${x.name}</a>`).join("")}</nav></div>
+      <div class="l-hero"><span class="kicker">${s.e} ${s.name} · ${level(6)}</span><h1>دروس ${s.name}</h1><p>${s.sub}</p>
+        <nav class="tabs" aria-label="المواد">${Object.entries(S.subjects).map(([k, x]) => `<a href="${root}${k}/"${k === key ? ' aria-current="page"' : ""}>${x.e} ${x.name}</a>`).join("")}<a href="${root}annee-5/">5️⃣ السنة الخامسة</a></nav></div>
       <main class="page">${S.plan?.[key] ? `<p class="tip">📋 <a href="#plan">${esc(S.planTitles[key])}</a>${S.plan[key + "Kitab"] ? ` · <a href="#kitab">📘 ${esc(S.planTitles[key + "Kitab"])}</a>` : ""}</p>` : ""}<div class="llist">${ls.map(card).join("")}</div><p class="tip">⏳ دروس جديدة في الطريق…</p>${plan(key)}${plan(key + "Kitab", "kitab")}</main>` + footer();
+  }
+
+  // صفحة مستوى خاصّ (السنة الخامسة) : دروسه مرتّبة حسب المادّة، ثمّ أوراقه المفردة
+  function levelPage(n) {
+    const ls = S.lessons.filter(l => has(l, n)), sh = S["sheets" + n] || [];
+    document.body.innerHTML = header(`<span>${level(n)}</span>`) + `
+      <div class="l-hero"><span class="kicker">5️⃣ ${level(n)} ابتدائي</span><h1>دروس ${level(n)}</h1><p>دروس وأوراق عمل خاصّة بتلاميذ ${level(n)}</p>
+        <nav class="tabs" aria-label="المستويات"><a href="${root}annee-5/" aria-current="page">5️⃣ السنة الخامسة</a><a href="${root}#lessons">6️⃣ السنة السادسة</a></nav></div>
+      <main class="page">${Object.entries(S.subjects).map(([k, s]) => { const a = ls.filter(l => l.subject === k), b = sh.filter(x => x.subject === k); return a.length + b.length ? `<h2>${s.e} ${s.name}</h2><div class="llist">${a.map(card).join("")}${b.map(x => `<article class="lcard" style="--c:${s.c}"><div class="pic" aria-hidden="true">${x.icon}</div><div><p class="tags"><span style="background:${s.c}">${s.e} ${s.name}</span><span class="lv">${level(n)}</span></p><h3>${esc(x.title)}</h3><p class="d">${esc(x.desc)}</p><div class="parts"><a href="${esc(abs(x.url))}" style="background:#e34f4f">📄 الورقة</a></div></div></article>`).join("")}</div>` : ""; }).join("")}<p class="tip">⏳ دروس جديدة في الطريق…</p></main>` + footer();
   }
 
   // الإمضاء : اسم المعلّمة على الشاشة وفي أعلى كلّ ورقة مطبوعة وأسفلها، حتّى في الصفحات الجديدة
@@ -89,6 +100,7 @@ window.UI = (() => {
   const init = () => { sign(); watch(); };
   document.readyState === "loading" ? addEventListener("DOMContentLoaded", init) : init();
 
-  return {S, by, eq, root, esc, level, day, abs, partUrl, seen, mark, card, discCard, header, footer, subjectPage};
+  return {S, by, eq, root, esc, level, levels, has, day, abs, partUrl, seen, mark, card, discCard, header, footer, subjectPage, levelPage};
 })();
 if (document.body?.dataset.subject) UI.subjectPage(document.body.dataset.subject);
+if (document.body?.dataset.level) UI.levelPage(+document.body.dataset.level);

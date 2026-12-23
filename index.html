@@ -14,7 +14,6 @@ a.subj .fr{font-size:25px;margin:0;line-height:1.4}
 a.subj .ar{font-size:17px;font-weight:700;opacity:.95}
 a.subj .nb{display:inline-block;margin-top:8px;background:#fff;color:var(--ink);border-radius:99px;padding:0 14px;font-size:16px}
 #search{font:inherit;display:block;width:min(460px,100%);margin:0 auto 18px;border:3px solid var(--ink);border-radius:999px;padding:6px 22px;background:#fff;color:var(--ink)}
-.filters.lvl{margin:-14px 0 28px}
 .news{list-style:none;padding:0;margin:0 auto;max-width:760px;display:grid;gap:12px}
 .news li{background:var(--sky2);border-radius:20px;padding:14px 20px;display:flex;gap:14px;align-items:center;border-inline-start:8px solid var(--c)}
 .news .e{font-size:34px}
@@ -30,6 +29,7 @@ a.subj .nb{display:inline-block;margin-top:8px;background:#fff;color:var(--ink);
     <nav class="menu" aria-label="القائمة">
       <a href="#subjects">المواد</a>
       <a href="#lessons">الدروس</a>
+      <a href="annee-5/">5️⃣ السنة الخامسة</a>
       <a href="#discover">ركن الفضوليّين</a>
       <a href="decouvertes/robot/">🤖 الروبوتيك</a>
       <a href="#news">الأنشطة</a>
@@ -54,6 +54,7 @@ a.subj .nb{display:inline-block;margin-top:8px;background:#fff;color:var(--ink);
       <p class="lead">معلّمة بمدرسة بلال الابتدائية – المنزه 6، أريانة. هنا نتعلّم ونلعب معًا: دروس وتمارين ومحاكيات في الرياضيات والإيقاظ العلمي والتاريخ والجغرافيا والتربية المدنيّة.</p>
       <div class="btns">
         <a class="btn" href="#lessons">🚀 هيّا إلى الدروس</a>
+        <a class="btn alt" href="annee-5/">5️⃣ السنة الخامسة</a>
         <a class="btn alt" href="#about">👩‍🏫 من أنا؟</a>
       </div>
     </div>
@@ -82,10 +83,9 @@ a.subj .nb{display:inline-block;margin-top:8px;background:#fff;color:var(--ink);
 
 <section id="lessons" class="lessons">
   <div class="wrap">
-    <div class="title reveal"><h2>الدروس</h2><p>أختار المادّة والمستوى، أو أبحث بكلمة</p></div>
+    <div class="title reveal"><h2>دروس السنة السادسة</h2><p>أختار المادّة أو أبحث بكلمة. دروس السنة الخامسة في <a href="annee-5/">صفحتها الخاصّة</a></p></div>
     <input type="search" id="search" placeholder="🔍 أبحث عن درس" aria-label="أبحث عن درس">
     <div class="filters" id="fs" role="group" aria-label="المادّة"></div>
-    <div class="filters lvl" id="fl" role="group" aria-label="المستوى"></div>
     <div class="llist" id="list" aria-live="polite"></div>
   </div>
 </section>
@@ -127,12 +127,12 @@ a.subj .nb{display:inline-block;margin-top:8px;background:#fff;color:var(--ink);
 <script src="site.js"></script>
 <script>
 const {S, esc, card, level, day, abs} = UI, $ = id => document.getElementById(id);
-const subs = Object.entries(S.subjects), count = k => S.lessons.filter(l => l.subject === k).length;
+const subs = Object.entries(S.subjects), count = k => S.lessons.filter(l => l.subject === k && UI.has(l, 6)).length;
 const nb = n => n === 1 ? "درس واحد" : n === 2 ? "درسان" : n < 11 ? n + " دروس" : n + " درسًا";
 $("subj").innerHTML = subs.map(([k, s]) => `<a class="subj reveal" href="${k}/" style="background:${s.c}"><span class="e" aria-hidden="true">${s.e}</span><span class="fr">${s.name}</span><span class="ar">${s.sub}</span><span class="nb">${nb(count(k))}</span></a>`).join("");
 $("how").textContent = "في كلّ درس ستّة أجزاء: " + Object.values(S.parts).map(p => p.e + " " + p.name).join(" · ");
 
-const F = {subject: "", level: ""};
+const F = {subject: ""};
 const plain = t => t.normalize("NFD").replace(/[\u064B-\u0655\u0670]/g, "").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase();
 const chips = (id, key, items) => {
   $(id).innerHTML = items.map(([v, t]) => `<button type="button" class="chip" data-v="${v}" aria-pressed="${F[key] === v}">${t}</button>`).join("");
@@ -140,11 +140,10 @@ const chips = (id, key, items) => {
 };
 function list() {
   const q = plain($("search").value.trim());
-  const ls = S.lessons.filter(l => (!F.subject || l.subject === F.subject) && (!F.level || String(l.level) === F.level) && plain(l.title + " " + l.desc + " " + S.subjects[l.subject].name).includes(q));
+  const ls = S.lessons.filter(l => UI.has(l, 6) && (!F.subject || l.subject === F.subject) && plain(l.title + " " + l.desc + " " + S.subjects[l.subject].name).includes(q));
   $("list").innerHTML = ls.map(card).join("") || '<p class="empty">لا يوجد درس مطابق. أجرّب مادّة أو كلمة أخرى.</p>';
 }
 chips("fs", "subject", [["", "كلّ المواد"], ...subs.map(([k, s]) => [k, s.e + " " + s.name])]);
-chips("fl", "level", [["", "كلّ المستويات"], ...[...new Set(S.lessons.map(l => String(l.level)))].sort().map(n => [n, level(n)])]);
 $("search").oninput = list; list();
 
 $("dg").innerHTML = S.discover.map(UI.discCard).join("");

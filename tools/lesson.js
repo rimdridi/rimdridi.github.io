@@ -1,0 +1,19 @@
+/* node tools/lesson.js <id> [<id> ...]
+   ينشئ صفحات HTML لدرس مسجّل في data.js (لا يلمس content.js ولا mudhakkira.js). */
+const fs = require("fs"), path = require("path"), R = path.join(__dirname, "..");
+global.window = {}; eval(fs.readFileSync(path.join(R, "data.js"), "utf8")); const S = window.SITE;
+const T = `${S.teacher.title} ${S.teacher.name}`;
+const P = [["index", "cours", "", ""], ["rappel", "rappel", "تذكير: ", "🧠"], ["worksheet", "exercices", "تمارين: ", "✏️"], ["correction", "correction", "تصحيح: ", "✅"], ["simulator", "simulation", "محاكي: ", "🎮"], ["mudhakkira", "mudhakkira", "مذكّرة عمل: ", "📒"]];
+const head = (t, e, css) => `<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${t} – ${T}</title>\n<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>${e}</text></svg>">\n${css.map(c => `<link rel="stylesheet" href="../../${c}">`).join("\n")}\n</head>\n`;
+const js = a => a.map(s => `<script src="${s}"></script>`).join("\n");
+for (const id of process.argv.slice(2)) {
+  const L = S.lessons.find(l => l.id === id); if (!L) { console.error("غير موجود في data.js:", id); process.exitCode = 1; continue; }
+  const D = path.join(R, L.dir); fs.mkdirSync(D, {recursive: true}); const w = (f, t) => fs.writeFileSync(path.join(D, f), t);
+  for (const [f, part, pre, e] of P) {
+    const m = part === "mudhakkira", sim = part === "simulation";
+    w(f + ".html", head(pre + L.title, e || L.icon, ["style.css", "lesson.css"]) + `<body data-lesson="${id}" data-part="${part}">\n<main class="page"${m ? ' style="max-width:1150px"' : ""}>${sim ? '<div id="sim"></div>' : ""}</main>\n`
+      + js(["../../data.js", "../../site.js", ...(m ? ["mudhakkira.js"] : ["../../kharaet.js", ...(sim ? ["../../derasat.js"] : []), "content.js"]), "../../lesson.js", ...(sim ? [fs.existsSync(path.join(D, "sim.js")) ? "sim.js" : ""].filter(Boolean) : [])]) + (sim ? "\n<script>DR.sim();</script>" : "") + "\n</body>\n</html>\n");
+  }
+  for (const n of [1, 2]) w(`fiche-${n}.html`, head((n === 1 ? "ورقة التلخيص: " : "ورقة التمارين: ") + L.title, L.icon, ["waraqa.css"]) + `<body data-lesson="${id}">\n${js(["../../data.js", "../../waraqa.js", "../../kharaet.js", "../../derasat.js", "content.js"])}\n<script>DR.sheet${n}();</script>\n</body>\n</html>\n`);
+  console.log("✓", L.dir);
+}

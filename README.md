@@ -7,6 +7,12 @@ https://rimdridi.github.io/ : cours, rappels, exercices, corrections et simulati
 2. Copier la ligne obtenue.
 3. La coller dans `data.js`, juste sous le repère « ⬇️ », puis valider avec *Commit changes*.
 
+## Niveaux
+- `level: 6` : accueil et pages de matière. `level: 5` : uniquement la page `annee-5/`. `level: 6, also: [5]` : les deux.
+- Feuilles isolées de 5e : liste `sheets5` dans `data.js`. Les dossiers et adresses ne changent pas selon le niveau.
+
+Guide complet pour créer une leçon : `tools/GUIDE.md`.
+
 ## Signature automatique
 Le nom de l'enseignante est défini une seule fois, dans `data.js` (`teacher`). `site.js` l'ajoute à toutes les pages et à toutes les impressions.
 Toute nouvelle page doit donc charger `data.js` puis `site.js`. Les feuilles `fiche-*.html` portent le nom dans leur propre mise en page (`waraqa.js` + `waraqa.css` pour les feuilles illustrées, qui lisent aussi `teacher`).
