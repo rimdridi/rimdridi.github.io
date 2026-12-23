@@ -18,7 +18,7 @@ window.UI = (() => {
   const mark = (id, part) => { try { const s = seen(); s[id] = [...new Set([...(s[id] || []), part])]; localStorage.setItem(KEY, JSON.stringify(s)); } catch {} };
 
   // العمليّات تُقرأ من اليسار إلى اليمين داخل النصّ العربي : 160 ÷ 8 = 20
-  const N = "\\(?\\d+(?: \\d{3})*(?:,\\d+)?(?: ?%)?\\)?", Q = "\\{\\w+\\/\\w+\\}";
+  const N = "\\(?\\d+(?:[ \u00a0]\\d{3})*(?:,\\d+)?(?: ?%|°)?\\)?", Q = "\\{\\w+\\/\\w+\\}";
   const EQ = new RegExp(`(?:${Q}|${N})(?:\\s*[+−×÷=]\\s*(?:${Q}|${N}|\\.{3,}|؟))+`, "g");
   // قوس بلا نظيره : إن كان في الطرف نتركه خارج العزل، وإلّا فالعبارة تبدأ بكلمة عربيّة وتُقرأ من اليمين
   const eq = t => String(t).replace(EQ, m => {
@@ -59,7 +59,7 @@ window.UI = (() => {
     <p>مدرسة بلال الابتدائية – المنزه 6 – أريانة – تونس</p><p><a href="${root}suivi.html">فضاء المعلّمة</a></p></footer>`;
 
   // برنامج السنة : les leçons prêtes sont des liens
-  const plan = key => !S.plan?.[key] ? "" : `<h2 id="plan">${esc(S.planTitles[key])}</h2>` + S.plan[key].map((u, i) => `<div class="box"><h3>${u.e || `الوحدة ${i + 1}:`} ${esc(u.unit)}</h3><ul class="planl">${u.items.map(x => {
+  const plan = (key, id = "plan") => !S.plan?.[key] ? "" : `<h2 id="${id}">${esc(S.planTitles[key])}</h2>` + S.plan[key].map((u, i) => `<div class="box"><h3>${u.e || `الوحدة ${i + 1}:`} ${esc(u.unit)}</h3><ul class="planl">${u.items.map(x => {
     const l = S.lessons.find(l => l.id === x.lesson);
     return `<li>${l ? `✅ <a href="${esc(partUrl(l, "cours") || "")}">${esc(x.t)}</a>` : `⏳ ${esc(x.t)} <small>(قريبًا)</small>`}${x.p ? ` <small>· الكتاب ص ${x.p}</small>` : ""}</li>`; }).join("")}</ul></div>`).join("");
 
@@ -68,7 +68,7 @@ window.UI = (() => {
     document.body.innerHTML = header(`<span>${s.name}</span>`) + `
       <div class="l-hero"><span class="kicker">${s.e} ${s.name}</span><h1>دروس ${s.name}</h1><p>${s.sub}</p>
         <nav class="tabs" aria-label="المواد">${Object.entries(S.subjects).map(([k, x]) => `<a href="${root}${k}/"${k === key ? ' aria-current="page"' : ""}>${x.e} ${x.name}</a>`).join("")}</nav></div>
-      <main class="page">${S.plan?.[key] ? `<p class="tip">📋 <a href="#plan">${esc(S.planTitles[key])}</a></p>` : ""}<div class="llist">${ls.map(card).join("")}</div><p class="tip">⏳ دروس جديدة في الطريق…</p>${plan(key)}</main>` + footer();
+      <main class="page">${S.plan?.[key] ? `<p class="tip">📋 <a href="#plan">${esc(S.planTitles[key])}</a>${S.plan[key + "Kitab"] ? ` · <a href="#kitab">📘 ${esc(S.planTitles[key + "Kitab"])}</a>` : ""}</p>` : ""}<div class="llist">${ls.map(card).join("")}</div><p class="tip">⏳ دروس جديدة في الطريق…</p>${plan(key)}${plan(key + "Kitab", "kitab")}</main>` + footer();
   }
 
   // الإمضاء : اسم المعلّمة على الشاشة وفي أعلى كلّ ورقة مطبوعة وأسفلها، حتّى في الصفحات الجديدة
