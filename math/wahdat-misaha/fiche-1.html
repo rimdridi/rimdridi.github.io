@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>وحدات قيس المساحة – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🟩</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "وحدات المساحة", back: ["./", "الدرس"],
+    body: b("جدول وحدات المساحة", sand("كلّ وحدة تساوي <b>100 مرّة</b> الوحدة التي تليها، لذلك نضع <b>رقمين</b> في كلّ وحدة.") + `<table style="direction:ltr" class="tall"><tr>${["كم²", "هم² (هآ)", "دكم² (آر)", "م²", "دسم²", "صم²", "مم²"].map(u => `<th colspan="2" style="direction:rtl">${u}</th>`).join("")}</tr>${[[5, 3, 4, 5], [3, 0, 7, 5, 0, 0], [2, 2, 5, 0, 0, 0]].map(([s, ...v]) => `<tr>${Array.from({length: 14}, (_, i) => `<td style="width:7.14%"><b>${v[i - s] ?? "&nbsp;"}</b></td>`).join("")}</tr>`).join("")}</table>` + col(3, c("345 م² = 3,45 آر"), c("0,75 هآ = 7500 م²"), c("25 هآ = 2500 آر")))
++ b("كيف أحوّل؟", col(2, big("إلى وحدة أصغر: أضرب في 100") + c("4,2 م² = 420 دسم²"), big("إلى وحدة أكبر: أقسم على 100") + c("350 صم² = 3,5 دسم²")), "", "v")
++ b("وحدات الأراضي", tb(["الوحدة", "تساوي", "بالمتر المربّع", "مربّع ضلعه"], ["الصنتيآر (صآ)", "1 م²", "1 م²", "1 م"], ["الآر", "1 دكم²", "100 م²", "10 م"], ["الهكتار (هآ)", "1 هم²، أي 100 آر", "10 000 م²", "100 م"])),
+    memo: ["خانتان لكلّ وحدة، وأوحّد الوحدات قبل كلّ عمليّة.", "1 هآ = 100 آر = 10 000 م²"]
+  });
+}
+</script>
+</body>
+</html>

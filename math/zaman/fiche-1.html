@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>العمليّات على الأعداد التي تقيس الزمن – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏰</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "حساب الزمن", back: ["./", "الدرس"],
+    body: b("وحدات الزمن", col(3, big("1 س = 60 دق"), big("1 دق = 60 ث"), big("1 س = 3600 ث")) + tb(["نصف ساعة", "ربع ساعة", "ثلث ساعة", "ثلاثة أرباع الساعة"], ["30 دق", "15 دق", "20 دق", "45 دق"]))
++ b("أجمع وأطرح وأضرب", col(3, ...[["الجمع", [["", 2, 45], ["+", 1, 38], ["", 3, 83], ["=", 4, 23]], "83 دق هي 1 س و23 دق"], ["الطرح", [["", "<s>5</s> 4", "<s>15</s> 75"], ["−", 2, 40], ["=", 2, 35]], "أفكّك 1 س إلى 60 دق"], ["الضرب", [["", 1, 25], ["×", "", 3], ["", 3, 75], ["=", 4, 15]], "75 دق هي 1 س و15 دق"]].map(([t, r, w]) => c(t) + `<table style="direction:ltr;font-weight:800;font-size:1.1em"><tr><th></th><th>س</th><th>دق</th></tr>${r.map(x => `<tr>${x.map(v => `<td>${v}</td>`).join("")}</tr>`).join("")}</table>` + sand(w))), "", "v")
++ b("الانطلاق والوصول والمدّة", tb(null, ["<b>المدّة</b>", "ساعة الوصول − ساعة الانطلاق"], ["<b>ساعة الوصول</b>", "ساعة الانطلاق + المدّة"], ["<b>ساعة الانطلاق</b>", "ساعة الوصول − المدّة"]) + sand("انطلق القطار في 8 س و50 دق ووصل في 11 س و20 دق. أكتب 11 س و20 دق في شكل 10 س و80 دق، فأجد المدّة: <b>2 س و30 دق</b>.")),
+    memo: ["في الزمن نجمّع بـ 60، لا بـ 10 ولا بـ 100.", "1,5 س هي 1 س و30 دق."]
+  });
+}
+</script>
+</body>
+</html>

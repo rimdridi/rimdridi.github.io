@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>أتدرّب: العمليّات على الأعداد التي تقيس الزمن – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⏰</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "أتدرّب: حساب الزمن", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: b("1. أحوّل", col(2, ...[["3 س و20 دق", "200", "دق"], ["4 دق و15 ث", "255", "ث"], ["2,5 س", "150", "دق"], ["145 دق", "2 س و25 دق", ""]].map(([x, y, u]) => `<p>${x} = ${m(y)} ${u}</p>`)))
++ b("2. أنجز العمليّات", tb(["العمليّة", "النتيجة"], ["2 س و35 دق + 1 س و40 دق", d("4 س و15 دق")], ["12 دق و50 ث + 6 دق و25 ث", d("19 دق و15 ث")], ["7 س و10 دق − 3 س و45 دق", d("3 س و25 دق")], ["4 س − 1 س و12 دق", d("2 س و48 دق")], ["1 س و20 دق × 6", d("8 س")]))
++ b("3. أكمل جدول الحافلات", tb(["الانطلاق", "المدّة", "الوصول"], ["7 س و30 دق", d("1 س و45 دق"), "9 س و15 دق"], ["8 س و20 دق", "45 دق", d("9 س و5 دق")], [d("13 س و40 دق"), "1 س و20 دق", "15 س"]))
++ b("4. وضعيّة: السبّاح", `<p>يتدرّب سبّاح 5 أيّام في الأسبوع، 1 س و35 دق في كلّ يوم.</p>${q("أ) ما مدّة التدريب الأسبوعي؟", "95 × 5 = 475 دق، أي 7 س و55 دق")}${q("ب) كم ينقصه ليبلغ 8 س؟", "480 − 475 = 5 دق")}`),
+    memo: ["إذا وجدت 60 دق أو أكثر، أحوّلها إلى ساعة."]
+  });
+}
+</script>
+</body>
+</html>
