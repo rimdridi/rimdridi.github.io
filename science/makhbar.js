@@ -21,3 +21,5 @@ window.LAB = ({t, h = 340, label, bg = "#eaf6ff", svg = "", ctrl = "", say = "",
 LAB.T = (x, y, s, z = 20, c = "#2b2350", o = "") => `<text x="${x}" y="${y}" font-size="${z}" font-weight="800" text-anchor="middle" fill="${c}" direction="rtl" ${o}>${s}</text>`;
 LAB.E = (x, y, e, z = 44, o = "") => `<text x="${x}" y="${y}" font-size="${z}" text-anchor="middle" ${o}>${e}</text>`;
 LAB.b = (v, s, c = "alt") => `<button type="button" class="btn small ${c}" data-v="${v}">${s}</button>`;
+// لون بين لونين #rrggbb : k من 0 إلى 1
+LAB.mix = (a, b, k) => "#" + [1, 3, 5].map(i => { const u = parseInt(a.slice(i, i + 2), 16), v = parseInt(b.slice(i, i + 2), 16); return Math.round(u + (v - u) * Math.max(0, Math.min(1, k))).toString(16).padStart(2, "0"); }).join("");
