@@ -8,12 +8,12 @@ const head = (t, e, css) => `<!DOCTYPE html>\n<html lang="ar" dir="rtl">\n<head>
 const js = a => a.map(s => `<script src="${s}"></script>`).join("\n");
 for (const id of process.argv.slice(2)) {
   const L = S.lessons.find(l => l.id === id); if (!L) { console.error("غير موجود في data.js:", id); process.exitCode = 1; continue; }
-  const D = path.join(R, L.dir); fs.mkdirSync(D, {recursive: true}); const mgh = /\bMGH\b/.test(fs.readFileSync(path.join(D, "content.js"), "utf8")) ? ["../maghrib.js"] : fs.existsSync(path.join(D, "../adawat.js")) ? ["../adawat.js"] : [], w = (f, t) => fs.writeFileSync(path.join(D, f), t);
+  const D = path.join(R, L.dir); fs.mkdirSync(D, {recursive: true}); const mgh = /\bMGH\b/.test(fs.readFileSync(path.join(D, "content.js"), "utf8")) ? ["../maghrib.js"] : fs.existsSync(path.join(D, "../adawat.js")) ? ["../adawat.js"] : [], has = (f, r) => fs.existsSync(path.join(D, f)) && r.test(fs.readFileSync(path.join(D, f), "utf8")), tn = has("content.js", /\bTN\./) || has("sim.js", /\bTN\./) ? ["../tunis-map.js"] : [], jx = has("sim.js", /\bJX\b/) ? ["../jeux.js"] : [], w = (f, t) => fs.writeFileSync(path.join(D, f), t);
   for (const [f, part, pre, e] of P) {
     const m = part === "mudhakkira", sim = part === "simulation";
     w(f + ".html", head(pre + L.title, e || L.icon, ["style.css", "lesson.css"]) + `<body data-lesson="${id}" data-part="${part}">\n<main class="page"${m ? ' style="max-width:1150px"' : ""}>${sim ? '<div id="sim"></div>' : ""}</main>\n`
-      + js(["../../data.js", "../../site.js", ...(m ? ["mudhakkira.js"] : ["../../kharaet.js", ...mgh, ...(sim ? ["../../derasat.js"] : []), "content.js"]), "../../lesson.js", ...(sim ? [fs.existsSync(path.join(D, "sim.js")) ? "sim.js" : ""].filter(Boolean) : [])]) + (sim ? "\n<script>DR.sim();</script>" : "") + "\n</body>\n</html>\n");
+      + js(["../../data.js", "../../site.js", ...(m ? ["mudhakkira.js"] : ["../../kharaet.js", ...mgh, ...tn, ...(sim ? ["../../derasat.js"] : []), "content.js"]), "../../lesson.js", ...(sim ? [...jx, fs.existsSync(path.join(D, "sim.js")) ? "sim.js" : ""].filter(Boolean) : [])]) + (sim ? "\n<script>DR.sim();</script>" : "") + "\n</body>\n</html>\n");
   }
-  for (const n of [1, 2]) w(`fiche-${n}.html`, head((n === 1 ? "ورقة التلخيص: " : "ورقة التمارين: ") + L.title, L.icon, ["waraqa.css"]) + `<body data-lesson="${id}">\n${js(["../../data.js", "../../waraqa.js", "../../kharaet.js", ...mgh, "../../derasat.js", "content.js"])}\n<script>DR.sheet${n}();</script>\n</body>\n</html>\n`);
+  for (const n of [1, 2]) w(`fiche-${n}.html`, head((n === 1 ? "ورقة التلخيص: " : "ورقة التمارين: ") + L.title, L.icon, ["waraqa.css"]) + `<body data-lesson="${id}">\n${js(["../../data.js", "../../waraqa.js", "../../kharaet.js", ...mgh, ...tn, "../../derasat.js", "content.js"])}\n<script>DR.sheet${n}();</script>\n</body>\n</html>\n`);
   console.log("✓", L.dir);
 }
