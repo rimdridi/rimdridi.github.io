@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>ورقة التمارين: قابليّة القسمة – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>➗</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script>
+{
+  const {d, b} = WQ, e = t => `<span class="eq">${t}</span>`, ring = (l, k) => `<div style="display:flex;justify-content:space-around;margin:4px 0;font-size:19px;font-weight:800">${l.map(n => `<span class="rg${n % k ? "" : " y"}">${n}</span>`).join("")}</div>`;
+  const yes = (n, k) => `<td>${d(n % k ? "لا" : "نعم", "m")}</td>`;
+  WARAQA({
+    subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "أتدرّب على قابليّة القسمة", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: b("1. أحوّط بالأخضر الأعداد التي تقبل القسمة على 2", ring([458, 731, 960, 1205, 3394, 87], 2)) + b("2. أحوّط بالوردي الأعداد التي تقبل القسمة على 5", ring([345, 552, 780, 1003, 2165, 5058], 5)) + b("3. أحوّط بالبنفسجي الأعداد التي تقبل القسمة على 3", ring([471, 806, 642, 1000, 7803, 293], 3))
+      + b("4. أكمل الجدول بـ «نعم» أو «لا»", `<table><tr><th>العدد</th><th>على 2</th><th>على 3</th><th>على 5</th><th>على 9</th></tr>${[270, 354, 1115, 6012, 725, 5238].map(n => `<tr><td><b>${n}</b></td>${[2, 3, 5, 9].map(k => yes(n, k)).join("")}</tr>`).join("")}</table>`)
+      + b("5. أبحث عن الرقم الناقص مكان ★", `<div style="display:grid;gap:4px"><span>أصغر رقم ليقبل <b>⁦52★⁩</b> القسمة على 3: ${d(2, "m")}</span><span>الرقم الوحيد ليقبل <b>⁦4★7⁩</b> القسمة على 9: ${d(7, "m")}</span><span>الرقم الوحيد ليقبل <b>⁦31★⁩</b> القسمة على 2 وعلى 5 معًا: ${d(0, "m")}</span></div>`)
+      + b("6. وضعيّة", `<p>جمعت تعاونيّة 1248 بيضة يوم السبت و327 بيضة يوم الأحد، وتريد وضعها في علب متساوية دون باقٍ.</p><p>أ) ما هو العدد الجملي للبيض؟</p>${d(`${e("1248 + 327 = 1575")} بيضة`, "l")}<p>ب) هل يمكن استعمال علب فيها 9 بيضات؟ أعلّل دون قسمة.</p>${d(`نعم، لأنّ ${e("1 + 5 + 7 + 5 = 18")} و18 مضاعف للعدد 9`, "l")}<p>ج) كم علبة يلزم؟</p>${d(`${e("1575 ÷ 9 = 175")} علبة`, "l")}`)
+  });
+}
+</script>
+</body>
+</html>

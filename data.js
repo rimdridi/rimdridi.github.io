@@ -43,6 +43,8 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "qabiliyya", subject: "math", level: 6, icon: "➗", title: "قابليّة القسمة على 2 و3 و5 و9", desc: "قواعد سريعة: رقم الآحاد ومجموع الأرقام، مع آلة الفحص وقطار الأعداد.", date: "2026-12-23", dir: "math/qabiliyya/", draft: true},
+    {id: "utla", subject: "math", level: 5, icon: "🏖️", title: "كرّاس العطلة: وضعيّات للمراجعة", desc: "6 وضعيّات مع الإصلاح: وحدات المساحة، المستطيل، المال والتقسيط.", date: "2026-12-23", dir: "math/utla/", draft: true},
     {id: "nisba", subject: "math", level: 6, icon: "💯", title: "النسبة المائوية", desc: "توظيف التناسب لحساب الجزء والنسبة والكلّ، والتخفيض والزيادة والربح.", date: "2026-12-23", dir: "math/nisba/", draft: true},
     {id: "aghdhiya", subject: "science", level: 6, icon: "🥗", title: "الأغذية وأصنافها ودورها في الجسم", desc: "أغذية البناء والطاقة والوقاية، وشروط التغذية السليمة، وتركيب وجبة متوازنة.", date: "2026-12-23", dir: "science/aghdhiya/", draft: true},
     {id: "istiqlal", subject: "history", level: 6, icon: "🕊️", title: "تونس من الحماية إلى الاستقلال", desc: "معاهدة باردو، الحركة الوطنيّة، الاستقلال وإعلان الجمهوريّة.", date: "2026-12-23", dir: "history/istiqlal/", draft: true},
@@ -80,6 +82,8 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-23", type: "مراجعة", subject: "math", text: "كرّاس العطلة للسنة الخامسة: 6 وضعيّات مع الإصلاح", url: "math/utla/"},
+    {date: "2026-12-23", type: "درس جديد", subject: "math", text: "نُشر درس «قابليّة القسمة على 2 و3 و5 و9»", url: "math/qabiliyya/"},
     {date: "2026-12-23", type: "درس جديد", subject: "math", text: "نُشر درس «النسبة المائوية»", url: "math/nisba/"},
     {date: "2026-12-23", type: "أوراق عمل", subject: "math", text: "ورقتان جديدتان في الكسور: الأقراص وحصر الكسر", url: "math/kusur/worksheet.html"},
     {date: "2026-12-23", type: "أوراق عمل", subject: "science", text: "أوراق ملوّنة للطباعة في درس الدم", url: "science/dam/"},

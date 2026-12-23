@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>ورقة ملوّنة: النسبة والكسر والعدد العشري – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💯</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script>
+{
+  const {d, b, fr} = WQ, e = t => `<span class="eq">${t}</span>`, L = t => `<bdi dir="ltr" style="font-size:1.25em;font-weight:800">${t}</bdi>`;
+  const disc = (p, c, s = 96) => { const a = 2 * Math.PI * p / 100, x = 50 + 46 * Math.sin(a), y = 50 - 46 * Math.cos(a); return `<svg viewBox="0 0 100 100" width="${s}" height="${s}" role="img" aria-label="${p} % من القرص ملوّن"><circle cx="50" cy="50" r="46" fill="#e9f3ff"/><path d="M50 50V4A46 46 0 ${p > 50 ? 1 : 0} 1 ${x} ${y}Z" fill="${c}" stroke="#2b2350" stroke-width="3" stroke-linejoin="round"/><circle cx="50" cy="50" r="46" fill="none" stroke="#2b2350" stroke-width="3"/></svg>`; };
+  WARAQA({
+    subject: "الرياضيات", level: "السنة السادسة ابتدائي", title: "النسبة والكسر والعدد العشري", name: true, answers: true, back: ["./", "الدرس"],
+    body: b("أتعرّف", `<p class="sand" style="text-align:center">النسبة المائوية عدد من مئة، ونرمز إليها بالرمز <b>%</b>. يمكن كتابتها كسرًا مقامه 100 أو عددًا عشريًا.</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center">${[[25, "#ff6b6b", "0,25"], [50, "#2ec4a6", "0,5"], [75, "#ffc93c", "0,75"]].map(([p, c, t]) => `<div>${disc(p, c)}<br>${L(`${p} % = ${fr(p, 100)} = ${t}`)}</div>`).join("")}</div>`)
+      + b("مثالان محلولان", `<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div class="sand"><b>25 % من 60</b><p>بالكسر: ${L(`60 × ${fr(25, 100)} = 15`)}</p></div><div class="sand"><b>30 % من 70</b><p>بالعدد العشري: ${L("70 × 0,3 = 21")}</p></div></div>`, "", "v")
+      + b("1. أكمل الجدول", `<table><tr><th>النسبة</th><th>الكسر</th><th>العدد العشري</th></tr>${[[40, "0,4"], [8, "0,08"], [35, "0,35"], [2, "0,02"], [90, "0,9"], [150, "1,5"]].map(([p, t]) => `<tr><td><b>${p} %</b></td><td>${fr(d(p, "m"), 100)}</td><td>${d(t, "m")}</td></tr>`).join("")}</table>`)
+      + b("2. أحسب", `<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px"><span>10 % من 340: ${d(34, "m")}</span><span>40 % من 65: ${d(26, "m")}</span><span>5 % من 180: ${d(9, "m")}</span></div>`)
+      + b("3. وضعيّة", `<p>في نادٍ رياضي 240 منخرطًا، 45 % من كلّ المنخرطين يمارسون السباحة، و25 % من السبّاحين مبتدئون.</p><p>أ) كم عدد السبّاحين؟</p>${d(`${e("240 × 45 ÷ 100 = 108")} سبّاحًا`, "l")}<p>ب) كم عدد السبّاحين المبتدئين؟</p>${d(`${e("108 × 25 ÷ 100 = 27")} سبّاحًا`, "l")}`),
+    memo: ["5 % تساوي 0,05، أمّا 0,5 فهي 50 %."]
+  });
+}
+</script>
+</body>
+</html>

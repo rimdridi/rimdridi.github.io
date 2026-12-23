@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>ورقة الدائرة – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⭕</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script>
+{
+  const {d, b, two} = WQ, ltr = t => `<bdi dir="ltr" style="font-size:1.5em;font-weight:800">${t}</bdi>`;
+  WARAQA({
+    subject: "الرياضيات", level: "السنة الخامسة والسادسة ابتدائي", title: "الدائرة", name: true, answers: true, back: ["./", "الدرس"],
+    body: b("عناصر الدائرة", two(`<p class="sand">الدائرة خطّ منحنٍ مغلق، كلّ نقاطه تبعد نفس المسافة عن المركز.</p><ul><li><b>الشعاع</b> يصل المركز بنقطة من الدائرة.</li><li><b>الوتر</b> يصل نقطتين من الدائرة.</li><li><b>القطر</b> وتر يمرّ بالمركز.</li></ul>`, `<svg class="fig" viewBox="0 0 440 270" role="img" aria-label="دائرة فيها المركز والشعاع والقطر والوتر" style="width:100%;height:auto;direction:ltr"><circle cx="220" cy="130" r="112" fill="#fff4f4" stroke="#3a86ff" stroke-width="6"/><path d="M108 130H332" stroke="#7c5cff" stroke-width="6"/><path d="M220 130L292 44" stroke="#1f8f79" stroke-width="6"/><path d="M140 209H300" stroke="#e34f4f" stroke-width="6"/><circle cx="220" cy="130" r="8" fill="#2b2350"/><g font-size="20" font-weight="800" text-anchor="middle"><text x="214" y="158" fill="#2b2350">المركز</text><text x="156" y="120" fill="#5a3fd6">القطر</text><text x="286" y="98" fill="#14735f">الشعاع</text><text x="220" y="200" fill="#c8322d">الوتر</text><text x="378" y="66" fill="#1f5fc4">الدائرة</text></g></svg>`, "1fr 1.25fr"))
+      + b("قاعدة المحيط", `<div style="display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center"><div class="sand">المحيط = ${ltr("2 × π × r")}</div><b>أو</b><div class="sand">المحيط = ${ltr("π × d")}</div></div><p style="text-align:center"><b>r</b> : شعاع الدائرة &nbsp;·&nbsp; <b>d</b> : قطر الدائرة &nbsp;·&nbsp; <bdi dir="ltr"><b>π ≈ 3,14</b></bdi></p>`, "", "v")
+      + b("ملاحظات مهمّة", `<ul style="list-style:'⭐ '"><li>القطر هو أطول وتر في الدائرة.</li><li>الشعاع نصف القطر.</li><li>كلّ أشعّة الدائرة متقايسة.</li></ul>`)
+      + b("مثال محلول", `<p>دائرة شعاعها 5 صم: القطر <span class="eq">5 × 2 = 10</span> صم، والمحيط <span class="eq">10 × 3,14 = 31,4</span> صم.</p>`)
+      + b("أتدرّب", `<table><tr><th>الشعاع</th><td>4 صم</td><td>${d("10 صم", "m")}</td><td>${d("1,5 م", "m")}</td></tr><tr><th>القطر</th><td>${d("8 صم", "m")}</td><td>20 صم</td><td>${d("3 م", "m")}</td></tr><tr><th>المحيط</th><td>${d("25,12 صم", "m")}</td><td>${d("62,8 صم", "m")}</td><td>9,42 م</td></tr></table>`),
+    memo: ["مع الشعاع أضرب في 2 ثمّ في 3,14. مع القطر أضرب في 3,14 فقط."]
+  });
+}
+</script>
+</body>
+</html>

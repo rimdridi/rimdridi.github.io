@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>خريطة ذهنيّة: الأعداد الكسريّة – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧠</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script>
+{
+  const {b, fr} = WQ, I = "#2b2350";
+  const pie = (n, k, c, s = 84) => { const p = i => `${50 + 46 * Math.sin(2 * Math.PI * i / k)} ${50 - 46 * Math.cos(2 * Math.PI * i / k)}`; return `<svg viewBox="0 0 100 100" width="${s}" height="${s}" role="img" aria-label="${n} من ${k}">${Array.from({length: k}, (_, i) => `<path d="M50 50L${p(i)}A46 46 0 ${k === 1 ? 1 : 0} 1 ${p(i + 1)}Z" fill="${i < n ? c : "#fff"}" stroke="${I}" stroke-width="3"/>`).join("")}</svg>`; };
+  const bar = (n, k, c, w = 190) => `<svg viewBox="0 0 ${k * 40 + 4} 44" width="${w}" role="img" aria-label="${n} من ${k}">${Array.from({length: k}, (_, i) => `<rect x="${2 + i * 40}" y="2" width="40" height="40" fill="${i < n ? c : "#fff"}" stroke="${I}" stroke-width="3"/>`).join("")}</svg>`;
+  const row = (a, t) => `<div style="display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin:8px 0"><b>${t}</b>${a}</div>`, big = (n, k) => `<span style="font-size:1.5em">${fr(n, k)}</span>`;
+  const uneven = `<svg viewBox="0 0 100 100" width="84" height="84" role="img" aria-label="قرص أجزاؤه غير متساوية"><circle cx="50" cy="50" r="46" fill="#fff" stroke="${I}" stroke-width="3"/><path d="M50 50V4A46 46 0 0 1 96 50Z" fill="#ff8a7a" stroke="${I}" stroke-width="3"/><path d="M50 50L22 87M50 50H96" stroke="${I}" stroke-width="3"/></svg>`;
+  WARAQA({
+    subject: "الرياضيات", level: "السنة الخامسة والسادسة ابتدائي", title: "خريطتي الذهنيّة: الكسور", back: ["./", "الدرس"],
+    body: `<div class="g2" style="grid-template-columns:1fr 1fr">${b("1. تعريف", `<p class="sand" style="text-align:center"><b>العدد الكسري يعبّر عن أجزاء متساوية من وحدة</b></p><div style="display:flex;justify-content:space-around;align-items:center">${pie(1, 8, "#ff8a5c", 100)}<span>أخذت جزءًا من 8: ${big(1, 8)}</span></div>`)}
+      ${b("2. كتابة الكسر", `<div style="display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center"><span style="font-size:2.6em">${fr('<span style="color:#d6336c">3</span>', '<span style="color:#1f5fc4">4</span>')}</span><div><p class="sand"><b style="color:#d6336c">البسط:</b> عدد الأجزاء المأخوذة</p><p style="text-align:center"><b>خطّ الكسر</b></p><p class="sand"><b style="color:#1f5fc4">المقام:</b> عدد كلّ الأجزاء المتساوية</p></div></div>`)}</div>
+    <div style="position:relative;height:112px;flex:none"><svg viewBox="0 0 754 112" style="position:absolute;inset:0;width:100%;height:100%" aria-hidden="true"><g fill="none" stroke-width="9" stroke-linecap="round"><path d="M320 40Q230 40 180 0" stroke="#2f9e6e"/><path d="M434 40Q524 40 574 0" stroke="#f08a3c"/><path d="M320 72Q230 72 180 112" stroke="#8e5bd0"/><path d="M434 72Q524 72 574 112" stroke="#f0659a"/></g></svg><div style="position:absolute;inset:0 calc(50% - 140px);background:#2f6fd6;border:7px solid #ffc93c;border-radius:60px;color:#fff;display:grid;place-items:center;font-size:27px;font-weight:800">الأعداد الكسريّة</div></div>
+    <div class="g2" style="grid-template-columns:1fr 1fr">${b("3. كيف أمثّل الكسر؟", row(pie(3, 4, "#8e5bd0"), `قرص مقسّم إلى أجزاء متساوية: ${big(3, 4)}`) + row(bar(2, 5, "#38a3dc", 170), `مستطيل: ${big(2, 5)}`) + row(bar(5, 6, "#ffc93c", 190), `شريط: ${big(5, 6)}`), "", "v")}
+      ${b("4. كسور أعرفها جيّدًا", `<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;text-align:center">${[[1, 2, "النصف"], [1, 4, "الربع"], [3, 4, "ثلاثة أرباع"], [2, 3, "الثلثان"]].map(([n, k, t], i) => `<div>${pie(n, k, ["#ff8a5c", "#2ec4a6", "#ffc93c", "#f0659a"][i])}<br>${big(n, k)} <b>${t}</b></div>`).join("")}</div>`)}</div>`
+      + b("⚠️ أنتبه!", `<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center"><div class="sand"><b>المقام لا يساوي صفرًا أبدًا</b><div style="text-align:center"><span style="font-size:1.7em;color:#c8322d;background:linear-gradient(to top right,transparent 47%,#c8322d 48% 52%,transparent 53%)">${fr(1, 0)}</span></div></div><div class="sand"><b>يجب أن تكون الأجزاء متساوية</b><div style="display:flex;justify-content:space-around;align-items:center;font-size:24px"><span>${pie(1, 2, "#2f9e6e")} ✅</span><span>${uneven} ❌</span></div></div></div>`)
+  });
+}
+</script>
+</body>
+</html>

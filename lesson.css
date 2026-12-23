@@ -235,8 +235,8 @@ footer a{color:#fff}
 .fbox p{margin:3px 0}
 .ftab{width:100%;border-collapse:collapse;table-layout:fixed}
 .ftab th,.ftab td{border:2px solid #7c88a8;padding:9px 11px;vertical-align:top;overflow-wrap:anywhere}
-.ftab thead th{background:#c9d4ea;vertical-align:middle}
-.ftab th:nth-child(1){width:15%}.ftab th:nth-child(2){width:36%}.ftab th:nth-child(3){width:28%}.ftab th:nth-child(4){width:11%}.ftab th:nth-child(5){width:10%}
+.ftab thead th{background:#c9d4ea;vertical-align:middle}.ftab thead th:nth-child(n+4){font-size:14px;overflow-wrap:normal}
+.ftab th:nth-child(1){width:15%}.ftab th:nth-child(2){width:36%}.ftab th:nth-child(3){width:26%}.ftab th:nth-child(4){width:13%}.ftab th:nth-child(5){width:10%}
 .ftab td:nth-child(n+4){font-size:15px;text-align:center}
 .ftab ol{margin:4px 0;padding-inline-start:24px}.ftab li{margin:5px 0}
 .nums2{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
