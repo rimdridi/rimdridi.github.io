@@ -53,22 +53,22 @@ window.UI = (() => {
   const discCard = d => `<a class="dcard" href="${root}decouvertes/${d.id}/" style="--c:${d.c}"><span class="e" aria-hidden="true">${d.icon}</span><span class="k2">${esc(d.kind)}</span><b>${esc(d.title)}</b><span>${esc(d.desc)}</span></a>`;
 
   const header = (crumbs = "") => `<header class="topbar"><div class="wrap">
-    <a class="logo" href="${root}"><span class="bubble">ر</span> قسم الأستاذة ريم</a>
+    <a class="logo" href="${root}"><span class="bubble"><img src="${root}portrait.svg" alt=""></span> قسم الأستاذة ريم</a>
     ${crumbs ? `<nav class="crumbs" aria-label="المسار"><a href="${root}">الرئيسيّة</a> › ${crumbs}</nav>` : ""}</div></header>`;
   const footer = () => `<footer><p class="stars">★ ★ ★</p><p><b>قسم الأستاذة ريم الدريدي</b></p>
     <p>مدرسة بلال الابتدائية – المنزه 6 – أريانة – تونس</p><p><a href="${root}suivi.html">فضاء المعلّمة</a></p></footer>`;
 
   // برنامج السنة : les leçons prêtes sont des liens
-  const plan = key => !S.plan?.[key] ? "" : `<h2>برنامج السنة السادسة</h2>` + S.plan[key].map((u, i) => `<div class="box"><h3>الوحدة ${i + 1}: ${esc(u.unit)}</h3><ul class="planl">${u.items.map(x => {
+  const plan = key => !S.plan?.[key] ? "" : `<h2 id="plan">${esc(S.planTitles[key])}</h2>` + S.plan[key].map((u, i) => `<div class="box"><h3>${u.e || `الوحدة ${i + 1}:`} ${esc(u.unit)}</h3><ul class="planl">${u.items.map(x => {
     const l = S.lessons.find(l => l.id === x.lesson);
-    return `<li>${l ? `✅ <a href="${esc(partUrl(l, "cours") || "")}">${esc(x.t)}</a>` : `⏳ ${esc(x.t)}`}</li>`; }).join("")}</ul></div>`).join("");
+    return `<li>${l ? `✅ <a href="${esc(partUrl(l, "cours") || "")}">${esc(x.t)}</a>` : `⏳ ${esc(x.t)} <small>(قريبًا)</small>`}</li>`; }).join("")}</ul></div>`).join("");
 
   function subjectPage(key) {
     const s = S.subjects[key], ls = S.lessons.filter(l => l.subject === key);
     document.body.innerHTML = header(`<span>${s.name}</span>`) + `
       <div class="l-hero"><span class="kicker">${s.e} ${s.name}</span><h1>دروس ${s.name}</h1><p>${s.sub}</p>
         <nav class="tabs" aria-label="المواد">${Object.entries(S.subjects).map(([k, x]) => `<a href="${root}${k}/"${k === key ? ' aria-current="page"' : ""}>${x.e} ${x.name}</a>`).join("")}</nav></div>
-      <main class="page"><div class="llist">${ls.map(card).join("")}</div><p class="tip">⏳ دروس جديدة في الطريق…</p>${plan(key)}</main>` + footer();
+      <main class="page">${S.plan?.[key] ? `<p class="tip">📋 <a href="#plan">${esc(S.planTitles[key])}</a></p>` : ""}<div class="llist">${ls.map(card).join("")}</div><p class="tip">⏳ دروس جديدة في الطريق…</p>${plan(key)}</main>` + footer();
   }
 
   // الإمضاء : اسم المعلّمة على الشاشة وفي أعلى كلّ ورقة مطبوعة وأسفلها، حتّى في الصفحات الجديدة
