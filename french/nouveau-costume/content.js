@@ -1,6 +1,6 @@
 /* Le nouveau costume : texte dans le manuel, p. 47 et 48 (non recopié). « Les lunettes rouges » est un texte original. */
 window.LESSON = FR.lecon({
-  mod: 3, n: 8, titre: "Le nouveau costume", auteur: "André Cronin", source: "Les Vertes Années", p: "47 et 48", cahier: "34 à 39",
+  mod: 3, n: 8, titre: "Le nouveau costume", auteur: "A. J. Cronin", source: "Les Vertes Années", p: "47 et 48", cahier: "34 à 39",
   obs: ["Que porte le garçon ?", "Ses vêtements sont-ils à sa taille ?", "Est-il content ? Qu'est-ce qui le montre ?"],
   mots: [
     ["un costume", "nom masculin", "Une veste et un pantalon du même tissu.", "بَدْلَةٌ", "Mon père met un costume pour le mariage."],
