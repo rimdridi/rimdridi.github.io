@@ -86,7 +86,7 @@ Contrôle : nombre de propositions, erreurs JavaScript, liens cassés, débordem
 
 ## Leçons du manuel de lecture de 5e année
 
-Les 64 leçons `reading/a5q-*` suivent « مسالك القراءة » (programme `reading5Kitab` dans `data.js`). Les textes et images du manuel sont protégés : on ne publie que le titre, l'auteur et la page, et chaque `nass` est un texte original. `with` relie chaque leçon à une leçon d'écriture `a5-*`. `QR.star` et `QR.chain` (`reading/adawat.js`) dessinent les schémas.
+Les 64 leçons `reading/a5q-*` suivent « مسالك القراءة » (programme `reading5Kitab` dans `data.js`). Les textes et images du manuel sont protégés : on ne publie que le titre, l'auteur et la page, et chaque `nass` est un texte original. `with` relie chaque leçon à une leçon d'écriture `a5-*`. `QR.star` et `QR.chain` (`reading/adawat.js`) dessinent les schémas. La section « أقرأ النصّ » appelle `QR.kitab(de, à)` (`reading/kitab.js` + PDF.js dans `reading/pdfjs/`) : l’élève choisit son propre PDF du manuel, qui s’ouvre à la page du texte et reste dans son navigateur (IndexedDB). Ne jamais ajouter ce PDF ni son texte au dépôt.
 
 ## Leçons du manuel de sciences sociales de 5e année
 - `history/t5-*` (20), `geography/j5-*` (23), `civics/m5-*` (21) : programme `history5Kitab`, `geography5Kitab`, `civics5Kitab` dans `data.js` (titres et pages seulement, jamais les textes ni les images du manuel).
