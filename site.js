@@ -46,6 +46,8 @@ window.UI = (() => {
     });
   }
 
+  const nb = n => n === 1 ? "درس واحد" : n === 2 ? "درسان" : n < 11 ? n + " دروس" : n + " درسًا";
+
   function card(l) {
     const s = S.subjects[l.subject], done = seen()[l.id] || [], total = Object.keys(S.parts).length;
     const parts = Object.entries(S.parts).map(([k, p]) => {
@@ -85,14 +87,33 @@ window.UI = (() => {
       <main class="page">${S.plan?.[key] ? `<p class="tip">📋 <a href="#plan">${esc(S.planTitles[key])}</a>${S.plan[key + "Kitab"] ? ` · <a href="#kitab">📘 ${esc(S.planTitles[key + "Kitab"])}</a>` : ""}</p>` : ""}<div class="llist">${ls.map(card).join("")}</div><p class="tip">⏳ دروس جديدة في الطريق…</p>${plan(key)}${plan(key + "Kitab", "kitab")}</main>` + footer();
   }
 
-  // صفحة مستوى خاصّ (السنة الخامسة) : دروسه مرتّبة حسب المادّة، ثمّ أوراقه المفردة
+  // صفحة مستوى خاصّ (السنة الخامسة) : بطاقات المواد أوّلًا، ثمّ دروس المادّة المختارة (annee-5/#math)
+  // المواد تأتي آليًّا من lessons و sheets5 و plan في data.js. القراءة والكتابة تُجمعان تحت «العربيّة»
   function levelPage(n) {
     const pk = k => `${k}${n}Kitab`, order = k => (S.plan?.[pk(k)] || []).flatMap(u => u.items.map(x => x.lesson)), // ترتيب الكتاب
       pos = l => (order(l.subject).indexOf(l.id) + 1) || 99, ls = S.lessons.filter(l => has(l, n)).sort((a, b) => pos(a) - pos(b)), sh = S["sheets" + n] || [];
-    document.body.innerHTML = header(`<span>${level(n)}</span>`) + `
-      <div class="l-hero"><span class="kicker">5️⃣ ${level(n)} ابتدائي</span><h1>دروس ${level(n)}</h1><p>دروس وأوراق عمل خاصّة بتلاميذ ${level(n)}</p>
-        <nav class="tabs" aria-label="المستويات"><a href="${root}annee-5/" aria-current="page">5️⃣ السنة الخامسة</a><a href="${root}#lessons">6️⃣ السنة السادسة</a></nav></div>
-      <main class="page">${Object.entries(S.subjects).map(([k, s]) => { const a = ls.filter(l => l.subject === k), b = sh.filter(x => x.subject === k); return a.length + b.length ? `<h2>${s.e} ${s.name}</h2>${S.plan?.[pk(k)] ? `<p class="tip">📋 <a href="#kitab-${k}">${esc(S.planTitles[pk(k)])}</a></p>` : ""}<div class="llist">${a.map(card).join("")}${b.map(x => `<article class="lcard" style="--c:${s.c}"><div class="pic" aria-hidden="true">${x.icon}</div><div><p class="tags"><span style="background:${s.c}">${s.e} ${s.name}</span><span class="lv">${level(n)}</span></p><h3>${esc(x.title)}</h3><p class="d">${esc(x.desc)}</p><div class="parts"><a href="${esc(abs(x.url))}" style="background:#e34f4f">📄 الورقة</a></div></div></article>`).join("")}</div>` : ""; }).join("")}<p class="tip">⏳ دروس جديدة في الطريق…</p>${Object.keys(S.subjects).map(k => plan(pk(k), "kitab-" + k)).join("")}</main>` + footer();
+    const of = k => [ls.filter(l => l.subject === k), sh.filter(x => x.subject === k)], full = k => of(k).flat().length || S.plan?.[pk(k)];
+    const AR = ["writing", "reading"], G = [{k: "arabic", keys: AR, name: "العربيّة", sub: "القراءة وقواعد اللغة والكتابة", e: "✍️", c: S.subjects.writing?.c},
+      ...Object.entries(S.subjects).filter(([k]) => !AR.includes(k)).map(([k, s]) => ({k, keys: [k], ...s}))].map(g => ({...g, keys: g.keys.filter(full)})).filter(g => g.keys.length);
+    const sheet = x => { const s = S.subjects[x.subject]; return `<article class="lcard" style="--c:${s.c}"><div class="pic" aria-hidden="true">${x.icon}</div><div><p class="tags"><span style="background:${s.c}">${s.e} ${s.name}</span><span class="lv">${level(n)}</span></p><h3>${esc(x.title)}</h3><p class="d">${esc(x.desc)}</p><div class="parts"><a href="${esc(abs(x.url))}" style="background:#e34f4f">📄 الورقة</a></div></div></article>`; };
+    const block = k => { const [a, b] = of(k); return `${S.plan?.[pk(k)] ? `<p class="tip">📋 <a href="#kitab-${k}">${esc(S.planTitles[pk(k)])}</a></p>` : ""}<div class="llist">${a.map(card).join("")}${b.map(sheet).join("")}</div>`; };
+    const count = g => g.keys.reduce((t, k) => t + of(k)[0].length, 0), here = `${root}annee-${n}/`;
+    document.body.innerHTML = header(`<a href="#">${level(n)}</a><span id="cr"></span>`) + `
+      <div class="l-hero"><span class="kicker" id="kk"></span><h1 id="hh"></h1><p id="pp"></p>
+        <nav class="tabs" aria-label="المواد" id="tb"></nav></div>
+      <main class="page"><div data-view=""><div class="lvgrid">${G.map(g => `<a class="subj" href="#${g.k}" style="background:${g.c}"><span class="e" aria-hidden="true">${g.e}</span><span class="fr">${g.name}</span><span class="ar">${g.sub}</span><span class="nb">${count(g) ? nb(count(g)) : "قريبًا"}</span></a>`).join("")}</div></div>
+      ${G.map(g => `<div data-view="${g.k}" hidden>${g.keys.map(k => (g.keys.length > 1 ? `<h2>${S.subjects[k].e} ${S.subjects[k].name}</h2>` : "") + block(k)).join("")}<p class="tip">⏳ دروس جديدة في الطريق…</p>${g.keys.map(k => plan(pk(k), "kitab-" + k)).join("")}<div class="actions no-print"><a class="btn alt" href="#">↩️ كلّ المواد</a></div></div>`).join("")}</main>` + footer();
+    const $ = id => document.getElementById(id), base = `${level(n)} – قسم ${S.teacher.title} ${S.teacher.name}`;
+    const show = () => {
+      const h = decodeURIComponent(location.hash.slice(1)), k = h.replace(/^kitab-/, ""), g = G.find(x => x.k === k || x.keys.includes(k));
+      document.querySelectorAll("[data-view]").forEach(v => v.hidden = v.dataset.view !== (g?.k || ""));
+      $("cr").textContent = g ? ` › ${g.name}` : ""; $("kk").textContent = `5️⃣ ${level(n)} ابتدائي`;
+      $("hh").textContent = g ? `${g.e} ${g.name}` : `دروس ${level(n)}`; $("pp").textContent = g ? g.sub : "أختار مادّة لأرى دروسها";
+      $("tb").innerHTML = g ? `<a href="#">↩️ كلّ المواد</a>${G.map(x => `<a href="#${x.k}"${x === g ? ' aria-current="page"' : ""}>${x.e} ${x.name}</a>`).join("")}` : `<a href="${here}" aria-current="page">5️⃣ ${level(n)}</a><a href="${root}#lessons">6️⃣ ${level(6)}</a>`;
+      document.title = g ? `${g.name} – ${base}` : base;
+      const t = g && h !== g.k && $(h); t ? t.scrollIntoView({behavior: "instant"}) : scrollTo({top: 0, behavior: "instant"});
+    };
+    addEventListener("hashchange", show); show();
   }
 
   // الإمضاء : اسم المعلّمة على الشاشة وفي أعلى كلّ ورقة مطبوعة وأسفلها، حتّى في الصفحات الجديدة
@@ -118,7 +139,7 @@ window.UI = (() => {
   const init = () => { sign(); watch(); };
   document.readyState === "loading" ? addEventListener("DOMContentLoaded", init) : init();
 
-  return {S, by, eq, root, esc, level, levels, has, day, abs, partUrl, seen, mark, card, discCard, header, footer, subjectPage, levelPage};
+  return {S, nb, by, eq, root, esc, level, levels, has, day, abs, partUrl, seen, mark, card, discCard, header, footer, subjectPage, levelPage};
 })();
 if (document.body?.dataset.subject) UI.subjectPage(document.body.dataset.subject);
 if (document.body?.dataset.level) UI.levelPage(+document.body.dataset.level);

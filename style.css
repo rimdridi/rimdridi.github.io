@@ -82,6 +82,10 @@ section{padding:70px 0}
 
 .subjects-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
 .subj{border:0;cursor:pointer;color:#fff;border-radius:var(--r);padding:24px 12px 20px;text-align:center;font-weight:800;transition:transform .25s;box-shadow:0 8px 0 rgba(0,0,0,.12);position:relative}
+a.subj{text-decoration:none;display:block;padding:28px 12px 22px}
+a.subj .fr{font-size:25px;margin:0;line-height:1.4}
+a.subj .ar{font-size:17px;font-weight:700;opacity:.95}
+a.subj .nb{display:inline-block;margin-top:8px;background:#fff;color:var(--ink);border-radius:99px;padding:0 14px;font-size:16px}
 .subj:hover{transform:translateY(-8px) rotate(2deg)}
 .subj[aria-pressed=true]{outline:5px solid var(--ink);outline-offset:4px}
 .subj .e{font-size:54px;line-height:1;display:block;margin-bottom:8px;transition:transform .4s}

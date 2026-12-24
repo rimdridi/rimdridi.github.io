@@ -36,7 +36,7 @@ Même mise en page que `reading/`, en français et de gauche à droite. `french/
 Élèves débutants : page en anglais simple, de gauche à droite, avec une aide en arabe. Tout vient d'un contenu court : `EN.lesson({…})` dans `content.js`, `EN.fiche({…})` dans `mudhakkira.js`, `EN.games();` dans `sim.js` (champs et codes d'images décrits en tête de `english/adawat.js`). Aide arabe dans n'importe quel texte : `[[نصّ عربي]]`. Dans `data.js`, l'`id` commence par `en-`. Dialogues, textes et comptines toujours originaux ; du manuel, seulement le titre et la page. Écrire les calculs en toutes lettres. Modèle : `english/hello/`.
 
 ### Niveaux
-`level: 6` = accueil et pages de matière. `level: 5` = page `annee-5/` seulement. `level: 6, also: [5]` = les deux. Ne jamais déplacer un dossier : des liens sont déjà imprimés.
+`level: 6` = accueil et pages de matière. `level: 5` = page `annee-5/` seulement (cartes des matières, puis `#math`, `#science`, `#arabic`…; tout se met à jour depuis `data.js`). `level: 6, also: [5]` = les deux. Ne jamais déplacer un dossier : des liens sont déjà imprimés.
 
 ## 3. Règles de contenu
 - Arabe simple, à la première personne (« ألاحظ، أرتّب »), chiffres 0-9, virgule décimale, noms de mois tunisiens (جانفي… ديسمبر).

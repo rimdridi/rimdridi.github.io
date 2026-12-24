@@ -265,3 +265,8 @@ footer a{color:#fff}
 @media print{.psign{display:block;text-align:center;font-weight:800;color:#1f4e79;margin:0 0 8px}}
 @media print{.page h2{break-after:avoid}}
 .eq{direction:rtl;unicode-bidi:isolate;display:inline-block;max-width:100%}
+
+/* صفحة المستوى : بطاقات المواد جنبًا إلى جنب */
+.lvgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,45%),1fr));gap:18px;max-width:960px;margin:20px auto 30px}
+[data-view][hidden]{display:none}
+@media (max-width:640px){.lvgrid{gap:12px}.lvgrid a.subj .fr{font-size:21px}}

@@ -9,10 +9,6 @@
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="lesson.css">
 <style>
-a.subj{text-decoration:none;display:block;padding:28px 12px 22px}
-a.subj .fr{font-size:25px;margin:0;line-height:1.4}
-a.subj .ar{font-size:17px;font-weight:700;opacity:.95}
-a.subj .nb{display:inline-block;margin-top:8px;background:#fff;color:var(--ink);border-radius:99px;padding:0 14px;font-size:16px}
 #search{font:inherit;display:block;width:min(460px,100%);margin:0 auto 18px;border:3px solid var(--ink);border-radius:999px;padding:6px 22px;background:#fff;color:var(--ink)}
 .news{list-style:none;padding:0;margin:0 auto;max-width:760px;display:grid;gap:12px}
 .news li{background:var(--sky2);border-radius:20px;padding:14px 20px;display:flex;gap:14px;align-items:center;border-inline-start:8px solid var(--c)}
@@ -126,9 +122,8 @@ a.subj .nb{display:inline-block;margin-top:8px;background:#fff;color:var(--ink);
 <script src="data.js"></script>
 <script src="site.js"></script>
 <script>
-const {S, esc, card, level, day, abs} = UI, $ = id => document.getElementById(id);
+const {S, nb, esc, card, level, day, abs} = UI, $ = id => document.getElementById(id);
 const subs = Object.entries(S.subjects), count = k => S.lessons.filter(l => l.subject === k && UI.has(l, 6)).length;
-const nb = n => n === 1 ? "درس واحد" : n === 2 ? "درسان" : n < 11 ? n + " دروس" : n + " درسًا";
 $("subj").innerHTML = subs.map(([k, s]) => `<a class="subj reveal" href="${k}/" style="background:${s.c}"><span class="e" aria-hidden="true">${s.e}</span><span class="fr">${s.name}</span><span class="ar">${s.sub}</span><span class="nb">${nb(count(k))}</span></a>`).join("");
 $("how").textContent = "في كلّ درس ستّة أجزاء: " + Object.values(S.parts).map(p => p.e + " " + p.name).join(" · ");
 

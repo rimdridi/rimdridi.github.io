@@ -23,16 +23,6 @@ window.SITE = {
 
   // ركن الفضوليّين : صفحات اكتشاف حرّة، خارج البرنامج. id = اسم المجلّد داخل decouvertes/
   discover: [
-    {id: "wasat-bii", subject: "science", level: 5, icon: "🌳", title: "عناصر الوسط البيئي والسلسلة الغذائيّة", desc: "حيّ وغير حيّ، المناخ وسكّانه، ومن يأكل من؟ أعمّر الغابة والصحراء والبحر.", date: "2026-12-24", dir: "science/wasat-bii/", draft: true},
-    {id: "sayd-mutarada", subject: "science", level: 5, icon: "🐆", title: "الحيوانات التي تصطاد بالمطاردة", desc: "السنّوريّات والكواسر: ستّ مراحل للصيد، مع لعبة الفهد والغزال.", date: "2026-12-24", dir: "science/sayd-mutarada/", draft: true},
-    {id: "sayd-mubaghata", subject: "science", level: 5, icon: "🦎", title: "الحيوانات التي تصطاد بالمباغتة", desc: "الحرباء والبومة والسرعوفة: التمويه والانتظار ثمّ المفاجأة.", date: "2026-12-24", dir: "science/sayd-mubaghata/", draft: true},
-    {id: "sayd-hila", subject: "science", level: 5, icon: "🕸️", title: "الحيوانات التي تصطاد بالحيلة والفخّ", desc: "شبكة العنكبوت وحفرة الدعموص وطعم عفريت البحر، مع محاكاة لكلّ حيلة.", date: "2026-12-24", dir: "science/sayd-hila/", draft: true},
-    {id: "dara-kahrabaiyya", subject: "science", level: 5, icon: "🔋", title: "الدارة الكهربائيّة وتمثيلها، القاطعة والصهيرة", desc: "دارة مفتوحة أم مغلقة؟ الرموز والرسم البياني، مع مخبر آمن أشغّل فيه القاطعة والصهيرة.", date: "2026-12-24", dir: "science/dara-kahrabaiyya/", draft: true},
-    {id: "naqil-aazil", subject: "science", level: 5, icon: "🔌", title: "الموادّ الناقلة والعازلة للتيّار الكهربائي", desc: "المعادن تنقل والبلاستيك يعزل: أتوقّع ثمّ أختبر ثمانية أجسام.", date: "2026-12-24", dir: "science/naqil-aazil/", draft: true},
-    {id: "misbah", subject: "science", level: 5, icon: "💡", title: "أجزاء المصباح الكهربائي", desc: "السليك والزجاج والقطبان، والفولط المناسب، ومصابيح LED اليوم.", date: "2026-12-24", dir: "science/misbah/", draft: true},
-    {id: "dawra-damawiyya", subject: "science", level: 5, icon: "❤️", title: "الدورة الدمويّة: الصغرى والكبرى", desc: "القلب والشرايين والأوردة، ومسار الدم إلى الرئتين والجسم، مع قلب يسرع حسب النشاط.", date: "2026-12-24", dir: "science/dawra-damawiyya/", draft: true},
-    {id: "jihaz-tanaffusi", subject: "science", level: 5, icon: "🫁", title: "الجهاز التنفّسي: أعضاء التنفّس لدى الإنسان", desc: "من الأنف إلى الرئتين، الشهيق والزفير، مع جسم شفّاف يتنفّس.", date: "2026-12-24", dir: "science/jihaz-tanaffusi/", draft: true},
-    {id: "wiqayat-tanaffus", subject: "science", level: 5, icon: "🚭", title: "قواعد صحّيّة لوقاية الجهاز التنفّسي", desc: "التدخين والتلوّث والكانون والعدوى: كيف أحمي رئتيّ كلّ يوم؟", date: "2026-12-24", dir: "science/wiqayat-tanaffus/", draft: true},
     {id: "robot",         icon: "🤖", c: "#0a7c86", kind: "روبوتيك", title: "أركّب روبوتي المتنقّل", desc: "من 12 سنة: أركّب روبوت أردوينو، أوصله، أبرمجه وأجرّبه في الحلبة."},
     {id: "espace",        icon: "🪐", c: "#5a3fd6", kind: "علوم",  title: "النظام الشمسي",      desc: "كواكب تدور أمامي، أحجامها، وعمري على كلّ كوكب."},
     {id: "plante",        icon: "🌱", c: "#1f8f79", kind: "علوم",  title: "كيف تنمو النبتة؟",   desc: "أسقي بذرة الفاصولياء وأضيئها وأتابع نموّها يومًا بيوم."},
@@ -63,6 +53,16 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "wasat-bii", subject: "science", level: 5, icon: "🌳", title: "عناصر الوسط البيئي والسلسلة الغذائيّة", desc: "حيّ وغير حيّ، المناخ وسكّانه، ومن يأكل من؟ أعمّر الغابة والصحراء والبحر.", date: "2026-12-24", dir: "science/wasat-bii/", draft: true},
+    {id: "sayd-mutarada", subject: "science", level: 5, icon: "🐆", title: "الحيوانات التي تصطاد بالمطاردة", desc: "السنّوريّات والكواسر: ستّ مراحل للصيد، مع لعبة الفهد والغزال.", date: "2026-12-24", dir: "science/sayd-mutarada/", draft: true},
+    {id: "sayd-mubaghata", subject: "science", level: 5, icon: "🦎", title: "الحيوانات التي تصطاد بالمباغتة", desc: "الحرباء والبومة والسرعوفة: التمويه والانتظار ثمّ المفاجأة.", date: "2026-12-24", dir: "science/sayd-mubaghata/", draft: true},
+    {id: "sayd-hila", subject: "science", level: 5, icon: "🕸️", title: "الحيوانات التي تصطاد بالحيلة والفخّ", desc: "شبكة العنكبوت وحفرة الدعموص وطعم عفريت البحر، مع محاكاة لكلّ حيلة.", date: "2026-12-24", dir: "science/sayd-hila/", draft: true},
+    {id: "dara-kahrabaiyya", subject: "science", level: 5, icon: "🔋", title: "الدارة الكهربائيّة وتمثيلها، القاطعة والصهيرة", desc: "دارة مفتوحة أم مغلقة؟ الرموز والرسم البياني، مع مخبر آمن أشغّل فيه القاطعة والصهيرة.", date: "2026-12-24", dir: "science/dara-kahrabaiyya/", draft: true},
+    {id: "naqil-aazil", subject: "science", level: 5, icon: "🔌", title: "الموادّ الناقلة والعازلة للتيّار الكهربائي", desc: "المعادن تنقل والبلاستيك يعزل: أتوقّع ثمّ أختبر ثمانية أجسام.", date: "2026-12-24", dir: "science/naqil-aazil/", draft: true},
+    {id: "misbah", subject: "science", level: 5, icon: "💡", title: "أجزاء المصباح الكهربائي", desc: "السليك والزجاج والقطبان، والفولط المناسب، ومصابيح LED اليوم.", date: "2026-12-24", dir: "science/misbah/", draft: true},
+    {id: "dawra-damawiyya", subject: "science", level: 5, icon: "❤️", title: "الدورة الدمويّة: الصغرى والكبرى", desc: "القلب والشرايين والأوردة، ومسار الدم إلى الرئتين والجسم، مع قلب يسرع حسب النشاط.", date: "2026-12-24", dir: "science/dawra-damawiyya/", draft: true},
+    {id: "jihaz-tanaffusi", subject: "science", level: 5, icon: "🫁", title: "الجهاز التنفّسي: أعضاء التنفّس لدى الإنسان", desc: "من الأنف إلى الرئتين، الشهيق والزفير، مع جسم شفّاف يتنفّس.", date: "2026-12-24", dir: "science/jihaz-tanaffusi/", draft: true},
+    {id: "wiqayat-tanaffus", subject: "science", level: 5, icon: "🚭", title: "قواعد صحّيّة لوقاية الجهاز التنفّسي", desc: "التدخين والتلوّث والكانون والعدوى: كيف أحمي رئتيّ كلّ يوم؟", date: "2026-12-24", dir: "science/wiqayat-tanaffus/", draft: true},
     {id: "a5-nakira", subject: "writing", level: 5, icon: "🎯", title: "النكرة والمعرّف بـ «ال» واسم العلم", desc: "قطّة أم القطّة؟ أميّز الاسم النكرة من الاسم المعرفة.", date: "2026-12-24", dir: "writing/a5-nakira/", draft: true},
     {id: "a5-ishara", subject: "writing", level: 5, icon: "👉", title: "الاسم المعرفة: أسماء الإشارة", desc: "هذا، هذه، أولئك: أختار الإشارة المناسبة للقريب والبعيد.", date: "2026-12-24", dir: "writing/a5-ishara/", draft: true},
     {id: "a5-mujarrad", subject: "writing", level: 5, icon: "🧱", title: "الفعل الثلاثي: المجرّد والمزيد", desc: "خرج، أخرج، استخرج: ثلاثة حروف أصليّة وعائلة كبيرة.", date: "2026-12-24", dir: "writing/a5-mujarrad/", draft: true},
