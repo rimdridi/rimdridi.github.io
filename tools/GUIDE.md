@@ -101,6 +101,12 @@ Contrôle : nombre de propositions, erreurs JavaScript, liens cassés, débordem
 
 Les 64 leçons `reading/a5q-*` suivent « مسالك القراءة » (programme `reading5Kitab` dans `data.js`). Les textes et images du manuel sont protégés : on ne publie que le titre, l'auteur et la page, et chaque `nass` est un texte original. `with` relie chaque leçon à une leçon d'écriture `a5-*`. `QR.star` et `QR.chain` (`reading/adawat.js`) dessinent les schémas. La section « أقرأ النصّ » appelle `QR.kitab(de, à)` (`reading/kitab.js` + PDF.js dans `reading/pdfjs/`) : l’élève choisit son propre PDF du manuel, qui s’ouvre à la page du texte et reste dans son navigateur (IndexedDB). Ne jamais ajouter ce PDF ni son texte au dépôt.
 
+## Leçons du livre de français de 5e année (`french/5e/`)
+Les 24 leçons du livre « Le français… un pas de plus », en trois étapes seulement (demande de Rim) : je lis, je réponds, je comprends. Pas de jeux, de fiches ni de مذكّرة. Tout est en français.
+- Contenu : `french/5e/livre.js` (champs décrits en tête). Affichage : `french/5e/lecture.js`. Après un ajout ou un changement de titre : `node tools/francais5.js` crée les pages et met à jour les lignes `f5-*` de `data.js`.
+- Livre protégé : titre, auteur, page et numéro de question seulement. L'élève ouvre son propre PDF (`reading/kitab.js`, réglage `fr5` ; les pages 4 et 72 manquent dans ce fichier).
+- Dans `data.js`, `seul: true` = leçon sans autres parties ; `pages5` = matière de 5e qui a sa propre page.
+
 ## Leçons du manuel de sciences sociales de 5e année
 - `history/t5-*` (20), `geography/j5-*` (23), `civics/m5-*` (21) : programme `history5Kitab`, `geography5Kitab`, `civics5Kitab` dans `data.js` (titres et pages seulement, jamais les textes ni les images du manuel).
 - `ijtima.js` (objet `IJ`) : tableaux `T`, listes `U`, cartes `G`, frise `zaman`, arbre `nasab`, paysage `mashhad`, plan `tasmim` ; jeux pour `sim.js` : `liba` (situations), `where` (carte), `tartib` (ordre), `zamanSim`, `explore`, `azwaj` (paires), `stage` (cadre libre).

@@ -36,6 +36,9 @@ window.SITE = {
     {subject: "math",    icon: "🍰", title: "الكسور: تدريبات السنة الخامسة", desc: "ورقة تمارين ملوّنة مع الإجابات.", url: "math/kusur/fiche-6.html"}
   ],
 
+  // مواد السنة الخامسة التي لها صفحة خاصّة (دروس بثلاث مراحل، بلا أجزاء أخرى: seul)
+  pages5: {french: "french/5e/"},
+
   // أجزاء كلّ درس، بالترتيب
   parts: {
     cours:      {name: "الدرس",      e: "📖", file: "",                c: "#3a86ff"},
@@ -53,6 +56,30 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "f5-lecon-mouvementee", subject: "french", level: 5, seul: true, icon: "🐘", title: "Une leçon mouvementée", desc: "Quel animal apporter en classe ? Les phrases déclaratives, interrogatives et exclamatives.", date: "2026-12-24", dir: "french/5e/lecon-mouvementee/"},
+    {id: "f5-respect-des-arbres", subject: "french", level: 5, seul: true, icon: "🌲", title: "Le respect des arbres", desc: "Deux garçons font une mauvaise farce à leur grand-père. Le passé, le présent et le futur.", date: "2026-12-24", dir: "french/5e/respect-des-arbres/"},
+    {id: "f5-protegeons-la-nature", subject: "french", level: 5, seul: true, icon: "🌍", title: "Protégeons la nature", desc: "Des mobiles pour la classe, des gestes pour la nature. Les mots en é, er, et, ez, es.", date: "2026-12-24", dir: "french/5e/protegeons-la-nature/"},
+    {id: "f5-violetta", subject: "french", level: 5, seul: true, icon: "🎀", title: "Violetta", desc: "Une nouvelle élève arrive de Cuba. La phrase affirmative et la phrase négative.", date: "2026-12-24", dir: "french/5e/violetta/"},
+    {id: "f5-habit-arlequin", subject: "french", level: 5, seul: true, icon: "🎭", title: "L'habit d'Arlequin", desc: "Toute une classe aide un camarade. Les verbes « être » et « avoir » au présent et au futur.", date: "2026-12-24", dir: "french/5e/habit-arlequin/"},
+    {id: "f5-droits-de-l-enfant", subject: "french", level: 5, seul: true, icon: "🕊️", title: "Les droits de l'enfant et les amis des animaux", desc: "Des papillons en papier et deux déclarations. Les lettres g et gu.", date: "2026-12-24", dir: "french/5e/droits-de-l-enfant/"},
+    {id: "f5-collection-de-nicolas", subject: "french", level: 5, seul: true, icon: "🧀", title: "La collection de Nicolas", desc: "Nicolas a une collection pas comme les autres. Le groupe nominal sujet et le groupe verbal.", date: "2026-12-24", dir: "french/5e/collection-de-nicolas/"},
+    {id: "f5-interdit-aux-brutes", subject: "french", level: 5, seul: true, icon: "🛖", title: "Interdit aux brutes", desc: "Emmanuel tient tête à Alex. Les verbes en « er » au passé composé, au présent et au futur.", date: "2026-12-24", dir: "french/5e/interdit-aux-brutes/"},
+    {id: "f5-arc-en-ciel-et-pieton", subject: "french", level: 5, seul: true, icon: "🌈", title: "L'arc-en-ciel et le code du piéton", desc: "Une expérience et six conseils pour traverser. Les noms féminins en ie, ée, ue.", date: "2026-12-24", dir: "french/5e/arc-en-ciel-et-pieton/"},
+    {id: "f5-mamie", subject: "french", level: 5, seul: true, icon: "🏃‍♀️", title: "Mamie", desc: "Une grand-mère sportive et joyeuse. L'accord du verbe avec son sujet.", date: "2026-12-24", dir: "french/5e/mamie/"},
+    {id: "f5-angine-de-riquet", subject: "french", level: 5, seul: true, icon: "🤒", title: "L'angine de Riquet", desc: "Riquet veut tomber malade comme sa sœur. Les verbes en « ir » comme finir.", date: "2026-12-24", dir: "french/5e/angine-de-riquet/"},
+    {id: "f5-dattes-et-yoga", subject: "french", level: 5, seul: true, icon: "🧘", title: "Les dattes fourrées et le yoga", desc: "Une recette, un exercice de détente et des mots de la santé. Le verbe et son sujet.", date: "2026-12-24", dir: "french/5e/dattes-et-yoga/"},
+    {id: "f5-quand-je-serai-grand", subject: "french", level: 5, seul: true, icon: "🤡", title: "Quand je serai grand…", desc: "Un enfant annonce à son père le métier de ses rêves. Les déterminants.", date: "2026-12-24", dir: "french/5e/quand-je-serai-grand/"},
+    {id: "f5-on-se-deguise", subject: "french", level: 5, seul: true, icon: "🦸", title: "On se déguise", desc: "Une bande dessinée drôle sur le carnaval. Les verbes « aller » et « faire » au présent.", date: "2026-12-24", dir: "french/5e/on-se-deguise/"},
+    {id: "f5-marionnettes-et-ecriteaux", subject: "french", level: 5, seul: true, icon: "🪧", title: "Les marionnettes et les écriteaux de la ville", desc: "Fabriquer une marionnette, lire dans la rue, nommer les métiers. Le pluriel des noms.", date: "2026-12-24", dir: "french/5e/marionnettes-et-ecriteaux/"},
+    {id: "f5-tour-du-monde-de-dagobert", subject: "french", level: 5, seul: true, icon: "🛴", title: "Le tour du monde de Dagobert", desc: "Un voyage en trottinette jusqu'au Sénégal. L'adjectif qualificatif.", date: "2026-12-24", dir: "french/5e/tour-du-monde-de-dagobert/"},
+    {id: "f5-lettre-de-lucie", subject: "french", level: 5, seul: true, icon: "💌", title: "La lettre de Lucie", desc: "Lucie invite Sonia à Paris. Les verbes « lire », « écrire » et « dire » au présent.", date: "2026-12-24", dir: "french/5e/lettre-de-lucie/"},
+    {id: "f5-carte-et-monuments", subject: "french", level: 5, seul: true, icon: "🏛️", title: "La carte de vœux et les monuments célèbres", desc: "Une carte à offrir, quatre monuments et les moyens de transport. L'accord de l'adjectif.", date: "2026-12-24", dir: "french/5e/carte-et-monuments/"},
+    {id: "f5-marchande-de-silence", subject: "french", level: 5, seul: true, icon: "🤫", title: "La marchande de silence", desc: "Une fillette met le silence dans des boîtes. Les compléments essentiels.", date: "2026-12-24", dir: "french/5e/marchande-de-silence/"},
+    {id: "f5-ecole-en-fete", subject: "french", level: 5, seul: true, icon: "🎉", title: "L'école en fête", desc: "Violetta et Adrien préparent un spectacle. Le verbe « prendre » au présent et au passé composé.", date: "2026-12-24", dir: "french/5e/ecole-en-fete/"},
+    {id: "f5-puzzle-et-theatre", subject: "french", level: 5, seul: true, icon: "🧩", title: "Le puzzle et la pièce de théâtre", desc: "Fabriquer un jeu, monter une pièce, former des mots en -teur. Retrouver l'orthographe d'un mot.", date: "2026-12-24", dir: "french/5e/puzzle-et-theatre/"},
+    {id: "f5-paulette-est-tombee-malade", subject: "french", level: 5, seul: true, icon: "📺", title: "Paulette est tombée malade", desc: "Qui est cette Paulette que toute la famille aime ? Les compléments de phrase.", date: "2026-12-24", dir: "french/5e/paulette-est-tombee-malade/"},
+    {id: "f5-ordinateur-de-didier", subject: "french", level: 5, seul: true, icon: "🤖", title: "L'ordinateur de Didier", desc: "Un ordinateur et un robot qui font le café. Le verbe « mettre » au présent et au passé composé.", date: "2026-12-24", dir: "french/5e/ordinateur-de-didier/"},
+    {id: "f5-telephone-et-communication", subject: "french", level: 5, seul: true, icon: "📡", title: "Le téléphone ficelle et les moyens de communication", desc: "Fabriquer un téléphone, connaître l'ordinateur. Former et retrouver des mots.", date: "2026-12-24", dir: "french/5e/telephone-et-communication/"},
     {id: "a5q-matar", subject: "reading", level: 5, icon: "✈️", title: "في المطار: رحلة قبل الرحلة", desc: "أعمال المسافر وأعمال الطاقم قبل الإقلاع: أحوّل معلومات إلى نصائح.", date: "2026-12-24", dir: "reading/a5q-matar/", with: ["a5-qarina-fail"], draft: true},
     {id: "a5q-sibaq", subject: "reading", level: 5, icon: "🐌", title: "سباق طريف: مضمار الحلازين", desc: "مروان يربّي الحلازين وأمّه تقترح لعبة: أستخرج قانون اللعبة في قائمة.", date: "2026-12-24", dir: "reading/a5q-sibaq/", with: ["a5-qarina-maful"], draft: true},
     {id: "a5q-tanju", subject: "reading", level: 5, icon: "🦂", title: "وهكذا تنجو: احذر العقرب", desc: "تلميذان يقدّمان عرضًا عن لدغ العقارب: أتعلّم نصائح الوقاية وأسبابها.", date: "2026-12-24", dir: "reading/a5q-tanju/", with: ["a5-irshad"], draft: true},

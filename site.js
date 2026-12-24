@@ -16,7 +16,7 @@ window.UI = (() => {
   const day = d => { const [y, m, j] = d.split("-").map(Number); return `${j} ${MONTHS[m - 1]} ${y}`; };
   const abs = u => /^https?:/.test(u) ? u : root + u;
   // adresse d'une partie, ou null si elle n'existe pas encore
-  const partUrl = (l, p) => l.links ? (l.links[p] ? abs(l.links[p]) : null) : root + l.dir + S.parts[p].file;
+  const partUrl = (l, p) => l.seul ? (p === "cours" ? root + l.dir : null) : l.links ? (l.links[p] ? abs(l.links[p]) : null) : root + l.dir + S.parts[p].file;
 
   // parties déjà ouvertes par l'élève, gardées sur son appareil seulement
   const KEY = "rim-progress";
@@ -93,7 +93,9 @@ window.UI = (() => {
 
   // صفحة مستوى خاصّ (السنة الخامسة) : بطاقات المواد أوّلًا، ثمّ دروس المادّة المختارة (annee-5/#math)
   // المواد تأتي آليًّا من lessons و sheets5 و plan في data.js، القراءة وقواعد اللغة في المقدّمة. الرابط القديم #arabic يفتح البطاقات
+  // pages5 (data.js) : مادّة لها صفحة خاصّة، فتفتح بطاقتها تلك الصفحة
   function levelPage(n) {
+    const own = S["pages" + n] || {}, to = k => own[k] ? root + own[k] : "#" + k;
     const pk = k => `${k}${n}Kitab`, order = k => (S.plan?.[pk(k)] || []).flatMap(u => u.items.map(x => x.lesson)), // ترتيب الكتاب
       pos = l => (order(l.subject).indexOf(l.id) + 1) || 99, ls = S.lessons.filter(l => has(l, n)).sort((a, b) => pos(a) - pos(b)), sh = S["sheets" + n] || [];
     const of = k => [ls.filter(l => l.subject === k), sh.filter(x => x.subject === k)], full = k => of(k).flat().length || S.plan?.[pk(k)];
@@ -104,15 +106,16 @@ window.UI = (() => {
     document.body.innerHTML = header(`<a href="#">${level(n)}</a><span id="cr"></span>`) + `
       <div class="l-hero"><span class="kicker" id="kk"></span><h1 id="hh"></h1><p id="pp"></p>
         <nav class="tabs" aria-label="المواد" id="tb"></nav></div>
-      <main class="page"><div data-view=""><div class="lvgrid">${G.map(g => `<a class="subj" href="#${g.k}" style="background:${g.c}"><span class="e" aria-hidden="true">${g.e}</span><span class="fr">${g.name}</span><span class="ar">${g.sub}</span><span class="nb">${count(g) ? nb(count(g)) : "قريبًا"}</span></a>`).join("")}</div></div>
-      ${G.map(g => `<div data-view="${g.k}" hidden>${block(g.k)}<p class="tip">⏳ دروس جديدة في الطريق…</p>${plan(pk(g.k), "kitab-" + g.k)}<div class="actions no-print"><a class="btn alt" href="#">↩️ كلّ المواد</a></div></div>`).join("")}</main>` + footer();
+      <main class="page"><div data-view=""><div class="lvgrid">${G.map(g => `<a class="subj" href="${to(g.k)}" style="background:${g.c}"><span class="e" aria-hidden="true">${g.e}</span><span class="fr">${g.name}</span><span class="ar">${g.sub}</span><span class="nb">${count(g) ? nb(count(g)) : "قريبًا"}</span></a>`).join("")}</div></div>
+      ${G.filter(g => !own[g.k]).map(g => `<div data-view="${g.k}" hidden>${block(g.k)}<p class="tip">⏳ دروس جديدة في الطريق…</p>${plan(pk(g.k), "kitab-" + g.k)}<div class="actions no-print"><a class="btn alt" href="#">↩️ كلّ المواد</a></div></div>`).join("")}</main>` + footer();
     const $ = id => document.getElementById(id), base = `${level(n)} – قسم ${S.teacher.title} ${S.teacher.name}`;
     const show = () => {
-      const h = decodeURIComponent(location.hash.slice(1)), k = h.replace(/^kitab-/, ""), g = G.find(x => x.k === k);
+      const h = decodeURIComponent(location.hash.slice(1)), k = h.replace(/^kitab-/, ""), g = G.find(x => x.k === k && !own[k]);
+      if (own[k]) return location.replace(root + own[k]);
       document.querySelectorAll("[data-view]").forEach(v => v.hidden = v.dataset.view !== (g?.k || ""));
       $("cr").textContent = g ? ` › ${g.name}` : ""; $("kk").textContent = `5️⃣ ${level(n)} ابتدائي`;
       $("hh").textContent = g ? `${g.e} ${g.name}` : `دروس ${level(n)}`; $("pp").textContent = g ? g.sub : "أختار مادّة لأرى دروسها";
-      $("tb").innerHTML = g ? `<a href="#">↩️ كلّ المواد</a>${G.map(x => `<a href="#${x.k}"${x === g ? ' aria-current="page"' : ""}>${x.e} ${x.name}</a>`).join("")}` : `<a href="${here}" aria-current="page">5️⃣ ${level(n)}</a><a href="${root}#lessons">6️⃣ ${level(6)}</a>`;
+      $("tb").innerHTML = g ? `<a href="#">↩️ كلّ المواد</a>${G.map(x => `<a href="${to(x.k)}"${x === g ? ' aria-current="page"' : ""}>${x.e} ${x.name}</a>`).join("")}` : `<a href="${here}" aria-current="page">5️⃣ ${level(n)}</a><a href="${root}#lessons">6️⃣ ${level(6)}</a>`;
       document.title = g ? `${g.name} – ${base}` : base;
       const t = g && h !== g.k && $(h); t ? t.scrollIntoView({behavior: "instant"}) : scrollTo({top: 0, behavior: "instant"});
     };
