@@ -51,6 +51,9 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "jeune-apprenti", subject: "french", level: 6, icon: "💪", title: "Le courage d'un jeune apprenti", desc: "قراءة وفهم (الكتاب ص 65)، الفرق بين et و est، والكتابة عن المساعدة وقت الخطر.", date: "2026-12-24", dir: "french/jeune-apprenti/", draft: true},
+    {id: "ecureuil-escargot", subject: "french", level: 6, icon: "🐌", title: "L'écureuil et l'escargot", desc: "قراءة وفهم خرافة (الكتاب ص 62)، أفعال مثل finir في الماضي والمستقبل، وكتابة خرافة قصيرة.", date: "2026-12-24", dir: "french/ecureuil-escargot/", draft: true},
+    {id: "bon-compagnon", subject: "french", level: 6, icon: "🦮", title: "Un bon compagnon", desc: "قراءة وفهم (الكتاب ص 58)، النفي بـ ne… plus و ne… jamais، وكتابة قصّة حيوان ينقذ إنسانًا.", date: "2026-12-24", dir: "french/bon-compagnon/", draft: true},
     {id: "indien", subject: "french", level: 6, icon: "🏕️", title: "L'Indien qui ne savait pas courir", desc: "قراءة وفهم (الكتاب ص 50)، الفرق بين son و sont، والكتابة عن موهبة نكتشفها.", date: "2026-12-24", dir: "french/indien/", draft: true},
     {id: "nouveau-costume", subject: "french", level: 6, icon: "🧥", title: "Le nouveau costume", desc: "قراءة وفهم (الكتاب ص 47)، être و avoir في الماضي والمستقبل، وكتابة حوار.", date: "2026-12-24", dir: "french/nouveau-costume/", draft: true},
     {id: "lapin-blanc", subject: "french", level: 6, icon: "🐇", title: "Le petit lapin tout blanc", desc: "قراءة وفهم (الكتاب ص 43)، النعت المجاور والنعت المسند (épithète, attribut)، والكتابة عن استقبال تلميذ جديد.", date: "2026-12-24", dir: "french/lapin-blanc/", draft: true},
@@ -290,12 +293,12 @@ window.SITE = {
         {t: "✂️ Un bouquet de bienvenue", p: 55}]},
       {e: "🧑‍🤝‍🧑", unit: "Module 4 : S’entraider pour mieux réussir", items: [
         {t: "🎤 L’homme et le chien · Si vous n’avez rien à me dire (poèmes)", p: 57},
-        {t: "📖 Un bon compagnon", p: 58},
-        {t: "🧩 La phrase négative : ne… plus, ne… jamais", p: 60},
-        {t: "⏱️ Les verbes comme finir au passé composé et au futur", p: 61},
-        {t: "📖 L’écureuil et l’escargot", p: 62},
-        {t: "✍️ et ou est", p: 64},
-        {t: "📖 Le courage d’un jeune apprenti", p: 65},
+        {t: "📖 Un bon compagnon", p: 58, lesson: "bon-compagnon"},
+        {t: "🧩 La phrase négative : ne… plus, ne… jamais", p: 60, lesson: "bon-compagnon"},
+        {t: "⏱️ Les verbes comme finir au passé composé et au futur", p: 61, lesson: "ecureuil-escargot"},
+        {t: "📖 L’écureuil et l’escargot", p: 62, lesson: "ecureuil-escargot"},
+        {t: "✍️ et ou est", p: 64, lesson: "jeune-apprenti"},
+        {t: "📖 Le courage d’un jeune apprenti", p: 65, lesson: "jeune-apprenti"},
         {t: "📰 L’école, un droit pour tous", p: 67},
         {t: "✂️ Le jeu du Petit Poucet", p: 70}]},
       {e: "🌍", unit: "Module 5 : Sauver la nature", items: [
