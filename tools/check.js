@@ -6,7 +6,7 @@ global.window = {}; eval(fs.readFileSync(R + "/data.js", "utf8")); const S = win
 (async () => {
   const b = await chromium.launch(), bad = (...x) => { console.log("✗", ...x); process.exitCode = 1; };
   for (const L of LS) {
-    window = {}; eval(fs.readFileSync(`${R}/${L.dir}mudhakkira.js`, "utf8")); const F = window.FICHE;
+    window = {}; global.FR = {typo: x => x}; eval(fs.readFileSync(`${R}/${L.dir}mudhakkira.js`, "utf8")); const F = window.FICHE;
     for (const [k, n] of Object.entries({rev: 3, explore: 3, conclude: 3, practice: 6, integ: 3, assess: 3})) if (F[k]?.length !== n || F[k].some(x => x.length !== 2)) bad(L.id, "mudhakkira", k, F[k]?.length);
     for (const w of [375, 1200]) for (const f of ["index", "rappel", "worksheet", "correction", "simulator", "mudhakkira", "fiche-1", "fiche-2", ...(fs.existsSync(`${R}/${L.dir}fiche-3.html`) ? ["fiche-3"] : [])]) {
       const sheet = f.startsWith("fiche"); if (sheet && w === 375) continue;
@@ -16,6 +16,7 @@ global.window = {}; eval(fs.readFileSync(R + "/data.js", "utf8")); const S = win
       if (f === "worksheet") er.push(...await p.evaluate(() => { document.querySelectorAll("select[data-a]").forEach(s => s.value = s.dataset.a); document.querySelectorAll("input[data-n]").forEach(s => s.value = s.dataset.n); document.querySelectorAll(".ch").forEach(s => s.children[+s.dataset.a].click()); document.querySelectorAll(".ord").forEach(o => { for (let i = 0; i < +o.dataset.n; i++) o.querySelector(`.pool [data-i="${i}"]`).click(); }); return [...document.querySelectorAll(".chk")].map(b => { b.click(); return b.closest(".exo").querySelector(".feedback").textContent; }).filter(t => !t.includes("🏆")); }));
       if (f === "simulator") for (let i = 0; i < 90; i++) await p.evaluate(() => { const e = [...document.querySelectorAll("#sim button:not(:disabled)")]; e[Math.floor(Math.random() * e.length)].click(); });
       er.push(...await p.evaluate(() => { const o = [], W = document.documentElement.clientWidth; if (/undefined|NaN|\[object/.test(document.body.innerText)) o.push("BADTEXT"); if (document.documentElement.scrollWidth > W + 1) o.push("OVERFLOW " + document.documentElement.scrollWidth); const a = document.querySelector(".a4"); if (a && a.scrollHeight > a.clientHeight + 2) o.push("ONE PAGE? " + a.scrollHeight + ">" + a.clientHeight); return o; }));
+      if (L.subject === "french") er.push(...await p.evaluate(() => { const o = [], w = document.createTreeWalker(document.body, 4); while (w.nextNode()) { const n = w.currentNode; if (/[ء-ي]/.test(n.data) && !n.parentElement.closest(".topbar,footer,script,style,[lang=ar]")) o.push("ARABE " + n.data.trim().slice(0, 60)); } return o; }));
       er.push(...(await p.evaluate(ittijah)).map(x => "LTR " + x));
       if (er.length) bad(L.id, f, w, er);
       if (shots) await p.screenshot({path: `${shots}/${L.id}-${f}-${w}.png`, fullPage: !sheet || true}); await p.close();

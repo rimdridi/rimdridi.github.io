@@ -34,10 +34,10 @@ window.DR = (() => {
       <div class="ctrl"><button class="btn small blue" id="drp">السابق</button><button class="btn small" id="dra">▶ أشاهد</button><button class="btn small blue" id="drn">التالي</button></div><div class="say" id="drs" aria-live="polite"></div></div>
       <h2>${esc(L.sort.t)}</h2><div class="stage"><div id="drc" style="min-height:92px;display:grid;place-items:center"></div><div class="ctrl" id="drb"></div><div id="drt" style="display:grid;grid-template-columns:repeat(${L.sort.bins.length},1fr);gap:8px;margin:10px 0"></div><div class="say" id="drm" aria-live="polite"></div></div>
       <h2>من يجيب أسرع؟</h2><div class="stage"><p class="feedback" id="drq"></p><div class="ctrl" id="dro"></div><div class="say" id="drf" aria-live="polite"></div></div>`);
-    let i = 0, t = 0; const X = k => 850 - k * 800 / (n - 1);
+    let i = 0, t = 0; const X = k => document.documentElement.dir === "ltr" ? 50 + k * 800 / (n - 1) : 850 - k * 800 / (n - 1);
     const show = k => {
       i = Math.max(0, Math.min(n - 1, k)); const s = S[i]; $("#drg").innerHTML = scene(s);
-      $("#drl").innerHTML = `<path d="M850 38H50" stroke="#d8d2ea" stroke-width="10" stroke-linecap="round"/><path d="M850 38H${X(i)}" stroke="#2ec4a6" stroke-width="10" stroke-linecap="round"/>${S.map((q, j) => `<g data-j="${j}" style="cursor:pointer"><circle cx="${X(j)}" cy="38" r="${j === i ? 27 : 21}" fill="${j === i ? "#ffc93c" : j < i ? "#2ec4a6" : "#fff"}" stroke="${I}" stroke-width="4"/><text x="${X(j)}" y="46" font-size="22" font-weight="800" text-anchor="middle" fill="${I}">${j + 1}</text></g>`).join("")}`;
+      $("#drl").innerHTML = `<path d="M850 38H50" stroke="#d8d2ea" stroke-width="10" stroke-linecap="round"/><path d="M${X(0)} 38H${X(i)}" stroke="#2ec4a6" stroke-width="10" stroke-linecap="round"/>${S.map((q, j) => `<g data-j="${j}" style="cursor:pointer"><circle cx="${X(j)}" cy="38" r="${j === i ? 27 : 21}" fill="${j === i ? "#ffc93c" : j < i ? "#2ec4a6" : "#fff"}" stroke="${I}" stroke-width="4"/><text x="${X(j)}" y="46" font-size="22" font-weight="800" text-anchor="middle" fill="${I}">${j + 1}</text></g>`).join("")}`;
       $("#drl").querySelectorAll("g").forEach(g => g.onclick = () => { stop(); show(+g.dataset.j); });
       $("#drs").innerHTML = `<div style="font-size:22px">${s.e} ${UI.eq(esc(s.t))}</div><div style="font-weight:500">${UI.eq(esc(s.x))}</div>`;
       $("#drp").disabled = !i; $("#drn").disabled = i === n - 1;

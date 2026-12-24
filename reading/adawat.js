@@ -33,7 +33,7 @@ window.QR = (() => {
     const halt = () => { clearTimeout(h); h = 0; P.textContent = i ? "▶ أواصل" : "▶ أبدأ"; };
     const tick = () => {
       if (i >= W.length) { i = 0; halt(); paint(); return say(`🏆 أتممت النصّ مع المؤشّر: ${W.length} كلمة. أجرّب الآن وحدي.`); }
-      h = setTimeout(() => { i++; tick(); }, 60000 / v * (/[.!؟:»]$/.test(W[i].textContent) ? 1.8 : /،$/.test(W[i].textContent) ? 1.4 : 1)); paint();
+      h = setTimeout(() => { i++; tick(); }, 60000 / v * (/[.!؟:»]$/.test(W[i].textContent) ? 1.8 : /[،,]$/.test(W[i].textContent) ? 1.4 : 1)); paint();
     };
     const stopT = () => { t0 = 0; T.textContent = "⏱️ أقرأ وحدي وأقيس سرعتي"; };
     P.onclick = () => { stopT(); if (h) { halt(); return say("توقّفت. أضغط على «أواصل» عندما أكون جاهزًا."); } P.textContent = "⏸ توقّف"; say("أقرأ بصوت مسموع، وأحترم علامات الوقف."); tick(); };

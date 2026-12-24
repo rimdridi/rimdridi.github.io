@@ -15,7 +15,8 @@ window.SITE = {
     history:   {name: "التاريخ",         sub: "نسافر في الماضي",           e: "🏛️", c: "#ff9f1c"},
     geography: {name: "الجغرافيا",       sub: "نقرأ الخرائط ونعرف العالم", e: "🗺️", c: "#3a86ff"},
     civics:    {name: "التربية المدنيّة", sub: "مواطن صغير، حقوق وواجبات", e: "🤝", c: "#7c5cff"},
-    reading:   {name: "القراءة",         sub: "نقرأ ونفهم ونعبّر",         e: "📚", c: "#d6457f"}
+    reading:   {name: "القراءة",         sub: "نقرأ ونفهم ونعبّر",         e: "📚", c: "#d6457f"},
+    french:    {name: "الفرنسيّة",       sub: "نقرأ ونكتب بالفرنسيّة",      e: "🗼", c: "#0a7c86"}
   },
 
   // ركن الفضوليّين : صفحات اكتشاف حرّة، خارج البرنامج. id = اسم المجلّد داخل decouvertes/
@@ -50,6 +51,7 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "apprentie-comedienne", subject: "french", level: 6, icon: "🎭", title: "Apprentie comédienne", desc: "قراءة وفهم (الكتاب ص 11)، مفردات المسرح، المجموعة الاسميّة والضمير، وكتابة قصّة دون تكرار.", date: "2026-12-24", dir: "french/apprentie-comedienne/", draft: true},
     {id: "jam-tarh", subject: "math", level: 6, icon: "🧮", title: "الجمع والطرح في مجموعة الأعداد العشريّة", desc: "الفاصلة تحت الفاصلة، التقدير قبل الحساب، البحث عن العدد الناقص وحلّ المسائل.", date: "2026-12-23", dir: "math/jam-tarh/", draft: true},
     {id: "darraja-safra", subject: "reading", level: 6, icon: "🚲", title: "الدرّاجة الصفراء: بنية النصّ السردي", desc: "أستعدّ للنصّ (الكتاب ص 6)، أفهم كلماته، أحدّد أقسامه ومكوّناته، ثمّ أقرأ وأكتب.", date: "2026-12-24", dir: "reading/darraja-safra/", draft: true},
     {id: "wahdat-misaha", subject: "math", level: 6, icon: "🟩", title: "وحدات قيس المساحة", desc: "من المم² إلى الكم²، والآر والهكتار: التحويل بالجدول وحلّ مسائل الأراضي.", date: "2026-12-23", dir: "math/wahdat-misaha/", draft: true},
@@ -172,8 +174,90 @@ window.SITE = {
   ],
 
   // برنامج السنة (من المخطّط السنوي للأستاذة ريم): lesson = معرّف الدرس عندما يصبح جاهزًا
-  planTitles: {science: "برنامج السنة السادسة – الإيقاظ العلمي", mathKitab: "برنامج كتاب الرياضيات – السنة السادسة", math5Kitab: "برنامج كتاب الرياضيات – السنة الخامسة", math: "برنامج الثلاثي الثاني – السنة السادسة", history: "برنامج السنة السادسة – التاريخ", geography: "برنامج السنة السادسة – الجغرافيا", civics: "برنامج السنة السادسة – التربية المدنيّة", reading: "برنامج كتاب «عالم القراءة» – السنة السادسة"},
+  planTitles: {science: "برنامج السنة السادسة – الإيقاظ العلمي", mathKitab: "برنامج كتاب الرياضيات – السنة السادسة", math5Kitab: "برنامج كتاب الرياضيات – السنة الخامسة", math: "برنامج الثلاثي الثاني – السنة السادسة", history: "برنامج السنة السادسة – التاريخ", geography: "برنامج السنة السادسة – الجغرافيا", civics: "برنامج السنة السادسة – التربية المدنيّة", reading: "برنامج كتاب «عالم القراءة» – السنة السادسة", french: "برنامج كتاب الفرنسيّة – السنة السادسة"},
   plan: {
+    // برنامج كتاب الفرنسيّة «Un pas de plus vers le collège»: العناوين والصفحات فقط
+    french: [
+      {e: "🛠️", unit: "Module 1 : Travailler pour s’épanouir", items: [
+        {t: "🎤 Au travail · Le boulanger (poèmes)", p: 10},
+        {t: "📖 Apprentie comédienne", p: 11, lesson: "apprentie-comedienne"},
+        {t: "🧩 Les déterminants, les noms et les pronoms personnels", p: 13, lesson: "apprentie-comedienne"},
+        {t: "⏱️ Les verbes conjugués et les verbes à l’infinitif", p: 14},
+        {t: "📖 Une parfumeuse en herbe", p: 15},
+        {t: "✍️ L’infinitif après à, de, par, pour, sans", p: 17},
+        {t: "📖 Témoignages", p: 18},
+        {t: "📰 Quel métier choisir plus tard ?", p: 20},
+        {t: "✂️ Le « tableau » découpé", p: 24}]},
+      {e: "📡", unit: "Module 2 : Communiquer avec les autres", items: [
+        {t: "🎤 Les machines · Conversation (poèmes)", p: 26},
+        {t: "📖 Le vieux robot", p: 27},
+        {t: "🧩 Les déterminants démonstratifs et possessifs", p: 29},
+        {t: "⏱️ L’impératif", p: 30},
+        {t: "📖 Une télé pas comme les autres", p: 31},
+        {t: "✍️ a ou à", p: 34},
+        {t: "📖 Le monde du journalisme", p: 35},
+        {t: "📰 Fabriquer son journal", p: 37},
+        {t: "✂️ La maquette de la « Une »", p: 40}]},
+      {e: "🤗", unit: "Module 3 : Accepter les autres", items: [
+        {t: "🎤 Marie et moi · Donne autour de toi (poèmes)", p: 42},
+        {t: "📖 Le petit lapin tout blanc", p: 43},
+        {t: "🧩 L’adjectif épithète et l’adjectif attribut", p: 45},
+        {t: "⏱️ Être et avoir au passé composé et au futur", p: 46},
+        {t: "📖 Le nouveau costume", p: 47},
+        {t: "✍️ son ou sont", p: 49},
+        {t: "📖 L’Indien qui ne savait pas courir", p: 50},
+        {t: "📰 Tous différents et tous semblables", p: 52},
+        {t: "✂️ Un bouquet de bienvenue", p: 55}]},
+      {e: "🧑‍🤝‍🧑", unit: "Module 4 : S’entraider pour mieux réussir", items: [
+        {t: "🎤 L’homme et le chien · Si vous n’avez rien à me dire (poèmes)", p: 57},
+        {t: "📖 Un bon compagnon", p: 58},
+        {t: "🧩 La phrase négative : ne… plus, ne… jamais", p: 60},
+        {t: "⏱️ Les verbes comme finir au passé composé et au futur", p: 61},
+        {t: "📖 L’écureuil et l’escargot", p: 62},
+        {t: "✍️ et ou est", p: 64},
+        {t: "📖 Le courage d’un jeune apprenti", p: 65},
+        {t: "📰 L’école, un droit pour tous", p: 67},
+        {t: "✂️ Le jeu du Petit Poucet", p: 70}]},
+      {e: "🌍", unit: "Module 5 : Sauver la nature", items: [
+        {t: "🎤 Qu’elle est belle la terre ! · L’arbre volant (poèmes)", p: 73},
+        {t: "📖 Sauvez Keiko", p: 74},
+        {t: "🧩 Les compléments essentiels et non essentiels", p: 76},
+        {t: "⏱️ Prendre et mettre au passé composé et au futur", p: 77},
+        {t: "📖 La ménagère de la mer", p: 78},
+        {t: "✍️ L’accord du verbe avec le sujet", p: 80},
+        {t: "📖 Les parapluies", p: 81},
+        {t: "📰 Éviter le gaspillage de l’eau", p: 83},
+        {t: "✂️ Une famille de cygnes", p: 86}]},
+      {e: "💪", unit: "Module 6 : Être en forme et mieux se porter", items: [
+        {t: "🎤 Un matin · Le vélo mille-pattes (poèmes)", p: 88},
+        {t: "📖 La jeune acrobate", p: 89},
+        {t: "🧩 Le complément de lieu", p: 91},
+        {t: "⏱️ Aller et faire au passé composé et au futur", p: 92},
+        {t: "📖 Des vignettes pour un ballon", p: 93},
+        {t: "✍️ L’accord de l’adjectif avec le nom (1)", p: 95},
+        {t: "📖 La lettre de Jean", p: 96},
+        {t: "📰 Se défendre contre le stress", p: 98},
+        {t: "✂️ Les exercices d’étirement", p: 101}]},
+      {e: "🎨", unit: "Module 7 : Profiter de son temps libre", items: [
+        {t: "🎤 Pour faire le portrait d’un oiseau · Dans le grenier de ma grand-mère (poèmes)", p: 103},
+        {t: "📖 La lettre de Paul", p: 104},
+        {t: "🧩 Le complément de temps", p: 106},
+        {t: "⏱️ Dire, lire et écrire au passé composé et au futur", p: 107},
+        {t: "📖 La lettre de Daniel", p: 108},
+        {t: "✍️ L’accord de l’adjectif avec le nom (2)", p: 110},
+        {t: "📖 La lettre de Monsieur Crêpe", p: 111},
+        {t: "📰 La peinture, la sculpture et les marionnettes", p: 113},
+        {t: "✂️ Le nombre pensé", p: 116}]},
+      {e: "🧳", unit: "Module 8 : Découvrir d’autres modes de vie", items: [
+        {t: "🎤 Le vent a fait le tour du monde · Une graine voyageait (poèmes)", p: 118},
+        {t: "📖 Le grand voyage", p: 119},
+        {t: "🧩 Le complément de manière", p: 121},
+        {t: "⏱️ Pouvoir et vouloir au présent", p: 122},
+        {t: "📖 Une sortie de classe au Canada", p: 123},
+        {t: "✍️ L’accord du participe passé avec être", p: 125},
+        {t: "📖 L’île au trésor", p: 126},
+        {t: "📰 Quelques fêtes à travers le monde", p: 130},
+        {t: "✂️ La tour Eiffel", p: 134}]}],
     // برنامج كتاب «عالم القراءة»: العنوان والكاتب والصفحة فقط، النصوص محميّة بحقوق التأليف
     reading: [
       {e: "🧱", unit: "أحدّد بنية النصّ السردي ومكوّناته", items: [
@@ -460,6 +544,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-24", type: "مادّة جديدة", subject: "french", text: "الفرنسيّة للسنة السادسة: برنامج كتاب القراءة ودرس نموذجي «Apprentie comédienne»", url: "french/"},
     {date: "2026-12-24", type: "درس جديد", subject: "math", text: "الدرس الأوّل من الكتاب: الجمع والطرح في مجموعة الأعداد العشريّة", url: "math/jam-tarh/"},
     {date: "2026-12-24", type: "مادّة جديدة", subject: "reading", text: "القراءة للسنة السادسة: برنامج كتاب «عالم القراءة» ودرس نموذجي «الدرّاجة الصفراء»", url: "reading/"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "✖️ السنة الخامسة: ضرب الأعداد العشريّة وقسمتها، ورسم المستطيل والمربّع بالقطرين", url: "annee-5/#kitab-math"},

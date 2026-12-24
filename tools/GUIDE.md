@@ -26,6 +26,9 @@ Modèle complet (matières sociales) : `history/uthmani/`. Modèle de maths : `m
 ### Leçons de lecture (`reading/`)
 Les textes du manuel sont protégés : citer seulement titre, auteur et page. Le texte à lire en ligne (`nass`) est toujours un texte original, entièrement vocalisé. Outils dans `reading/adawat.js` (chargé par le générateur) : carte du texte, vocabulaire, questions, lecture guidée, jeu des mots, `fiche-3`. Modèle : `reading/darraja-safra/`. `FICHE.names` renomme les étapes de la مذكّرة.
 
+### Leçons de français (`french/`)
+Même mise en page que `reading/`, en français et de gauche à droite. `french/adawat.js` traduit les boutons des moteurs communs (`DICO`) ; `tools/check.js` signale tout libellé resté en arabe. Titre, auteur et page du manuel seulement ; `nass` est un texte original. Mot arabe voulu : `FR.ar`, écoute : `FR.dire`. Modèle : `french/apprentie-comedienne/`.
+
 ### Niveaux
 `level: 6` = accueil et pages de matière. `level: 5` = page `annee-5/` seulement. `level: 6, also: [5]` = les deux. Ne jamais déplacer un dossier : des liens sont déjà imprimés.
 
