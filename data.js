@@ -217,7 +217,7 @@ window.SITE = {
     {id: "binaa-muthallath", subject: "math", level: 6, icon: "🔺", title: "بناء مثلّث حسب أقيسة الأضلاع والزوايا", desc: "ثلاث حالات: ثلاثة أضلاع، ضلعان وزاوية، ضلع وزاويتان. ومتى يكون البناء ممكنًا؟", date: "2026-12-23", dir: "math/binaa-muthallath/", draft: true},
     {id: "shibh-munharif", subject: "math", level: 6, icon: "🔶", title: "شبه المنحرف: أتعرّفه وأرسمه", desc: "رباعي له ضلعان متوازيان فقط: القاعدتان والارتفاع، والقائم والمتقايس الضلعين.", date: "2026-12-23", dir: "math/shibh-munharif/", draft: true},
     {id: "masail", subject: "math", level: 6, icon: "🕵️", title: "التدرّب على حلّ المسائل", desc: "أقرأ، أستخرج المعطيات، أخطّط، أنجز وأتحقّق: مسائل بالعمليّات الأربع على الأعداد العشريّة.", date: "2026-12-23", dir: "math/masail/", draft: true},
-    {id: "mudaafat", subject: "math", level: 6, icon: "🐸", title: "المضاعفات المشتركة لعددين فأكثر", desc: "أبحث عن المضاعفات المشتركة وأصغرها المخالف للصفر، ومتى يلتقي الضفدعان؟", date: "2026-12-23", dir: "math/mudaafat/", draft: true},
+    {id: "mudaafat", subject: "math", level: 6, icon: "🐸", title: "المضاعفات والمضاعفات المشتركة", desc: "الأعداد الأوّليّة والمتتالية، أصغر مضاعف مشترك، ثمّ مضاعف محصور بين عددين كبيرين بالقسمة والطرح.", date: "2026-12-23", dir: "math/mudaafat/", draft: true},
     {id: "sullam", subject: "math", level: 6, icon: "🗺️", title: "توظيف التناسب في السلّم", desc: "البعد الحقيقي والبعد على التصميم والسلّم: أقرأ خريطة وأرسم تصميمًا.", date: "2026-12-23", dir: "math/sullam/", draft: true},
     {id: "takwin-kusur", subject: "math", level: 6, icon: "🍕", title: "تكوين الأعداد الكسريّة وكتابتها وقراءتها", desc: "الكسر هو الخارج الصحيح لقسمة: أتقاسم، أكتب، أقرأ، وأعبّر عن جزء من مجموعة.", date: "2026-12-23", dir: "math/takwin-kusur/", draft: true},
     {id: "tafkik-kusur", subject: "math", level: 6, icon: "🧱", title: "تفكيك الأعداد الكسريّة وتركيبها", desc: "مجموع كسور لها نفس المقام، وعدد صحيح مع كسر أصغر من 1، والبحث عن الحدّ الناقص.", date: "2026-12-23", dir: "math/tafkik-kusur/", draft: true},
@@ -959,6 +959,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-24", type: "درس مراجَع", subject: "math", text: "المضاعفات: الأعداد الأوّليّة والمتتالية، أصغر مضاعف مشترك، ومضاعف محصور بين عددين كبيرين", url: "math/mudaafat/"},
     {date: "2026-12-24", type: "مادّة جديدة", subject: "english", text: "الإنجليزيّة للسنة السادسة: برنامج كتاب Prime English والدروس الأولى", url: "english/"},
     {date: "2026-12-24", type: "مادّة جديدة", subject: "writing", text: "قواعد اللغة والكتابة: برنامج كتاب «مسالك الكتابة» للسنة الخامسة وأوّل الدروس", url: "annee-5/#kitab-writing"},
     {date: "2026-12-24", type: "جديد", subject: "science", text: "برنامج كتاب الإيقاظ العلمي للسنة الخامسة", url: "annee-5/#kitab-science"},

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>المضاعفات والمضاعفات المشتركة – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐸</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script src="ashkal.js"></script>
+<script>
+{
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "المضاعفات المشتركة", back: ["./", "الدرس"],
+    body: b("المرحلة الأولى: أصغر مضاعف مشترك مخالف للصفر", col(2, "<ol><li>آخذ العدد الأكبر.</li><li>أكتب مضاعفاته واحدًا واحدًا.</li><li>أتوقّف عند أوّل مضاعف للعدد الآخر.</li></ol>", tb(["العددان", "الأصغر"], ["12 و18", "36"], ["5 و20", "20"], ["3 و7", "21"], ["8 و9", "72"])))
++ b("مضاعفات 7 المحصورة بين 500 و520", tb(null, ["أقسم", op("500 ÷ 7") + " الباقي 3"], ["أطرح الباقي", op("500 − 3 = 497")], ["أضيف 7", "504 و511 و518"]) + MD.line(500, 520, 7, 640), "", "v")
++ b("المرحلة الثانية: مضاعفات 8 و12 المشتركة بين 1000 و1060", tb(null, ["أصغر مضاعف مشترك", "24"], ["أقسم", op("1000 ÷ 24") + " الباقي 16"], ["أطرح الباقي", op("1000 − 16 = 984")], ["أضيف 24", "1008 و1032 و1056"]) + MD.line(1000, 1060, 24, 640)),
+    memo: ["أصغر مضاعف مشترك، أقسم، أطرح الباقي، ثمّ أضيف."]
+  });
+}
+</script>
+</body>
+</html>

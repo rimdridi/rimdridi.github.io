@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="ريم الدريدي">
-<title>المضاعفات المشتركة لعددين فأكثر – الأستاذة ريم الدريدي</title>
+<title>المضاعفات والمضاعفات المشتركة – الأستاذة ريم الدريدي</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐸</text></svg>">
 <link rel="stylesheet" href="../../waraqa.css">
 </head>
@@ -12,15 +12,16 @@
 <script src="../../data.js"></script>
 <script src="../../waraqa.js"></script>
 <script src="../../handasa.js"></script>
+<script src="ashkal.js"></script>
 <script>
 {
   const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
   GEO.sheet({
-    title: "المضاعفات المشتركة", back: ["./", "الدرس"],
-    body: b("مضاعفات 4 ومضاعفات 6", (() => { const ch = (n, k) => `<p>مضاعفات ${n}: ${Array.from({length: k}, (_, i) => `<b style="display:inline-block;min-width:46px;text-align:center;margin:2px;padding:2px 6px;border-radius:10px;border:2px solid ${i * n % 12 ? "#d5cfe6" : "#d99a00"};background:${i * n % 12 ? "#fff" : "#ffdf7e"}">${i * n}</b>`).join("")}</p>`; return ch(4, 10) + ch(6, 7) + sand("المضاعفات <b>المشتركة</b> للعددين 4 و6: 0 و12 و24 و36..."); })())
-+ b("قفزات على خطّ الأعداد", (() => { const j = (n, y, c, up) => Array.from({length: 24 / n}, (_, i) => `<path d="M${30 + i * n * 30} ${y}Q${30 + (i + .5) * n * 30} ${y - up * (34 + n * 5)} ${30 + (i + 1) * n * 30} ${y}" fill="none" stroke="${c}" stroke-width="4"/>`).join(""); return G.fig(780, 200, `<path d="M20 100H770" stroke="#2b2350" stroke-width="4"/>` + j(4, 92, "#1f8f79", 1) + j(6, 108, "#e34f4f", -1) + [0, 12, 24].map(v => `<circle cx="${30 + v * 30}" cy="100" r="20" fill="#ffc93c" stroke="#2b2350" stroke-width="4"/>` + G.T(30 + v * 30, 107, String(v), G.I, 20)).join("") + [4, 8, 16, 20].map(v => G.T(30 + v * 30, 130, String(v), "#1f8f79", 19)).join("") + [6, 18].map(v => G.T(30 + v * 30, 85, String(v), "#c8322d", 19)).join(""), "قفزات بـ 4 وبـ 6", 700); })(), "", "v")
-+ b("كيف أجد أصغر مضاعف مشترك مخالف للصفر؟", col(2, "<ol><li>آخذ العدد الأكبر.</li><li>أكتب مضاعفاته واحدًا واحدًا.</li><li>أتوقّف عند أوّل مضاعف يقبل القسمة على العدد الآخر.</li></ol>", tb(["العددان", "أصغر مضاعف مشترك"], ["8 و12", "24"], ["5 و20", "20"], ["3 و5", "15"], ["4 و6 و8", "24"]))),
-    memo: ["كلّ المضاعفات المشتركة هي مضاعفات أصغرها المخالف للصفر."]
+    title: "الأعداد الأوّليّة والمتتالية", back: ["./", "الدرس"],
+    body: b("1. هل العدد مضاعف لـ 7؟ أنظر إلى الباقي", tb(["العدد", "القسمة", "الباقي", "الجواب"], ["91", op("91 = 7 × 13"), "0", "✅ مضاعف لـ 7"], ["100", op("100 = 7 × 14 + 2"), "2", "❌ ليس مضاعفًا لـ 7"]))
++ b("2. الأعداد الأوّليّة الأصغر من 50", `<p>العدد الأوّلي له قاسمان فقط: 1 والعدد نفسه.</p>` + MD.grid(50, 10, v => MD.isP(v) ? "#ffc93c" : "#ffffff", 620) + sand("1 ليس أوّليًّا، و2 هو العدد الزوجي الوحيد الأوّلي."), "", "v")
++ b("3. الأعداد المتتالية", `<p>ثلاثة مضاعفات متتالية لـ 12 مجموعها 180. ما هي؟</p>` + MD.bands(3, 12, 440) + tb(null, ["أطرح الزيادات", op("180 − 36 = 144")], ["أقسم على 3", op("144 ÷ 3 = 48")], ["أكمل", "48 و60 و72"])),
+    memo: ["أقسم وأنظر إلى الباقي. في المتتالية: أطرح الزيادات ثمّ أقسم."]
   });
 }
 </script>
