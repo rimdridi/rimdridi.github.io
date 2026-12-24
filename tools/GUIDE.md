@@ -35,6 +35,8 @@ Même mise en page que `reading/`, en français et de gauche à droite. `french/
 ### Leçons d'anglais (`english/`)
 Élèves débutants : page en anglais simple, de gauche à droite, avec une aide en arabe. Tout vient d'un contenu court : `EN.lesson({…})` dans `content.js`, `EN.fiche({…})` dans `mudhakkira.js`, `EN.games();` dans `sim.js` (champs et codes d'images décrits en tête de `english/adawat.js`). Aide arabe dans n'importe quel texte : `[[نصّ عربي]]`. Dans `data.js`, l'`id` commence par `en-`. Dialogues, textes et comptines toujours originaux ; du manuel, seulement le titre et la page. Écrire les calculs en toutes lettres. Modèle : `english/hello/`.
 
+Anglais de 5e année : dossiers `english/w-…`, `level: 5`, programme `plan.english5Kitab` (livre Wonderland Junior A, affiché sur `annee-5/#english`). Mêmes champs, plus `book` (titre du livre) et `drill` : le jeu « My book, page by page », des questions originales dans l'ordre des pages (6 par partie). Aucun personnage ni texte du livre. Modèle : `english/w-u01/`.
+
 ### Niveaux
 `level: 6` = accueil et pages de matière. `level: 5` = page `annee-5/` seulement (cartes des matières, puis `#math`, `#science`, `#arabic`…; tout se met à jour depuis `data.js`). `level: 6, also: [5]` = les deux. Ne jamais déplacer un dossier : des liens sont déjà imprimés.
 

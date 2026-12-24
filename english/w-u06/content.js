@@ -25,7 +25,7 @@ window.LESSON = EN.lesson({
     ["👒", "a hat", "قبّعة"],
     ["👢", "boots", "حذاء طويل"],
     ["🐍", "long", "طويل"],
-    ["📏", "short", "قصير"]],
+    ["q:short", "short", "قصير"]],
   say: [
     ["👒", "She's got my hat!", "قبّعتي عندها!"],
     ["🦵", "He's got long legs.", "ساقاه طويلتان."],
