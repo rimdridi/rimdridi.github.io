@@ -53,6 +53,14 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "a5q-hammamat", subject: "reading", level: 5, icon: "⛵", title: "مدينة الحمّامات: من سطح الحصن", desc: "جولة في مدينة بيضاء زرقاء الأبواب: أستخرج المعلومات من نصّ يعرّف بمكان.", date: "2026-12-24", dir: "reading/a5q-hammamat/", with: ["a5-ism-nasikh"], draft: true},
+    {id: "a5q-qartaj", subject: "reading", level: 5, icon: "🏛️", title: "قرطاج: أميرة تبني مدينة", desc: "علّيسة تصل إلى شاطئ إفريقيّة وتؤسّس قرطاج: أرتّب المراحل وأعنونها.", date: "2026-12-24", dir: "reading/a5q-qartaj/", with: ["a5-khabar-nasikh"], draft: true},
+    {id: "a5q-lughz", subject: "reading", level: 5, icon: "🥚", title: "اللغز: ثلاث بيضات وكأس ماء", desc: "بيضة تغرق وأخرى تطفو: طفل يفسّر السرّ بالعلم. أتعلّم الربط بين السبب والنتيجة.", date: "2026-12-24", dir: "reading/a5q-lughz/", with: ["a5-mudaaf-madi"], draft: true},
+    {id: "a5q-tibaa", subject: "reading", level: 5, icon: "🖨️", title: "اختراع الطباعة: فكرة بدأت بخاتم", desc: "غوتنبرغ يخطئ ثمّ يصحّح حتّى ينجح: أتتبّع مراحل اختراع.", date: "2026-12-24", dir: "reading/a5q-tibaa/", with: ["a5-mudaaf-marfu"], draft: true},
+    {id: "a5q-mahad", subject: "reading", level: 5, icon: "🔬", title: "في معهد صالح عزيّز: نسأل لنفهم المرض", desc: "أطفال يحاورون طبيبًا من أجل بحث: أتعلّم جمع المعلومات من مصدر موثوق.", date: "2026-12-24", dir: "reading/a5q-mahad/", with: ["a5-mudaaf-madi"], draft: true},
+    {id: "a5q-qatira", subject: "reading", level: 5, icon: "🚂", title: "القاطرة: تعبر الجبل والوادي", desc: "قصيدة تصف قاطرة بخاريّة لا يوقفها شيء: أستخرج معلومات من وصف شعريّ.", date: "2026-12-24", dir: "reading/a5q-qatira/", with: ["a5-mudaaf-marfu"], draft: true},
+    {id: "a5q-nar", subject: "reading", level: 5, icon: "🔥", title: "اكتشاف النار: أقيّم: من الخوف إلى الفائدة", desc: "صاعقة وشجرة تحترق وكهف بارد: أستخرج وحدي الأسباب والنتائج.", date: "2026-12-24", dir: "reading/a5q-nar/", with: ["a5-khabar-nasikh"], draft: true},
+    {id: "a5q-ibn-sina", subject: "reading", level: 5, icon: "📜", title: "ابن سينا: أدمج: طبيب ذكيّ", desc: "أمير يظنّ أنّه بقرة، وطبيب يعالجه بحيلة: أدمج التفسير والنواسخ والمضاعف.", date: "2026-12-24", dir: "reading/a5q-ibn-sina/", with: ["a5-ism-nasikh"], draft: true},
     {id: "a5q-fidda", subject: "reading", level: 5, icon: "🥯", title: "يحوّل الفضّة ذهبًا: دكّان العمّ سعيد", desc: "صانع فطائر يعمل من الفجر: أميّز ما فعله العمّ سعيد وكيف كان دكّانه.", date: "2026-12-24", dir: "reading/a5q-fidda/", with: ["a5-kana"], draft: true},
     {id: "a5q-jumhur", subject: "reading", level: 5, icon: "🐯", title: "وصفّق الجمهور: ضحكة أنقذت حياة", desc: "نمر يهجم على مروّضه في السرك: كيف يصنع الوصف التشويق؟", date: "2026-12-24", dir: "reading/a5q-jumhur/", with: ["a5-inna"], draft: true},
     {id: "a5q-nakhla-1", subject: "reading", level: 5, icon: "👸", title: "النخلة تمضي جنوبًا (1): الأرض ملكة", desc: "الأرض تدعو الأشجار إلى قصرها: أكتشف قصّة عجيبة يتعاقب فيها السرد والوصف والحوار.", date: "2026-12-24", dir: "reading/a5q-nakhla-1/", with: ["a5-nawasikh"], draft: true},
@@ -1134,14 +1142,14 @@ window.SITE = {
         {t: "الطفل والسمكة (للتقييم) – حسن نصر", p: 124, lesson: "a5q-samaka"},
         {t: "القرية في المساء (للإدماج) – محمود تيمور", p: 125, lesson: "a5q-qarya"}]},
       {e: "💡", unit: "أتبيّن خصائص النصّ التفسيري", items: [
-        {t: "مدينة الحمّامات", p: 128, lesson: "a5q-hammamat"},
-        {t: "قرطاج", p: 131, lesson: "a5q-qartaj"},
-        {t: "اللغز", p: 134, lesson: "a5q-lughz"},
-        {t: "اختراع الطباعة", p: 137, lesson: "a5q-tibaa"},
-        {t: "في معهد صالح عزيّز", p: 140, lesson: "a5q-mahad"},
-        {t: "القاطرة (قصيدة)", p: 144, lesson: "a5q-qatira"},
-        {t: "اكتشاف النار (للتقييم)", p: 147, lesson: "a5q-nar"},
-        {t: "ابن سينا (للإدماج)", p: 148, lesson: "a5q-ibn-sina"}]},
+        {t: "مدينة الحمّامات – الهادي العبيدي", p: 128, lesson: "a5q-hammamat"},
+        {t: "قرطاج – عليّ الحوسي", p: 131, lesson: "a5q-qartaj"},
+        {t: "اللغز – شريف الراس", p: 134, lesson: "a5q-lughz"},
+        {t: "اختراع الطباعة – حسن أحمد جغام", p: 137, lesson: "a5q-tibaa"},
+        {t: "في معهد صالح عزيّز – قاسم بن مهني", p: 140, lesson: "a5q-mahad"},
+        {t: "القاطرة (قصيدة) – معروف الرصافي", p: 144, lesson: "a5q-qatira"},
+        {t: "اكتشاف النار (للتقييم) – يعقوب الشاروني", p: 147, lesson: "a5q-nar"},
+        {t: "ابن سينا (للإدماج) – سلسلة علماء العرب", p: 148, lesson: "a5q-ibn-sina"}]},
       {e: "🧭", unit: "أتبيّن خصائص النصّ التوجيهي", items: [
         {t: "في المطار", p: 151, lesson: "a5q-matar"},
         {t: "سباق طريف", p: 154, lesson: "a5q-sibaq"},
