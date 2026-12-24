@@ -53,6 +53,14 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "a5q-hattab", subject: "reading", level: 5, icon: "📺", title: "عمّي حطّاب: سهرة أفضل من التلفاز", desc: "ضيف يطفئ التلفاز ثمّ يسحر الجميع بحكاياته: أحدّد أركان السهرة.", date: "2026-12-24", dir: "reading/a5q-hattab/", with: ["a5-zaman"], draft: true},
+    {id: "a5q-faris", subject: "reading", level: 5, icon: "🏇", title: "فارس رغم أنفي: بطل بالصدفة", desc: "راكب خائف يصير بطلًا في عيون رفاقه: أميّز الحقيقة من المظهر.", date: "2026-12-24", dir: "reading/a5q-faris/", with: ["a5-makan"], draft: true},
+    {id: "a5q-arnab", subject: "reading", level: 5, icon: "🐇", title: "الأسد والأرنب: الذكاء يغلب القوّة", desc: "أرنب تقود أسدًا إلى بئر: أكتشف مشروع كلّ شخصيّة ومن ساعد ومن عرقل.", date: "2026-12-24", dir: "reading/a5q-arnab/", with: ["a5-mithal-marfu"], draft: true},
+    {id: "a5q-wail", subject: "reading", level: 5, icon: "🦌", title: "الأسد والثعلب والوعل: من يصدّق المتملّق؟", desc: "وعل يقع في الفخّ نفسه مرّتين: أتتبّع كلام الثعلب وأتعلّم الحذر.", date: "2026-12-24", dir: "reading/a5q-wail/", with: ["a5-mithal-mansub"], draft: true},
+    {id: "a5q-taazur", subject: "reading", level: 5, icon: "🌙", title: "تآزر صديقين: طفل يسهر على صديقه", desc: "أنين في الليل وطفل يخرج في الظلام: أجد الجملتين اللتين تفتحان الأحداث وتغلقانها.", date: "2026-12-24", dir: "reading/a5q-taazur/", with: ["a5-makan"], draft: true},
+    {id: "a5q-anza", subject: "reading", level: 5, icon: "🐐", title: "العنزة وابنها: نصيحة منسيّة", desc: "جدي يلعب في الربيع وينسى كلام أمّه: أجد أركان القصّة في القصيدة.", date: "2026-12-24", dir: "reading/a5q-anza/", with: ["a5-mithal-mansub"], draft: true},
+    {id: "a5q-sahra", subject: "reading", level: 5, icon: "🐪", title: "رحلة في الصحراء: أقيّم: نجمة تدلّ على الطريق", desc: "سالم يضيع وحده بين الرمال: أحدّد الأركان الثلاثة بمفردي.", date: "2026-12-24", dir: "reading/a5q-sahra/", with: ["a5-zaman"], draft: true},
+    {id: "a5q-ibni", subject: "reading", level: 5, icon: "💿", title: "ابني يفاجئني: أدمج: ثقة تُكتسب", desc: "أب يمنع الحاسوب وابن يثبت مهارته: أدمج الأركان والمفعول فيه والفعل المثال.", date: "2026-12-24", dir: "reading/a5q-ibni/", with: ["a5-mithal-mansub"], draft: true},
     {id: "a5q-rihla", subject: "reading", level: 5, icon: "🚀", title: "رحلة ممتعة: من الأرض إلى القمر", desc: "تذكرة وتدريب وصاروخ: أرتّب أحداث رحلة خياليّة إلى القمر.", date: "2026-12-24", dir: "reading/a5q-rihla/", with: ["a5-idafa-jarr"], draft: true},
     {id: "a5q-khatar", subject: "reading", level: 5, icon: "🩺", title: "زال الخطر: طبيبة تسابق الوقت", desc: "مكالمة في الثانية صباحًا وقلب ضعيف: أرتّب أعمال الطبيبة خطوة خطوة.", date: "2026-12-24", dir: "reading/a5q-khatar/", with: ["a5-nati-atfi"], draft: true},
     {id: "a5q-zawj", subject: "reading", level: 5, icon: "🌊", title: "وعاد الزوج: ليلة عاصفة وانتظار", desc: "زوجة صيّاد تنتظر في ليلة عاصفة: أتتبّع خوفها ساعة بعد ساعة.", date: "2026-12-24", dir: "reading/a5q-zawj/", with: ["a5-nati-atfi"], draft: true},
@@ -1051,13 +1059,13 @@ window.SITE = {
         {t: "الخطّاف الحكيم (للإدماج) – محمّد الغزّي", p: 39, lesson: "a5q-khuttaf"}]},
       {e: "🧩", unit: "أحدّد أركان النصّ السردي", items: [
         {t: "عمّي حطّاب", p: 42, lesson: "a5q-hattab"},
-        {t: "فارس رغم أنفي", p: 45, lesson: "a5q-faris"},
-        {t: "الأسد والأرنب", p: 48, lesson: "a5q-arnab"},
-        {t: "الأسد والثعلب والوعل", p: 51, lesson: "a5q-wail"},
+        {t: "فارس رغم أنفي – ميخائيل نعيمة", p: 45, lesson: "a5q-faris"},
+        {t: "الأسد والأرنب – عبد الله بن المقفّع", p: 48, lesson: "a5q-arnab"},
+        {t: "الأسد والثعلب والوعل – إيسوب، ترجمة عبد الفتّاح الجمل", p: 51, lesson: "a5q-wail"},
         {t: "تآزر صديقين", p: 54, lesson: "a5q-taazur"},
-        {t: "العنزة وابنها (قصيدة)", p: 57, lesson: "a5q-anza"},
-        {t: "رحلة في الصحراء (للتقييم)", p: 59, lesson: "a5q-sahra"},
-        {t: "ابني يفاجئني (للإدماج)", p: 60, lesson: "a5q-ibni"}]},
+        {t: "العنزة وابنها (قصيدة) – مصطفى عزّوز", p: 57, lesson: "a5q-anza"},
+        {t: "رحلة في الصحراء (للتقييم) – أحمد أمين البديري", p: 59, lesson: "a5q-sahra"},
+        {t: "ابني يفاجئني (للإدماج) – عبد الوهاب الفقيه رمضان", p: 60, lesson: "a5q-ibni"}]},
       {e: "✂️", unit: "ألخّص النصّ السردي", items: [
         {t: "سرّ الحافظة", p: 63, lesson: "a5q-hafidha"},
         {t: "وقرع القلب صدري", p: 66, lesson: "a5q-qalb"},
