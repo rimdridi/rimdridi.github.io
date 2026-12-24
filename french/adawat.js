@@ -8,6 +8,7 @@
      mod, n (numéro du texte), titre, auteur, source, p (pages du livre), cahier (pages), obs [3 questions sur l'image], mots [[mot, nature, sens, sens en arabe, phrase] × 6],
      qa [6], nass {title, parts [3 textes], qa [6]}, intro, langue [titre, html], ecrire (html), points, cards, quiz, steps [[emoji, titre, texte, décor] × 6], sort [titre, familles, items],
      jeu {qui, but, bg, t, dir} (voyage des mots), machine {t, items [[avant, [3 formes], bonne, après] × 6]} (jeu de langue), memo, ex [6 exercices].
+   Leçon « poèmes et découvertes » d'un module (modèle : french/poemes-metiers/content.js) : carte [[titre, texte]] à la place de auteur/source/cahier, poeme [titre, [vers]] (toujours un poème original), atelier (titre) ; nass = le document, langue = la boîte à mots, ecrire = l'atelier.
    FR.jeux() : dans sim.js, installe le voyage des mots, la machine de langue et la lecture guidée. FR.theatre() : jeu du modèle « Apprentie comédienne ». */
 window.FR = (() => {
   const DICO = {
@@ -52,6 +53,7 @@ window.FR = (() => {
     #frt .rid{transition:transform 1.1s ease-in-out}#frt .shut .rid{animation:frs .5s}#frt .hand{transform-box:fill-box;transform-origin:50% 100%}#frt .clap .hand{animation:frc .28s ease-in-out 5 alternate}#frt .bow .act{animation:frb 1.5s ease-in-out 2;transform-origin:450px 262px}
     .qui{transition:transform 1s ease-in-out}.hopf{transform-box:fill-box;transform-origin:50% 100%}.hopf.va{animation:frh .35s ease-in-out 3}.hopf.non{animation:frs .5s}.colis{transition:opacity .4s .7s}.gear{transform-origin:0 0}.run .gear{animation:frg 1.2s linear infinite}.run .tapis{animation:frt .5s linear infinite}
     @keyframes frh{50%{transform:translateY(-22px)}}@keyframes frg{to{transform:rotate(360deg)}}@keyframes frt{from{stroke-dashoffset:32}}
+    .poeme{background:#fff7fb;border-inline-start:7px solid #ff70a6;border-radius:16px;padding:14px 22px;margin:14px 0;line-height:1.9;font-style:italic}.poeme b{font-style:normal;color:#b32d66}
     .conj{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}.conj div{background:#f6faff;border:2px solid #c7daf0;border-radius:16px;padding:10px 16px}.conj b{color:#b32d66}
     @keyframes frs{25%,75%{translate:8px 0}50%{translate:-8px 0}}@keyframes frc{to{transform:translateY(-16px)}}@keyframes frb{50%{transform:rotate(24deg)}}
   </style>`);
@@ -99,12 +101,13 @@ window.FR = (() => {
     const low = t => (t[0].toLowerCase() + t.slice(1)).replace(/\.$/, "");
     return {short: o.titre, sheets: [["Fiche résumé en couleurs", "fiche-1.html"], ["Fiche d’exercices en couleurs", "fiche-2.html"], ["Fiche de lecture : texte et questions", "fiche-3.html"]], nass: n,
       cours: [
-        ["Avant de lire", QR.card([["Titre", o.titre], ["D’après", o.auteur + (o.source ? `, «\u00a0${o.source}\u00a0»` : "")], ["Mon livre", `<b>Un pas de plus vers le collège</b>, module ${o.mod}, texte n° ${o.n}, pages ${o.p}`], ["Mon cahier", `Cahier d’activités, pages ${o.cahier}`]]) + `<p class="tip">📕 J’ouvre mon livre à la page ${un}. ${o.regarde || "Je regarde seulement le titre et l’image, puis je réponds."}</p><ol>${o.obs.map(q => `<li>${q}</li>`).join("")}</ol><p>J’écris mes idées sur une feuille. Après la lecture, je vérifie\u00a0: est-ce que j’ai bien deviné\u00a0?</p>`],
+        ["Avant de lire", QR.card(o.carte ? [["Mon livre", `<b>Un pas de plus vers le collège</b>, module ${o.mod}, à partir de la page ${un}`], ...o.carte] : [["Titre", o.titre], ["D’après", o.auteur + (o.source ? `, «\u00a0${o.source}\u00a0»` : "")], ["Mon livre", `<b>Un pas de plus vers le collège</b>, module ${o.mod}, texte n° ${o.n}, pages ${o.p}`], ["Mon cahier", `Cahier d’activités, pages ${o.cahier}`]]) + `<p class="tip">📕 J’ouvre mon livre à la page ${un}. ${o.regarde || "Je regarde seulement le titre et l’image, puis je réponds."}</p><ol>${o.obs.map(q => `<li>${q}</li>`).join("")}</ol><p>J’écris mes idées sur une feuille. Après la lecture, je vérifie\u00a0: est-ce que j’ai bien deviné\u00a0?</p>`],
         ["Les mots du texte", `<p>Je cherche chaque mot dans mon livre et je lis la phrase où il se trouve. Ensuite, je lis notre phrase.</p>` + mots(o.mots)],
+        o.poeme ? ["Je lis et je récite les poèmes", `<ol><li><b>J’écoute</b>\u00a0: le maître ou un camarade lit le poème.</li><li><b>Je lis</b> à voix haute et je m’arrête à la fin des vers.</li><li><b>Je mémorise</b> deux vers à la fois, avec des gestes.</li></ol>` + QR.qa(o.qa.map(([q, a], i) => [`${i + 1}. ${q}`, a])) + `<div class="poeme"><b>${o.poeme[0]}</b>${o.poeme[1].map(v => `<br>${v}`).join("")}</div>` + dire(o.poeme[1].join(" "), "J’écoute ce petit poème")] :
         ["Je lis et je comprends", `<ol><li><b>Première lecture\u00a0:</b> je lis tout le texte en silence, sans m’arrêter.</li><li><b>Deuxième lecture\u00a0:</b> je relis et je souligne au crayon les mots difficiles.</li><li><b>Troisième lecture\u00a0:</b> je lis à voix haute, avec expression.</li></ol><p>Je réponds d’abord sur mon cahier, puis je clique sur la question pour comparer.</p>` + QR.qa(o.qa.map(([q, a], i) => [`${i + 1}. ${q}`, a]))],
-        [`Je lis un autre texte\u00a0: «\u00a0${n.title}\u00a0»`, `<p>${o.intro}</p>` + dire(o.nass.parts.join(" "), "J’écoute le texte") + QR.text(n) + QR.qa(n.qa.map(([q, a], i) => [`${i + 1}. ${q}`, a]))],
-        [`La langue\u00a0: ${o.langue[0]}`, o.langue[1]], ["J’écris", o.ecrire + `<p>Un exemple de texte se trouve dans la correction, à l’exercice 6.</p>`]],
-      recap: {points: o.points, cards: o.cards, quiz: o.quiz}, simT: "Je voyage dans le texte", stepsT: "Les moments de l’histoire", ...(o.stepsT ? {stepsT: o.stepsT} : {}),
+        [`${o.poeme ? "Je me documente" : "Je lis un autre texte"}\u00a0: «\u00a0${n.title}\u00a0»`, `<p>${o.intro}</p>` + dire(o.nass.parts.join(" "), "J’écoute le texte") + QR.text(n) + QR.qa(n.qa.map(([q, a], i) => [`${i + 1}. ${q}`, a]))],
+        [`${o.poeme ? "La boîte à mots" : "La langue"}\u00a0: ${o.langue[0]}`, o.langue[1]], [o.atelier ? `L’atelier\u00a0: ${o.atelier}` : "J’écris", o.ecrire + `<p>Un exemple de texte se trouve dans la correction, à l’exercice 6.</p>`]],
+      recap: {points: o.points, cards: o.cards, quiz: o.quiz}, simT: o.poeme ? "Je découvre en images" : "Je voyage dans le texte", stepsT: "Les moments de l’histoire", ...(o.stepsT ? {stepsT: o.stepsT} : {}),
       steps: o.steps.map(([e, t, x, bg]) => ({e, d: "", t, x, bg})), sort: {t: o.sort[0], bins: o.sort[1], items: o.sort[2]}, words: o.mots.map(m => [m[0], low(m[2])]), jeu: o.jeu, machine: o.machine, memo: o.memo, exercises: o.ex};
   };
 
