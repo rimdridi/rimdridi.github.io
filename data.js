@@ -53,6 +53,14 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "a5q-anamil", subject: "reading", level: 5, icon: "🎹", title: "الأنامل المبدعة: من الخوف إلى الإبداع", desc: "تلميذة ترتجف قبل حفل البيانو ثمّ تسحر الحاضرين: أصف الشخصيّة قبل العمل وأثناءه وبعده.", date: "2026-12-24", dir: "reading/a5q-anamil/", with: ["a5-mubtada"], draft: true},
+    {id: "a5q-aydi", subject: "reading", level: 5, icon: "🏺", title: "الأيدي الساحرة: من الطين إلى الجرّة", desc: "خالتان تصنعان الفخّار وتزخرفانه: أتتبّع مراحل العمل وأصف الأيدي والأواني.", date: "2026-12-24", dir: "reading/a5q-aydi/", with: ["a5-khabar"], draft: true},
+    {id: "a5q-madina", subject: "reading", level: 5, icon: "🚪", title: "في المدينة العتيقة: أبواب كالوجوه", desc: "مهدي يتجوّل بين أزقّة ملتوية وأبواب ملوّنة: أصف مكانًا بأجزائه وبالتشبيه.", date: "2026-12-24", dir: "reading/a5q-madina/", with: ["a5-khabar"], draft: true},
+    {id: "a5q-khadija", subject: "reading", level: 5, icon: "🧕", title: "العمّة خديجة: قلب أكبر من البيت", desc: "عجوز تملأ جيوب الأطفال حلوى: أصف الملامح والأخلاق والمنزل.", date: "2026-12-24", dir: "reading/a5q-khadija/", with: ["a5-mubtada"], draft: true},
+    {id: "a5q-adghal", subject: "reading", level: 5, icon: "🐃", title: "في أدغال إفريقيا: معركة على ضفّة النهر", desc: "ثور يحمي صغيرًا من نمرة: أصف مشهدًا متحرّكًا كأنّه شريط وثائقيّ.", date: "2026-12-24", dir: "reading/a5q-adghal/", with: ["a5-ajwaf-madi"], draft: true},
+    {id: "a5q-lawz", subject: "reading", level: 5, icon: "🌸", title: "زهرة اللوز: أوّل من يستقبل الربيع", desc: "زهرة تتفتّح باكرًا فتوقظ البستان: أكتشف التشخيص في الوصف.", date: "2026-12-24", dir: "reading/a5q-lawz/", with: ["a5-ajwaf-marfu"], draft: true},
+    {id: "a5q-tabib", subject: "reading", level: 5, icon: "🖼️", title: "في انتظار الطبيب: أقيّم: لوحة على الجدار", desc: "حسن يتأمّل لوحة وهو ينتظر دوره: أحدّد وحدي الموصوفات وأوصافها.", date: "2026-12-24", dir: "reading/a5q-tabib/", with: ["a5-ajwaf-madi"], draft: true},
+    {id: "a5q-kharja", subject: "reading", level: 5, icon: "🌼", title: "خرجة الربيع: أدمج: احتفال في الواحة", desc: "أطفال يغنّون للربيع بين النخيل: أدمج الوصف والجملة الاسميّة.", date: "2026-12-24", dir: "reading/a5q-kharja/", with: ["a5-khabar"], draft: true},
     {id: "a5q-hafidha", subject: "reading", level: 5, icon: "👛", title: "سرّ الحافظة: وطن في الجيب", desc: "عائدة تعيش في مرسيليا وتخفي سرًّا في حافظتها: أتعلّم فصل الأحداث الرئيسيّة عن التفاصيل.", date: "2026-12-24", dir: "reading/a5q-hafidha/", with: ["a5-hal"], draft: true},
     {id: "a5q-qalb", subject: "reading", level: 5, icon: "🐕", title: "وقرع القلب صدري: صديق على أربع قوائم", desc: "كلب خائف يصير صديقًا ثمّ تصيبه عربة: أحوّل الأحداث إلى عناوين قصيرة.", date: "2026-12-24", dir: "reading/a5q-qalb/", with: ["a5-li-ajlih"], draft: true},
     {id: "a5q-sihr", subject: "reading", level: 5, icon: "🎩", title: "انقلب السحر على الساحر: لعبة خطرة", desc: "طفل يقلّد ساحرًا فتعلق حبّة حمّص في أذنه: أقسّم النصّ إلى ثلاثة أحداث كبرى.", date: "2026-12-24", dir: "reading/a5q-sihr/", with: ["a5-ism-fail"], draft: true},
@@ -1106,14 +1114,14 @@ window.SITE = {
         {t: "ذات البنات الخمس (للتقييم) – الطيّب صالح", p: 80, lesson: "a5q-banat"},
         {t: "نشأة صداقة (للإدماج) – توفيق الحكيم", p: 81, lesson: "a5q-sadaqa"}]},
       {e: "🖼️", unit: "أحدّد خصائص النصّ الوصفي", items: [
-        {t: "الأنامل المبدعة", p: 84, lesson: "a5q-anamil"},
-        {t: "الأيدي الساحرة", p: 87, lesson: "a5q-aydi"},
-        {t: "في المدينة العتيقة", p: 90, lesson: "a5q-madina"},
-        {t: "العمّة خديجة", p: 93, lesson: "a5q-khadija"},
-        {t: "في أدغال إفريقيا", p: 96, lesson: "a5q-adghal"},
-        {t: "زهرة اللوز (قصيدة)", p: 99, lesson: "a5q-lawz"},
-        {t: "في انتظار الطبيب (للتقييم)", p: 101, lesson: "a5q-tabib"},
-        {t: "خرجة الربيع (للإدماج)", p: 102, lesson: "a5q-kharja"}]},
+        {t: "الأنامل المبدعة – محمود تيمور", p: 84, lesson: "a5q-anamil"},
+        {t: "الأيدي الساحرة – مولود فرعون", p: 87, lesson: "a5q-aydi"},
+        {t: "في المدينة العتيقة – فاطمة الأخضر مقطوف", p: 90, lesson: "a5q-madina"},
+        {t: "العمّة خديجة – عيسى الناعوري", p: 93, lesson: "a5q-khadija"},
+        {t: "في أدغال إفريقيا – بوراوي عجينة", p: 96, lesson: "a5q-adghal"},
+        {t: "زهرة اللوز (قصيدة) – أحمد اللغماني", p: 99, lesson: "a5q-lawz"},
+        {t: "في انتظار الطبيب (للتقييم) – نجيب محفوظ", p: 101, lesson: "a5q-tabib"},
+        {t: "خرجة الربيع (للإدماج) – محمّد صالح الجابري", p: 102, lesson: "a5q-kharja"}]},
       {e: "🎨", unit: "أتبيّن العلاقة بين الوصف والسرد", items: [
         {t: "يحوّل الفضّة ذهبًا", p: 105, lesson: "a5q-fidda"},
         {t: "وصفّق الجمهور", p: 108, lesson: "a5q-jumhur"},
