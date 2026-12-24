@@ -51,10 +51,9 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
-    {id: "apprentie-comedienne", subject: "french", level: 6, icon: "🎭", title: "Apprentie comédienne", desc: "قراءة وفهم (الكتاب ص 11)، مفردات المسرح، المجموعة الاسميّة والضمير، وكتابة قصّة دون تكرار.", date: "2026-12-24", dir: "french/apprentie-comedienne/", draft: true},
     {id: "jam-tarh", subject: "math", level: 6, icon: "🧮", title: "الجمع والطرح في مجموعة الأعداد العشريّة", desc: "الفاصلة تحت الفاصلة، التقدير قبل الحساب، البحث عن العدد الناقص وحلّ المسائل.", date: "2026-12-23", dir: "math/jam-tarh/", draft: true},
-    {id: "darraja-safra", subject: "reading", level: 6, icon: "🚲", title: "الدرّاجة الصفراء: بنية النصّ السردي", desc: "أستعدّ للنصّ (الكتاب ص 6)، أفهم كلماته، أحدّد أقسامه ومكوّناته، ثمّ أقرأ وأكتب.", date: "2026-12-24", dir: "reading/darraja-safra/", draft: true},
     {id: "wahdat-misaha", subject: "math", level: 6, icon: "🟩", title: "وحدات قيس المساحة", desc: "من المم² إلى الكم²، والآر والهكتار: التحويل بالجدول وحلّ مسائل الأراضي.", date: "2026-12-23", dir: "math/wahdat-misaha/", draft: true},
+    {id: "darb-qisma-ashari", subject: "math", level: 6, icon: "✖️", title: "الضرب والقسمة في مجموعة الأعداد العشريّة", desc: "أين أضع الفاصلة؟ الضرب والقسمة على 0,1 و0,01، والقسمة على عدد عشري، وحلّ المسائل.", date: "2026-12-23", dir: "math/darb-qisma-ashari/", draft: true},
     {id: "binaat", subject: "math", level: 6, icon: "📏", title: "التعامد والتوازي ومنصّف الزاوية", desc: "الموسّط العمودي والمستقيم الموازي ومنصّف الزاوية بالمسطرة والبركار والكوس.", date: "2026-12-23", dir: "math/binaat/", draft: true},
     {id: "zaman", subject: "math", level: 6, icon: "⏰", title: "العمليّات على الأعداد التي تقيس الزمن", desc: "الجمع والطرح والضرب بالساعات والدقائق والثواني، وحساب المدّة وساعة الوصول.", date: "2026-12-23", dir: "math/zaman/", draft: true},
     {id: "zawaya", subject: "math", level: 6, icon: "📐", title: "بناء الزوايا: 90 و60 و45 و30 و15 و120", desc: "أبني زوايا مضبوطة بالمسطرة والبركار فقط، بالمثلّث المتقايس الأضلاع والمنصّف.", date: "2026-12-23", dir: "math/zawaya/", draft: true},
@@ -62,12 +61,16 @@ window.SITE = {
     {id: "shibh-munharif", subject: "math", level: 6, icon: "🔶", title: "شبه المنحرف: أتعرّفه وأرسمه", desc: "رباعي له ضلعان متوازيان فقط: القاعدتان والارتفاع، والقائم والمتقايس الضلعين.", date: "2026-12-23", dir: "math/shibh-munharif/", draft: true},
     {id: "mudaafat", subject: "math", level: 6, icon: "🐸", title: "المضاعفات المشتركة لعددين فأكثر", desc: "أبحث عن المضاعفات المشتركة وأصغرها المخالف للصفر، ومتى يلتقي الضفدعان؟", date: "2026-12-23", dir: "math/mudaafat/", draft: true},
     {id: "sullam", subject: "math", level: 6, icon: "🗺️", title: "توظيف التناسب في السلّم", desc: "البعد الحقيقي والبعد على التصميم والسلّم: أقرأ خريطة وأرسم تصميمًا.", date: "2026-12-23", dir: "math/sullam/", draft: true},
+    {id: "takwin-kusur", subject: "math", level: 6, icon: "🍕", title: "تكوين الأعداد الكسريّة وكتابتها وقراءتها", desc: "الكسر هو الخارج الصحيح لقسمة: أتقاسم، أكتب، أقرأ، وأعبّر عن جزء من مجموعة.", date: "2026-12-23", dir: "math/takwin-kusur/", draft: true},
+    {id: "tafkik-kusur", subject: "math", level: 6, icon: "🧱", title: "تفكيك الأعداد الكسريّة وتركيبها", desc: "مجموع كسور لها نفس المقام، وعدد صحيح مع كسر أصغر من 1، والبحث عن الحدّ الناقص.", date: "2026-12-23", dir: "math/tafkik-kusur/", draft: true},
     {id: "kusur-mutasawiya", subject: "math", level: 6, icon: "🟰", title: "كتابة عدد كسري بطرق مختلفة والمقارنة", desc: "كسور متساوية، اختزال، توحيد المقامات، ثمّ مقارنة الأعداد الكسريّة وترتيبها.", date: "2026-12-23", dir: "math/kusur-mutasawiya/", draft: true},
     {id: "amaliyyat-kusur", subject: "math", level: 6, icon: "🧁", title: "الجمع والطرح والضرب على الأعداد الكسريّة", desc: "مقامات مختلفة، ضرب كسر في عدد صحيح، حساب كسر من كمّيّة والبحث عن الكلّ.", date: "2026-12-23", dir: "math/amaliyyat-kusur/", draft: true},
     {id: "misahat-qurs", subject: "math", level: 6, icon: "🟠", title: "مساحة القرص الدائري", desc: "الشعاع × الشعاع × 3,14: من تقطيع القرص إلى القانون، ونصف القرص والتاج.", date: "2026-12-23", dir: "math/misahat-qurs/", draft: true},
     {id: "sura", subject: "math", level: 6, icon: "🚴", title: "معدّل السرعة والمسافة والزمن", desc: "التناسب بين المسافة والزمن: أحسب السرعة والمسافة والمدّة وساعة الوصول.", date: "2026-12-23", dir: "math/sura/", draft: true},
     {id: "mujassamat", subject: "math", level: 6, icon: "📦", title: "متوازي المستطيلات والمكعّب", desc: "الأوجه والأحرف والرؤوس، ونشر المجسّم وطيّه وصنعه من الورق المقوّى.", date: "2026-12-23", dir: "math/mujassamat/", draft: true},
     {id: "misaha-janibiyya", subject: "math", level: 6, icon: "🎁", title: "المساحة الجانبيّة والمساحة الجمليّة", desc: "كم ورقًا لتغليف العلبة؟ محيط القاعدة × الارتفاع، ثمّ أضيف القاعدتين.", date: "2026-12-23", dir: "math/misaha-janibiyya/", draft: true},
+    {id: "apprentie-comedienne", subject: "french", level: 6, icon: "🎭", title: "Apprentie comédienne", desc: "قراءة وفهم (الكتاب ص 11)، مفردات المسرح، المجموعة الاسميّة والضمير، وكتابة قصّة دون تكرار.", date: "2026-12-24", dir: "french/apprentie-comedienne/", draft: true},
+    {id: "darraja-safra", subject: "reading", level: 6, icon: "🚲", title: "الدرّاجة الصفراء: بنية النصّ السردي", desc: "أستعدّ للنصّ (الكتاب ص 6)، أفهم كلماته، أحدّد أقسامه ومكوّناته، ثمّ أقرأ وأكتب.", date: "2026-12-24", dir: "reading/darraja-safra/", draft: true},
     {id: "mawarid", subject: "geography", level: 6, icon: "⚡", title: "الموارد المنجميّة والطاقيّة وظروف الصناعة في تونس", desc: "الفسفاط والنفط والغاز، تشجيع الصناعة والاقتصاد في الطاقة.", date: "2026-12-23", dir: "geography/mawarid/", draft: true},
     {id: "sinaa-tunis", subject: "geography", level: 6, icon: "🏭", title: "توزّع الصناعة في تونس وتطوّر منتجاتها", desc: "الأقطاب الصناعيّة على الساحل، الصناعات التحويليّة والصناعات التقليديّة.", date: "2026-12-23", dir: "geography/sinaa-tunis/", draft: true},
     {id: "siyaha-manatiq", subject: "geography", level: 6, icon: "🏖️", title: "السياحة في تونس: الظروف والمناطق", desc: "البحر والصحراء والآثار: لماذا يأتي السيّاح؟ وإلى أين؟", date: "2026-12-23", dir: "geography/siyaha-manatiq/", draft: true},
@@ -437,7 +440,7 @@ window.SITE = {
       {e: "1️⃣", unit: "الفترة الأولى", items: [
         {t: "الجمع والطرح في مجموعة الأعداد العشريّة", p: 4, lesson: "jam-tarh"},
         {t: "وحدات قيس المساحة", p: 8, lesson: "wahdat-misaha"},
-        {t: "الضرب والقسمة في مجموعة الأعداد العشريّة", p: 10, lesson: "amaliyyat"},
+        {t: "الضرب والقسمة في مجموعة الأعداد العشريّة", p: 10, lesson: "darb-qisma-ashari"},
         {t: "التعامد والتوازي ومنصّف الزاوية في البناءات الهندسيّة", p: 14, lesson: "binaat"},
         {t: "العمليّات على الأعداد التي تقيس الزمن", p: 16, lesson: "zaman"},
         {t: "بناء زوايا: 90 و45 و60 و30 و15 و120 درجة", p: 21, lesson: "zawaya"},
@@ -449,8 +452,8 @@ window.SITE = {
         {t: "توظيف التناسب في السلّم", p: 38, lesson: "sullam"},
         {t: "متوازيات الأضلاع وخاصّياتها", p: 42, lesson: "parallelogramme"},
         {t: "رسم متوازيات الأضلاع وبناؤها", p: 47, lesson: "parallelogramme"},
-        {t: "تكوين الأعداد الكسريّة وكتابتها وقراءتها", p: 50, lesson: "kusur"},
-        {t: "تفكيك الأعداد الكسريّة وتركيبها", p: 55, lesson: "kusur"},
+        {t: "تكوين الأعداد الكسريّة وكتابتها وقراءتها", p: 50, lesson: "takwin-kusur"},
+        {t: "تفكيك الأعداد الكسريّة وتركيبها", p: 55, lesson: "tafkik-kusur"},
         {t: "محيط الدائرة", p: 59, lesson: "muhit"}]},
       {e: "3️⃣", unit: "الفترة الثالثة", items: [
         {t: "محيط شكل مركّب من الأشكال المدروسة", p: 67, lesson: "muhit-murakkab"},
@@ -544,6 +547,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "3 دروس خاصّة من الكتاب: الضرب والقسمة على الأعداد العشريّة، تكوين الكسور، تفكيك الكسور", url: "math/#kitab"},
     {date: "2026-12-24", type: "مادّة جديدة", subject: "french", text: "الفرنسيّة للسنة السادسة: برنامج كتاب القراءة ودرس نموذجي «Apprentie comédienne»", url: "french/"},
     {date: "2026-12-24", type: "درس جديد", subject: "math", text: "الدرس الأوّل من الكتاب: الجمع والطرح في مجموعة الأعداد العشريّة", url: "math/jam-tarh/"},
     {date: "2026-12-24", type: "مادّة جديدة", subject: "reading", text: "القراءة للسنة السادسة: برنامج كتاب «عالم القراءة» ودرس نموذجي «الدرّاجة الصفراء»", url: "reading/"},
