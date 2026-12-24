@@ -1,0 +1,61 @@
+/* My home town : Prime English, p. 184 to 188 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  u: "Unit 13: In my town", n: 37, t: "My home town", p: "184 to 188", bg: "city",
+  talk: [
+    ["Sam", "Excuse me, where's the post office?", "عفوًا، أين مكتب البريد؟"],
+    ["Yasmine", "It's next to the bank.", "بجانب البنك."],
+    ["Sam", "And where's the bank?", "وأين البنك؟"],
+    ["Yasmine", "It's on the right. Look!", "على اليمين. انظر!"],
+    ["Sam", "Thank you! Is there a park here?", "شكرًا! هل توجد حديقة عموميّة هنا؟"],
+    ["Yasmine", "Yes, between the school and the cinema.", "نعم، بين المدرسة والسينما."]],
+  words: [
+    ["p:left", "on the left", "على اليسار"],
+    ["p:right", "on the right", "على اليمين"],
+    ["p:between", "between", "بين"],
+    ["p:next to", "next to", "بجانب"],
+    ["🏦", "bank", "بنك"],
+    ["🎬", "cinema", "سينما"],
+    ["x:post", "post office", "مكتب البريد"],
+    ["🌳", "park", "حديقة عموميّة"],
+    ["🛒", "supermarket", "مغازة كبرى"],
+    ["🚓", "police station", "مركز الشرطة"],
+    ["🍽️", "restaurant", "مطعم"]],
+  say: [
+    ["❓", "Where's the supermarket?", "أين المغازة الكبرى؟"],
+    ["⬅️", "It's on the left.", "على اليسار."],
+    ["➡️", "The bank is on the right.", "البنك على اليمين."],
+    ["🌳", "The park is next to the school.", "الحديقة بجانب المدرسة."],
+    ["🏙️", "My town is big and nice.", "مدينتي كبيرة وجميلة."],
+    ["🙏", "Excuse me, where's the station?", "عفوًا، أين المحطّة؟"]],
+  text: {t: "A postcard from Nabeul", parts: [
+    "Dear Paul, this is my town, Nabeul. It's a nice town near the sea. There are many orange trees.",
+    "My house is next to the market. My school is between the park and the post office. On the left, there's an old mosque.",
+    "There are many shops with beautiful blue and yellow pots. Come and see! Love, Sami"],
+    qa: [["Where is Sami's town?", "It's near the sea."], ["Where is Sami's house?", "It's next to the market."], ["Where is his school?", "It's between the park and the post office."]]},
+  gram: ["Where is it?", [["Words", "Example"], ["on the left", "The bank is on the left."], ["on the right", "The cinema is on the right."], ["next to", "The park is next to the school."], ["between … and …", "The shop is between the bank and the park."]], "أحدّد المكان: على اليسار on the left، على اليمين on the right، بجانب next to، بين شيئين between … and. ولأسأل شخصًا لا أعرفه أبدأ بـ Excuse me."],
+  sound: ["في right لا ننطق gh، فتُنطق مثل write.", [["right", "write",true], ["left", "next",false], ["park", "dark",true]]],
+  rhyme: ["Turn to the left, turn to the right,", "The little cinema's in sight!", "Next to the bank there is a tree,", "Between two shops you'll wait for me!"],
+  pair: [["Excuse me, where's the bank?", "It's next to the cinema."], ["Is the school on the left?", "No, it's on the right."], ["Is there a park in your town?", "Yes, there is."]],
+  write: ["Write a postcard about your town.", "أكتب بطاقة بريديّة عن مدينتي: كيف هي؟ ماذا يوجد فيها؟ أين منزلي؟", "Dear Paul, this is Sousse. It's a big town near the sea. There are many cafés and shops. My house is next to the park. Love, Rania"],
+  sort: ["Where do I go?", ["bank", "post office", "cinema"], [["I want money.", "bank"], ["I open an account.", "bank"], ["I send a letter.", "post office"], ["I buy a stamp.", "post office"], ["I watch a film.", "cinema"], ["I eat popcorn in the dark.", "cinema"]]],
+  points: [
+    "on the left ≠ on the right [[على اليسار ≠ على اليمين]]",
+    "next to = near, at the side of [[بجانب]]",
+    "between the bank and the park [[بين … و…]]",
+    "Excuse me, where's…? [[عفوًا، أين…؟]]",
+    "There are many shops. [[توجد مغازات كثيرة]]",
+    "My town is… [[مدينتي…]]"],
+  quiz: [
+    ["We watch films at the cinema.",true,"Cinema: films"],
+    ["“Between” is for two things.",true,"between A and B"],
+    ["“Left” means “right”.",false,"They are opposites."],
+    ["We send letters at the police station.",false,"We send letters at the post office."],
+    ["“Excuse me” is polite.",true,"I say it before a question."],
+    ["Money is in the bank.",true,"Bank: money"]],
+  fill: [["The bank is on the", "right", ", not on the left."], ["The park is", "between", "the bank and the school."], ["My house is next", "to", "the market."]],
+  tf: [["Nabeul is near the sea.",true,"“It's a nice town near the sea.”"], ["Sami's house is next to the school.",false,"It's next to the market."], ["There are orange trees in Nabeul.",true,"“There are many orange trees.”"]],
+  mcq: [
+    ["You are lost. You say to a man:", ["I'm twelve.", "Excuse me, where's the station?", "Happy birthday!"],1,"Ask politely."],
+    ["B is … A and C.", ["between", "on", "under"],0,"A, B, C"],
+    ["Trees and flowers, children play here:", ["the bank", "the post office", "the park"],2,"Park: trees"]]
+});

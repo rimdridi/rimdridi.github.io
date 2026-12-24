@@ -1,0 +1,60 @@
+/* An afternoon out : Prime English, p. 194 to 198 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  u: "Unit 13: In my town", n: 39, t: "An afternoon out", p: "194 to 198", bg: "garden",
+  talk: [
+    ["Dad", "What would you like to eat, Adam?", "ماذا تريد أن تأكل يا آدم؟"],
+    ["Adam", "I'd like chicken and a salad, please.", "أريد دجاجًا وسلطة من فضلك."],
+    ["Dad", "And what would you like to drink?", "وماذا تريد أن تشرب؟"],
+    ["Adam", "Orange juice, please.", "عصير برتقال من فضلك."],
+    ["Dad", "Would you like fruit or ice-cream?", "هل تريد غلالًا أم مثلّجات؟"],
+    ["Adam", "Ice-cream! And fruit tomorrow!", "مثلّجات! والغلال غدًا!"]],
+  words: [
+    ["🍦", "ice-cream", "مثلّجات"],
+    ["🥪", "sandwich", "شطيرة"],
+    ["🧃", "juice", "عصير"],
+    ["🥗", "salad", "سلطة"],
+    ["🍲", "soup", "حساء"],
+    ["🍰", "cake", "كعكة"],
+    ["💧", "water", "ماء"],
+    ["🛍️", "buy", "أشتري"],
+    ["🏪", "sell", "أبيع"],
+    ["📋", "menu", "قائمة الأطعمة"]],
+  say: [
+    ["🍽️", "What would you like to eat?", "ماذا تريد أن تأكل؟"],
+    ["🍲", "I'd like some soup, please.", "أريد بعض الحساء من فضلك."],
+    ["🧃", "She's drinking orange juice.", "تشرب عصير البرتقال."],
+    ["🍦", "He's selling ice-cream.", "يبيع المثلّجات."],
+    ["🛍️", "They're buying apples.", "يشترون التفّاح."],
+    ["😋", "It's very good!", "إنّه لذيذ جدًّا!"]],
+  text: {t: "Ice-cream in the park", parts: [
+    "It's Sunday afternoon. The sun is shining. Yasmine, Rayan and Grandma are in the park.",
+    "A man is selling ice-cream. Grandma is buying three ice-creams: chocolate, lemon and strawberry. Yasmine is eating the lemon one.",
+    "A little bird comes. Hop, hop! “Rayan, look at your ice-cream!” The bird is eating chocolate!"],
+    qa: [["Where are they?", "They are in the park."], ["What is the man selling?", "He's selling ice-cream."], ["Who is eating Rayan's ice-cream?", "The little bird is eating it."]]},
+  gram: ["Would you like…? I'd like…", [["Question", "Answer"], ["What would you like to eat?", "I'd like a sandwich, please."], ["What would you like to drink?", "I'd like some water, please."], ["Would you like fruit or ice-cream?", "Fruit, please."]], "Would you like…? سؤال مهذّب: هل تريد…؟ والجواب: I'd like… please. وانتبه إلى الضدّين: buy (أشتري) وsell (أبيع)."],
+  sound: ["في would لا ننطق l: نقول «وُود».", [["buy", "my",true], ["would", "good",true], ["eat", "ice",false]]],
+  rhyme: ["Would you like some cake with me?", "A glass of juice, a cup of tea?", "A little salad, fresh and green,", "The best lunch I have ever seen!"],
+  pair: [["What would you like to eat?", "I'd like fish and salad, please."], ["What would you like to drink?", "Water, please."], ["What is she buying?", "She's buying a sandwich."]],
+  write: ["Write your favourite menu.", "أكتب قائمة وجبتي المفضّلة، ثمّ أطلبها بأدب.", "My favourite menu: soup, couscous with fish, fruit and water. I'd like some couscous, please!"],
+  sort: ["Eat or drink?", ["eat", "drink"], [["a sandwich", "eat"], ["chicken", "eat"], ["cake", "eat"], ["orange juice", "drink"], ["water", "drink"], ["milk", "drink"]]],
+  points: [
+    "What would you like? [[ماذا تريد؟]]",
+    "I'd like… please. [[أريد… من فضلك]]",
+    "buy ≠ sell [[أشتري ≠ أبيع]]",
+    "eat a cake, drink juice [[آكل، أشرب]]",
+    "He's selling… now [[ما يحدث الآن]]",
+    "Water is the best drink. [[الماء أفضل شراب]]"],
+  quiz: [
+    ["“Buy” is the opposite of “sell”.",true,"buy ≠ sell"],
+    ["We eat juice.",false,"We drink juice."],
+    ["“Would you like some tea?” is polite.",true,"Would you like…?"],
+    ["The menu is a list of food.",true,"We read it in a restaurant."],
+    ["We drink a sandwich.",false,"We eat a sandwich."],
+    ["“I'd like” means “I don't like”.",false,"I'd like = I would like"]],
+  fill: [["What", "would", "you like to eat?"], ["She's", "drinking", "orange juice."], ["He's", "eating", "a sandwich."]],
+  tf: [["It's Sunday morning.",false,"It's Sunday afternoon."], ["Grandma is buying three ice-creams.",true,"“Grandma is buying three ice-creams.”"], ["The bird is eating lemon ice-cream.",false,"It's eating chocolate."]],
+  mcq: [
+    ["What would you like to drink?", ["A sandwich, please.", "Water, please.", "I'm eating."],1,"Drink: water"],
+    ["I give money and I take the apples. I:", ["buy", "sell", "sing"],0,"The customer buys."],
+    ["Which is the most polite?", ["Give me cake!", "Cake!", "I'd like some cake, please."],2,"I'd like… please."]]
+});

@@ -1,0 +1,62 @@
+/* At the market : Prime English, p. 189 to 193 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  u: "Unit 13: In my town", n: 38, t: "At the market", p: "189 to 193", bg: "city",
+  talk: [
+    ["Seller", "Good morning! Can I help you?", "صباح الخير! هل أستطيع مساعدتك؟"],
+    ["Lina", "I'd like one kilo of oranges, please.", "أريد كيلوغرامًا من البرتقال من فضلك."],
+    ["Seller", "Here you are. Anything else?", "تفضّلي. شيء آخر؟"],
+    ["Lina", "Yes, some bananas. How much is it?", "نعم، بعض الموز. كم الثمن؟"],
+    ["Seller", "Six dinars, please.", "ستّة دنانير من فضلك."],
+    ["Lina", "Here you are. Thank you! Goodbye!", "تفضّل. شكرًا! إلى اللقاء!"]],
+  words: [
+    ["🍎", "apples", "تفّاح"],
+    ["🍊", "oranges", "برتقال"],
+    ["🍌", "bananas", "موز"],
+    ["🍐", "pears", "إجّاص"],
+    ["🍞", "bread", "خبز"],
+    ["🥛", "milk", "حليب"],
+    ["🧀", "cheese", "جبن"],
+    ["🧈", "butter", "زبدة"],
+    ["🍗", "chicken", "دجاج"],
+    ["🥩", "meat", "لحم"],
+    ["🐟", "fish", "سمك"],
+    ["🧺", "basket", "سلّة / قفّة"]],
+  say: [
+    ["🧑‍🌾", "Can I help you?", "هل أستطيع مساعدتك؟"],
+    ["🍌", "I'd like some bananas, please.", "أريد بعض الموز من فضلك."],
+    ["💰", "How much is it?", "كم الثمن؟"],
+    ["🪙", "It's five dinars.", "خمسة دنانير."],
+    ["🤲", "Here you are.", "تفضّل."],
+    ["🧺", "The basket is full.", "القفّة ممتلئة."]],
+  text: {t: "Rayan goes shopping", parts: [
+    "Rayan is seven. Today he goes to the market alone, with a big basket and a list. The list says: “bread, milk, cheese, pears.”",
+    "“Can I help you?” says the seller. Rayan looks for his list… Oh no! The list isn't in his pocket!",
+    "“I'd like… bread, chocolate, ice-cream and a balloon, please!” At home, Mum laughs. “It's a very interesting list, Rayan!”"],
+    qa: [["What has Rayan got with him?", "He's got a big basket and a list."], ["What is on Mum's list?", "Bread, milk, cheese and pears."], ["What does Rayan buy?", "Bread, chocolate, ice-cream and a balloon."]]},
+  gram: ["I'd like… How much is it?", [["The seller", "The customer"], ["Can I help you?", "I'd like one kilo of apples, please."], ["Here you are.", "How much is it?"], ["Four dinars, please.", "Here you are. Thank you!"]], "I'd like = I would like (أريد، بطريقة مهذّبة). وأسأل عن الثمن بـ How much is it?. أمّا How many فهي للعدد: How many apples?"],
+  sound: ["في much وbutter نسمع نفس الصوت القصير «أَ».", [["much", "butter",true], ["cheese", "chicken",false], ["pear", "chair",true]]],
+  rhyme: ["Apples, oranges, pears for tea,", "How much is it? One, two, three!", "Bread and butter, milk and cheese,", "Can you help me? Yes, please!"],
+  pair: [["Can I help you?", "I'd like two pears, please."], ["How much is it?", "It's three dinars."], ["Anything else?", "No, thank you."]],
+  write: ["Write a short dialogue in a shop.", "أكتب حوارًا قصيرًا في متجر الملابس أو المكتبة.", "- Can I help you? - I'd like a blue cap, please. - Here you are. - How much is it? - Ten dinars."],
+  sort: ["Who says it?", ["The seller", "The customer"], [["Can I help you?", "The seller"], ["Anything else?", "The seller"], ["It's four dinars, please.", "The seller"], ["I'd like some bread, please.", "The customer"], ["How much is it?", "The customer"], ["I'd like two kilos of pears.", "The customer"]]],
+  points: [
+    "Can I help you? [[هل أستطيع مساعدتك؟]]",
+    "I'd like… please. [[أريد… من فضلك]]",
+    "How much is it? [[كم الثمن؟]]",
+    "It's five dinars. [[خمسة دنانير]]",
+    "How much: price. How many: number. [[الثمن ≠ العدد]]",
+    "Here you are. [[تفضّل]]"],
+  quiz: [
+    ["“How much is it?” asks for the price.",true,"Answer: … dinars"],
+    ["“I'd like” is polite.",true,"I'd like… please."],
+    ["The customer says: “Can I help you?”",false,"The seller says it."],
+    ["Milk is a fruit.",false,"Milk is a drink."],
+    ["Apples and pears are fruit.",true,"And oranges, too"],
+    ["“How many” asks for the price.",false,"“How much” asks for the price."]],
+  fill: [["Can I", "help", "you?"], ["I'd", "like", "one kilo of apples, please."], ["How", "much", "is it?"]],
+  tf: [["Rayan is ten.",false,"He's seven."], ["Rayan has a basket.",true,"“With a big basket and a list”"], ["He buys milk.",false,"He buys bread, chocolate, ice-cream and a balloon."]],
+  mcq: [
+    ["How much is it?", ["One kilo, please.", "Six dinars.", "At the market."],1,"How much: a price"],
+    ["Can I help you?", ["I'd like some cheese, please.", "I'm fine.", "It's cheese."],0,"Say what you want, politely."],
+    ["Which one is not a fruit?", ["pear", "orange", "butter"],2,"Butter is made from milk."]]
+});

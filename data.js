@@ -85,6 +85,16 @@ window.SITE = {
     {id: "en-house", subject: "english", level: 6, icon: "🏠", title: "My house", desc: "غرف المنزل: Where's Mum? She's in the kitchen. (الكتاب ص 144)", date: "2026-12-24", dir: "english/house/", draft: true},
     {id: "en-in-my-house", subject: "english", level: 6, icon: "🛋️", title: "In my house", desc: "أثاث المنزل: There's a fridge in the kitchen. (الكتاب ص 149)", date: "2026-12-24", dir: "english/in-my-house/", draft: true},
     {id: "en-doing", subject: "english", level: 6, icon: "👨‍👩‍👧", title: "What’s my family doing?", desc: "أين هو؟ ماذا يفعل؟ He's in the living-room. He's reading. (الكتاب ص 153)", date: "2026-12-24", dir: "english/doing/", draft: true},
+    {id: "en-every-day", subject: "english", level: 6, icon: "🪥", title: "Every day I…", desc: "أعمالي كلّ يوم: I get up, I wash my face… (الكتاب ص 158)", date: "2026-12-24", dir: "english/every-day/", draft: true},
+    {id: "en-my-day", subject: "english", level: 6, icon: "🌅", title: "My day", desc: "أوقات اليوم: in the morning, at midday, at night (الكتاب ص 162).", date: "2026-12-24", dir: "english/my-day/", draft: true},
+    {id: "en-day-life", subject: "english", level: 6, icon: "🧒", title: "A day in the life of…", desc: "he gets up, she goes: حرف s مع he وshe (الكتاب ص 166).", date: "2026-12-24", dir: "english/day-life/", draft: true},
+    {id: "en-sport", subject: "english", level: 6, icon: "⚽", title: "My favourite sport", desc: "الرياضات: What's your favourite sport? I like tennis. (الكتاب ص 170)", date: "2026-12-24", dir: "english/sport/", draft: true},
+    {id: "en-hobbies", subject: "english", level: 6, icon: "🎨", title: "My hobbies", desc: "الهوايات: Do you like…? Yes, I do. / No, I don't. (الكتاب ص 174)", date: "2026-12-24", dir: "english/hobbies/", draft: true},
+    {id: "en-zoo", subject: "english", level: 6, icon: "🦁", title: "At the zoo", desc: "الحيوانات وcan / can't: A bird can fly. (الكتاب ص 178)", date: "2026-12-24", dir: "english/zoo/", draft: true},
+    {id: "en-town", subject: "english", level: 6, icon: "🏙️", title: "My home town", desc: "أماكن المدينة والاتّجاهات: next to, between, on the left (الكتاب ص 184).", date: "2026-12-24", dir: "english/town/", draft: true},
+    {id: "en-market", subject: "english", level: 6, icon: "🧺", title: "At the market", desc: "في السوق: Can I help you? I'd like… How much is it? (الكتاب ص 189)", date: "2026-12-24", dir: "english/market/", draft: true},
+    {id: "en-afternoon-out", subject: "english", level: 6, icon: "🍦", title: "An afternoon out", desc: "نزهة ومطعم: What would you like? I'd like… وbuy / sell (الكتاب ص 194).", date: "2026-12-24", dir: "english/afternoon-out/", draft: true},
+    {id: "en-goodbye", subject: "english", level: 6, icon: "🎓", title: "Goodbye! I know a lot", desc: "مراجعة السنة: كلماتي، الأعداد إلى 208، ومعلومات عنّي (الكتاب ص 200).", date: "2026-12-24", dir: "english/goodbye/", draft: true},
     {id: "harakat-adalat", subject: "science", level: 5, icon: "🏋️", title: "حركة العضلات", desc: "الانقباض والارتخاء والأوتار، مع ذراع شفّافة أثنيها وأحمّلها فتتعب وترتاح.", date: "2026-12-24", dir: "science/harakat-adalat/", draft: true},
     {id: "mafasil", subject: "science", level: 5, icon: "🦵", title: "المفاصل", desc: "متحرّكة ونصف متحرّكة وثابتة، ومكوّنات المفصل، مع عدّاء أثبّت مفاصله.", date: "2026-12-24", dir: "science/mafasil/", draft: true},
     {id: "hawadith-jism", subject: "science", level: 5, icon: "🩹", title: "الحوادث التي تصيب العضلات والعظام والمفاصل", desc: "الكسر والالتواء والخلع والتمزّق، والتصرّف السليم، مع عيادة أشعّة.", date: "2026-12-24", dir: "science/hawadith-jism/", draft: true},
@@ -388,19 +398,19 @@ window.SITE = {
         {t: "29. In my house", p: 149, lesson: "en-in-my-house"},
         {t: "30. What’s my family doing?", p: 153, lesson: "en-doing"}]},
       {e: "🪥", unit: "Unit 11: My activities", items: [
-        {t: "31. Every day I…", p: 158},
-        {t: "32. My day", p: 162},
-        {t: "33. A day in the life of…", p: 166}]},
+        {t: "31. Every day I…", p: 158, lesson: "en-every-day"},
+        {t: "32. My day", p: 162, lesson: "en-my-day"},
+        {t: "33. A day in the life of…", p: 166, lesson: "en-day-life"}]},
       {e: "⚽", unit: "Unit 12: My favourite sports and pets", items: [
-        {t: "34. My favourite sport", p: 170},
-        {t: "35. My hobbies", p: 174},
-        {t: "36. At the zoo", p: 178}]},
+        {t: "34. My favourite sport", p: 170, lesson: "en-sport"},
+        {t: "35. My hobbies", p: 174, lesson: "en-hobbies"},
+        {t: "36. At the zoo", p: 178, lesson: "en-zoo"}]},
       {e: "🏙️", unit: "Unit 13: In my town", items: [
-        {t: "37. My home town", p: 184},
-        {t: "38. At the market", p: 189},
-        {t: "39. An afternoon out", p: 194}]},
+        {t: "37. My home town", p: 184, lesson: "en-town"},
+        {t: "38. At the market", p: 189, lesson: "en-market"},
+        {t: "39. An afternoon out", p: 194, lesson: "en-afternoon-out"}]},
       {e: "🎓", unit: "Goodbye", items: [
-        {t: "Words, numbers and information about me", p: 200}]}],
+        {t: "Words, numbers and information about me", p: 200, lesson: "en-goodbye"}]}],
     // نهاية برنامج الإنجليزيّة
     // برنامج كتاب التمارين «عالم الكتابة»: العناوين والصفحات فقط
     writing: [
@@ -959,8 +969,8 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-24", type: "دروس جديدة", subject: "english", text: "🔤 الإنجليزيّة للسنة السادسة: كلّ دروس كتاب Prime English مع حوارات وألعاب ومذكّرات عمل", url: "english/"},
     {date: "2026-12-24", type: "درس مراجَع", subject: "math", text: "المضاعفات: الأعداد الأوّليّة والمتتالية، أصغر مضاعف مشترك، ومضاعف محصور بين عددين كبيرين", url: "math/mudaafat/"},
-    {date: "2026-12-24", type: "مادّة جديدة", subject: "english", text: "الإنجليزيّة للسنة السادسة: برنامج كتاب Prime English والدروس الأولى", url: "english/"},
     {date: "2026-12-24", type: "مادّة جديدة", subject: "writing", text: "قواعد اللغة والكتابة: برنامج كتاب «مسالك الكتابة» للسنة الخامسة وأوّل الدروس", url: "annee-5/#kitab-writing"},
     {date: "2026-12-24", type: "جديد", subject: "science", text: "برنامج كتاب الإيقاظ العلمي للسنة الخامسة", url: "annee-5/#kitab-science"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "reading", text: "📚 اكتملت دروس كتاب «عالم القراءة»: 64 درسًا في 6 وحدات، مع مذكّرة عمل ومحاكاة لكلّ درس", url: "reading/"},

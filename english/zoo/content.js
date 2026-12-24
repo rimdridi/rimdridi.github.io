@@ -1,0 +1,62 @@
+/* At the zoo : Prime English, p. 178 to 182 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  u: "Unit 12: My favourite sports and pets", n: 36, t: "At the zoo", p: "178 to 182", bg: "land",
+  talk: [
+    ["Lina", "Look, Sam! A monkey!", "انظر يا سام! قرد!"],
+    ["Sam", "It can jump very high!", "يستطيع أن يقفز عاليًا جدًّا!"],
+    ["Lina", "Can it swim?", "هل يستطيع أن يسبح؟"],
+    ["Sam", "I don't know. Can you jump like a monkey?", "لا أدري. هل تستطيعين القفز مثل القرد؟"],
+    ["Lina", "Yes, I can! Look at me!", "نعم، أستطيع! انظر إليّ!"],
+    ["Sam", "Be careful! The monkey is laughing!", "انتبهي! القرد يضحك!"]],
+  words: [
+    ["🦁", "lion", "أسد"],
+    ["🐯", "tiger", "نمر"],
+    ["🐒", "monkey", "قرد"],
+    ["🐰", "rabbit", "أرنب"],
+    ["🐻", "bear", "دبّ"],
+    ["🦒", "giraffe", "زرافة"],
+    ["🐦", "bird", "طائر"],
+    ["🐟", "fish", "سمكة"],
+    ["🐄", "cow", "بقرة"],
+    ["🐑", "sheep", "خروف"],
+    ["🐱", "cat", "قطّ"],
+    ["🐶", "dog", "كلب"]],
+  say: [
+    ["🐦", "A bird can fly.", "الطائر يستطيع أن يطير."],
+    ["🐄", "A cow can't fly.", "البقرة لا تستطيع أن تطير."],
+    ["🐟", "Can a fish walk?", "هل تستطيع السمكة أن تمشي؟"],
+    ["🙅", "No, it can't.", "لا، لا تستطيع."],
+    ["🐰", "A rabbit can run fast.", "الأرنب يستطيع أن يركض بسرعة."],
+    ["🏊", "I can swim very well.", "أستطيع أن أسبح جيّدًا."]],
+  text: {t: "The animals' race", parts: [
+    "Today there's a race in the zoo. The rabbit says: “I can run very fast! You can't win!”",
+    "The monkey says: “I can jump.” The bird says: “I can fly.” The turtle says nothing. She walks and walks.",
+    "The rabbit stops and eats a carrot. The bird sings in a tree. The monkey sleeps. And the winner is… the turtle!"],
+    qa: [["What can the rabbit do?", "It can run very fast."], ["What can the bird do?", "It can fly."], ["Who is the winner?", "The turtle is the winner."]]},
+  gram: ["can / can't", [["Question", "Yes", "No"], ["Can a bird fly?", "Yes, it can.", "No, it can't."], ["Can you swim?", "Yes, I can.", "No, I can't."], ["Sentence", "A lion can run.", "A lion can't fly."]], "can تعني «يستطيع» وcan't تعني «لا يستطيع». can لا تتغيّر أبدًا: he can (بلا s). والفعل بعدها عاديّ: can swim، بلا s وبلا ing."],
+  sound: ["في can't نسمع a طويلة «كانت»، وفي can نسمعها قصيرة.", [["cat", "hat",true], ["can", "can't",false], ["bear", "chair",true]]],
+  rhyme: ["A bird can fly up in the sky,", "A fish can swim, but it can't fly!", "A lion can roar, a frog can jump,", "A camel can walk with a great big hump!"],
+  pair: [["Can you swim?", "Yes, I can."], ["Can a cow fly?", "No, it can't."], ["What's your favourite animal?", "It's the giraffe."]],
+  write: ["Choose three animals. Write what they can and can't do.", "أختار ثلاثة حيوانات وأكتب ماذا تستطيع وماذا لا تستطيع.", "A fish can swim, but it can't walk. A monkey can jump, but it can't fly. A dog can run and swim."],
+  sort: ["What can it do best?", ["fly", "swim", "run"], [["a pigeon", "fly"], ["an eagle", "fly"], ["a fish", "swim"], ["a dolphin", "swim"], ["a horse", "run"], ["a tiger", "run"]]],
+  points: [
+    "I can swim. [[أستطيع أن أسبح]]",
+    "A cow can't fly. can't = cannot [[لا تستطيع]]",
+    "Can you…? Yes, I can. / No, I can't. [[سؤال وجواب]]",
+    "He can: no s [[بلا s]]",
+    "can + verb: can jump [[can ثمّ الفعل]]",
+    "one sheep, two sheep; one fish, two fish [[جمع لا يتغيّر]]"],
+  quiz: [
+    ["A fish can swim.",true,"Fish live in water."],
+    ["We say: He cans swim.",false,"He can swim."],
+    ["A cow can fly.",false,"It can't fly."],
+    ["One sheep, two sheep.",true,"The word doesn't change."],
+    ["“Can't” means “cannot”.",true,"can't = cannot"],
+    ["We say: I can swimming.",false,"I can swim."]],
+  fill: [["A bird", "can", "fly."], ["A fish", "can't", "walk."], ["A rabbit can", "jump", "and run."]],
+  tf: [["The rabbit says: “I can run.”",true,"“I can run very fast!”"], ["The monkey wins.",false,"The turtle wins."], ["The rabbit eats a carrot.",true,"“The rabbit stops and eats a carrot.”"]],
+  mcq: [
+    ["Can a lion run?", ["Yes, it is.", "Yes, it can.", "Yes, it does."],1,"Can…? Yes, it can."],
+    ["It has a very long neck. It's a:", ["giraffe", "bear", "sheep"],0,"The giraffe is very tall."],
+    ["Anas is two. He can't:", ["eat", "jump", "write"],2,"A little child can't write."]]
+});
