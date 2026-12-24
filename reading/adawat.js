@@ -1,9 +1,10 @@
 /* reading/adawat.js : أدوات مشتركة لدروس القراءة (يحمّلها المولّد قبل content.js في كلّ درس من reading/).
    النصّ المدرسي محميّ بحقوق التأليف : نذكر عنوانه وصاحبه وصفحته فقط، ولا ننقله. نصّ التطبيق LESSON.nass من تأليفنا.
    nass : {title, short: العنوان بلا شكل للورقة, parts: [[القسم, النصّ المشكول] × 3], qa: [[سؤال, جواب] × 6]}،  words : [[كلمة, معنى] × 6]
-   QR.card بطاقة النصّ · QR.words جدول المعجم · QR.qa أسئلة بأجوبة مخفيّة · QR.text النصّ · QR.arc رسم الأقسام الثلاثة · QR.star و QR.chain رسم العلاقات والمراحل
+   QR.card بطاقة النصّ · QR.words جدول المعجم · QR.qa أسئلة بأجوبة مخفيّة · QR.text النصّ · QR.arc رسم الأقسام الثلاثة · QR.star و QR.chain رسم العلاقات والمراحل · QR.kitab(من, إلى) فتح كتاب التلميذ من جهازه
    QR.reader() القراءة بالمؤشّر وقيس السرعة · QR.ride() لعبة الكلمات · QR.sheet3() ورقة النصّ المشكول A4 */
 window.QR = (() => {
+  const HERE = document.currentScript.src.replace(/[^/]*$/, "");
   const COL = ["#dcebff", "#ffe9d6", "#d9f5e6"], INK = "#2b2350", nass = () => window.LESSON.nass;
   document.head.insertAdjacentHTML("beforeend", `<style>
     .qcard{display:grid;grid-template-columns:auto 1fr;gap:4px 18px;margin:0}.qcard dt{font-weight:800;color:#b32d66}.qcard dd{margin:0}
@@ -85,5 +86,10 @@ window.QR = (() => {
     WARAQA({subject: SITE.subjects[l.subject].name, level: `السنة ${{5: "الخامسة", 6: "السادسة"}[l.level]} ابتدائي`, title: n.short, name: true, answers: true, back: ["worksheet.html", "التمارين"],
       body: b("أقرأ النصّ قراءة معبّرة", `<div style="font-size:${Math.round(Math.max(20, Math.min(26, 31 - n.parts.map(p => p[1]).join("").replace(/[\u064B-\u0652]/g, "").length / 45)))}px;line-height:2">${n.parts.map(p => `<p style="text-indent:18px">${p[1]}</p>`).join("")}</div>`) + b("أجيب عن الأسئلة", n.qa.map(([q, a], i) => `<p style="margin-bottom:0">${i + 1}. ${q}</p>${d(a, "l")}`).join(""), "", "v")});
   };
-  return {card, words, qa, text, arc, star, chain, reader, ride, sheet3};
+  // kitab(من, إلى) : زرّ يفتح نسخة المستعمل من الكتاب من جهازه على صفحة النصّ (kitab.js)، ولا يُنشر منه شيء
+  const kitab = (from, to) => {
+    if (!document.querySelector("script[data-kitab]")) { const s = document.createElement("script"); s.src = HERE + "kitab.js"; s.dataset.kitab = 1; document.head.append(s); }
+    return `<div class="qkt" data-from="${from}" data-to="${to}"></div>`;
+  };
+  return {card, words, qa, text, arc, star, chain, reader, ride, sheet3, kitab};
 })();
