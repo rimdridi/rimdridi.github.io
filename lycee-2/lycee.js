@@ -9,7 +9,7 @@
      blocs « > » (à retenir), « ! » (attention), « ? » (méthode), tableaux « | a | b | » ---------- */
   const K = (t, d) => katex.renderToString(t.replace(/(\d),(\d)/g, "$1{,}$2").replace(/(^|\\,|=|\(|\s)\](?=-)/g, "$1\\mathopen{]}"), {displayMode: d, throwOnError: true, strict: "ignore",
     macros: {"\\R": "\\mathbb{R}", "\\N": "\\mathbb{N}", "\\Z": "\\mathbb{Z}", "\\Q": "\\mathbb{Q}", "\\D": "\\mathbb{D}", "\\v": "\\overrightarrow{#1}", "\\ssi": "\\iff", "\\bar": "\\overline{#1}"}});
-  const enLigne = s => s.replace(/(\()?\$([^$]+)\$([.,;:)]?)/g, (_, a, t, p) => K((a ? "\\text{(}" : "") + t + (p ? `\\text{${p}}` : ""))).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  const enLigne = s => s.replace(/(\()?\$([^$]+)\$([.,;:)]?)/g, (_, a, t, p) => K((a ? "\\text{(}" : "") + t + (p ? `\\text{${p}}` : ""))).replace(/\*\*([\s\S]+?)\*\*/g, "<b>$1</b>");
   function md(src) {
     const gard = [], met = h => `\u0001${gard.push(h) - 1}\u0001`;
     src = src.replace(/<figure[\s\S]*?<\/figure>/g, met).replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => met(`<div class="dm">${K(t, true)}</div>`));
@@ -38,7 +38,9 @@
 
   /* ---------- figures : F({x:[min,max], y:[min,max], axes, grille, f, p, s, d, c, poly, t, u, l}) ---------- */
   const coul = {b: "#2f6fd6", r: "#d64545", v: "#1f8f79", o: "#c76a00", m: "#7c5cff", g: "#8b8fa8", n: "#2b2350"};
+  let nf = 0;
   function F(o) {
+    const id = "f" + ++nf;
     const [x0, x1] = o.x, [y0, y1] = o.y, u = o.u || Math.min(56, 420 / (x1 - x0), 340 / (y1 - y0)), W = (x1 - x0) * u, H = (y1 - y0) * u;
     const X = x => +((x - x0) * u).toFixed(1), Y = y => +((y1 - y) * u).toFixed(1), P = o.p || {}, pt = n => Array.isArray(n) ? n : P[n] || (() => { throw Error("point " + n); })();
     const st = (k = "") => { const [c, ...r] = k.split(""); return `stroke="${coul[c] || coul.n}"${r.includes("-") ? ' stroke-dasharray="6 5"' : ""}`; };
@@ -47,7 +49,7 @@
     if (o.grille) for (let i = Math.ceil(y0); i <= y1; i++) s.push(`<path d="M0 ${Y(i)}H${W}" class="gr"/>`);
     const pas = o.pas || 1;
     if (o.axes) {
-      s.push(`<path d="M0 ${Y(0)}H${W - 2}" class="ax" marker-end="url(#fl)"/><path d="M${X(0)} ${H}V2" class="ax" marker-end="url(#fl)"/>`);
+      s.push(`<path d="M0 ${Y(0)}H${W - 2}" class="ax" marker-end="url(#fl${id})"/><path d="M${X(0)} ${H}V2" class="ax" marker-end="url(#fl${id})"/>`);
       for (let i = Math.ceil(x0 / pas) * pas; i < x1; i += pas) if (i) s.push(`<path d="M${X(i)} ${Y(0) - 3}v6" class="ax"/><text x="${X(i)}" y="${Y(0) + 16}" class="gd">${i}</text>`);
       for (let i = Math.ceil(y0 / pas) * pas; i < y1; i += pas) if (i) s.push(`<path d="M${X(0) - 3} ${Y(i)}h6" class="ax"/><text x="${X(0) - 11}" y="${Y(i) + 4}" class="gd">${i}</text>`);
       s.push(`<text x="${X(0) - 9}" y="${Y(0) + 15}" class="gd">0</text>`);
@@ -61,10 +63,10 @@
     }
     for (const [a, b, k] of o.d || []) { const A = pt(a), B = pt(b), v = [B[0] - A[0], B[1] - A[1]], L = 60; s.push(`<path d="M${X(A[0] - L * v[0])} ${Y(A[1] - L * v[1])}L${X(A[0] + L * v[0])} ${Y(A[1] + L * v[1])}" ${st(k)} class="tr"/>`); }
     for (const [a, b, k] of o.s || []) s.push(`<path d="M${X(pt(a)[0])} ${Y(pt(a)[1])}L${X(pt(b)[0])} ${Y(pt(b)[1])}" ${st(k)} class="tr"/>`);
-    for (const [a, b, k] of o.v || []) s.push(`<path d="M${X(pt(a)[0])} ${Y(pt(a)[1])}L${X(pt(b)[0])} ${Y(pt(b)[1])}" ${st(k || "r")} class="tr" marker-end="url(#fv)" color="${coul[(k || "r")[0]]}"/>`);
+    for (const [a, b, k] of o.v || []) s.push(`<path d="M${X(pt(a)[0])} ${Y(pt(a)[1])}L${X(pt(b)[0])} ${Y(pt(b)[1])}" ${st(k || "r")} class="tr" marker-end="url(#fv${id})" color="${coul[(k || "r")[0]]}"/>`);
     for (const n in P) { if (P[n][2] === "x") continue; const q = P[n], dx = {g: -13, d: 13}[q[2]] || 0, dy = {h: -9, b: 19}[q[2]] || (dx ? 5 : -9); s.push(`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="3.2" fill="#2b2350"/><text x="${X(q[0]) + dx}" y="${Y(q[1]) + dy}" class="nm">${n}</text>`); }
     for (const [x, y, t, k] of o.t || []) s.push(`<text x="${X(x)}" y="${Y(y)}" class="nm" fill="${coul[k] || coul.n}">${t}</text>`);
-    return `<figure><svg viewBox="-24 -14 ${W + 48} ${H + 32}" style="max-width:${W + 48}px" role="img" aria-label="${(o.l || "Figure").replace(/"/g, "")}"><defs><marker id="fl" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#5d557e"/></marker><marker id="fv" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="context-stroke"/></marker><clipPath id="cp"><rect x="-22" y="-12" width="${W + 44}" height="${H + 28}"/></clipPath></defs><g clip-path="url(#cp)">${s.join("")}</g></svg>${o.l ? `<figcaption>${enLigne(o.l)}</figcaption>` : ""}</figure>`;
+    return `<figure><svg viewBox="-24 -14 ${W + 48} ${H + 32}" style="max-width:${W + 48}px" role="img" aria-label="${(o.l || "Figure").replace(/"/g, "")}"><defs><marker id="fl${id}" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#5d557e"/></marker><marker id="fv${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="context-stroke"/></marker><clipPath id="cp${id}"><rect x="-22" y="-12" width="${W + 44}" height="${H + 28}"/></clipPath></defs><g clip-path="url(#cp${id})">${s.join("")}</g></svg>${o.l ? `<figcaption>${enLigne(o.l)}</figcaption>` : ""}</figure>`;
   }
 
   const haut = (r, fil) => `<header class="top"><div class="w"><a class="marque" href="${r}index.html"><span>2</span><b>2<sup>e</sup> année secondaire</b></a><nav>${fil || ""}<a href="${r}../">Accueil du site</a></nav></div></header>`;
