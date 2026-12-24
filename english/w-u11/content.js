@@ -1,0 +1,97 @@
+/* Is she singing? : Wonderland Junior A, p. 90 to 95 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  book: "Wonderland Junior A",
+  u: "Unit 11: Is she singing?",
+  n: 11,
+  t: "Is she singing?",
+  p: "90 to 95",
+  bg: "garden",
+  talk: [
+    ["Mum", "Shh! Is the baby sleeping?", "شش! هل الرضيع نائم؟"],
+    ["Dad", "No, he isn't. He's laughing!", "لا. إنّه يضحك!"],
+    ["Mum", "And what's Yasmine doing?", "وماذا تفعل ياسمين؟"],
+    ["Dad", "She's singing for the baby.", "إنّها تغنّي للرضيع."],
+    ["Mum", "Is she reading a song book?", "هل تقرأ كتاب أغان؟"],
+    ["Dad", "No, she isn't. She's reading your cook book!", "لا. إنّها تقرأ كتاب الطبخ!"]],
+  words: [
+    ["🎤", "singing", "يغنّي"],
+    ["😴", "sleeping", "ينام"],
+    ["📖", "reading", "يقرأ"],
+    ["✍️", "writing", "يكتب"],
+    ["🎨", "drawing", "يرسم"],
+    ["😂", "laughing", "يضحك"],
+    ["⚽", "playing", "يلعب"],
+    ["🍽️", "eating", "يأكل"],
+    ["🏊", "swimming", "يسبح"],
+    ["🐦", "flying", "يطير"],
+    ["🏃", "running", "يجري"]],
+  say: [
+    ["🎤", "She's singing.", "إنّها تغنّي."],
+    ["😴", "He isn't sleeping.", "إنّه لا ينام."],
+    ["📖", "They're reading a book.", "إنّهم يقرؤون كتابًا."],
+    ["❓", "Are you drawing a house?", "هل ترسم منزلًا؟"],
+    ["👍", "Yes, I am.", "نعم."],
+    ["⚽", "We're playing in the garden.", "نحن نلعب في الحديقة."]],
+  text: {t: "In the park", parts: [
+    "It's Sunday. We're in the park. Sam and Adam are playing with a ball.",
+    "Lina is drawing the trees. Two birds are flying over her head. Grandad isn't reading. He's sleeping under his hat!",
+    "And who is eating my sandwich? The dog! It isn't sleeping now. It's running!"],
+    qa: [["What are Sam and Adam doing?", "They're playing with a ball."], ["Is Grandad reading?", "No, he isn't. He's sleeping."], ["Who is eating the sandwich?", "The dog."]]},
+  gram: [
+    "am / is / are + …ing",
+    [["Yes (+)", "No (–)", "Ask (?)"], ["I'm singing.", "I'm not singing.", "Am I singing?"], ["She's reading.", "She isn't reading.", "Is she reading?"], ["They're eating.", "They aren't eating.", "Are they eating?"]],
+    "أتكلّم عمّا يحدث الآن: am أو is أو are ثمّ الفعل مع ing. وأنتبه إلى الكتابة: write تصير writing، و run تصير running، و swim تصير swimming."],
+  sound: ["في writing لا ننطق w الأولى. وفي laughing حرفا gh يُنطقان فاءً.",[["singing", "ringing",true], ["eating", "meeting",true], ["reading", "writing",false]]],
+  rhyme: ["The birds are flying in the sky,", "The clouds are running, white and high!", "We're all singing, hand in hand,", "Playing castles in the sand!"],
+  pair: [
+    ["What are you doing?", "I'm writing my name."],
+    ["Is he sleeping?", "No, he isn't. He's eating."],
+    ["Are they playing?", "Yes, they are."]],
+  write: ["Look at your classroom. Write three sentences.", "أنظر إلى قسمي وأكتب ماذا يحدث الآن.", "The teacher is writing. Two girls are reading. I'm not sleeping!"],
+  sort: ["is or are?",["is", "are"], [["She ___ singing.", "is"], ["They ___ playing.", "are"], ["The dog ___ running.", "is"], ["We ___ reading.", "are"], ["Dad ___ eating.", "is"], ["You ___ drawing.", "are"]]],
+  points: [
+    "She's singing. [[إنّها تغنّي الآن]]",
+    "He isn't sleeping. [[إنّه لا ينام الآن]]",
+    "Are you reading? [[هل تقرأ الآن؟]]",
+    "Yes, I am. / No, I'm not. [[جواب قصير]]",
+    "write → writing [[أحذف e]]",
+    "run → running, swim → swimming [[أضاعف الحرف الأخير]]"],
+  quiz: [
+    ["We use …ing for now.",true,"I'm reading now."],
+    ["We say “She singing”.",false,"She's singing."],
+    ["We write: runing.",false,"running"],
+    ["“They aren't” means “They are not”.",true,"aren't = are not"],
+    ["We say “I amn't”.",false,"I'm not"],
+    ["We ask “Is he drawing?”.",true,"Is + he + drawing?"]],
+  fill: [["She", "is", "reading a book."], ["They", "aren't", "sleeping. They're playing."], ["Are you eating? Yes, I", "am", "."]],
+  tf: [
+    ["Lina is drawing the trees.",true,"“Lina is drawing the trees.”"],
+    ["Grandad is singing.",false,"He's sleeping."],
+    ["The dog is sleeping.",false,"“It's running!”"]],
+  mcq: [
+    ["Is she laughing?",["Yes, she can.", "Yes, she is.", "Yes, she has."],1,"Is…? → is"],
+    ["Birds ____ flying.",["is", "am", "are"],2,"Birds: they are"],
+    ["swim → ____",["swimming", "swiming", "swimeing"],0,"mm in swimming"]],
+  drill: [
+    ["11a", "90-91", [
+      ["😴", "He's ___.",["sleeping", "singing", "writing"],0],
+      ["🎤", "She's ___.",["reading", "singing", "drawing"],1],
+      ["😂", "They're ___.",["sleeping", "writing", "laughing"],2],
+      ["✍️", "He's ___ his name.",["writing", "eating", "laughing"],0],
+      ["🎨", "She's ___ a flower.",["reading", "drawing", "singing"],1],
+      ["📖", "I'm ___ a book.",["sleeping", "swimming", "reading"],2]]],
+    ["11b", "92-93", [
+      ["🐦", "The birds are ___.",["flying", "reading"],0],
+      ["🐟", "The fish is ___.",["singing", "swimming"],1],
+      ["🍽️", "They're ___.",["eating", "sleeping"],0],
+      ["", "Is the bird sleeping? – No, it ___.",["isn't", "aren't"],0],
+      ["", "Are the mice playing? – Yes, they ___.",["is", "are"],1],
+      ["⚽", "She's ___ with a ball.",["drawing", "playing"],1]]],
+    ["11c", "94-95", [
+      ["", "We ___ reading. ✘",["aren't", "isn't", "am not"],0],
+      ["", "I'm ___ running. ✘",["isn't", "not", "aren't"],1],
+      ["", "___ Dad singing?",["Are", "Am", "Is"],2],
+      ["", "___ they swimming?",["Are", "Is", "Am"],0],
+      ["", "He ___ drawing. ✘",["aren't", "isn't", "not"],1],
+      ["", "Are you eating an ice cream? – No, I'm ___.",["aren't", "isn't", "not"],2]]]]
+});

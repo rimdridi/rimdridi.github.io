@@ -1,0 +1,76 @@
+/* Numbers : Wonderland Junior A, p. 16 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  book: "Wonderland Junior A",
+  u: "Starter: Numbers",
+  t: "Numbers",
+  p: "16",
+  bg: "garden",
+  talk: [
+    ["Sam", "One, two, three cakes!", "كعكة، اثنتان، ثلاث كعكات!"],
+    ["Lina", "No, Sam. Count again.", "لا يا سام. عدّ من جديد."],
+    ["Sam", "One, two, three, four, five.", "واحد، اثنان، ثلاثة، أربعة، خمسة."],
+    ["Lina", "Yes! Five cakes.", "نعم! خمس كعكات."],
+    ["Sam", "One for you and four for me!", "واحدة لك وأربع لي!"],
+    ["Lina", "Oh, Sam!", "أوه يا سام!"]],
+  words: [
+    ["n:1", "one", "واحد"],
+    ["n:2", "two", "اثنان"],
+    ["n:3", "three", "ثلاثة"],
+    ["n:4", "four", "أربعة"],
+    ["n:5", "five", "خمسة"],
+    ["n:6", "six", "ستّة"],
+    ["n:7", "seven", "سبعة"],
+    ["n:8", "eight", "ثمانية"],
+    ["n:9", "nine", "تسعة"],
+    ["n:10", "ten", "عشرة"]],
+  say: [
+    ["🍎", "I've got one apple.", "عندي تفّاحة واحدة."],
+    ["🐱", "Look, two cats!", "أنظر، قطّان!"],
+    ["🎂", "Five cakes for you.", "خمس كعكات لك."],
+    ["🔢", "Count to ten, please.", "عدّ إلى عشرة من فضلك."],
+    ["🐟", "Seven fish are blue.", "سبع سمكات زرقاء."],
+    ["👏", "I can count!", "أستطيع أن أعدّ!"]],
+  text: {t: "Let's count the balloons", parts: [
+    "Look at the balloons. One, two, three red balloons.",
+    "Four, five, six, seven. Four blue balloons!",
+    "Now three yellow balloons. Eight, nine, ten. Ten balloons for the party!"],
+    qa: [["How many red balloons can you see?", "Three."], ["What colour are the four balloons?", "They're blue."], ["How many balloons are for the party?", "Ten."]]},
+  gram: ["One and more",[["One", "More"], ["one cat", "two cats"], ["one apple", "five apples"], ["one ball", "ten balls"]],"مع one لا أضيف شيئًا. ومن two فما فوق أضيف s إلى آخر الاسم: two cats."],
+  sound: ["في three نضع اللسان بين الأسنان. وفي eight لا ننطق gh.",[["one", "sun",true], ["two", "blue",true], ["five", "fish",false]]],
+  rhyme: ["One, two, tie my shoe,", "Three, four, open the door,", "Five and six, seven and eight,", "Nine and ten, don't be late!"],
+  pair: [["How many apples?", "Three apples."], ["What number is it?", "It's number seven!"], ["Can you count to ten?", "Yes: one, two, three…"]],
+  write: ["Count and write three groups.", "أعدّ أشياء في محفظتي وأكتب العدد بالحروف.", "two pens, one book, five pencils"],
+  sort: ["One or more?",["One", "More"], [["one dog", "One"], ["three dogs", "More"], ["one egg", "One"], ["six eggs", "More"], ["ten cats", "More"], ["one hat", "One"]]],
+  points: ["one, two, three [[1 و2 و3]]", "four, five, six [[4 و5 و6]]", "seven, eight, nine, ten [[من 7 إلى 10]]", "one cat, two cats [[أضيف s بعد two فما فوق]]", "How many…? [[كم؟]]", "I can count to ten. [[أعدّ إلى عشرة]]"],
+  quiz: [
+    ["Two comes after one.",true,"one, two"],
+    ["Eight comes after nine.",false,"seven, eight, nine"],
+    ["We write: two cat.",false,"two cats"],
+    ["Ten comes after nine.",true,"eight, nine, ten"],
+    ["Five is between four and six.",true,"four, five, six"],
+    ["Three is bigger than seven.",false,"Seven is bigger."]],
+  fill: [["one, two,", "three", ", four"], ["seven, eight,", "nine", ", ten"], ["four,", "five", ", six"]],
+  tf: [
+    ["Three balloons are red.",true,"“three red balloons”"],
+    ["Four balloons are green.",false,"Four balloons are blue."],
+    ["Ten balloons are for the party.",true,"“Ten balloons for the party!”"]],
+  mcq: [
+    ["What comes after six?",["five", "seven", "ten"],1,"six, seven, eight"],
+    ["one egg, four ____",["egg", "eggs", "an egg"],1,"More than one: eggs"],
+    ["How many days are there from Monday to Sunday?",["seven", "eight", "nine"],0,"Seven days"]],
+  drill: [
+    ["Listen and say", "16", [
+      ["n:1", "What number is it?",["one", "ten", "two"],0],
+      ["n:4", "What number is it?",["five", "four", "nine"],1],
+      ["n:8", "What number is it?",["seven", "six", "eight"],2],
+      ["n:3", "What number is it?",["three", "two", "ten"],0],
+      ["n:10", "What number is it?",["one", "ten", "six"],1],
+      ["n:7", "What number is it?",["six", "nine", "seven"],2]]],
+    ["Count", "16", [
+      ["", "🔵🔵🔵",["three", "four", "five"],0],
+      ["", "🟢🟢🟢🟢🟢",["six", "five", "seven"],1],
+      ["", "🔴",["two", "ten", "one"],2],
+      ["", "🟡🟡🟡🟡🟡🟡🟡🟡",["eight", "nine", "seven"],0],
+      ["", "🟣🟣🟣🟣🟣🟣",["five", "six", "ten"],1],
+      ["", "🟠🟠🟠🟠🟠🟠🟠🟠🟠",["ten", "eight", "nine"],2]]]]
+});

@@ -1,0 +1,90 @@
+/* Revision A-Z : Wonderland Junior A, p. 18 to 19 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  book: "Wonderland Junior A",
+  u: "Starter: Revision A-Z",
+  t: "Revision A-Z",
+  p: "18 to 19",
+  bg: "school",
+  talk: [
+    ["Teacher", "What's this, Lina?", "ما هذا يا لينا؟"],
+    ["Lina", "It's an octopus. O is for octopus!", "إنّه أخطبوط. حرف O لكلمة octopus!"],
+    ["Teacher", "Very good! How many hats, Sam?", "جيّد جدًّا! كم قبّعة يا سام؟"],
+    ["Sam", "Three hats. They're red.", "ثلاث قبّعات. إنّها حمراء."],
+    ["Teacher", "Now say the alphabet.", "الآن قولوا الحروف."],
+    ["Lina", "A, B, C… X, Y, Z!", "من الألف إلى الياء!"]],
+  words: [
+    ["🐶", "dog", "كلب"],
+    ["🐞", "insect", "حشرة"],
+    ["🌳", "tree", "شجرة"],
+    ["🐟", "fish", "سمكة"],
+    ["👒", "hat", "قبّعة"],
+    ["☀️", "sun", "شمس"],
+    ["💍", "ring", "خاتم"],
+    ["🐭", "mouse", "فأر"],
+    ["👜", "bag", "حقيبة"],
+    ["🐙", "octopus", "أخطبوط"],
+    ["📓", "notebook", "كرّاس"],
+    ["🐱", "cat", "قطّ"]],
+  say: [
+    ["🔠", "I know the alphabet.", "أعرف الحروف."],
+    ["👒", "Three red hats.", "ثلاث قبّعات حمراء."],
+    ["🐟", "A blue fish.", "سمكة زرقاء."],
+    ["🐙", "O is for octopus.", "حرف O في كلمة octopus (أخطبوط)."],
+    ["🔢", "I can count to ten.", "أعدّ إلى عشرة."],
+    ["🎨", "My bag is green.", "حقيبتي خضراء."]],
+  text: {t: "The toy shop window", parts: [
+    "Look in the window. One orange cat and two brown dogs.",
+    "Three blue fish and four green trees. How pretty!",
+    "And look: a red hat. It's for me! My name begins with H, too."],
+    qa: [["How many dogs can you see?", "Two."], ["What colour are the trees?", "They're green."], ["What letter begins the name of the child?", "H."]]},
+  gram: [
+    "Number + colour + name",
+    [["Number", "Colour", "Name"], ["one", "red", "hat"], ["two", "brown", "dogs"], ["ten", "yellow", "suns"]],
+    "أرتّب هكذا: العدد، ثمّ اللون، ثمّ الاسم: two brown dogs. وأضيف s إلى الاسم فقط، وكلمة fish لا تتغيّر عادة: three fish."],
+  sound: ["أسماء الحروف تتشابه: B, C, D, E, G, P, T, V كلّها تنتهي بصوت «إي».",[["B", "tree",true], ["A", "eight",false], ["Q", "blue",true]]],
+  rhyme: ["A to M, clap your hands,", "N to Z, jump and stand!", "Ten little letters come to play,", "Say them all and shout hooray!"],
+  pair: [
+    ["What letter comes after M?", "It's N."],
+    ["How many letters are there?", "There are twenty-six letters."],
+    ["What's your favourite colour?", "My favourite colour is green."]],
+  write: ["Write three groups: number, colour, name.", "أكتب ثلاث مجموعات: عدد، لون، اسم.", "two red hats, one black cat, five green trees"],
+  sort: ["Number, colour or animal?",["Number", "Colour", "Animal"], [["seven", "Number"], ["purple", "Colour"], ["mouse", "Animal"], ["ten", "Number"], ["brown", "Colour"], ["goat", "Animal"]]],
+  points: [
+    "The alphabet has got twenty-six letters. [[الأبجديّة 26 حرفًا]]",
+    "A is first and Z is last. [[الأوّل A والأخير Z]]",
+    "a, e, i, o, u [[الحروف الصائتة]]",
+    "one to ten [[من 1 إلى 10]]",
+    "ten colours [[عشرة ألوان]]",
+    "two brown dogs [[عدد، لون، اسم]]"],
+  quiz: [
+    ["The alphabet has got twenty-six letters.",true,"A to Z: twenty-six"],
+    ["We say “dogs two brown”.",false,"two brown dogs"],
+    ["Z is the last letter.",true,"X, Y, Z"],
+    ["Purple is a number.",false,"Purple is a colour."],
+    ["Insect begins with I.",true,"I is for insect."],
+    ["K comes after L.",false,"J, K, L"]],
+  fill: [["A, B, C,", "D", ", E"], ["seven,", "eight", ", nine"], ["The sun is", "yellow", "."]],
+  tf: [
+    ["There are two brown dogs.",true,"“two brown dogs”"],
+    ["The fish are red.",false,"The fish are blue."],
+    ["There are four trees.",true,"“four green trees”"]],
+  mcq: [
+    ["What comes after P?",["O", "Q", "R"],1,"P, Q, R"],
+    ["Which is a colour?",["nine", "ring", "pink"],2,"Pink is a colour."],
+    ["Choose the right words.",["three red hats", "hats three red", "three reds hats"],0,"Number, colour, name"]],
+  drill: [
+    ["Letters and numbers", "18", [
+      ["", "A, B, ___, D",["E", "C", "F"],1],
+      ["", "L, M, ___, O",["N", "K", "P"],0],
+      ["", "S, T, ___, V",["R", "W", "U"],2],
+      ["n:9", "What number is it?",["nine", "five", "ten"],0],
+      ["n:6", "What number is it?",["seven", "six", "one"],1],
+      ["", "🟤🟤",["one", "three", "two"],2]]],
+    ["Words", "19", [
+      ["💍", "What's this?",["ring", "sun", "hat"],0],
+      ["🐭", "What's this?",["cat", "mouse", "fish"],1],
+      ["🐙", "What's this?",["insect", "octopus", "dog"],1],
+      ["📓", "What's this?",["notebook", "bag", "tree"],0],
+      ["🐞", "What's this?",["fish", "mouse", "insect"],2],
+      ["👜", "What's this?",["bag", "hat", "ring"],0]]]]
+});

@@ -1,0 +1,91 @@
+/* This is my face : Wonderland Junior A, p. 44 to 49 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  book: "Wonderland Junior A",
+  u: "Unit 4: This is my face",
+  n: 4,
+  t: "This is my face",
+  p: "44 to 49",
+  bg: "school",
+  talk: [
+    ["Adam", "Look at my snowman. This is his face.", "أنظري إلى رجل الثلج. هذا وجهه."],
+    ["Yasmine", "What's this? A carrot?", "ما هذا؟ جزرة؟"],
+    ["Adam", "It's his nose!", "إنّها أنفه!"],
+    ["Yasmine", "And what are these?", "وما هذه؟"],
+    ["Adam", "These are his eyes. They're black.", "هذه عيناه. إنّهما سوداوان."],
+    ["Yasmine", "But where are his ears?", "لكن أين أذناه؟"]],
+  words: [
+    ["🙂", "a face", "وجه"],
+    ["👁️", "an eye", "عين"],
+    ["👂", "an ear", "أذن"],
+    ["👃", "a nose", "أنف"],
+    ["👄", "a mouth", "فم"],
+    ["😄", "happy", "سعيد"],
+    ["😢", "sad", "حزين"],
+    ["👀", "eyes", "عينان"]],
+  say: [
+    ["🙂", "This is my face.", "هذا وجهي."],
+    ["👂", "These are my ears.", "هاتان أذناي."],
+    ["❓", "What are these?", "ما هذه؟"],
+    ["👀", "Those are big eyes.", "تلك عيون كبيرة."],
+    ["😄", "I've got a happy face.", "وجهي سعيد."],
+    ["👃", "That's a red nose!", "ذاك أنف أحمر!"]],
+  text: {t: "The funny mask", parts: [
+    "This is my mask. The face is green.",
+    "These are the eyes. They're big and yellow. This is the nose. It's purple.",
+    "Those are the ears, on the table. Oh! My little brother has got them on his head!"],
+    qa: [["What colour is the face?", "It's green."], ["What colour are the eyes?", "They're yellow."], ["Where are the ears?", "On the table. Then on the brother's head!"]]},
+  gram: [
+    "This / these, that / those",
+    [["One", "More"], ["This is a big nose.", "These are big ears."], ["That is a big mouth.", "Those are big eyes."], ["one ball, one toy", "two balls, three toys"], ["one box, one jelly", "ten boxes, four jellies"]],
+    "جمع this هو these (قريب)، وجمع that هو those (بعيد). وأضيف s للجمع، و es بعد x مثل boxes، وتتحوّل y إلى ies في jellies."],
+  sound: ["أمدّ الصوت في these، وأقصّره في this.",[["these", "cheese",true], ["nose", "toes",true], ["ear", "eye",false]]],
+  rhyme: ["This is my nose and these are my eyes,", "I can look up at the blue, blue skies!", "These are my ears, I can hear you sing,", "This is my mouth: ding, dong, ding!"],
+  pair: [["What's this?", "This is my nose."], ["What are these?", "These are my eyes."], ["What are those?", "Those are two cars."]],
+  write: ["Draw a funny face and write three sentences.", "أرسم وجهًا مضحكًا وأكتب ثلاث جمل.", "This is the nose. It's red. These are the ears. They're big."],
+  sort: ["This or these?",["This is…", "These are…"], [["a face", "This is…"], ["ears", "These are…"], ["a mouth", "This is…"], ["eyes", "These are…"], ["boxes", "These are…"], ["a nose", "This is…"]]],
+  points: [
+    "face, nose, mouth [[وجه، أنف، فم]]",
+    "an eye, two eyes [[عين، عينان]]",
+    "an ear, two ears [[أذن، أذنان]]",
+    "this → these [[قريب: مفرد وجمع]]",
+    "that → those [[بعيد: مفرد وجمع]]",
+    "box → boxes, jelly → jellies [[جمع خاصّ]]"],
+  quiz: [
+    ["I've got two eyes.",true,"one eye, two eyes"],
+    ["We say “These is my ears”.",false,"These are my ears."],
+    ["“Those” is for things far from me.",true,"those: far and more than one"],
+    ["The plural of box is boxs.",false,"boxes"],
+    ["We see with our nose.",false,"We see with our eyes."],
+    ["Sad is the opposite of happy.",true,"happy / sad"]],
+  fill: [["This", "is", "my nose."], ["These", "are", "my ears."], ["one box, two", "boxes", "."]],
+  tf: [
+    ["The nose is purple.",true,"“It's purple.”"],
+    ["The eyes are small.",false,"They're big."],
+    ["The brother has got the ears.",true,"“My little brother has got them on his head!”"]],
+  mcq: [
+    ["What are these?",["It's an ear.", "They're eyes.", "Yes, it is."],1,"these → they're"],
+    ["____ are black cats.",["This", "That", "Those"],2,"More than one: those"],
+    ["one toy, three ____",["toys", "toy", "toies"],0,"toy → toys"]],
+  drill: [
+    ["4a", "44-45", [
+      ["👃", "What's this?",["a nose", "an ear", "a mouth"],0],
+      ["👄", "What's this?",["an eye", "a mouth", "a face"],1],
+      ["👂", "This is an ___.",["eye", "nose", "ear"],2],
+      ["👀", "These are ___.",["eyes", "ears", "eye"],0],
+      ["📦", "one box, ten ___",["box", "boxes", "boxs"],1],
+      ["🍮", "one jelly, four ___",["jellys", "jelly", "jellies"],2]]],
+    ["4b", "46-47", [
+      ["😄", "It's a ___ face.",["happy", "sad"],0],
+      ["😢", "It's a ___ face.",["happy", "sad"],1],
+      ["🐰", "A rabbit has got ___ ears.",["big", "small"],0],
+      ["🐘", "An elephant has got a long ___.",["mouth", "nose", "eye"],1],
+      ["🤡", "The clown's nose is ___.",["red", "black"],0],
+      ["🐭", "A mouse has got a ___ face.",["big", "small"],1]]],
+    ["4c", "48-49", [
+      ["🐱", "___ is a black cat.",["These", "This"],1],
+      ["🐶", "___ are brown dogs.",["These", "This"],0],
+      ["🦎", "___ are small iguanas over there.",["That", "Those"],1],
+      ["🦁", "___ is a happy lion over there.",["That", "Those"],0],
+      ["🍎", "The apple is near. What's ___?",["this", "these", "those"],0],
+      ["🌳", "The trees are far. What are ___?",["this", "that", "those"],2]]]]
+});

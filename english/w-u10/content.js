@@ -1,0 +1,101 @@
+/* What's he wearing? : Wonderland Junior A, p. 84 to 89 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  book: "Wonderland Junior A",
+  u: "Unit 10: What's he wearing?",
+  n: 10,
+  t: "What's he wearing?",
+  p: "84 to 89",
+  bg: "city",
+  talk: [
+    ["Lina", "Look! Who's that man?", "أنظر! من ذاك الرجل؟"],
+    ["Adam", "What's he wearing?", "ماذا يلبس؟"],
+    ["Lina", "He's wearing a long scarf and big glasses.", "يلبس وشاحًا طويلًا ونظّارات كبيرة."],
+    ["Adam", "And he's wearing your dad's shoes!", "ويلبس حذاء أبيك!"],
+    ["Lina", "It isn't a man. It's Sam!", "ليس رجلًا. إنّه سام!"],
+    ["Adam", "Very funny, Sam!", "مضحك جدًّا يا سام!"]],
+  words: [
+    ["👒", "hat", "قبّعة"],
+    ["👕", "T-shirt", "قميص قصير الكمّين"],
+    ["x:pullover", "sweater", "كنزة صوفيّة"],
+    ["👗", "dress", "فستان"],
+    ["🧣", "scarf", "وشاح"],
+    ["👖", "jeans", "سروال جينز"],
+    ["x:skirt", "skirt", "تنّورة"],
+    ["👢", "boots", "حذاء طويل"],
+    ["👓", "glasses", "نظّارات"],
+    ["x:shirt", "shirt", "قميص"],
+    ["x:trousers", "trousers", "سروال"],
+    ["👞", "shoes", "حذاء"]],
+  say: [
+    ["👕", "I'm wearing a white T-shirt.", "ألبس قميصًا أبيض."],
+    ["❓", "What's she wearing?", "ماذا تلبس؟"],
+    ["👗", "She's wearing a pink dress.", "تلبس فستانًا ورديًّا."],
+    ["👖", "They're wearing blue jeans.", "يلبسون سراويل زرقاء."],
+    ["👞", "Our shoes are black.", "أحذيتنا سوداء."],
+    ["👢", "Their boots are new.", "أحذيتهم الطويلة جديدة."]],
+  text: {t: "Clothes on the line", parts: [
+    "It's windy today. Look at the clothes on the line! A red skirt and two white shirts are dancing.",
+    "Oh no! Dad's trousers can fly! They're on the tree.",
+    "Now look at the goat. What's it wearing? It's wearing Granny's scarf and my hat!"],
+    qa: [["What colour is the skirt?", "It's red."], ["Where are Dad's trousers?", "They're on the tree."], ["What's the goat wearing?", "It's wearing a scarf and a hat."]]},
+  gram: [
+    "I'm wearing… / our, your, their",
+    [["Who?", "Now", "Whose?"], ["I", "I'm wearing a hat.", "My hat"], ["he / she", "He's wearing glasses.", "His / her glasses"], ["we", "We're wearing boots.", "Our boots"], ["you", "You're wearing jeans.", "Your jeans"], ["they", "They're wearing dresses.", "Their dresses"]],
+    "أتكلّم عمّا ألبسه الآن: am أو is أو are ثمّ wearing. وصفات الملكيّة للجمع: our لنا، your لكم، their لهم."],
+  sound: ["حرف w في wearing مثل الواو، و ing أنطقها من الأنف.",[["hat", "cat",true], ["skirt", "shirt",true], ["boots", "shoes",false]]],
+  rhyme: ["One warm sweater, one long scarf,", "Dad's big hat, it makes us laugh!", "Blue, blue jeans and boots so tall,", "We are ready, one and all!"],
+  pair: [
+    ["What are you wearing?", "I'm wearing a blue T-shirt."],
+    ["Is he wearing a hat?", "No, he isn't."],
+    ["What colour are their shoes?", "Their shoes are brown."]],
+  write: ["Write what you are wearing today.", "أكتب ماذا ألبس اليوم.", "I'm wearing a white shirt and blue jeans. My shoes are black."],
+  sort: [
+    "Where do we wear it?",
+    ["Head and neck", "Body", "Feet and legs"],
+    [["hat", "Head and neck"], ["sweater", "Body"], ["boots", "Feet and legs"], ["scarf", "Head and neck"], ["T-shirt", "Body"], ["trousers", "Feet and legs"]]],
+  points: [
+    "I'm wearing a hat. [[ألبس قبّعة]]",
+    "He's wearing, she's wearing [[يلبس، تلبس]]",
+    "They're wearing [[يلبسون]]",
+    "What are you wearing? [[ماذا تلبس؟]]",
+    "our, your, their [[لنا، لكم، لهم]]",
+    "trousers, jeans, glasses: always with s [[كلمات دائمًا بالجمع]]"],
+  quiz: [
+    ["We wear boots on our feet.",true,"boots: feet"],
+    ["We say “She wearing a dress”.",false,"She's wearing a dress."],
+    ["“Our” goes with “we”.",true,"we → our"],
+    ["We wear glasses on our legs.",false,"on our nose"],
+    ["“Their” goes with “they”.",true,"they → their"],
+    ["A scarf is for the feet.",false,"A scarf is for the neck."]],
+  fill: [["She's", "wearing", "a skirt."], ["We are wearing hats.", "Our", "hats are red."], ["They", "are", "wearing boots."]],
+  tf: [
+    ["The two shirts are white.",true,"“two white shirts”"],
+    ["The trousers are in the box.",false,"They're on the tree."],
+    ["The goat is wearing Granny's scarf.",true,"“Granny's scarf and my hat”"]],
+  mcq: [
+    ["What's he wearing?",["He's a man.", "He's wearing jeans.", "He can wear."],1,"He's wearing + clothes"],
+    ["They've got big bags. ____ bags are big.",["Our", "Your", "Their"],2,"they → their"],
+    ["I ____ wearing a sweater.",["am", "is", "are"],0,"I am"]],
+  drill: [
+    ["10a", "84-85", [
+      ["🧣", "What's this?",["a scarf", "a skirt", "a hat"],0],
+      ["x:pullover", "What's this?",["a dress", "a sweater", "a T-shirt"],1],
+      ["x:skirt", "What's this?",["a shirt", "a scarf", "a skirt"],2],
+      ["", "We're wearing blue skirts. ___ skirts are blue.",["Our", "Their", "Your"],0],
+      ["", "They're wearing brown hats. ___ hats are brown.",["Our", "Their", "My"],1],
+      ["", "You're wearing pretty dresses. ___ dresses are pretty.",["Their", "Our", "Your"],2]]],
+    ["10b", "86-87", [
+      ["👓", "He's wearing ___.",["glasses", "boots", "jeans"],0],
+      ["👞", "He's wearing brown ___.",["hats", "shoes", "trousers"],1],
+      ["x:shirt", "He's wearing a white ___.",["skirt", "dress", "shirt"],2],
+      ["x:trousers", "He's wearing brown ___.",["trousers", "glasses", "shoes"],0],
+      ["👒", "She's wearing a ___.",["scarf", "hat", "sweater"],1],
+      ["👖", "They're wearing blue ___.",["boots", "shirts", "jeans"],2]]],
+    ["10c", "88-89", [
+      ["", "I ___ wearing a white T-shirt.",["am", "is", "are"],0],
+      ["", "He ___ wearing brown boots.",["am", "is", "are"],1],
+      ["", "You ___ wearing glasses.",["am", "is", "are"],2],
+      ["", "She's ___ a pink skirt.",["wearing", "wear", "wears"],0],
+      ["", "We ___ wearing new trousers.",["am", "is", "are"],2],
+      ["🏴‍☠️", "The pirate is wearing a black ___ and boots.",["hat", "ballerina"],0]]]]
+});

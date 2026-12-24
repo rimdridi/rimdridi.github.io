@@ -1,0 +1,86 @@
+/* Revision 1 : Wonderland Junior A, p. 42 to 43 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  book: "Wonderland Junior A",
+  u: "Revision 1: Units 1, 2, 3",
+  t: "Revision 1",
+  p: "42 to 43",
+  bg: "garden",
+  talk: [
+    ["Teacher", "Is this a zebra?", "هل هذا حمار وحشيّ؟"],
+    ["Yasmine", "No, it isn't. It's a giraffe.", "لا. إنّها زرافة."],
+    ["Teacher", "Good! What's that, Adam?", "أحسنت! وما ذاك يا آدم؟"],
+    ["Adam", "That's a red kite.", "تلك طائرة ورقيّة حمراء."],
+    ["Teacher", "And who is she?", "ومن هي؟"],
+    ["Yasmine", "She's a ballerina. She's young.", "إنّها راقصة باليه. إنّها صغيرة السنّ."]],
+  words: [
+    ["🦒", "a giraffe", "زرافة"],
+    ["🐘", "an elephant", "فيل"],
+    ["🦛", "a hippo", "فرس النهر"],
+    ["🧸", "a teddy bear", "دبّ لعبة"],
+    ["x:kite", "a kite", "طائرة ورقيّة"],
+    ["⛵", "a boat", "قارب"],
+    ["🤠", "a cowboy", "راعي بقر"],
+    ["🩰", "a ballerina", "راقصة باليه"],
+    ["🏴‍☠️", "a pirate", "قرصان"],
+    ["n:12", "twelve", "اثنا عشر"],
+    ["n:15", "fifteen", "خمسة عشر"]],
+  say: [
+    ["🦁", "Is it a lion?", "هل هو أسد؟"],
+    ["👎", "No, it isn't.", "لا."],
+    ["🧸", "This is a brown teddy bear.", "هذا دبّ بنّيّ."],
+    ["x:kite", "That is a red kite.", "تلك طائرة ورقيّة حمراء."],
+    ["🤠", "He's a cowboy.", "إنّه راعي بقر."],
+    ["🩰", "They're ballerinas.", "إنّهنّ راقصات باليه."]],
+  text: {t: "The school show", parts: [
+    "Look! Twelve children are in the show.",
+    "Sam is a big grey elephant. Lina is a zebra. She's black and white.",
+    "That is Adam. Is he a lion? No, he isn't. He's a pirate with a toy boat!"],
+    qa: [["How many children are in the show?", "Twelve."], ["What is Lina?", "She's a zebra."], ["Is Adam a lion?", "No, he isn't. He's a pirate."]]},
+  gram: [
+    "I remember",
+    [["Unit", "Say", "Ask"], ["1", "It's an iguana.", "Is it an iguana?"], ["2", "That is a car.", "What's that?"], ["3", "She's a fairy.", "Is she a fairy?"]],
+    "للسؤال أضع is في أوّل الجملة: Is it…? Is he…? Is she…? وأجيب جوابًا قصيرًا: Yes, she is. أو No, he isn't."],
+  sound: ["في الجواب القصير أنطق isn't هكذا: «إِزِنت».",[["this", "that",false], ["kite", "white",true], ["three", "she",true]]],
+  rhyme: ["Is it a zebra? Is it a cat?", "This is a teddy with a big red hat!", "He's a pirate, she's a queen,", "Best little show you've ever seen!"],
+  pair: [["Is it a rhino?", "No, it isn't. It's a hippo."], ["What's that?", "That's a yellow boat."], ["Is he a fireman?", "Yes, he is."]],
+  write: ["Write about an animal, a toy and a person.", "أكتب جملة عن حيوان، وجملة عن لعبة، وجملة عن شخص.", "It's a grey rhino. This is a ball. She's a princess."],
+  sort: ["Animal, toy or person?",["Animal", "Toy", "Person"], [["iguana", "Animal"], ["yoyo", "Toy"], ["fireman", "Person"], ["hippo", "Animal"], ["doll", "Toy"], ["fairy", "Person"]]],
+  points: [
+    "It's a… / It's an… [[إنّه…]]",
+    "Is it a…? Yes, it is. / No, it isn't. [[سؤال وجواب]]",
+    "This is near, that is far. [[قريب / بعيد]]",
+    "He's, She's, They're [[هو، هي، هم]]",
+    "eleven to fifteen [[من 11 إلى 15]]",
+    "old, young, pretty, ugly, fat, thin [[صفات]]"],
+  quiz: [
+    ["We say “an elephant”.",true,"an before e"],
+    ["“That” is for a thing in my hand.",false,"In my hand: this"],
+    ["“She's” is for a girl.",true,"She's a girl."],
+    ["Fifteen is before twelve.",false,"twelve, thirteen, fourteen, fifteen"],
+    ["We say “They is pirates”.",false,"They are pirates."],
+    ["A hippo can be big and grey.",true,"a big grey hippo"]],
+  fill: [["It's", "an", "iguana."], ["He", "is", "a pirate."], ["They", "are", "ballerinas."]],
+  tf: [
+    ["Sam is an elephant.",true,"“Sam is a big grey elephant.”"],
+    ["Lina is a fairy.",false,"Lina is a zebra."],
+    ["Adam has got a boat.",true,"“a pirate with a toy boat”"]],
+  mcq: [
+    ["Is it a giraffe?",["Yes, she is.", "Yes, it is.", "Yes, I am."],1,"it → it is"],
+    ["thirteen, ____, fifteen",["fourteen", "eleven", "twelve"],0,"thirteen, fourteen, fifteen"],
+    ["The plane is far. I say:",["This is a plane.", "He's a plane.", "That is a plane."],2,"Far: that"]],
+  drill: [
+    ["Units 1 and 2", "42", [
+      ["🦒", "Is it a lion?",["Yes, it is.", "No, it isn't."],1],
+      ["🐘", "Is it an elephant?",["Yes, it is.", "No, it isn't."],0],
+      ["🦛", "Is it ___ iguana? No, it's a hippo.",["a", "an"],1],
+      ["🧸", "The teddy bear is near. ___ is a teddy bear.",["This", "That"],0],
+      ["⛵", "The boat is far. ___ is a boat.",["This", "That"],1],
+      ["x:yoyo", "This is a ___.",["kite", "ball", "yoyo"],2]]],
+    ["Units 2 and 3", "43", [
+      ["🤠", "He's a ___.",["pirate", "cowboy"],1],
+      ["🧑‍🚒", "He's a ___.",["fireman", "cowboy"],0],
+      ["👸", "___ a princess.",["He's", "She's"],1],
+      ["", "⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐⭐",["ten", "eleven", "twelve"],1],
+      ["", "🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢🟢",["fifteen", "fourteen", "thirteen"],2],
+      ["", "She is a ballerina. She is a fairy. ___ are pretty.",["They", "He", "It"],0]]]]
+});

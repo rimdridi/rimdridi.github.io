@@ -1,0 +1,85 @@
+/* Revision 3 : Wonderland Junior A, p. 82 to 83 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  book: "Wonderland Junior A",
+  u: "Revision 3: Units 7, 8, 9",
+  t: "Revision 3",
+  p: "82 to 83",
+  bg: "school",
+  talk: [
+    ["Grandma", "Where's your brother, Yasmine?", "أين أخوك يا ياسمين؟"],
+    ["Yasmine", "He's in his bedroom, Granny.", "في غرفة نومه يا جدّتي."],
+    ["Grandma", "And where are my glasses?", "وأين نظّاراتي؟"],
+    ["Yasmine", "Are they on the table?", "هل هي فوق الطاولة؟"],
+    ["Grandma", "No. I can't see them. Can you help me?", "لا. لا أستطيع رؤيتها. هل تساعدينني؟"],
+    ["Yasmine", "Granny! They're on your head!", "جدّتي! إنّها فوق رأسك!"]],
+  words: [
+    ["👵", "granny", "جدّة"],
+    ["👴", "grandad", "جدّ"],
+    ["👶", "baby", "رضيع"],
+    ["💡", "lamp", "مصباح"],
+    ["x:cupboard", "cupboard", "خزانة"],
+    ["🛋️", "living room", "غرفة الجلوس"],
+    ["🍳", "kitchen", "مطبخ"],
+    ["🧗", "climb", "يتسلّق"],
+    ["🙈", "hide", "يختبئ"],
+    ["🏊", "swim", "يسبح"]],
+  say: [
+    ["👵", "This is my granny.", "هذه جدّتي."],
+    ["👓", "Her glasses are big.", "نظّاراتها كبيرة."],
+    ["❓", "Where are the boxes?", "أين الصناديق؟"],
+    ["x:cupboard", "They're in the cupboard.", "إنّها في الخزانة."],
+    ["🐻", "A bear can dance.", "الدبّ يستطيع الرقص."],
+    ["🏊", "Can your dad swim?", "هل يستطيع أبوك السباحة؟"]],
+  text: {t: "Hide and seek", parts: [
+    "Adam and his sister are in the living room. “Close your eyes and count!” says Adam.",
+    "He can hide under the table. No! His feet are too long. He can hide in the cupboard. Yes!",
+    "“Where are you?” says his sister. “Atchoo!” says the cupboard. “I can hear you, Adam!”"],
+    qa: [["Where are the children?", "They're in the living room."], ["Where can Adam hide?", "In the cupboard."], ["Who says “Atchoo”?", "Adam, in the cupboard."]]},
+  gram: [
+    "I remember",
+    [["Unit", "Say", "Ask"], ["7", "Her bag is red.", "What's her name?"], ["8", "They're on the bed.", "Where are the dolls?"], ["9", "He can jump.", "Can he jump?"]],
+    "أتثبّت من صاحب الشيء: his أو her. وأتثبّت من العدد: Where's للمفرد و Where are للجمع. و can لا تتغيّر."],
+  sound: ["في can't أمدّ الصوت قليلًا، وفي can أقصّره.",[["lamp", "stamp",true], ["his", "her",false], ["where", "chair",true]]],
+  rhyme: ["Where's my granny? Where's my hat?", "On the sofa with the cat!", "He can hide and she can run,", "Playing games is lots of fun!"],
+  pair: [["Where's the red car?", "It's on the carpet."], ["Is this his bag?", "No, it's her bag."], ["Can monkeys climb?", "Yes, they can."]],
+  write: ["Write three sentences: my family, my house, I can.", "أكتب جملة عن عائلتي، وجملة عن منزلي، وجملة عمّا أستطيع.", "My sister is young. Her bed is in my bedroom. I can swim."],
+  sort: ["Family, house or action?",["Family", "House", "Action"], [["grandad", "Family"], ["kitchen", "House"], ["fly", "Action"], ["sister", "Family"], ["carpet", "House"], ["run", "Action"]]],
+  points: [
+    "my, your, his, her, its [[صفات الملكيّة]]",
+    "Where's the lamp? Where are the lamps? [[أين؟]]",
+    "in, on, under [[في، فوق، تحت]]",
+    "kitchen, living room, bedroom, bathroom [[غرف المنزل]]",
+    "I can, I can't [[أستطيع، لا أستطيع]]",
+    "Can she dance? Yes, she can. [[سؤال وجواب]]"],
+  quiz: [
+    ["The brother of my dad is my granny.",false,"Granny is a woman."],
+    ["We say “Where are the books?”.",true,"books: more than one"],
+    ["We say “She can climbs”.",false,"She can climb."],
+    ["“His” is for a boy or a man.",true,"his hat"],
+    ["We cook in the bath.",false,"We cook in the kitchen."],
+    ["Birds can fly. Penguins can't fly.",true,"A penguin can swim."]],
+  fill: [["Where", "are", "the dolls?"], ["She's got a small umbrella.", "Her", "umbrella is small."], ["He", "can", "run fast."]],
+  tf: [
+    ["Adam is with his sister.",true,"“Adam and his sister”"],
+    ["Adam hides under the table.",false,"He hides in the cupboard."],
+    ["His sister can hear him.",true,"“I can hear you, Adam!”"]],
+  mcq: [
+    ["Where are the bags?",["It's on the carpet.", "They're on the carpet.", "He's on the carpet."],1,"are → they're"],
+    ["He's got a big apple. ____ apple is big.",["His", "Her", "Its"],0,"he → his"],
+    ["Monkeys ____ climb.",["has", "are", "can"],2,"can + climb"]],
+  drill: [
+    ["Where is it?", "82", [
+      ["", "___ the green lamp?",["Where's", "Where are"],0],
+      ["", "___ the dolls?",["Where's", "Where are"],1],
+      ["x:table", "The books are ___ the table.",["kitchen", "on"],1],
+      ["", "I've got a green bag. ___ bag is green.",["My", "Your"],0],
+      ["", "She's got a small umbrella. ___ umbrella is small.",["His", "Her"],1],
+      ["", "It's got long legs. ___ legs are long.",["Its", "Your"],0]]],
+    ["I can. My family", "83", [
+      ["🐻", "A bear ___ dance.",["can", "is"],0],
+      ["🐒", "Monkeys can ___.",["climb", "write"],0],
+      ["🏊", "I can ___.",["fly", "swim"],1],
+      ["👵", "This is my ___.",["grandad", "granny"],1],
+      ["👨", "This is my ___.",["dad", "mum"],0],
+      ["👶", "This is my baby ___.",["brother", "king"],0]]]]
+});
