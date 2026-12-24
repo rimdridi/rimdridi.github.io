@@ -32,6 +32,9 @@ Grammaire, conjugaison, orthographe et production écrite, dans la même mise en
 ### Leçons de français (`french/`)
 Même mise en page que `reading/`, en français et de gauche à droite. `french/adawat.js` traduit les boutons des moteurs communs (`DICO`) ; `tools/check.js` signale tout libellé resté en arabe. Titre, auteur et page du manuel seulement ; `nass` est un texte original. Mot arabe voulu : `FR.ar`, écoute : `FR.dire`. Pour une nouvelle leçon : `FR.lecon({…})` dans `content.js`, `FR.fiche({…})` dans `mudhakkira.js` et `FR.jeux();` dans `sim.js`. Modèle : `french/parfumeuse/` (champs décrits en tête de `french/adawat.js`).
 
+### Leçons d'anglais (`english/`)
+Élèves débutants : page en anglais simple, de gauche à droite, avec une aide en arabe. Tout vient d'un contenu court : `EN.lesson({…})` dans `content.js`, `EN.fiche({…})` dans `mudhakkira.js`, `EN.games();` dans `sim.js` (champs et codes d'images décrits en tête de `english/adawat.js`). Aide arabe dans n'importe quel texte : `[[نصّ عربي]]`. Dans `data.js`, l'`id` commence par `en-`. Dialogues, textes et comptines toujours originaux ; du manuel, seulement le titre et la page. Écrire les calculs en toutes lettres. Modèle : `english/hello/`.
+
 ### Niveaux
 `level: 6` = accueil et pages de matière. `level: 5` = page `annee-5/` seulement. `level: 6, also: [5]` = les deux. Ne jamais déplacer un dossier : des liens sont déjà imprimés.
 
