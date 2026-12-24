@@ -1,0 +1,10 @@
+(() => {
+  const G = [["🏛️", "البلديّة", 2, 0], ["📚", "المكتبة", 4, 2], ["🌳", "الحديقة", 2, 4], ["🏥", "المستوصف", 0, 2], ["🕌", "المسجد", 4, 0], ["🛒", "السوق", 0, 4]];
+  const el = IJ.stage("🧭 أقود الطائرة المسيّرة", `<p data-q style="font-size:21px;font-weight:800;text-align:center;margin:0 0 8px"></p><div data-g style="display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:380px;margin:0 auto;direction:ltr"></div><div class="ctrl"><button type="button" class="btn small" data-d="0,-1">⬆️ شمال</button><button type="button" class="btn small" data-d="1,0">➡️ شرق</button><button type="button" class="btn small" data-d="0,1">⬇️ جنوب</button><button type="button" class="btn small" data-d="-1,0">⬅️ غرب</button></div><div class="say" aria-live="polite" data-f></div>`), $ = k => el.querySelector(`[data-${k}]`);
+  let q = [], x = 2, y = 2, n = 0;
+  const draw = () => { $("g").innerHTML = Array.from({length: 25}, (_, i) => { const a = i % 5, b = i / 5 | 0, p = G.find(p => p[2] === a && p[3] === b), me = a === x && b === y; return `<div style="aspect-ratio:1;border-radius:12px;display:grid;place-items:center;font-size:30px;background:${me ? "#ffd23f" : p ? "#d9f5e6" : a === 2 && b === 2 ? "#d9ccff" : "#eef6ff"}">${me ? "🚁" : p ? p[0] : a === 2 && b === 2 ? "🏫" : ""}</div>`; }).join(""); };
+  const ask = () => { if (!q.length) q = IJ.rnd(G); x = y = 2; n = 0; $("q").textContent = `أنطلق من المدرسة 🏫 إلى: ${q[0][1]} ${q[0][0]}`; draw(); };
+  el.querySelectorAll("[data-d]").forEach(b => b.onclick = () => { const [a, c] = b.dataset.d.split(",").map(Number), X = x + a, Y = y + c; if (X < 0 || Y < 0 || X > 4 || Y > 4) { $("f").textContent = "هذه حدود الحيّ. أغيّر الجهة."; return; } x = X; y = Y; n++; draw();
+    if (x === q[0][2] && y === q[0][3]) { const dir = [y < 2 ? "شمال" : y > 2 ? "جنوب" : "", x > 2 ? "شرق" : x < 2 ? "غرب" : ""].filter(Boolean).join(" "); $("f").textContent = `✅ وصلت في ${n} حركات! ${q[0][1]} تقع ${dir} المدرسة.`; q.shift(); setTimeout(ask, 2600); } else $("f").textContent = `خطوة نحو ال${b.textContent.slice(-4).trim()}.`; });
+  $("f").textContent = "أضغط على الجهات لأقود الطائرة."; ask();
+})();

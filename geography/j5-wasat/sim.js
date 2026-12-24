@@ -1,0 +1,8 @@
+(() => {
+  const el = IJ.stage("🌳 أغرس هكتار زيتون", `<div data-g></div><label style="display:block;font-weight:800;margin-top:8px">المسافة بين الأشجار: <span data-v></span> م<input type="range" min="6" max="34" step="2" value="10" data-d style="width:100%;height:36px;accent-color:#6d9b4a"></label><label style="display:block;font-weight:800">المطر في السنة: <span data-w></span> مم<input type="range" min="100" max="600" step="50" value="250" data-m style="width:100%;height:36px;accent-color:#1f8fd6"></label><div class="say" aria-live="polite" data-f></div>`), $ = k => el.querySelector(`[data-${k}]`);
+  const run = () => { const d = +$("d").value, m = +$("m").value, n = Math.floor(100 / d) || 1, need = Math.round(6000 / m), ok = d >= need, far = d > need + 8, s = 260 / 100; $("v").textContent = d; $("w").textContent = m;
+    $("g").innerHTML = IJ.svg(300, 300, `هكتار فيه ${n * n} شجرة`, `<rect x="10" y="10" width="280" height="280" fill="#d9b385" rx="10"/>${Array.from({length: n * n}, (_, i) => `<circle cx="${20 + (i % n + .5) * d * s}" cy="${20 + ((i / n | 0) + .5) * d * s}" r="${Math.min(9, d * .9)}" fill="${ok ? "#6d9b4a" : "#c2a13a"}" stroke="#3f6128" stroke-width="2"/>`).join("")}`, 320);
+    $("f").innerHTML = `<b>حوالي ${Math.round(10000 / d / d)} شجرة في الهكتار.</b> ${!ok ? "🥵 الأشجار متقاربة والماء لا يكفيها: اصفرّت الأوراق. أزيد المسافة." : far ? "✅ الأشجار بخير، لكن يمكن غرس أكثر منها." : "🏆 مسافة مناسبة لهذا المطر!"}`; };
+  $("d").oninput = $("m").oninput = run; run(); el.insertAdjacentHTML("beforeend", `<p style="font-size:15px">نموذج مبسّط للفهم، وليس قاعدة فلاحيّة دقيقة.</p>`);
+})();
+IJ.explore("أكتشف مشهد الزياتين", WS);
