@@ -1,0 +1,2 @@
+LQ.forge();
+LQ.hunt();
