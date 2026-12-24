@@ -234,9 +234,6 @@ window.SITE = {
     {id: "en-w-u11", subject: "english", level: 5, icon: "🎤", title: "Is she singing?", desc: "ماذا يفعل الآن؟ ⁦Is she sleeping? No, she’s reading.⁩ (الكتاب ص 90)", date: "2026-12-24", dir: "english/w-u11/", draft: true},
     {id: "en-w-u12", subject: "english", level: 5, icon: "🍕", title: "I like pizza", desc: "الأكل: ⁦I like cheese. Do you like peas? No, I don’t.⁩ (الكتاب ص 96)", date: "2026-12-24", dir: "english/w-u12/", draft: true},
     {id: "en-w-rev4", subject: "english", level: 5, icon: "⭐", title: "Revision 4", desc: "مراجعة الوحدات 10 و11 و12: ⁦wearing, …ing, Do you like…?⁩ (الكتاب ص 102)", date: "2026-12-24", dir: "english/w-rev4/", draft: true},
-    {id: "en-w-halloween", subject: "english", level: 5, icon: "🎃", title: "Halloween", desc: "كيف يحتفل أطفال في بلدان أخرى: ⁦mask, pumpkin, witch⁩ (الكتاب ص 104)", date: "2026-12-24", dir: "english/w-halloween/", draft: true},
-    {id: "en-w-christmas", subject: "english", level: 5, icon: "🎄", title: "Christmas", desc: "كيف يحتفل أطفال في بلدان أخرى: ⁦card, star, candle, present⁩ (الكتاب ص 105)", date: "2026-12-24", dir: "english/w-christmas/", draft: true},
-    {id: "en-w-easter", subject: "english", level: 5, icon: "🐰", title: "Easter", desc: "كيف يحتفل أطفال في بلدان أخرى: ⁦egg, rabbit, flower, sweets⁩ (الكتاب ص 106)", date: "2026-12-24", dir: "english/w-easter/", draft: true},
     {id: "en-w-play", subject: "english", level: 5, icon: "🎭", title: "End of year play", desc: "نمثّل مسرحيّة قصيرة جديدة عن اللطف: ⁦The cross king⁩ (الكتاب ص 107)", date: "2026-12-24", dir: "english/w-play/", draft: true},
     {id: "en-w-dictionary", subject: "english", level: 5, icon: "📚", title: "Picture dictionary", desc: "قاموس مصوّر لكلّ الوحدات: 36 كلمة أراجعها بالصور والألعاب (الكتاب ص 109).", date: "2026-12-24", dir: "english/w-dictionary/", draft: true},
     {id: "en-welcome-a", subject: "english", level: 6, icon: "🎧", title: "Welcome to English A", desc: "أفعال القسم: ⁦look, listen, say, read, write…⁩ أفهم تعليمات المعلّمة (الكتاب ص 4).", date: "2026-12-24", dir: "english/welcome-a/", draft: true},
@@ -575,6 +572,43 @@ window.SITE = {
   // برنامج السنة (من المخطّط السنوي للأستاذة ريم): lesson = معرّف الدرس عندما يصبح جاهزًا
   planTitles: {history5Kitab: "برنامج كتاب المواد الاجتماعيّة – التاريخ – السنة الخامسة", geography5Kitab: "برنامج كتاب المواد الاجتماعيّة – الجغرافيا – السنة الخامسة", civics5Kitab: "برنامج كتاب المواد الاجتماعيّة – التربية المدنيّة – السنة الخامسة", english5Kitab: "برنامج كتاب الإنجليزيّة Wonderland Junior A – السنة الخامسة", reading5Kitab: "برنامج كتاب النصوص «مسالك القراءة» – السنة الخامسة", writing5Kitab: "برنامج كتاب التمارين «مسالك الكتابة» – السنة الخامسة", writing: "برنامج كتاب التمارين «عالم الكتابة» – السنة السادسة", english: "برنامج كتاب الإنجليزيّة Prime English – السنة السادسة", science: "برنامج السنة السادسة – الإيقاظ العلمي", mathKitab: "برنامج كتاب الرياضيات – السنة السادسة", science5Kitab: "برنامج كتاب الإيقاظ العلمي – السنة الخامسة", math5Kitab: "برنامج كتاب الرياضيات – السنة الخامسة", math: "برنامج الثلاثي الثاني – السنة السادسة", history: "برنامج السنة السادسة – التاريخ", geography: "برنامج السنة السادسة – الجغرافيا", civics: "برنامج السنة السادسة – التربية المدنيّة", reading: "برنامج كتاب «عالم القراءة» – السنة السادسة", french: "Programme du livre de français – 6e année"},
   plan: {
+    english5Kitab: [ // كتاب Wonderland Junior A : العناوين والصفحات فقط
+      {e: "🔠", unit: "The alphabet, numbers, colours", items: [
+        {t: "The alphabet: A to E", p: 4, lesson: "en-w-abc1"},
+        {t: "The alphabet: F to J", p: 8, lesson: "en-w-abc2"},
+        {t: "The alphabet: K to O", p: 10, lesson: "en-w-abc3"},
+        {t: "The alphabet: P to T", p: 12, lesson: "en-w-abc4"},
+        {t: "The alphabet: U to Z", p: 14, lesson: "en-w-abc5"},
+        {t: "Numbers", p: 16, lesson: "en-w-numbers"},
+        {t: "Colours", p: 17, lesson: "en-w-colours"},
+        {t: "Revision A-Z", p: 18, lesson: "en-w-revision-az"}]},
+      {e: "👋", unit: "Hello! What's this?", items: [
+        {t: "What’s your name?", p: 20, lesson: "en-w-name"},
+        {t: "What’s this?", p: 22, lesson: "en-w-this"}]},
+      {e: "🦏", unit: "Units 1, 2, 3", items: [
+        {t: "1. It’s a rhino!", p: 24, lesson: "en-w-u01"},
+        {t: "2. That’s a present!", p: 30, lesson: "en-w-u02"},
+        {t: "3. I’m Peter Pan!", p: 36, lesson: "en-w-u03"},
+        {t: "Revision 1", p: 42, lesson: "en-w-rev1"}]},
+      {e: "🧍", unit: "Units 4, 5, 6", items: [
+        {t: "4. This is my face", p: 44, lesson: "en-w-u04"},
+        {t: "5. I’ve got six eyes", p: 50, lesson: "en-w-u05"},
+        {t: "6. She’s got my hat!", p: 56, lesson: "en-w-u06"},
+        {t: "Revision 2", p: 62, lesson: "en-w-rev2"}]},
+      {e: "👨‍👩‍👧‍👦", unit: "Units 7, 8, 9", items: [
+        {t: "7. My family", p: 64, lesson: "en-w-u07"},
+        {t: "8. Where’s the Genie?", p: 70, lesson: "en-w-u08"},
+        {t: "9. I can do that!", p: 76, lesson: "en-w-u09"},
+        {t: "Revision 3", p: 82, lesson: "en-w-rev3"}]},
+      {e: "👕", unit: "Units 10, 11, 12", items: [
+        {t: "10. What’s he wearing?", p: 84, lesson: "en-w-u10"},
+        {t: "11. Is she singing?", p: 90, lesson: "en-w-u11"},
+        {t: "12. I like pizza", p: 96, lesson: "en-w-u12"},
+        {t: "Revision 4", p: 102, lesson: "en-w-rev4"}]},
+      {e: "🎭", unit: "Play and picture dictionary", items: [
+        {t: "End of year play", p: 107, lesson: "en-w-play"},
+        {t: "Picture dictionary", p: 109, lesson: "en-w-dictionary"}]}
+    ],
     history5Kitab: [ // كتاب المواد الاجتماعيّة، السنة الخامسة : العناوين والصفحات فقط
       {e: "1️⃣", unit: "التمهيد لدراسة التاريخ", items: [
         {t: "أتموقع في الزمان والمكان", p: 4, lesson: "t5-makan"},
@@ -661,46 +695,6 @@ window.SITE = {
         {t: "رموز الوطن", p: 229, lesson: "m5-rumuz"},
         {t: "مشروع القسم 5: أتعرّف على جهتي", p: 234, lesson: "m5-p5"},
         {t: "مشروع القسم 6: تعاونيّة القسم", p: 236, lesson: "m5-p6"}]}
-    ],
-    english5Kitab: [ // كتاب Wonderland Junior A : العناوين والصفحات فقط
-      {e: "🔠", unit: "The alphabet, numbers, colours", items: [
-        {t: "The alphabet: A to E", p: 4, lesson: "en-w-abc1"},
-        {t: "The alphabet: F to J", p: 8, lesson: "en-w-abc2"},
-        {t: "The alphabet: K to O", p: 10, lesson: "en-w-abc3"},
-        {t: "The alphabet: P to T", p: 12, lesson: "en-w-abc4"},
-        {t: "The alphabet: U to Z", p: 14, lesson: "en-w-abc5"},
-        {t: "Numbers", p: 16, lesson: "en-w-numbers"},
-        {t: "Colours", p: 17, lesson: "en-w-colours"},
-        {t: "Revision A-Z", p: 18, lesson: "en-w-revision-az"}]},
-      {e: "👋", unit: "Hello! What's this?", items: [
-        {t: "What’s your name?", p: 20, lesson: "en-w-name"},
-        {t: "What’s this?", p: 22, lesson: "en-w-this"}]},
-      {e: "🦏", unit: "Units 1, 2, 3", items: [
-        {t: "1. It’s a rhino!", p: 24, lesson: "en-w-u01"},
-        {t: "2. That’s a present!", p: 30, lesson: "en-w-u02"},
-        {t: "3. I’m Peter Pan!", p: 36, lesson: "en-w-u03"},
-        {t: "Revision 1", p: 42, lesson: "en-w-rev1"}]},
-      {e: "🧍", unit: "Units 4, 5, 6", items: [
-        {t: "4. This is my face", p: 44, lesson: "en-w-u04"},
-        {t: "5. I’ve got six eyes", p: 50, lesson: "en-w-u05"},
-        {t: "6. She’s got my hat!", p: 56, lesson: "en-w-u06"},
-        {t: "Revision 2", p: 62, lesson: "en-w-rev2"}]},
-      {e: "👨‍👩‍👧‍👦", unit: "Units 7, 8, 9", items: [
-        {t: "7. My family", p: 64, lesson: "en-w-u07"},
-        {t: "8. Where’s the Genie?", p: 70, lesson: "en-w-u08"},
-        {t: "9. I can do that!", p: 76, lesson: "en-w-u09"},
-        {t: "Revision 3", p: 82, lesson: "en-w-rev3"}]},
-      {e: "👕", unit: "Units 10, 11, 12", items: [
-        {t: "10. What’s he wearing?", p: 84, lesson: "en-w-u10"},
-        {t: "11. Is she singing?", p: 90, lesson: "en-w-u11"},
-        {t: "12. I like pizza", p: 96, lesson: "en-w-u12"},
-        {t: "Revision 4", p: 102, lesson: "en-w-rev4"}]},
-      {e: "🎭", unit: "Festivals, play and picture dictionary", items: [
-        {t: "Halloween", p: 104, lesson: "en-w-halloween"},
-        {t: "Christmas", p: 105, lesson: "en-w-christmas"},
-        {t: "Easter", p: 106, lesson: "en-w-easter"},
-        {t: "End of year play", p: 107, lesson: "en-w-play"},
-        {t: "Picture dictionary", p: 109, lesson: "en-w-dictionary"}]}
     ],
     // برنامج كتاب الإنجليزيّة «Prime English»: العناوين والصفحات فقط
     english: [
@@ -1392,7 +1386,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
-    {date: "2026-12-24", type: "دروس جديدة", subject: "english", text: "🔤 الإنجليزيّة للسنة الخامسة: 31 درسًا على ترتيب كتاب Wonderland Junior A، مع لعبة «كتابي صفحة بصفحة»", url: "annee-5/#english"},
+    {date: "2026-12-24", type: "دروس جديدة", subject: "english", text: "🔤 الإنجليزيّة للسنة الخامسة: 28 درسًا على ترتيب كتاب Wonderland Junior A، مع لعبة «كتابي صفحة بصفحة»", url: "annee-5/#english"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "reading", text: "📚 القراءة للسنة الخامسة: برنامج كتاب «مسالك القراءة» وأوّل الدروس", url: "annee-5/#kitab-reading"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "writing", text: "✍️ اكتملت دروس كتاب «عالم الكتابة» للسنة السادسة: 61 درسًا في قواعد اللغة والإنتاج الكتابي والإدماج", url: "writing/"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "science", text: "💡 السنة الخامسة: 6 دروس في الضوء مع محاكاة لكلّ درس", url: "annee-5/#kitab-science"},
