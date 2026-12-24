@@ -87,3 +87,26 @@ window.GEO = (() => {
   const sheet = o => WARAQA({subject: "الرياضيات", level: "السنة السادسة ابتدائي", ...o, body: F(o.body), memo: o.memo.map(F)});
   return {I, RED, BLUE, GREEN, VIO, GREY, f, F, pt, L, A, T, P, poly, ang, sq, fig, row, cap, pie, bar, bars, steps, quiz, R, shuf, opts, solid, box, net, kit, sheet, COL};
 })();
+
+/* الوضع العمودي للجمع والطرح : GEO.amudi("+" أو "−", "18,75", "6,5", {show, hl, max})
+   show : عدد أرقام الناتج الظاهرة انطلاقًا من اليمين (0 : الناتج مخفيّ)، hl : العمود الملوّن. الأصفار المضافة رماديّة.
+   GEO.amudiSteps(op, a, b) : شرح كلّ عمود، من اليمين إلى اليسار */
+{
+  const cut = (a, b) => { const p = [a, b].map(s => { const [i, d = ""] = String(s).replace(/\s/g, "").split(","); return {i, d}; }), D = Math.max(...p.map(x => x.d.length)); return {p, D, v: p.map(x => +(x.i + x.d.padEnd(D, "0")))}; };
+  GEO.amudi = (op, a, b, {show = 99, hl = -1, max = 300} = {}) => {
+    const {p, D, v} = cut(a, b), r = String(op === "+" ? v[0] + v[1] : v[0] - v[1]).padStart(D + 1, "0"), I = Math.max(p[0].i.length, p[1].i.length, r.length - D), n = I + D, W = 74 + n * 40 + (D ? 16 : 0), x = j => 74 + j * 40 + (D && j >= I ? 16 : 0), cx = 74 + I * 40 - 12;
+    const t = (X, y, s, c = GEO.I, z = 34) => `<text x="${X}" y="${y}" font-size="${z}" font-weight="800" text-anchor="middle" fill="${c}">${s}</text>`;
+    const line = (q, y) => [...q.i.padStart(I)].map((c, j) => c === " " ? "" : t(x(j), y, c)).join("") + [...q.d.padEnd(D, "0")].map((c, j) => t(x(I + j), y, c, j < q.d.length ? GEO.I : "#a79fbd")).join("") + (D ? t(cx, y, ",", q.d ? GEO.RED : "#a79fbd") : "");
+    const res = [...r.padStart(n)].map((c, j) => c !== " " && n - j <= show ? t(x(j), 158, c, GEO.GREEN) : "").join("") + (D && show > D ? t(cx, 158, ",", GEO.RED) : "");
+    return GEO.fig(W, 176, `${hl >= 0 && hl < n ? `<rect x="${x(n - 1 - hl) - 19}" y="8" width="38" height="160" rx="10" fill="#ffe9a8"/>` : ""}${line(p[0], 46)}${t(24, 72, op, GEO.BLUE)}${line(p[1], 98)}<path d="M8 116H${W - 10}" stroke="${GEO.I}" stroke-width="4" stroke-linecap="round"/>${res}`, `${a} ${op === "+" ? "زائد" : "ناقص"} ${b} بالوضع العمودي`, max);
+  };
+  GEO.amudiSteps = (op, a, b) => {
+    const {p, D, v} = cut(a, b), add = op === "+", r = String(add ? v[0] + v[1] : v[0] - v[1]).padStart(D + 1, "0"), n = Math.max(p[0].i.length, p[1].i.length, r.length - D) + D, at = (k, i) => Math.floor(k / 10 ** i) % 10, name = i => i < D ? ["الأعشار", "الأجزاء من مئة", "الأجزاء من ألف"][D - 1 - i] : ["الآحاد", "العشرات", "المئات", "الآلاف", "عشرات الآلاف"][i - D], out = []; let k = 0;
+    for (let i = 0; i < n; i++) {
+      const u = at(v[0], i), w = at(v[1], i);
+      if (add) { const s = u + w + k; out.push(`${name(i)}: ${u} + ${w}${k ? " + 1" : ""} = ${s}${s > 9 ? `. أكتب ${s - 10} وأحتفظ بـ 1` : ""}`); k = s > 9 ? 1 : 0; }
+      else { const w2 = w + k, z = u < w2 ? u + 10 : u; out.push(`${name(i)}: ${u < w2 ? `لا أستطيع طرح ${w2} من ${u}، فأستلف 10. ` : ""}${z} − ${w2} = ${z - w2}`); k = u < w2 ? 1 : 0; }
+    }
+    return out;
+  };
+}

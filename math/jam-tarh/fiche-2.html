@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>أتدرّب: الجمع والطرح في مجموعة الأعداد العشريّة – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "أتدرّب: الجمع والطرح", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: b("1. أنجز بالوضع العمودي", `<style>.vg{height:92px;border:2px dashed #d9cfee;border-radius:12px}</style>` + col(4, ...[["28,75 + 6,4", "35,15"], ["134 + 9,86", "143,86"], ["52,3 − 17,85", "34,45"], ["200 − 64,7", "135,3"]].map(([x, r]) => c(x) + `<div class="vg"></div><p style="text-align:center">${m(r)}</p>`)))
++ b("2. أكتب العدد الناقص", col(2, `<p>${m("8,65")} + 6,35 = 15</p><p>${m("12,15")} − 7,9 = 4,25</p>`, `<p>30 − ${m("11,6")} = 18,4</p><p>4,7 + ${m("5,3")} = 10</p>`))
++ b("3. أوحّد الوحدات ثمّ أحسب", `${q("2,6 كم + 450 م = ؟ كم", "2,6 + 0,45 = 3,05 كم")}${q("5 دكل − 12,5 ل = ؟ ل", "50 − 12,5 = 37,5 ل")}`)
++ b("4. وضعيّة: الحقائب الثلاث", `<p>كتلة ثلاث حقائب معًا 14,75 كغ. الأولى والثانية 9,5 كغ، والثانية والثالثة 10,25 كغ.</p>${q("أحسب كتلة كلّ حقيبة.", "الثالثة: 14,75 − 9,5 = 5,25 كغ. الأولى: 14,75 − 10,25 = 4,5 كغ. الثانية: 9,5 − 4,5 = 5 كغ")}`),
+    memo: ["أقدّر، أحسب، ثمّ أتحقّق."]
+  });
+}
+</script>
+</body>
+</html>

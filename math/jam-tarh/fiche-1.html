@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>الجمع والطرح في مجموعة الأعداد العشريّة – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧮</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "الجمع والطرح", back: ["./", "الدرس"],
+    body: b("الفاصلة تحت الفاصلة", col(2, G.amudi("+", "17,5", "16,75", {max: 230}) + c("17,5 + 16,75 = 34,25"), G.amudi("−", "40", "12,65", {max: 230}) + c("40 − 12,65 = 27,35")) + sand("أكمل المنازل الناقصة بالأصفار الرماديّة، ثمّ أحسب عمودًا عمودًا ابتداءً من أصغر منزلة."))
++ b("أبحث عن العدد الناقص", tb(["أبحث عن", "أحسب", "مثال"], ["حدّ في جمع", "المجموع ناقص الحدّ المعلوم", "9,15 − 3,4 = 5,75"], ["المطروح منه", "الباقي زائد المطروح", "6,45 + 2,8 = 9,25"], ["المطروح", "المطروح منه ناقص الباقي", "12 − 7,6 = 4,4"]), "", "v")
++ b("أقدّر وأتحقّق", col(2, big("قبل الحساب: أقدّر") + c("29,8 + 41,15 قريب من 71"), big("بعد الطرح: أجمع") + c("27,35 + 12,65 = 40"))),
+    memo: ["الفاصلة تحت الفاصلة، والأعشار تحت الأعشار.", "العدد الصحيح: 40 = 40,00"]
+  });
+}
+</script>
+</body>
+</html>
