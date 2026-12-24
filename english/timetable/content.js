@@ -1,0 +1,60 @@
+/* My timetable : Prime English, p. 115 to 118 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  u: "Unit 8: Days of the week", n: 23, t: "My timetable", p: "115 to 118", bg: "school",
+  talk: [
+    ["Yasmine", "What do we study today, Adam?", "ماذا ندرس اليوم يا آدم؟"],
+    ["Adam", "It's Monday: Arabic, maths and English.", "اليوم الاثنين: عربيّة ورياضيات وإنجليزيّة."],
+    ["Yasmine", "Great! I like maths.", "رائع! أحبّ الرياضيات."],
+    ["Adam", "My favourite subject is science.", "مادّتي المفضّلة هي العلوم."],
+    ["Yasmine", "When is science?", "متى العلوم؟"],
+    ["Adam", "On Thursday, at eight o'clock.", "يوم الخميس على الثامنة."]],
+  words: [
+    ["🧮", "maths", "رياضيات"],
+    ["🔬", "science", "علوم"],
+    ["📜", "history", "تاريخ"],
+    ["🗺️", "geography", "جغرافيا"],
+    ["🎨", "art", "رسم"],
+    ["🎵", "music", "موسيقى"],
+    ["⚽", "sport", "رياضة"],
+    ["🔤", "English", "إنجليزيّة"],
+    ["📗", "Arabic", "عربيّة"],
+    ["🗼", "French", "فرنسيّة"]],
+  say: [
+    ["🗓️", "This is my timetable.", "هذا جدول أوقاتي."],
+    ["❓", "What do you study on Monday?", "ماذا تدرس يوم الاثنين؟"],
+    ["📗", "On Monday, I study Arabic.", "يوم الاثنين أدرس العربيّة."],
+    ["🧮", "I like maths.", "أحبّ الرياضيات."],
+    ["🔬", "My favourite subject is science.", "مادّتي المفضّلة هي العلوم."],
+    ["🏫", "Is there school on Sunday?", "هل هناك دراسة يوم الأحد؟"]],
+  text: {t: "The timetable of my dreams", parts: [
+    "This is the timetable of my dreams. On Monday, there's sport at nine and music at ten.",
+    "On Tuesday, there's art in the garden. On Wednesday, there's science with real rockets!",
+    "On Thursday and Friday, we study… ice-cream! Mum laughs: “And where is maths, Omar?” “Maths? We count the ice-creams!”"],
+    qa: [["When is art?", "It's on Tuesday."], ["What is at ten on Monday?", "Music is at ten."], ["When is science?", "It's on Wednesday."]]},
+  gram: ["On Monday, I study…", [["Day", "Sentence"], ["Monday", "On Monday, I study Arabic and maths."], ["Tuesday", "On Tuesday, I study French, science and art."], ["Sunday", "There's no school on Sunday."]], "أضع فاصلة (,) بين المواد، وand قبل المادّة الأخيرة، ونقطة في الآخر. أسماء اللغات تبدأ بحرف كبير: Arabic, English, French، أمّا maths وscience فبحرف صغير."],
+  sound: ["في science لا ننطق c: نقول «سَايِنس». وفي maths نسمع th مثل الثاء.", [["maths", "baths",true], ["art", "part",true], ["music", "history",false]]],
+  rhyme: ["Maths on Monday, one, two, three,", "Tuesday science, plant a tree!", "Music Wednesday, sing along,", "English Friday, learn a song!"],
+  pair: [["What do you study on Tuesday?", "I study French and science."], ["What's your favourite subject?", "It's art."], ["Is there school on Sunday?", "No, there isn't."]],
+  write: ["Write about one day in your timetable.", "أكتب عن يوم من جدول أوقاتي، وأنتبه إلى الفاصلة والنقطة.", "On Thursday, I study Arabic, maths, history and sport. My favourite subject is history."],
+  sort: ["Big letter or small letter?", ["Big letter", "Small letter"], [["Arabic", "Big letter"], ["French", "Big letter"], ["Friday", "Big letter"], ["maths", "Small letter"], ["music", "Small letter"], ["sport", "Small letter"]]],
+  points: [
+    "On Monday, I study… [[يوم الاثنين أدرس…]]",
+    "subject = maths, art, science… [[مادّة]]",
+    "Use commas: maths, art and music. [[أستعمل الفاصلة]]",
+    "“and” before the last subject [[and قبل الأخير]]",
+    "Languages take a big letter: English. [[اللغات بحرف كبير]]",
+    "Is there…? Yes, there is. / No, there isn't. [[هل يوجد…؟]]"],
+  quiz: [
+    ["In maths we count.",true,"Maths: numbers"],
+    ["We write: english.",false,"English, with a big E"],
+    ["In geography we study maps.",true,"Maps and countries"],
+    ["There is school on Sunday in Tunisia.",false,"Sunday is a holiday."],
+    ["We put “and” before the last word in a list.",true,"maths, art and music"],
+    ["In history we study the past.",true,"History: Carthage, Kairouan…"]],
+  fill: [["On Monday, I", "study", "maths."], ["I study French, art", "and", "music."], ["My favourite", "subject", "is science."]],
+  tf: [["Music is at ten on Monday.",true,"“Sport at nine and music at ten”"], ["Art is on Friday.",false,"Art is on Tuesday."], ["Mum is angry.",false,"Mum laughs."]],
+  mcq: [
+    ["In which lesson do we sing?", ["maths", "music", "history"],1,"We sing in music."],
+    ["What do you study on Friday?", ["I study English.", "At nine o'clock.", "It's Friday."],0,"What do you study: a subject"],
+    ["Which sentence is correct?", ["on monday I study maths", "On Monday I Study Maths,", "On Monday, I study maths."],2,"Big letters, a comma and a full stop"]]
+});

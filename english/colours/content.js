@@ -1,0 +1,62 @@
+/* Colours : Prime English, p. 80 to 83 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  u: "Unit 6: My clothes", n: 16, t: "Colours", p: "80 to 83", bg: "garden",
+  talk: [
+    ["Yasmine", "Look at the rainbow, Sam!", "انظر إلى قوس قزح يا سام!"],
+    ["Sam", "Wow! How many colours are there?", "يا سلام! كم لونًا فيه؟"],
+    ["Yasmine", "Seven colours! Red, orange, yellow…", "سبعة ألوان! أحمر، برتقالي، أصفر…"],
+    ["Sam", "Green, blue… What's your favourite colour?", "أخضر، أزرق… ما لونك المفضّل؟"],
+    ["Yasmine", "It's purple. And you?", "البنفسجي. وأنت؟"],
+    ["Sam", "I like green, like the trees!", "أحبّ الأخضر، مثل الأشجار!"]],
+  words: [
+    ["c:#e32636", "red", "أحمر"],
+    ["c:#ff8c1a", "orange", "برتقالي"],
+    ["c:#ffd800", "yellow", "أصفر"],
+    ["c:#2fa84f", "green", "أخضر"],
+    ["c:#2f6fe0", "blue", "أزرق"],
+    ["c:#7d3cc9", "purple", "بنفسجي"],
+    ["c:#ff8cc0", "pink", "وردي"],
+    ["c:#7a4a22", "brown", "بنّي"],
+    ["c:#fff", "white", "أبيض"],
+    ["c:#222", "black", "أسود"],
+    ["c:#9a9aa5", "grey", "رمادي"],
+    ["🌈", "rainbow", "قوس قزح"]],
+  say: [
+    ["🎨", "What colour is it?", "ما لونه؟"],
+    ["🍎", "The apple is red.", "التفّاحة حمراء."],
+    ["🍌", "The banana is yellow.", "الموزة صفراء."],
+    ["🌿", "The grass is green.", "العشب أخضر."],
+    ["🌈", "I like the rainbow.", "أحبّ قوس قزح."],
+    ["💜", "My favourite colour is purple.", "لوني المفضّل هو البنفسجي."]],
+  text: {t: "The grey town", parts: [
+    "In a little town, all the houses are grey. The doors are grey. The children are sad.",
+    "One day, a girl comes with six pots of colour. She paints a door red and a window yellow.",
+    "Now there is a blue house, a pink house and a green house. The town is beautiful! The children are happy."],
+    qa: [["What colour are the houses at the start?", "They are grey."], ["What colour is the first door?", "It's red."], ["Are the children happy at the end?", "Yes, they are."]]},
+  gram: ["What colour is…?", [["Question", "Answer"], ["What colour is the bag?", "It's red."], ["What colour are the pens?", "They're blue."], ["Is the door green?", "No, it isn't. It's white."]], "اللون يأتي قبل الاسم: a red bag، أو بعد الفعل: The bag is red. اللون لا يتغيّر في الجمع: two red bags."],
+  sound: ["في blue و two وshoe نسمع نفس الصوت الطويل «أو».", [["blue", "two",true], ["red", "read",false], ["green", "sheep",true]]],
+  rhyme: ["Red is the apple, green is the tree,", "Blue is the sky and blue is the sea!", "Yellow is the sun, white is the snow,", "Seven bright colours in a rainbow!"],
+  pair: [["What colour is your bag?", "It's black and red."], ["What's your favourite colour?", "It's blue."], ["What colour is the sun?", "It's yellow."]],
+  write: ["Write five sentences about colours around you.", "أكتب خمس جمل عن ألوان الأشياء من حولي.", "The door is brown. My bag is blue. The board is white. My pen is green. The sky is grey."],
+  sort: ["What colour is it?", ["red", "green", "yellow"], [["a tomato", "red"], ["the Tunisian flag", "red"], ["grass", "green"], ["a frog", "green"], ["a banana", "yellow"], ["a lemon", "yellow"]]],
+  points: [
+    "What colour is it? [[ما لونه؟]]",
+    "It's red. They're red. [[المفرد والجمع]]",
+    "a red bag: the colour comes first [[اللون قبل الاسم]]",
+    "two red bags: no s on “red” [[اللون لا يأخذ s]]",
+    "My favourite colour is… [[لوني المفضّل…]]",
+    "grey = black + white [[رمادي]]"],
+  quiz: [
+    ["A banana is yellow.",true,"Yellow: أصفر"],
+    ["We say: a bag red.",false,"a red bag"],
+    ["We say: two blues pens.",false,"two blue pens"],
+    ["Grass is green.",true,"Grass: green"],
+    ["Black and white make pink.",false,"Black and white make grey."],
+    ["The Tunisian flag is red and white.",true,"Red with a white circle"]],
+  fill: [["What", "colour", "is the sky?"], ["It's a", "red", "bag, not a bag red."], ["Snow is", "white", "."]],
+  tf: [["At the start the town is grey.",true,"“All the houses are grey.”"], ["The girl has ten pots of colour.",false,"She has six pots."], ["At the end the town is beautiful.",true,"“The town is beautiful!”"]],
+  mcq: [
+    ["What colour is the sea?", ["It's pink.", "It's blue.", "It's six."],1,"The sea is blue."],
+    ["Red and yellow make:", ["orange", "green", "black"],0,"Mix them and see!"],
+    ["Which is correct?", ["a cat black", "a blacks cat", "a black cat"],2,"The colour comes first."]]
+});

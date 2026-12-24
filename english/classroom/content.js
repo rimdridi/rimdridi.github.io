@@ -1,0 +1,61 @@
+/* My classroom : Prime English, p. 71 to 74 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  u: "Unit 5: My school", n: 14, t: "My classroom", p: "71 to 74", bg: "school",
+  talk: [
+    ["Adam", "Where's my book?", "أين كتابي؟"],
+    ["Lina", "Is it in your bag?", "هل هو في محفظتك؟"],
+    ["Adam", "No, it isn't.", "لا، ليس فيها."],
+    ["Lina", "Look! It's under the chair.", "انظر! إنّه تحت الكرسيّ."],
+    ["Adam", "Great! And where's my pen?", "رائع! وأين قلمي؟"],
+    ["Lina", "It's on your desk, Adam!", "إنّه على طاولتك يا آدم!"]],
+  words: [
+    ["p:in", "in", "في / داخل"],
+    ["p:on", "on", "على / فوق"],
+    ["p:under", "under", "تحت"],
+    ["x:desk", "desk", "طاولة القسم"],
+    ["x:chair", "chair", "كرسيّ"],
+    ["x:blackboard", "blackboard", "سبّورة"],
+    ["🚪", "door", "باب"],
+    ["x:window", "window", "نافذة"],
+    ["💻", "computer", "حاسوب"],
+    ["👩‍🏫", "teacher", "معلّم / معلّمة"],
+    ["🧑‍🎓", "pupil", "تلميذ / تلميذة"]],
+  say: [
+    ["❓", "Where's the ruler?", "أين المسطرة؟"],
+    ["🎒", "It's in the bag.", "إنّها في المحفظة."],
+    ["💻", "The computer is on the desk.", "الحاسوب على الطاولة."],
+    ["🐱", "The cat is under the chair.", "القطّ تحت الكرسيّ."],
+    ["👩‍🏫", "She's my English teacher.", "هي معلّمتي للإنجليزيّة."],
+    ["🧑‍🎓", "I'm a pupil.", "أنا تلميذ / تلميذة."]],
+  text: {t: "Where is Simsim?", parts: [
+    "Where is the cat? The pupils look for Simsim. He isn't on the desk. He isn't under the table.",
+    "“Is he in the schoolbag?” asks Lina. No! There's only a sandwich in the bag.",
+    "“Look at the window!” says the teacher. Simsim is in the garden, under a tree. He's sleeping!"],
+    qa: [["Is the cat on the desk?", "No, he isn't."], ["What is in the schoolbag?", "There's a sandwich in the bag."], ["Where is Simsim?", "He's in the garden, under a tree."]]},
+  gram: ["in, on, under", [["Question", "Answer"], ["Where's the pen?", "It's on the desk."], ["Where's the book?", "It's in the bag."], ["Where's the ball?", "It's under the chair."]], "أسأل عن المكان بـ Where's (أين؟). in للداخل، on لما يلمس السطح من فوق، under لما هو تحت."],
+  sound: ["في chair نسمع ch مثل «تش»، وفي school نسمعها مثل الكاف.", [["chair", "school",false], ["door", "floor",true], ["desk", "under",false]]],
+  rhyme: ["Where's my pencil? Where's my pen?", "On the table, look again!", "Where's my ruler? Where's my cat?", "Under the chair, imagine that!"],
+  pair: [["Where's your bag?", "It's under my desk."], ["Where's the teacher?", "She's in the classroom."], ["Is the book on the chair?", "No, it's in the bag."]],
+  write: ["Look at your classroom. Write four sentences with in, on, under.", "أنظر إلى قسمي وأكتب أربع جمل باستعمال in وon وunder.", "My book is on the desk. My pen is in the pencil case. My bag is under the chair. The teacher is in the classroom."],
+  sort: ["In, on or under?", ["in", "on", "under"], [["The water is … the glass.", "in"], ["The pens are … the pencil case.", "in"], ["The plate is … the table.", "on"], ["The hat is … my head.", "on"], ["The carpet is … my feet.", "under"], ["The grass is … the tree.", "under"]]],
+  points: [
+    "Where's = Where is [[أين؟]]",
+    "in the bag [[في الداخل]]",
+    "on the desk [[على السطح]]",
+    "under the chair [[تحت]]",
+    "a teacher, a pupil [[معلّم، تلميذ]]",
+    "Yes, it is. / No, it isn't. [[جواب قصير]]"],
+  quiz: [
+    ["“Where” asks for a place.",true,"Where's the bag? Under the desk."],
+    ["The hat on my head: the hat is under my head.",false,"It's on my head."],
+    ["A pupil learns at school.",true,"The teacher teaches, the pupil learns."],
+    ["“It isn't” means “It is not”.",true,"isn't = is not"],
+    ["I sit on a chair.",true,"The chair is for sitting."],
+    ["Fish live on the water.",false,"Fish live in the water."]],
+  fill: [["The fish is", "in", "the water."], ["The plate is", "on", "the table."], ["The cat sleeps", "under", "the bed."]],
+  tf: [["The cat is on the desk.",false,"“He isn't on the desk.”"], ["There is a sandwich in the bag.",true,"“There's only a sandwich in the bag.”"], ["Simsim is sleeping.",true,"“He's sleeping!”"]],
+  mcq: [
+    ["The teacher writes on the:", ["window", "blackboard", "chair"],1,"The blackboard is for writing."],
+    ["Where's the pen?", ["It's on the desk.", "It's a pen.", "It's red."],0,"Where: a place"],
+    ["I open the … to come in.", ["computer", "desk", "door"],2,"I come in by the door."]]
+});

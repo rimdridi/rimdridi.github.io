@@ -1,0 +1,62 @@
+/* Clothes : Prime English, p. 84 to 88 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  u: "Unit 6: My clothes", n: 17, t: "Clothes", p: "84 to 88", bg: "city",
+  talk: [
+    ["Mum", "Lina, are your clothes ready?", "لينا، هل ملابسك جاهزة؟"],
+    ["Lina", "Yes, Mum! This is my dress.", "نعم يا أمّي! هذا فستاني."],
+    ["Mum", "And what are these?", "وما هذه؟"],
+    ["Lina", "These are my new shoes.", "هذا حذائي الجديد."],
+    ["Mum", "They are beautiful! And the coat?", "إنّه جميل! والمعطف؟"],
+    ["Lina", "It's blue and very warm.", "إنّه أزرق ودافئ جدًّا."]],
+  words: [
+    ["👕", "T-shirt", "قميص قصير"],
+    ["x:shirt", "shirt", "قميص"],
+    ["x:pullover", "pullover", "كنزة صوفيّة"],
+    ["🧥", "coat", "معطف"],
+    ["👗", "dress", "فستان"],
+    ["x:skirt", "skirt", "تنّورة"],
+    ["x:jacket", "jacket", "سترة"],
+    ["👖", "trousers", "سروال"],
+    ["🧦", "socks", "جوارب"],
+    ["👞", "shoes", "حذاء"],
+    ["👟", "sneakers", "حذاء رياضي"],
+    ["🧢", "cap", "قبّعة"]],
+  say: [
+    ["👕", "This is a T-shirt.", "هذا قميص قصير."],
+    ["👖", "These are blue trousers.", "هذا سروال أزرق."],
+    ["👟", "These are my new sneakers.", "هذا حذائي الرياضي الجديد."],
+    ["🧥", "My coat is warm.", "معطفي دافئ."],
+    ["👗", "It's a beautiful dress.", "إنّه فستان جميل."],
+    ["🧢", "This is his cap.", "هذه قبّعته."]],
+  text: {t: "The washing line", parts: [
+    "Grandma washes the clothes. Now they are on the line, in the sun.",
+    "There is a red shirt, a green skirt and a yellow T-shirt. There are six white socks, too.",
+    "Oh no! The wind takes a sock. Simsim the cat catches it. “Thank you, Simsim!” says Grandma."],
+    qa: [["Where are the clothes?", "They are on the line."], ["What colour is the skirt?", "It's green."], ["Who catches the sock?", "Simsim the cat catches it."]]},
+  gram: ["This is a… / These are…", [["One", "Two or more"], ["This is a coat.", "These are coats."], ["This is a dress.", "These are dresses."], ["", "These are trousers."]], "trousers وsocks وshoes جمع دائمًا في هذه الجمل: These are trousers (ولا أقول a trousers). الكلمات التي تنتهي بـ s تأخذ es: dress, dresses."],
+  sound: ["في shirt وskirt نسمع نفس الصوت في الوسط.", [["shirt", "skirt",true], ["coat", "boat",true], ["shoes", "socks",false]]],
+  rhyme: ["Hang the shirt and hang the skirt,", "Wash away the mud and dirt!", "Socks and trousers, one, two, three,", "Dancing on the line with me!"],
+  pair: [["What's this?", "It's a pullover."], ["What are these?", "They're sneakers."], ["What colour is your T-shirt?", "It's white."]],
+  write: ["Write about your favourite clothes.", "أكتب أربع جمل عن ملابسي المفضّلة وألوانها.", "This is my favourite T-shirt. It's green. These are my jeans. They're blue."],
+  sort: ["This is or these are?", ["This is", "These are"], [["a cap", "This is"], ["a dress", "This is"], ["a jacket", "This is"], ["trousers", "These are"], ["socks", "These are"], ["shoes", "These are"]]],
+  points: [
+    "This is a shirt. [[هذا قميص]]",
+    "These are socks. [[هذه جوارب]]",
+    "trousers: always with “these are” [[جمع دائمًا]]",
+    "one dress, two dresses [[أضيف es]]",
+    "new clothes, old clothes [[ملابس جديدة، قديمة]]",
+    "A warm coat for winter [[معطف دافئ للشتاء]]"],
+  quiz: [
+    ["Socks are for my feet.",true,"Socks and shoes: feet"],
+    ["We say: This is a trousers.",false,"These are trousers."],
+    ["A cap is for my head.",true,"The cap is on my head."],
+    ["A coat is for summer.",false,"A coat is for winter."],
+    ["One dress, two dresses.",true,"dress + es"],
+    ["Sneakers are sports shoes.",true,"I run with sneakers."]],
+  fill: [["", "This", "is a red shirt."], ["", "These", "are my new shoes."], ["I put my socks on my", "feet", "."]],
+  tf: [["The skirt is green.",true,"“A green skirt”"], ["There are four socks.",false,"There are six socks."], ["Grandma washes the clothes.",true,"“Grandma washes the clothes.”"]],
+  mcq: [
+    ["It's cold! Take your:", ["cap", "coat", "T-shirt"],1,"A coat is warm."],
+    ["… are my socks.", ["These", "This", "It"],0,"Socks: many"],
+    ["The plural of “dress” is:", ["dress", "dresss", "dresses"],2,"dress + es"]]
+});

@@ -1,0 +1,63 @@
+/* My school : Prime English, p. 75 to 78 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  u: "Unit 5: My school", n: 15, t: "My school", p: "75 to 78", bg: "school",
+  talk: [
+    ["Sam", "Is this your school, Yasmine?", "هل هذه مدرستك يا ياسمين؟"],
+    ["Yasmine", "Yes! It's big and beautiful.", "نعم! إنّها كبيرة وجميلة."],
+    ["Sam", "How many classrooms are there?", "كم قسمًا فيها؟"],
+    ["Yasmine", "There are thirteen classrooms.", "فيها ثلاثة عشر قسمًا."],
+    ["Sam", "Is there a playground?", "هل فيها ساحة؟"],
+    ["Yasmine", "Yes, there is. Come and play!", "نعم. تعال نلعب!"]],
+  words: [
+    ["🏫", "school", "مدرسة"],
+    ["x:playground", "playground", "ساحة اللعب"],
+    ["s:circle", "circle", "دائرة"],
+    ["s:square", "square", "مربّع"],
+    ["s:triangle", "triangle", "مثلّث"],
+    ["s:rectangle", "rectangle", "مستطيل"],
+    ["n:13", "thirteen", "ثلاثة عشر"],
+    ["n:14", "fourteen", "أربعة عشر"],
+    ["n:15", "fifteen", "خمسة عشر"],
+    ["n:16", "sixteen", "ستّة عشر"],
+    ["n:17", "seventeen", "سبعة عشر"],
+    ["n:18", "eighteen", "ثمانية عشر"],
+    ["n:19", "nineteen", "تسعة عشر"]],
+  say: [
+    ["🏫", "This is my school.", "هذه مدرستي."],
+    ["❓", "How many teachers are there?", "كم معلّمًا هناك؟"],
+    ["👩‍🏫", "There are fifteen teachers.", "هناك خمسة عشر معلّمًا."],
+    ["🛝", "There is one playground.", "توجد ساحة واحدة."],
+    ["🔺", "It's a red triangle.", "إنّه مثلّث أحمر."],
+    ["🤝", "We work together.", "نعمل معًا."]],
+  text: {t: "Our school", parts: [
+    "Welcome to our school! There are fourteen classrooms and one big playground.",
+    "There are sixteen teachers. My teacher is very kind. There are nineteen pupils in my class.",
+    "Look at the door: it's a blue rectangle. And the clock is a big white circle. I love my school!"],
+    qa: [["How many classrooms are there?", "There are fourteen classrooms."], ["How many pupils are there in the class?", "There are nineteen pupils."], ["What shape is the clock?", "It's a circle."]]},
+  gram: ["There is / There are", [["One", "Many"], ["There is one door.", "There are two doors."], ["There is a playground.", "There are six windows."], ["Is there a garden?", "How many trees are there?"]], "أقول There is للمفرد وThere are للجمع (يوجد / توجد). للسؤال عن العدد: How many + الجمع + are there؟"],
+  sound: ["أطيل النهاية teen في fourteen، ولا أخلط بينها وبين forty (40).", [["fifteen", "sixteen",true], ["door", "four",true], ["thirteen", "thirty",false]]],
+  rhyme: ["Thirteen, fourteen, learn with me,", "Fifteen, sixteen, climb a tree!", "Seventeen, eighteen, jump up high,", "Nineteen birds are in the sky!"],
+  pair: [["How many windows are there in our classroom?", "There are three windows."], ["Is there a playground in your school?", "Yes, there is."], ["What shape is this book?", "It's a rectangle."]],
+  write: ["Describe your school in four sentences.", "أصف مدرستي في أربع جمل باستعمال There is وThere are.", "My school is big. There are twelve classrooms. There is one playground. There are many trees."],
+  sort: ["There is or there are?", ["There is", "There are"], [["one playground", "There is"], ["a door", "There is"], ["a blackboard", "There is"], ["two windows", "There are"], ["thirteen desks", "There are"], ["many pupils", "There are"]]],
+  points: [
+    "There is + one [[يوجد (مفرد)]]",
+    "There are + many [[يوجد (جمع)]]",
+    "How many… are there? [[كم يوجد من…؟]]",
+    "thirteen, fifteen, eighteen: look at the spelling! [[أنتبه إلى الكتابة]]",
+    "circle, square, triangle, rectangle [[دائرة، مربّع، مثلّث، مستطيل]]",
+    "13 to 19 end in “teen”. [[تنتهي بـ teen]]"],
+  quiz: [
+    ["“There are” is for one thing.",false,"There is one door."],
+    ["A triangle has three sides.",true,"Tri = three"],
+    ["“Fifteen” is 15.",true,"5: five, 15: fifteen"],
+    ["We write: fiveteen.",false,"fifteen"],
+    ["A ball is a square.",false,"A ball is round, like a circle."],
+    ["After eighteen comes nineteen.",true,"18, 19"]],
+  fill: [["There", "are", "two doors."], ["There", "is", "one playground."], ["How", "many", "classrooms are there?"]],
+  tf: [["There are sixteen teachers.",true,"“There are sixteen teachers.”"], ["The door is a blue circle.",false,"The door is a blue rectangle."], ["There is one playground.",true,"“One big playground.”"]],
+  mcq: [
+    ["How many girls are there?", ["Yes, there is.", "There are seventeen girls.", "They are tall."],1,"How many: a number"],
+    ["A shape with three sides:", ["triangle", "square", "circle"],0,"Three sides: triangle"],
+    ["Which is correct?", ["There is six pens.", "There are a pen.", "There are six pens."],2,"Six: many"]]
+});

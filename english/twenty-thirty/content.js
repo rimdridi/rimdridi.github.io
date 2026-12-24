@@ -1,0 +1,61 @@
+/* Twenty, thirty : Prime English, p. 102 to 105 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  u: "Unit 7: It's 6 o'clock", n: 20, t: "Twenty, thirty", p: "102 to 105", bg: "city",
+  talk: [
+    ["Sam", "What time is the film, Lina?", "على أيّ ساعة الفيلم يا لينا؟"],
+    ["Lina", "It's at five thirty.", "على الخامسة والنصف."],
+    ["Sam", "And what time is it now?", "وكم الساعة الآن؟"],
+    ["Lina", "It's five fifteen.", "إنّها الخامسة وخمس عشرة دقيقة."],
+    ["Sam", "We are late! Let's run!", "نحن متأخّران! هيّا نركض!"],
+    ["Lina", "No, Sam! The cinema is next door!", "لا يا سام! السينما بجانبنا!"]],
+  words: [
+    ["n:20", "twenty", "عشرون"],
+    ["n:30", "thirty", "ثلاثون"],
+    ["n:40", "forty", "أربعون"],
+    ["n:50", "fifty", "خمسون"],
+    ["n:60", "sixty", "ستّون"],
+    ["n:21", "twenty-one", "واحد وعشرون"],
+    ["n:35", "thirty-five", "خمسة وثلاثون"],
+    ["n:48", "forty-eight", "ثمانية وأربعون"],
+    ["t:9:30", "nine thirty", "التاسعة والنصف"],
+    ["t:10:15", "ten fifteen", "العاشرة والربع"],
+    ["t:2:45", "two forty-five", "الثالثة إلّا الربع"]],
+  say: [
+    ["🔢", "I'm number twenty-two.", "أنا رقم اثنان وعشرون."],
+    ["🎬", "The film is at five thirty.", "الفيلم على الخامسة والنصف."],
+    ["🕤", "It's nine thirty.", "إنّها التاسعة والنصف."],
+    ["✈️", "The plane is at ten fifteen.", "الطائرة على العاشرة والربع."],
+    ["🏃", "We are late!", "نحن متأخّرون!"],
+    ["🚌", "The bus is at eight forty.", "الحافلة على الثامنة وأربعين دقيقة."]],
+  text: {t: "At the airport", parts: [
+    "It's ten thirty. Yasmine and her dad are at the airport. They are waiting for Grandma.",
+    "The plane from Paris is at eleven fifteen. There are forty-five minutes to wait. They eat a sandwich.",
+    "It's eleven twenty. “Look, Dad! Grandma is here! She's wearing a big orange hat!”"],
+    qa: [["Where are Yasmine and her dad?", "They are at the airport."], ["What time is the plane from Paris?", "It's at eleven fifteen."], ["What is Grandma wearing?", "She's wearing a big orange hat."]]},
+  gram: ["Numbers and time", [["Number", "In words", "Time"], ["21", "twenty-one", "It's three twenty-one."], ["30", "thirty", "It's three thirty."], ["45", "forty-five", "It's three forty-five."]], "أقول العشرات أوّلًا ثمّ الآحاد وبينهما خطّ صغير: twenty-one. ولقراءة الساعة الرقميّة أقول الساعات ثمّ الدقائق: three thirty. انتبه: forty بلا u."],
+  sound: ["نفرّق بين thirteen (نضغط على الآخر) وthirty (نضغط على الأوّل).", [["thirty", "thirteen",false], ["fifty", "fifteen",false], ["twenty", "plenty",true]]],
+  rhyme: ["Twenty, thirty, forty, fifty,", "Learn your numbers, they are nifty!", "Fifty-eight and fifty-nine,", "Sixty minutes, right on time!"],
+  pair: [["What time is it now?", "It's ten forty-five."], ["What time is the bus?", "It's at seven thirty."], ["What number is this: 52?", "It's fifty-two."]],
+  write: ["Write three times and what you do.", "أكتب ثلاثة أوقات من يومي وماذا يحدث فيها.", "It's seven thirty: breakfast is ready. It's ten fifteen: we are playing. It's twelve forty: I'm eating."],
+  sort: ["Smaller or bigger than thirty?", ["Smaller", "Bigger"], [["twenty-two", "Smaller"], ["thirteen", "Smaller"], ["twenty-nine", "Smaller"], ["thirty-one", "Bigger"], ["forty", "Bigger"], ["fifty-six", "Bigger"]]],
+  points: [
+    "twenty, thirty, forty, fifty, sixty [[20، 30، 40، 50، 60]]",
+    "twenty-one, twenty-two: with a dash [[بخطّ صغير]]",
+    "forty: no u! [[بلا u]]",
+    "hours + minutes: nine thirty [[الساعات ثمّ الدقائق]]",
+    "At five thirty [[على الخامسة والنصف]]",
+    "thirteen is 13, thirty is 30 [[لا أخلط بينهما]]"],
+  quiz: [
+    ["“Forty” has no u.",true,"four, fourteen, forty"],
+    ["Thirty is 13.",false,"Thirteen is 13. Thirty is 30."],
+    ["There are sixty minutes in an hour.",true,"60 minutes"],
+    ["“Twenty-five” is 25.",true,"twenty + five"],
+    ["We say: one-and-twenty.",false,"twenty-one"],
+    ["8:30 is eight thirty.",true,"hours, then minutes"]],
+  fill: [["Forty-one, forty-two,", "forty-three", "."], ["Twenty and ten is", "thirty", "."], ["There are", "sixty", "minutes in one hour."]],
+  tf: [["They are waiting for Grandpa.",false,"They are waiting for Grandma."], ["The plane is from Paris.",true,"“The plane from Paris”"], ["Grandma's hat is orange.",true,"“A big orange hat”"]],
+  mcq: [
+    ["10:45 is:", ["ten fifty-four", "ten forty-five", "ten fifteen"],1,"10, then 45"],
+    ["How do you write 36?", ["thirty-six", "thirteen-six", "sixty-three"],0,"thirty + six"],
+    ["The film is at 5:30. It's 5:50 now. You are:", ["ready", "early", "late"],2,"5:50 is after 5:30."]]
+});
