@@ -53,6 +53,14 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "a5q-hafidha", subject: "reading", level: 5, icon: "👛", title: "سرّ الحافظة: وطن في الجيب", desc: "عائدة تعيش في مرسيليا وتخفي سرًّا في حافظتها: أتعلّم فصل الأحداث الرئيسيّة عن التفاصيل.", date: "2026-12-24", dir: "reading/a5q-hafidha/", with: ["a5-hal"], draft: true},
+    {id: "a5q-qalb", subject: "reading", level: 5, icon: "🐕", title: "وقرع القلب صدري: صديق على أربع قوائم", desc: "كلب خائف يصير صديقًا ثمّ تصيبه عربة: أحوّل الأحداث إلى عناوين قصيرة.", date: "2026-12-24", dir: "reading/a5q-qalb/", with: ["a5-li-ajlih"], draft: true},
+    {id: "a5q-sihr", subject: "reading", level: 5, icon: "🎩", title: "انقلب السحر على الساحر: لعبة خطرة", desc: "طفل يقلّد ساحرًا فتعلق حبّة حمّص في أذنه: أقسّم النصّ إلى ثلاثة أحداث كبرى.", date: "2026-12-24", dir: "reading/a5q-sihr/", with: ["a5-ism-fail"], draft: true},
+    {id: "a5q-rif", subject: "reading", level: 5, icon: "🌾", title: "شهر في الريف: طبيعة تشفي وصداقة تُسعد", desc: "طفل هزيل يستعيد صحّته مع مريومة: ألخّص شهرًا كاملًا في أسطر.", date: "2026-12-24", dir: "reading/a5q-rif/", with: ["a5-hal"], draft: true},
+    {id: "a5q-nur", subject: "reading", level: 5, icon: "👁️", title: "وسطع النور وضّاء: العلم والصبر", desc: "طبيب يعود إلى بيته فيجد عينين مريضتين: أستعمل أدوات الربط في التلخيص.", date: "2026-12-24", dir: "reading/a5q-nur/", with: ["a5-li-ajlih"], draft: true},
+    {id: "a5q-jadda", subject: "reading", level: 5, icon: "👵", title: "حنوّ الجدّة: ملجأ آمن", desc: "طفل يختبئ خلف جدّته: ألخّص قصيدة طريفة وأفهم حجّة الجدّة.", date: "2026-12-24", dir: "reading/a5q-jadda/", with: ["a5-ism-maful"], draft: true},
+    {id: "a5q-banat", subject: "reading", level: 5, icon: "🌴", title: "ذات البنات الخمس: أقيّم: نخلة لا تباع", desc: "رجل فقير ونخلة عزيزة ورسالة منقذة: ألخّص وحدي.", date: "2026-12-24", dir: "reading/a5q-banat/", with: ["a5-ism-maful"], draft: true},
+    {id: "a5q-sadaqa", subject: "reading", level: 5, icon: "🎀", title: "نشأة صداقة: أدمج: جحش في غرفة فندق", desc: "كاتب يشتري جحشًا دون أن يقصد: أدمج التلخيص والحال والمفعول لأجله.", date: "2026-12-24", dir: "reading/a5q-sadaqa/", with: ["a5-ism-fail"], draft: true},
     {id: "a5q-hattab", subject: "reading", level: 5, icon: "📺", title: "عمّي حطّاب: سهرة أفضل من التلفاز", desc: "ضيف يطفئ التلفاز ثمّ يسحر الجميع بحكاياته: أحدّد أركان السهرة.", date: "2026-12-24", dir: "reading/a5q-hattab/", with: ["a5-zaman"], draft: true},
     {id: "a5q-faris", subject: "reading", level: 5, icon: "🏇", title: "فارس رغم أنفي: بطل بالصدفة", desc: "راكب خائف يصير بطلًا في عيون رفاقه: أميّز الحقيقة من المظهر.", date: "2026-12-24", dir: "reading/a5q-faris/", with: ["a5-makan"], draft: true},
     {id: "a5q-arnab", subject: "reading", level: 5, icon: "🐇", title: "الأسد والأرنب: الذكاء يغلب القوّة", desc: "أرنب تقود أسدًا إلى بئر: أكتشف مشروع كلّ شخصيّة ومن ساعد ومن عرقل.", date: "2026-12-24", dir: "reading/a5q-arnab/", with: ["a5-mithal-marfu"], draft: true},
@@ -1079,14 +1087,14 @@ window.SITE = {
         {t: "رحلة في الصحراء (للتقييم) – أحمد أمين البديري", p: 59, lesson: "a5q-sahra"},
         {t: "ابني يفاجئني (للإدماج) – عبد الوهاب الفقيه رمضان", p: 60, lesson: "a5q-ibni"}]},
       {e: "✂️", unit: "ألخّص النصّ السردي", items: [
-        {t: "سرّ الحافظة", p: 63, lesson: "a5q-hafidha"},
-        {t: "وقرع القلب صدري", p: 66, lesson: "a5q-qalb"},
-        {t: "انقلب السحر على الساحر", p: 69, lesson: "a5q-sihr"},
-        {t: "شهر في الريف", p: 72, lesson: "a5q-rif"},
-        {t: "وسطع النور وضّاء", p: 75, lesson: "a5q-nur"},
-        {t: "حنوّ الجدّة (قصيدة)", p: 78, lesson: "a5q-jadda"},
-        {t: "ذات البنات الخمس (للتقييم)", p: 80, lesson: "a5q-banat"},
-        {t: "نشأة صداقة (للإدماج)", p: 81, lesson: "a5q-sadaqa"}]},
+        {t: "سرّ الحافظة – فرج المسلّمي والغربي المسلّمي", p: 63, lesson: "a5q-hafidha"},
+        {t: "وقرع القلب صدري – غي دي موباسان، تلخيص نظمي راشد", p: 66, lesson: "a5q-qalb"},
+        {t: "انقلب السحر على الساحر – ميخائيل نعيمة", p: 69, lesson: "a5q-sihr"},
+        {t: "شهر في الريف – محمود تيمور", p: 72, lesson: "a5q-rif"},
+        {t: "وسطع النور وضّاء – يحيى حقّي", p: 75, lesson: "a5q-nur"},
+        {t: "حنوّ الجدّة (قصيدة) – أحمد شوقي", p: 78, lesson: "a5q-jadda"},
+        {t: "ذات البنات الخمس (للتقييم) – الطيّب صالح", p: 80, lesson: "a5q-banat"},
+        {t: "نشأة صداقة (للإدماج) – توفيق الحكيم", p: 81, lesson: "a5q-sadaqa"}]},
       {e: "🖼️", unit: "أحدّد خصائص النصّ الوصفي", items: [
         {t: "الأنامل المبدعة", p: 84, lesson: "a5q-anamil"},
         {t: "الأيدي الساحرة", p: 87, lesson: "a5q-aydi"},
