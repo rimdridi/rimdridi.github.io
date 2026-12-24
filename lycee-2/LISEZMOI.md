@@ -17,3 +17,6 @@
 - `$` suivi de `{` est réservé aux figures : ne jamais commencer une formule par une accolade.
 
 Le nom de l'enseignante, Rim Dridi, est ajouté par le moteur. Aucun énoncé, page ni image du manuel : numéro, page et corrigé rédigé.
+
+## Anglais (`english/`)
+Six étapes par leçon, sur le manuel Perform to Learn : la leçon appelle `EL.page({…})` (moteur dans `english/outils.js`, champs décrits en tête, modèle `english/l01.js`) et non `LY.page`. Page en anglais simple ; `[[نص عربي]]` = aide arabe cachée derrière un bouton.
