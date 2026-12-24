@@ -51,6 +51,12 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "hulm-yatahaqqaq", subject: "reading", level: 6, icon: "🌳", title: "الحلم يتحقّق: أدمج: عمل جماعي وسرد خطّي", desc: "عائلة تحوّل ساحة قاحلة إلى جنّة خضراء: أدمج ما تعلّمته في الوحدة الثانية.", date: "2026-12-24", dir: "reading/hulm-yatahaqqaq/", draft: true},
+    {id: "tariqi-manzil", subject: "reading", level: 6, icon: "👟", title: "في طريقي إلى المنزل: أقيّم: خطّي أم غير خطّي؟", desc: "عائد إلى حيّه بعد غياب، والناس لا يذكرون إلّا عرجه: أقيّم وحدي ما تعلّمته.", date: "2026-12-24", dir: "reading/tariqi-manzil/", draft: true},
+    {id: "habb-muluk", subject: "reading", level: 6, icon: "🍒", title: "حبّ الملوك: قصّة شجرة من آخرها", desc: "صداقة بين إنسان وشجرة كرز: أرتّب عشرين ربيعًا من الذكريات.", date: "2026-12-24", dir: "reading/habb-muluk/", draft: true},
+    {id: "fayd-umuma", subject: "reading", level: 6, icon: "🤱", title: "فيض أمومة: الحاضر والذكريات", desc: "أمّ تتأمّل رضيعها وتتذكّر انتظارها الطويل: أميّز زمن الحاضر من زمن الذكرى.", date: "2026-12-24", dir: "reading/fayd-umuma/", draft: true},
+    {id: "sayyarat-ujra", subject: "reading", level: 6, icon: "🚕", title: "في سيّارة الأجرة: السرد الخطّي والمواقف", desc: "رضيع ودخان في سيّارة مغلقة: أتتبّع المواقف وأدافع عن حقّي في هواء نقيّ.", date: "2026-12-24", dir: "reading/sayyarat-ujra/", draft: true},
+    {id: "akh-munqidh", subject: "reading", level: 6, icon: "🏦", title: "الأخ المنقذ: الرجوع إلى أسباب المشكل", desc: "تاجر مهدّد بفقدان منزله يتذكّر كيف بدأ كلّ شيء: أرتّب الأسباب والنتائج.", date: "2026-12-24", dir: "reading/akh-munqidh/", draft: true},
     {id: "nida", subject: "reading", level: 6, icon: "✈️", title: "نداء: البدء من النهاية", desc: "طبيب يطلب مقعدًا لمريضة في طائرة ممتلئة: أكتشف قصّة تبدأ من آخرها.", date: "2026-12-24", dir: "reading/nida/", draft: true},
     {id: "hudn-waha", subject: "reading", level: 6, icon: "🌴", title: "حضن الواحة: العودة إلى الماضي في قصيدة", desc: "شاعر يعود إلى واحته ويتذكّر رحيله: أكتشف السرد غير الخطّي في الشعر.", date: "2026-12-24", dir: "reading/hudn-waha/", draft: true},
     {id: "nida-marai", subject: "reading", level: 6, icon: "🐄", title: "نداء المراعي البعيدة: سرد خطّي بين الريف والمدينة", desc: "فلّاح شيخ وبقرته في المدينة: أتتبّع رحلة الذهاب والعودة وأقارن بين مكانين.", date: "2026-12-24", dir: "reading/nida-marai/", draft: true},
@@ -302,12 +308,12 @@ window.SITE = {
         {t: "نداء المراعي البعيدة – عبد الواحد براهم", p: 45, lesson: "nida-marai"},
         {t: "حضن الواحة – أحمد اللغماني", p: 49, lesson: "hudn-waha"},
         {t: "نداء – علي دب", p: 52, lesson: "nida"},
-        {t: "الأخ المنقذ – محمّد المصمودي", p: 56},
-        {t: "في سيّارة الأجرة – الحسن واد الرحمان", p: 60},
-        {t: "فيض أمومة – بوراوي عجينة", p: 63},
-        {t: "حبّ الملوك – ميخائيل نعيمه", p: 66},
-        {t: "في طريقي إلى المنزل (للتقييم) – محمّد المصمودي", p: 69},
-        {t: "الحلم يتحقّق (للإدماج) – الطاهر علي عمران", p: 71}]},
+        {t: "الأخ المنقذ – محمّد المصمودي", p: 56, lesson: "akh-munqidh"},
+        {t: "في سيّارة الأجرة – الحسن واد الرحمان", p: 60, lesson: "sayyarat-ujra"},
+        {t: "فيض أمومة – بوراوي عجينة", p: 63, lesson: "fayd-umuma"},
+        {t: "حبّ الملوك – ميخائيل نعيمه", p: 66, lesson: "habb-muluk"},
+        {t: "في طريقي إلى المنزل (للتقييم) – محمّد المصمودي", p: 69, lesson: "tariqi-manzil"},
+        {t: "الحلم يتحقّق (للإدماج) – الطاهر علي عمران", p: 71, lesson: "hulm-yatahaqqaq"}]},
       {e: "🎨", unit: "أقرأ نصوصًا سرديّة تتضمّن مقاطع وصفيّة", items: [
         {t: "الربيع – جعفر ماجد", p: 73},
         {t: "عزفت فأطرب – محمود تيمور", p: 76},
