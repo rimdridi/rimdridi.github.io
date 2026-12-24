@@ -1,0 +1,7 @@
+(() => {
+  const P = [["مستطيل أحمر", "الأحمر: دماء الشهداء."], ["دائرة بيضاء", "الأبيض: السلام."], ["هلال أحمر", "الهلال: انتماؤنا العربي الإسلامي."], ["نجمة خماسيّة حمراء", "النجمة: قواعد الإسلام الخمس."]], X = ["مثلّث أخضر", "شمس صفراء"]; let n = 0;
+  const el = IJ.stage("🚩 أصنع علم بلادي", `<div data-a></div><p style="font-weight:800;text-align:center">أضيف العناصر بالترتيب الصحيح:</p><div class="ctrl" data-b></div><div class="say" aria-live="polite" data-f></div>`), $ = k => el.querySelector(`[data-${k}]`);
+  const start = () => { n = 0; $("a").innerHTML = ALM(0); $("f").textContent = "بماذا أبدأ؟"; $("b").innerHTML = IJ.rnd([...P.map(p => p[0]), ...X]).map(t => `<button type="button" class="btn small alt" data-t="${t}">${t}</button>`).join(""); $("b").querySelectorAll("button").forEach(b => b.onclick = () => { const i = P.findIndex(p => p[0] === b.dataset.t); if (i < 0) { b.disabled = true; $("f").textContent = "❌ هذا العنصر ليس في علمنا."; } else if (i !== n) $("f").textContent = "🤔 العنصر موجود، لكن ليس الآن. ماذا يأتي قبله؟"; else { n++; b.remove(); $("a").innerHTML = ALM(n); $("f").textContent = "✅ " + P[i][1]; if (n === 4) { $("f").textContent += " 🎉 تحيا تونس!"; $("b").innerHTML = `<button type="button" class="btn small">من جديد</button>`; $("b").firstChild.onclick = start; } } }); };
+  start();
+})();
+IJ.azwaj("الرمز ومعناه", [["🔴 الأحمر", "دماء الشهداء"], ["⚪ الأبيض", "السلام"], ["⛵ السفينة", "الحرّيّة"], ["🦁 الأسد", "النظام"], ["⚖️ الميزان", "العدالة"], ["🎵 حماة الحمى", "النشيد الرسمي"]]);
