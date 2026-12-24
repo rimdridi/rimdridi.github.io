@@ -58,7 +58,6 @@ body{background:var(--sky2)}
 
 /* feuille de travail imprimable (style du modèle PDF) */
 .sheet{background:#fff;border:3px double #1f4e79;outline:2px solid #1f4e79;outline-offset:4px;border-radius:14px;padding:26px 30px;margin:20px auto;position:relative;overflow:hidden;font-size:18px}
-.sheet::after{content:var(--teacher,"ريم الدريدي");position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(80px,15vw,150px);font-weight:800;color:#1f4e79;opacity:.06;transform:rotate(-35deg);pointer-events:none}
 .sheet h1{color:#1f4e79;text-align:center;font-size:30px;margin:0;border-bottom:3px solid #1f4e79;padding-bottom:4px}
 .sheet .meta{text-align:center;margin:6px 0}
 .sheet h2{color:#1f4e79;font-size:24px;margin:22px 0 10px}
@@ -88,6 +87,7 @@ body{background:var(--sky2)}
   body{background:#fff;font-size:15px}
   .page{padding:0;max-width:none}
   .sheet{box-shadow:none;margin:0;page-break-after:always}
+  .sheet:not(:has(~.sheet)){page-break-after:auto}
   .sheet .draw{min-height:300px;break-inside:avoid}
   .box,.shape-card{break-inside:avoid}
 }

@@ -3,6 +3,7 @@ window.UI = (() => {
   const S = window.SITE;
   // racine du site, déduite de l'adresse de ce script
   const root = new URL(".", document.currentScript.src).href;
+  document.head.append(Object.assign(document.createElement("script"), {src: root + "ism.js"})); // الاسم في خلفيّة الأوراق
   const esc = t => String(t ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
   const LEVELS = {1: "الأولى", 2: "الثانية", 3: "الثالثة", 4: "الرابعة", 5: "الخامسة", 6: "السادسة"};
   const has = (l, n) => l.level === n || !!l.also?.includes(n);          // الدرس معروض في هذا المستوى؟

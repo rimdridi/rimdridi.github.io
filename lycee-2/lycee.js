@@ -2,6 +2,7 @@
    Une matière = un dossier avec plan.js ; un chapitre = <matière>/<id>.js. Mode d'emploi : LISEZMOI.md */
 (() => {
   const R = String.raw, prof = "Rim Dridi";
+  document.head.append(Object.assign(document.createElement("script"), {src: new URL("../ism.js", document.currentScript.src).href})); // nom en filigrane des feuilles imprimées
   /* Matières : chaque dossier <matière>/ a son plan.js qui appelle LY.matiere({...}) */
   const matieres = {}, matiere = m => { m.tous = m.tomes.flatMap(t => t.ch.map((c, i) => ({id: c[0], titre: c[1], sous: c[2], tome: t.court, n: i + 1}))); matieres[m.id] = m; };
 

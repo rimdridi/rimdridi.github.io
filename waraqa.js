@@ -2,6 +2,7 @@
    WARAQA({subject, level, title, name, back, answers, body, memo}) construit la page ; le nom vient de data.js. */
 window.WQ = (() => {
   const ROOT = document.currentScript.src.replace(/waraqa\.js.*$/, "");
+  document.head.append(Object.assign(document.createElement("script"), {src: ROOT + "ism.js"})); // الاسم في خلفيّة الأوراق
   const at = (x, y, k, g) => `<g transform="translate(${x} ${y}) scale(${k})">${g}</g>`;
   const svg = (w, h, label, g) => `<svg viewBox="0 0 ${w} ${h}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true"'} style="width:100%;height:auto;display:block;direction:ltr">${g}</svg>`;
   const O = {
