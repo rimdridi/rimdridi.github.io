@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>أتدرّب: تكوين الأعداد الكسريّة وكتابتها وقراءتها – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍕</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "أتدرّب: تكوين الكسور", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: b("1. أكتب الكسر الممثّل للجزء الملوّن وأقرؤه", col(3, ...[[3, 8, "ثلاثة أثمان"], [4, 5, "أربعة أخماس"], [5, 6, "خمسة أسداس"]].map(([n, k, t]) => G.fig(104, 104, `<g transform="translate(2 2)">${G.pie(n, k)}</g>`, "قرص", 105) + d(`{${n}/${k}} : ${t}`, "l"))))
++ b("2. أكمل الجدول", tb(["القسمة", "البسط", "المقام", "الخارج الصحيح"], ["22 ÷ 7", d("22"), d("7"), d("{22/7}")], [d("9 ÷ 4"), "9", "4", d("{9/4}")], ["6 ÷ 11", d("6"), d("11"), d("{6/11}")]))
++ b("3. بالأرقام أو بالحروف", tb(null, ["{3/7}", d("ثلاثة أسباع"), "خُمسان", d("{2/5}")], ["{5/12}", d("خمسة على اثني عشر"), "أحد عشر ربعًا", d("{11/4}")]))
++ b("4. وضعيّة: الحوض", `<p>في حوض 45 سمكة: 20 حمراء والباقي زرقاء.</p>${q("أ) أكتب الكسر الممثّل للحمراء بالنسبة إلى المجموع.", "{20/45}")}${q("ب) أكتب الكسر الممثّل للحمراء بالنسبة إلى الزرقاء.", "45 − 20 = 25، إذن {20/25}")}`),
+    memo: ["المقام يسمّي الأجزاء، والبسط يعدّها."]
+  });
+}
+</script>
+</body>
+</html>

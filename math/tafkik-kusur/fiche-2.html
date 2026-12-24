@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>أتدرّب: تفكيك الأعداد الكسريّة وتركيبها – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧱</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "أتدرّب: تفكيك الكسور", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: b("1. ألوّن بلونين وأكتب المجموع", col(2, ...[[7, 9], [5, 6]].map(([n, k]) => G.bars(0, k, 270) + `<p>{${n}/${k}} = ${m(`{${n - 2}/${k}}`)} + ${m(`{2/${k}}`)}</p>`)))
++ b("2. أفكّك إلى عدد صحيح وكسر أصغر من 1", tb(["العدد", "الخارج", "الباقي", "التفكيك"], ["{11/4}", d("2"), d("3"), d("2 + {3/4}")], ["{25/6}", d("4"), d("1"), d("4 + {1/6}")], ["{17/3}", d("5"), d("2"), d("5 + {2/3}")]))
++ b("3. أركّب", col(3, `<p>6 + {3/5} = ${m("{33/5}")}</p>`, `<p>2 + {7/9} = ${m("{25/9}")}</p>`, `<p>10 + {1/4} = ${m("{41/4}")}</p>`))
++ b("4. وضعيّة: المرطّبات", `<p>كلّ مرطّبة مقسّمة إلى 12 جزءًا. أكلت العائلة 5 أجزاء، والجارة 7، والضيوف 9.</p>${q("أ) أكتب الكسر الممثّل لكلّ ما وُزّع، ثمّ فكّكه.", "{5/12} + {7/12} + {9/12} = {21/12} = 1 + {9/12}")}${q("ب) كم جزءًا بقي من مرطّبتين؟", "2 × 12 = 24، ثمّ 24 − 21 = 3 أجزاء")}`),
+    memo: ["أفكّك البسط، والمقام لا يتغيّر."]
+  });
+}
+</script>
+</body>
+</html>

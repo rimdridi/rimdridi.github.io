@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>أتدرّب: الضرب والقسمة في مجموعة الأعداد العشريّة – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✖️</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "أتدرّب: الضرب والقسمة", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: b("1. أنجز بالوضع العمودي", `<style>.vg{height:88px;border:2px dashed #d9cfee;border-radius:12px}</style>` + col(4, ...[["4,3 × 2,6", "11,18"], ["0,75 × 48", "36"], ["15,3 ÷ 1,8", "8,5"], ["21 ÷ 0,35", "60"]].map(([x, r]) => c(x) + `<div class="vg"></div><p style="text-align:center">${m(r)}</p>`)))
++ b("2. أحسب بسرعة", col(3, `<p>83,4 × 0,1 = ${m("8,34")}</p><p>47 ÷ 0,01 = ${m("4700")}</p>`, `<p>6,05 × 100 = ${m("605")}</p><p>3,8 ÷ 0,1 = ${m("38")}</p>`, `<p>5,6 ÷ 100 = ${m("0,056")}</p><p>920 × 0,001 = ${m("0,92")}</p>`))
++ b("3. أعرف أنّ 28 × 45 = 1260", tb(null, ["2,8 × 4,5", "0,28 × 4,5", "126 ÷ 45", "12,6 ÷ 2,8"], [d("12,6"), d("1,26"), d("2,8"), d("4,5")]))
++ b("4. وضعيّة: الخيّاط", `<p>لفيفة قماش طولها 54 م وثمن المتر 12,4 د. تحتاج الميدعة إلى 1,35 م، وتُباع بـ 24,5 د.</p>${q("أ) كم ميدعة يصنع الخيّاط؟", "5400 ÷ 135 = 40 ميدعة")}${q("ب) ما ربحه؟", "24,5 × 40 = 980 و54 × 12,4 = 669,6، ثمّ 980 − 669,6 = 310,4 د")}`),
+    memo: ["أقدّر الناتج لأتثبّت من مكان الفاصلة."]
+  });
+}
+</script>
+</body>
+</html>

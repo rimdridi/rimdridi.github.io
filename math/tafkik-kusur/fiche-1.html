@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>تفكيك الأعداد الكسريّة وتركيبها – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧱</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "تفكيك الكسور", back: ["./", "الدرس"],
+    body: b("أفكّك وأحتفظ بالمقام", G.fig(404, 48, [0, 1, 2, 3, 4, 5, 6, 7].map(i => `<rect x="${2 + (7 - i) * 50}" y="2" width="50" height="44" fill="${i < 4 ? "#1abc9c" : i < 7 ? "#ff9f43" : "#fff"}" stroke="#2b2350" stroke-width="2.5"/>`).join(""), "شريط من 8 أجزاء", 400) + big("{7/8} = {4/8} + {3/8}") + col(2, c("{7/8} = {5/8} + {2/8}"), c("{7/8} = {2/8} + {2/8} + {3/8}")))
++ b("عدد صحيح وكسر أصغر من 1", G.fig(440, 104, [2, 5, 5, 5].map((n, i) => `<g transform="translate(${i * 110 + 4} 2)">${G.pie(n, 5, 46, i ? "#7c5cff" : "#ff9f43")}</g>`).join(""), "ثلاثة أقراص وخمسان", 380) + col(2, big("{17/5} = 3 + {2/5}"), c("17 ÷ 5: الخارج 3 والباقي 2") + c("المقام لا يتغيّر")), "", "v")
++ b("أركّب", col(2, big("4 + {2/3} = {14/3}"), c("4 × 3 + 2 = 14") + c("العدد الصحيح × المقام + البسط"))),
+    memo: ["الوحدة كسر بسطه يساوي مقامه: 1 = {6/6}"]
+  });
+}
+</script>
+</body>
+</html>

@@ -14,7 +14,7 @@
 <script src="../../handasa.js"></script>
 <script>
 {
-  const {d, b, m, ltr, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
   GEO.sheet({
     title: "أتدرّب: الجمع والطرح", name: true, answers: true, back: ["worksheet.html", "التمارين"],
     body: b("1. أنجز بالوضع العمودي", `<style>.vg{height:92px;border:2px dashed #d9cfee;border-radius:12px}</style>` + col(4, ...[["28,75 + 6,4", "35,15"], ["134 + 9,86", "143,86"], ["52,3 − 17,85", "34,45"], ["200 − 64,7", "135,3"]].map(([x, r]) => c(x) + `<div class="vg"></div><p style="text-align:center">${m(r)}</p>`)))
