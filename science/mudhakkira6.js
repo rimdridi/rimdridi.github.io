@@ -6,10 +6,13 @@ window.MD6 = main => {
   const F = window.FICHE, SS = F.sessions, by = UI.by, dots = "............................................";
   const ST = [["rev", "تعهّد المكتسبات السابقة", "#a9ada2"], ["issue", "الإشكاليّة واستجلاء التصوّرات", "#fff"], ["hypo", "بناء الفرضيّات", "#b9cd86"], ["verify", "التحقّق التجريبي وبناء الاستنتاجات", "#fff"], ["use", "توظيف المفهوم العلمي", "#e6b18f"], ["assess", "التقييم", "#9a9090"]];
   const E = 'contenteditable="true" spellcheck="false"';
-  const cell = t => (Array.isArray(t) ? t.join("\n") : t || "").split("\n").map(l => l.trim()).filter(Boolean).map(l => /^<(svg|table|div|figure)/.test(l) ? l : l[0] === "!" ? `<p class="r">${l.slice(1).trim()}</p>` : `<p>${l}</p>`).join("");
+  const cell = t => (Array.isArray(t) ? t.join("\n") : t || "").split("\n").map(l => l.trim()).filter(Boolean).map(l => l === "@fig" ? fig : /^<(svg|table|div|figure)/.test(l) ? l : l[0] === "!" ? `<p class="r">${l.slice(1).trim()}</p>` : `<p>${l}</p>`).join("");
+  // «@fig» في خانة = رسم الدرس من content.js. map قائمة [[عنوان, [أسطر]]] = خارطة بأسهم
+  const C = window.LESSON || {}, fig = C.fig || (C.exercises || []).find(x => x.fig)?.fig || "";
+  SS.forEach(s => { if (Array.isArray(s.map)) { const m = s.map; s.map = full => MD6.arrows(m, full); } });
   const row = (l, v) => `<p><u>${l}:</u> <span ${E}>${v}</span></p>`;
   const sheet = (s, n) => `<section class="fiche m6" data-n="${n}"><h1>مذكّرة بيداغوجيّة لحصّة إيقاظ علمي سنة سادسة<small>${by}</small></h1>
-    <div class="m6h"><div class="rb sm">${row("الفترة", s.fatra)}${row("اليوم", s.yawm)}</div>
+    <div class="m6h"><div class="rb sm">${row("الفترة", s.fatra || "......")}${row("اليوم", s.yawm || "......")}</div>
       <div class="wb">${row("كفاية المجال", "حلّ وضعيّات مشكل دالّة.")}${row("كفاية المادّة", "حلّ وضعيّات مشكل دالّة بإنجاز بحوث ومشاريع.")}${row("مكوّن الكفاية", "حلّ وضعيّات مشكل دالّة وإنجاز بحوث ومشاريع متّصلة بالوظائف الحيويّة للكائنات الحيّة في علاقتها بالمحيط.")}${row("الهدف المميّز", s.aim)}</div>
       <div class="rb">${row("المحتوى", s.content)}</div><div class="wb">${row("هدف الحصّة", s.goal)}</div></div>
     <h2>التمشّي البيداغوجي</h2>
@@ -17,6 +20,7 @@ window.MD6 = main => {
     <div class="m6e">${row("* نسبة نجاح الدرس من خلال التمرين التقييمي", dots)}${row("* القرار البيداغوجي", dots)}</div>
     ${s.map ? `<div class="m6m"><h3>الخارطة الذهنيّة لتلخيص الدرس</h3><div class="map">${s.map(false)}</div></div>` : ""}</section>`;
   const X = [["rev", "تعهّد المكتسبات", "rev"], ["explore", "وضعيّات للتحقّق", "verify"], ["conclude", "أسئلة للاستنتاج", "verify"], ["practice", "تمارين للتوظيف", "use"], ["integ", "وضعيّات إدماج", "use"], ["assess", "تمارين تقييميّة", "assess"]];
+  const used = JSON.stringify(SS.map(s => s.rows)), left = k => F[k].map((q, i) => [q, i]).filter(([q]) => !used.includes(JSON.stringify(q[0]).slice(1, -1)));
   main.innerHTML = `<style>
     .m6{border-color:#b5483c;outline-color:#e08a4a;font-size:16.5px}.m6 h1{background:#4a2b20}.m6 p{margin:2px 0}.m6 h2{color:#c8322d}
     .m6h{display:grid;grid-template-columns:1fr 2.6fr;gap:12px 16px;align-items:center}.m6h u{color:#5b4a9c;font-weight:800;text-underline-offset:4px}
@@ -35,7 +39,7 @@ window.MD6 = main => {
   <div class="tip no-print">أعدّل أيّ نصّ بالضغط عليه، ثمّ أطبع. التعديلات للطباعة فقط ولا تُحفظ.</div>
   <div class="actions no-print">${SS.length > 1 ? SS.map((s, i) => `<button class="btn alt ses" data-i="${i}">${s.tab}</button>`).join("") : ""}${SS.some(s => s.map) ? `<button class="btn mint" id="mp" aria-pressed="false" hidden>🧠 أعمّر الخارطة الذهنيّة</button>` : ""}<button class="btn blue" onclick="print()">🖨️ أطبع المذكّرة</button></div>
   <div id="m6"></div>
-  <section class="card m6x no-print"><h2>اقتراحات أخرى</h2><p>أضغط على ➕ لإضافة الاقتراح إلى مرحلته في المذكّرة.</p>${X.map(([k, n]) => `<details><summary>${n} (${F[k].length})</summary><ol>${F[k].map(([q, a], i) => `<li><button class="add" data-k="${k}" data-i="${i}" aria-label="أضيف الاقتراح ${i + 1}">➕</button> ${UI.eq(UI.esc(q))}<br><small>${UI.eq(UI.esc(a))}</small></li>`).join("")}</ol></details>`).join("")}</section>`;
+  <section class="card m6x no-print"><h2>اقتراحات أخرى</h2><p>أضغط على ➕ لإضافة الاقتراح إلى مرحلته في المذكّرة.</p>${X.filter(([k]) => left(k).length).map(([k, n]) => `<details><summary>${n} (${left(k).length})</summary><ol>${left(k).map(([[q, a], i]) => `<li><button class="add" data-k="${k}" data-i="${i}" aria-label="أضيف الاقتراح ${i + 1}">➕</button> ${UI.eq(UI.esc(q))}<br><small>${UI.eq(UI.esc(a))}</small></li>`).join("")}</ol></details>`).join("")}</section>`;
   const box = main.querySelector("#m6"), mp = main.querySelector("#mp");
   box.innerHTML = SS.map(sheet).join("");
   const ses = [...main.querySelectorAll(".ses")], S6 = [...box.children]; let cur = 0;
@@ -49,3 +53,5 @@ window.MD6 = main => {
   });
   show(Math.min(SS.length, Math.max(1, +location.hash.slice(1) || 1)) - 1);
 };
+MD6.arrows = (R, full) => { let y = 6; const g = R.map(([t, L]) => { const n = [].concat(t), h = Math.max(L.length * 32, n.length * 28) + 34, m = y + h / 2, o = `<path d="M200 ${y + 8}H548V${y - 2}L592 ${m}L548 ${y + h + 2}V${y + h - 8}H200Z" fill="#c3cbe4"/><rect x="10" y="${y}" width="190" height="${h}" rx="12" fill="#4c3d96"/>` + n.map((l, i) => `<text x="105" y="${m + 8 + (i - (n.length - 1) / 2) * 28}" font-size="22" font-weight="800" fill="#fff" text-anchor="middle" style="direction:rtl">${l}</text>`).join("") + L.map((l, i) => `<text x="540" y="${m + 7 + (i - (L.length - 1) / 2) * 32}" font-size="20" font-weight="700" fill="${full ? "#8a1a16" : "#333"}" style="direction:rtl">• ${full ? l : "................................"}</text>`).join(""); y += h + 16; return o; }).join("");
+  return `<svg viewBox="0 0 600 ${y}" role="img" aria-label="خارطة ذهنيّة: ${R.map(r => [].concat(r[0]).join(" ")).join("، ")}">${g}</svg>`; };
