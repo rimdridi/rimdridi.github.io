@@ -31,6 +31,7 @@ pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;ba
 <body>
 <script src="data.js"></script>
 <script src="site.js"></script>
+<script src="qufl.js"></script>
 <script>
 {
   const {S, esc, level, day, abs, partUrl, header, footer} = UI, $ = id => document.getElementById(id);
@@ -43,6 +44,7 @@ pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;ba
   <main class="page">
     <div class="stats"><div><b>${S.lessons.length}</b>دروس منشورة</div><div><b>${ready.length}</b>دروس كاملة الأجزاء</div><div><b>${S.lessons.filter(l => l.draft).length}</b>دروس للمراجعة</div><div><b>${S.activities.length}</b>أنشطة</div></div>
 
+    <h2 id="mudhakkirat">📒 مذكّرات العمل</h2><div id="qf"></div>
     <h2>حالة الدروس</h2>
     <div class="scroll"><table class="tbl"><tr><th>الدرس</th><th>المستوى</th>${parts.map(([, p]) => `<th>${p.e} ${p.name}</th>`).join("")}<th>المراجعة</th></tr>
     ${S.lessons.map(l => `<tr><td>${S.subjects[l.subject].e} ${esc(l.title)}</td><td>${UI.levels(l)}</td>${parts.map(([k, p]) => { const u = partUrl(l, k); return `<td>${u ? `<a class="yes" href="${esc(u)}" aria-label="${p.name}: ${esc(l.title)}">✔</a>` : '<span class="no">ينقص</span>'}</td>`; }).join("")}<td>${l.draft ? "⏳ للمراجعة" : "✅"}</td></tr>`).join("")}</table></div>
@@ -81,6 +83,8 @@ pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;ba
       <form class="form" id="f-t"><label class="wide">ما الذي أريد إنجازه؟ <input name="t" required></label><div class="wide ctrl"><button class="btn small blue">أضيف إلى مذكّرتي</button></div></form>
       <ul class="todo" id="todo"></ul></div>
   </main>` + footer());
+  if (QUFL.on()) { $("qf").innerHTML = '<div class="box"><p>🔓 المذكّرات مفتوحة على هذا الجهاز فقط: يظهر رابط «📒 مذكّرة العمل» في كلّ درس، ولا يراه التلاميذ. إذا كان الجهاز مشتركًا، أقفلها بعد الاستعمال.</p><button class="btn small alt">🔒 أقفل على هذا الجهاز</button></div>'; $("qf").querySelector("button").onclick = () => QUFL.lock().finally(() => location.reload()); }
+  else QUFL.form($("qf"), () => location.reload());
 
   // formulaires → ligne à coller dans data.js
   const tab = l => { $("f-l").hidden = !l; $("f-a").hidden = l; $("b-l").setAttribute("aria-pressed", l); $("b-a").setAttribute("aria-pressed", !l); $("out").hidden = true; };

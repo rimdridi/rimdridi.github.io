@@ -4,7 +4,7 @@
    Élément réel (et non image de fond CSS), car les navigateurs suppriment les fonds à l'impression ;
    posé très pâle par-dessus le contenu, car les cadres et les tableaux ont un fond opaque. */
 (() => {
-  if (window.ISM) return; window.ISM = true;
+  if (window.ISM) return; window.ISM = () => put();
   const D = document, name = D.documentElement.lang === "ar" ? window.SITE?.teacher?.name || "ريم الدريدي" : "Rim Dridi";
   const W = 794, H = 1122, spots = [0, 1, 2, 3, 4].flatMap(r => [0, 1].map(c => [(r % 2 ? 130 : 270) + c * 390, 120 + r * 225]));
   const text = ([x, y]) => `<text transform="translate(${x} ${y}) rotate(-28)" text-anchor="middle">${name}</text>`;

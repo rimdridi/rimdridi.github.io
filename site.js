@@ -1,6 +1,9 @@
 /* site.js : outils communs + rendu de l'accueil et des pages de matière (lit data.js) */
 window.UI = (() => {
   const S = window.SITE;
+  // المذكّرات للأستاذة وحدها : روابطها لا تظهر إلّا على جهاز فُتحت فيه بكلمة السرّ (qufl.js)
+  const mine = (() => { try { return !!localStorage.getItem("rim-qufl"); } catch { return false; } })();
+  if (!mine && document.body?.dataset.part !== "mudhakkira") delete S.parts.mudhakkira;
   // racine du site, déduite de l'adresse de ce script
   const root = new URL(".", document.currentScript.src).href;
   document.head.append(Object.assign(document.createElement("script"), {src: root + "ism.js"})); // الاسم في خلفيّة الأوراق
@@ -50,7 +53,7 @@ window.UI = (() => {
   const nb = n => n === 1 ? "درس واحد" : n === 2 ? "درسان" : n < 11 ? n + " دروس" : n + " درسًا";
 
   function card(l) {
-    const s = S.subjects[l.subject], done = seen()[l.id] || [], total = Object.keys(S.parts).length;
+    const s = S.subjects[l.subject], done = (seen()[l.id] || []).filter(k => S.parts[k]), total = Object.keys(S.parts).length;
     const parts = Object.entries(S.parts).map(([k, p]) => {
       const u = partUrl(l, k);
       return u ? `<a href="${esc(u)}" style="background:${p.c}"${/^https?:/.test(l.links?.[k] || "") ? ' target="_blank" rel="noopener"' : ""}>${p.e} ${p.name}${done.includes(k) ? ' <span aria-label="تمّت">✔</span>' : ""}</a>`
@@ -136,7 +139,7 @@ window.UI = (() => {
     const m = document.querySelector("main"); if (!m) return; eqDom(m); nbDom(m); svgDom(m);
     new MutationObserver(r => new Set(r.map(x => x.target.nodeType === 1 ? x.target : x.target.parentElement)).forEach(e => e?.isConnected && (eqDom(e), nbDom(e), svgDom(e)))).observe(m, {childList: true, subtree: true, characterData: true});
   }
-  const init = () => { sign(); watch(); };
+  const init = () => { if (mine) document.querySelectorAll('a[href="mudhakkira.html"][hidden]').forEach(a => a.hidden = false); sign(); watch(); };
   document.readyState === "loading" ? addEventListener("DOMContentLoaded", init) : init();
 
   return {S, nb, by, eq, root, esc, level, levels, has, day, abs, partUrl, seen, mark, card, discCard, header, footer, subjectPage, levelPage};

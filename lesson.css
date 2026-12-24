@@ -18,6 +18,7 @@ body{background:var(--sky2)}
 /* onglets des 4 parties */
 .tabs{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:18px 0 0}
 .tabs a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;font-weight:800;font-size:18px;padding:8px 18px;border-radius:999px;background:#fff;border:3px solid var(--ink);transition:transform .15s}
+.tabs a[hidden]{display:none}
 .tabs a:hover{transform:translateY(-3px) rotate(-1deg)}
 .tabs a[aria-current=page]{background:var(--ink);color:#fff}
 

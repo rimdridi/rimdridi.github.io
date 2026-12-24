@@ -2,7 +2,7 @@
    يُحمّل بعد handasa.js. صفحات كلّ درس تُنشأ بـ : node tools/lesson5.js <id>
    K5.lesson : يهيّئ LESSON            K5.col / K5.opSim : عمليّة بالوضع العمودي، ثابتة أو خطوة بخطوة (+ − × ÷)
    K5.lab    : لوحة محاكاة (رسم وأزرار)  K5.pv : جدول المنازل     K5.conv : جدول تحويل متحرّك
-   K5.grid : شبكة بمحورين   K5.clock : ساعة   K5.prot : منقلة   K5.sheet(1|2|3) : أوراق A4 من content.js وmudhakkira.js */
+   K5.grid : شبكة بمحورين   K5.clock : ساعة   K5.prot : منقلة   K5.sheet(1|2|3) : أوراق A4 من content.js وtamrin.js */
 window.K5 = (() => {
   const {I, RED, BLUE, GREEN, VIO, GREY, f, pt, T, fig, R} = GEO;
   document.head.append(Object.assign(document.createElement("style"), {textContent: ".k5l{direction:rtl!important}.pv{direction:ltr}.pv td{font-weight:800!important;font-size:1.15em;text-align:center!important}.pv th{font-size:.82em;padding:5px 2px!important}.pv td.hi{background:#fff0a8}.k5two{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;align-items:center}.a4 .tbl{font-size:.95em}.a4 .k{background:#fff3bf;border-radius:8px;padding:0 6px;font-weight:800}.a4 .tip{background:#e8fff9;border-radius:12px;padding:5px 12px;margin:5px 0}.a4 .k5two{gap:10px}.a4 .b svg{max-height:210px}.a4 .b>svg{max-height:260px}.a4 svg[aria-label^='عمليّة']{max-height:150px}.a4 .fr{font-size:.95em}@media(max-width:600px){.pv th{font-size:.66em}.pv td,.pv th{padding:6px 1px!important}.k5l{white-space:normal!important}}"}));

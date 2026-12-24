@@ -11,16 +11,24 @@ Site statique, sans build. `main` est publié par GitHub Pages. Dépôt public :
 | Fichier | Rôle |
 |---|---|
 | `content.js` | **à écrire** : cours, rappel, exercices, étapes, tri (`window.LESSON`) |
-| `mudhakkira.js` | **à écrire** : fiche de préparation (`window.FICHE`) |
+| `mudhakkira.js` | **à écrire** : fiche de préparation (`window.FICHE`). **Privée, jamais publiée** : voir ci-dessous |
+| `mudhakkira.enc` | **généré** par `node tools/mudhakkira.js <id>` : la fiche chiffrée, seule version publiée |
 | `sim.js` | facultatif : simulation en plus, à ajouter dans `#sim` |
 | `index, rappel, worksheet, correction, simulator, mudhakkira, fiche-1, fiche-2 .html` | **générés** par `node tools/lesson.js <id>` |
 
 Modèle complet (matières sociales) : `history/uthmani/`. Modèle de maths : `math/ashari/` (figures et quiz dans `ashkal.js`, feuilles `fiche-*.html` écrites à la main avec `waraqa.js`; le générateur ne convient pas aux maths, copier les pages du modèle).
 
+### مذكّرات : réservées à l'enseignante (demande de Rim)
+- Seul `mudhakkira.enc` va dans le dépôt. Les sources lisibles sont dans le dossier privé du projet, `mudhakkirat/<matière>/<id>/mudhakkira.js` (chemin réglable avec la variable `MUDHAKKIRAT`). `.gitignore` bloque `mudhakkira.js` : ne jamais le forcer avec `git add -f`.
+- Nouvelle fiche : écrire `mudhakkira.js` dans le dossier de la leçon, générer les pages (`tools/lesson.js` ou `lesson5.js`), puis `node tools/mudhakkira.js <id>` : il chiffre, range la source dans le dossier du projet et l'efface du dépôt. Aucun mot de passe nécessaire (clé publique dans `qufl/keys.json`).
+- Modifier une fiche : `node tools/mudhakkira.js --open <id>`, corriger, puis `node tools/mudhakkira.js <id>`. Les outils (`check.js`, `hisab.js`, générateurs) trouvent la source aux deux endroits.
+- Ne jamais écrire le mot de passe ni le texte d'une fiche dans le dépôt, un message de commit ou une page. `qufl.js` ouvre les fiches ; `site.js` ne montre leur lien que sur un appareil déverrouillé (page `suivi.html`).
+- `rebase` : si git signale un conflit « deleted by them » sur un `mudhakkira.js`, garder la suppression (`git rm`), après avoir copié sa version dans le dossier du projet et rechiffré.
+
 ### Marche à suivre
 1. Écrire `content.js` et `mudhakkira.js` en copiant le modèle.
 2. Dans `data.js` : une ligne dans `lessons` et une dans `activities`, sous les repères « ⬇️ »; puis `lesson: "<id>"` sur la ligne correspondante de `plan` (la page de matière passe alors de ⏳ à ✅). `draft: true` tant que l'enseignante n'a pas relu.
-3. `node tools/lesson.js <id>` (après toute modification du titre ou de l'icône aussi). S'il y a un `sim.js`, le créer avant.
+3. `node tools/lesson.js <id>` (après toute modification du titre ou de l'icône aussi). S'il y a un `sim.js`, le créer avant. Puis `node tools/mudhakkira.js <id>`.
 4. Vérifier (section 5), pousser.
 
 ### Leçons de lecture (`reading/`)
@@ -80,7 +88,7 @@ Contrôle : nombre de propositions, erreurs JavaScript, liens cassés, débordem
 ## Leçons du manuel de maths de 5e année
 
 - Programme : `plan.math5Kitab` dans `data.js` (affiché sur `annee-5/`). Une leçon = `level: 5`.
-- On n'écrit que `math/<id>/content.js` (`K5.lesson`), `mudhakkira.js` et `sim.js`. Puis `node tools/lesson5.js <id>` crée toutes les pages et les trois fiches A4.
+- On n'écrit que `math/<id>/content.js` (`K5.lesson`), `mudhakkira.js` et `sim.js`. Puis `node tools/lesson5.js <id>` crée toutes les pages, les trois fiches A4 et `tamrin.js` (les exercices de `fiche-3`, seuls publics), puis `node tools/mudhakkira.js <id>`.
 - Outils communs : `math/khamisa.js` (opérations posées, opérations sur les durées, tableaux de conversion, horloge, rapporteur ; mode d'emploi en tête du fichier).
 - `node tools/hisab.js <id>` recalcule chaque opération écrite : les seules lignes « ✗ » admises sont les énoncés volontairement faux. Puis `node tools/check.js <id>`.
 

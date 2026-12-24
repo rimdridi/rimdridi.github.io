@@ -127,7 +127,7 @@
 const {S, nb, esc, card, level, day, abs} = UI, $ = id => document.getElementById(id);
 const subs = Object.entries(S.subjects), count = k => S.lessons.filter(l => l.subject === k && UI.has(l, 6)).length;
 $("subj").innerHTML = subs.map(([k, s]) => `<a class="subj reveal" href="${k}/" style="background:${s.c}"><span class="e" aria-hidden="true">${s.e}</span><span class="fr">${s.name}</span><span class="ar">${s.sub}</span><span class="nb">${nb(count(k))}</span></a>`).join("");
-$("how").textContent = "في كلّ درس ستّة أجزاء: " + Object.values(S.parts).map(p => p.e + " " + p.name).join(" · ");
+$("how").textContent = `في كلّ درس ${Object.keys(S.parts).length === 6 ? "ستّة" : "خمسة"} أجزاء: ` + Object.values(S.parts).map(p => p.e + " " + p.name).join(" · ");
 
 const F = {subject: ""};
 const plain = t => t.normalize("NFD").replace(/[\u064B-\u0655\u0670]/g, "").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase();
