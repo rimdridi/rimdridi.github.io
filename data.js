@@ -53,6 +53,12 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "masadir-daw", subject: "science", level: 5, icon: "💡", title: "مصادر الضوء الطبيعيّة والاصطناعيّة", desc: "من الشمس إلى مصباح LED: أصنّف المصادر وأصطادها في ليلة الحيّ.", date: "2026-12-24", dir: "science/masadir-daw/", draft: true},
+    {id: "mudi-mudaa", subject: "science", level: 5, icon: "🌕", title: "الجسم المضيء والجسم المضاء (المنير)", desc: "من يُصدر الضوء ومن يعكسه؟ غرفة مظلمة ومشعل، ثمّ سرّ ضوء القمر.", date: "2026-12-24", dir: "science/mudi-mudaa/", draft: true},
+    {id: "ibn-haytham", subject: "science", level: 5, icon: "👁️", title: "تفسير عمليّة الرؤية لابن الهيثم", desc: "مصدر ثمّ جسم ثمّ عين: أعيد تجارب كتاب المناظر والبيت المظلم.", date: "2026-12-24", dir: "science/ibn-haytham/", draft: true},
+    {id: "shaffaf", subject: "science", level: 5, icon: "🪟", title: "الأوساط الشفّافة والشافّة والعاتمة", desc: "ماذا أرى وراء الزجاج وورق الزبدة والخشب؟ نافذة ومقياس للضوء.", date: "2026-12-24", dir: "science/shaffaf/", draft: true},
+    {id: "intishar-daw", subject: "science", level: 5, icon: "🔦", title: "الانتشار المستقيمي للضوء", desc: "بطاقات مثقوبة وأنبوب وعلبة: أثبت أنّ الضوء يسير في خطوط مستقيمة.", date: "2026-12-24", dir: "science/intishar-daw/", draft: true},
+    {id: "ikhtiraq-daw", subject: "science", level: 5, icon: "🌊", title: "اختراق الضوء للأوساط", desc: "أوراق أمام المشعل ثمّ غوص إلى الأعماق: متى يضعف الضوء؟", date: "2026-12-24", dir: "science/ikhtiraq-daw/", draft: true},
     {id: "inbat", subject: "science", level: 5, icon: "🌱", title: "الظروف الملائمة للإنبات", desc: "ماء وهواء ودفء وبذرة سليمة: أغيّر شرطًا واحدًا وأقارن بالشاهد.", date: "2026-12-24", dir: "science/inbat/", draft: true},
     {id: "imtisas", subject: "science", level: 5, icon: "🍃", title: "امتصاص الماء وعمليّة التبخّر عند النبتة", desc: "الجذر يمتصّ والساق تنقل والورقة تطرح البخار، مع أنبوب مرقّم وزهرة تتلوّن.", date: "2026-12-24", dir: "science/imtisas/", draft: true},
     {id: "amlah", subject: "science", level: 5, icon: "🌽", title: "حاجة النبتة إلى الماء والأملاح المعدنيّة", desc: "لا نقص ولا زيادة: أبحث عن المقدار المناسب للأملاح في مزرعة بلا تربة.", date: "2026-12-24", dir: "science/amlah/", draft: true},
@@ -1050,6 +1056,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-24", type: "دروس جديدة", subject: "science", text: "💡 السنة الخامسة: 6 دروس في الضوء مع محاكاة لكلّ درس", url: "annee-5/#kitab-science"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "science", text: "⚖️ السنة الخامسة: الإنبات، امتصاص الماء، الأملاح المعدنيّة، التوازن البيئي", url: "annee-5/#kitab-science"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "science", text: "💧 السنة الخامسة: التربة، الماء في الطبيعة، الماء الصالح للشرب، التكاثر بالبذور", url: "annee-5/#kitab-science"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "science", text: "🌳 السنة الخامسة: 4 دروس في الوسط البيئي وطرق الصيد عند الحيوانات", url: "annee-5/#kitab-science"},
