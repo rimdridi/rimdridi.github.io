@@ -51,6 +51,10 @@ window.SITE = {
     mudhakkira: {name: "مذكّرة العمل", e: "📒", file: "mudhakkira.html", c: "#0a7c86"}
   },
 
+  // دروس حُذفت من البرنامج : ملفّاتها باقية لكنّها لا تظهر في أيّ قائمة. لإرجاع درس ننقل سطره إلى lessons ونضيفه إلى plan
+  archive: [
+    {id: "muradiyya", subject: "history", level: 6, icon: "🕌", title: "الدولة المراديّة وإنجازاتها", desc: "من مراد باي إلى سنة 1702: الحكم الوراثي والجوامع والمدارس.", date: "2026-12-23", dir: "history/muradiyya/", draft: true}
+  ],
   // dir   : مجلّد الدرس في الموقع (الأجزاء الستّة موجودة فيه)
   // links : أو روابط لكلّ جزء (PDF, Google Drive...). الجزء الناقص يظهر «قريبًا»
   // level : المستوى الذي يُعرض فيه الدرس. 6 : الصفحة الرئيسيّة وصفحات المواد، 5 : صفحة السنة الخامسة (annee-5/) فقط
@@ -578,7 +582,6 @@ window.SITE = {
     {id: "azma", subject: "history", level: 6, icon: "📉", title: "أزمة البلاد التونسيّة في القرن التاسع عشر", desc: "الحكم المطلق والديون وثورة علي بن غذاهم.", date: "2026-12-23", dir: "history/azma/", draft: true},
     {id: "husayniyya", subject: "history", level: 6, icon: "🌟", title: "الدولة الحسينيّة وعهد حمّودة باشا", desc: "من حسين بن علي سنة 1705 إلى ازدهار البلاد في عهد حمّودة باشا.", date: "2026-12-23", dir: "history/husayniyya/", draft: true},
     {id: "andalus", subject: "history", level: 6, icon: "🏰", title: "الهجرة الأندلسيّة ونتائجها", desc: "من سقوط غرناطة إلى تستور: الأسباب والمدن والآثار، مع خريطتين.", date: "2026-12-23", dir: "history/andalus/", draft: true},
-    {id: "muradiyya", subject: "history", level: 6, icon: "🕌", title: "الدولة المراديّة وإنجازاتها", desc: "من مراد باي إلى سنة 1702: الحكم الوراثي والجوامع والمدارس.", date: "2026-12-23", dir: "history/muradiyya/", draft: true},
     {id: "uthmani", subject: "history", level: 6, icon: "⛵", title: "الصراع العثماني الإسباني وانتصاب الأتراك بتونس", desc: "من بربروس سنة 1534 إلى سنان باشا سنة 1574، مع خريطة المتوسّط.", date: "2026-12-23", dir: "history/uthmani/", draft: true},
     {id: "muthallath", subject: "math", level: 6, icon: "🔺", title: "مساحة المثلّث", desc: "القاعدة والارتفاع: المثلّث نصف المستطيل.", date: "2026-12-23", dir: "math/muthallath/", draft: true},
     {id: "mutawazi", subject: "math", level: 6, icon: "🔷", title: "مساحة متوازي الأضلاع والمعيّن", desc: "أقصّ وألصق، وقطرا المعيّن، والبحث عن بُعد مجهول.", date: "2026-12-23", dir: "math/mutawazi/", draft: true},
@@ -1410,7 +1413,6 @@ window.SITE = {
     history: [
       {e: "⛵", unit: "تونس والمتوسّط من القرن 16 إلى القرن 18", items: [
         {t: "الصراع العثماني الإسباني على البلاد التونسيّة وانتصاب الأتراك بتونس", p: 5, lesson: "uthmani"},
-        {t: "الدولة المراديّة وإنجازاتها", p: 11, lesson: "muradiyya"},
         {t: "الهجرة الأندلسيّة ونتائجها", p: 14, lesson: "andalus"},
         {t: "قيام الدولة الحسينيّة وأهمّ إنجازاتها (وعهد حمّودة باشا)", p: 19, lesson: "husayniyya"}]},
       {e: "⚖️", unit: "أزمة البلاد التونسيّة في القرن 19: محاولات الإصلاح والتحديث", items: [

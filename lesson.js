@@ -8,7 +8,7 @@
     esc = t => UI.eq(raw(t)).replace(/\{(\w+)\/(\w+)\}/g, '<span class="fr"><i>$1</i><i>$2</i></span>'),
     B = document.body, id = B.dataset.lesson, part = B.dataset.part;
   const L = S.lessons.find(l => l.id === id), C = window.LESSON || {};
-  if (!L) return;
+  if (!L) { const a = S.archive?.find(l => l.id === id); if (a) location.replace(`${root}${a.subject}/`); return; } // درس محذوف من البرنامج
   UI.mark(id, part);
   if (part === "simulation") addEventListener("load", () => { const f = document.createElement("script"); f.src = root + "fx.js"; B.append(f); });
   if (document.querySelector(".topbar")) return; // anciennes leçons : leur habillage est déjà écrit

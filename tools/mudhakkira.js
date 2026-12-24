@@ -3,7 +3,7 @@
    node tools/mudhakkira.js --open <id>   يعيد المصدر إلى مجلّد الدرس للتعديل (git يتجاهله)، ثمّ نعيد التشفير
    node tools/mudhakkira.js --init FILE   مفتاح جديد بكلمة السرّ المكتوبة في FILE (خارج المستودع)، وإعادة تشفير كلّ المذكّرات وصفحات khas/ */
 const fs = require("fs"), path = require("path"), {webcrypto} = require("crypto"), C = webcrypto.subtle, {R, local, kept, sealTo, pubKey, sealKhas} = require("./masdar.js");
-global.window = {}; eval(fs.readFileSync(R + "/data.js", "utf8")); const LS = window.SITE.lessons, KEYS = R + "/qufl/keys.json";
+global.window = {}; eval(fs.readFileSync(R + "/data.js", "utf8")); const LS = window.SITE.lessons.concat(window.SITE.archive || []), KEYS = R + "/qufl/keys.json";
 const b64 = b => Buffer.from(b).toString("base64"), rnd = n => webcrypto.getRandomValues(new Uint8Array(n)), OAEP = {name: "RSA-OAEP", hash: "SHA-256"};
 const dirs = ids => ids.map(id => { const l = LS.find(l => l.id === id); if (!l) throw Error("غير موجود في data.js: " + id); return l.dir; });
 async function seal(dir, pub) {
