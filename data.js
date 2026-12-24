@@ -51,6 +51,8 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "temoignages", subject: "french", level: 6, icon: "🎙️", title: "Témoignages", desc: "قراءة وفهم (الكتاب ص 18)، أسماء المهن، المصدر بعد à, de, par, pour, sans، وكتابة شهادة.", date: "2026-12-24", dir: "french/temoignages/", draft: true},
+    {id: "parfumeuse", subject: "french", level: 6, icon: "🌸", title: "Une parfumeuse en herbe", desc: "قراءة وفهم (الكتاب ص 15)، كلمات العطور، الفعل المصرّف والمصدر (infinitif)، وكتابة يوم حِرَفيّ.", date: "2026-12-24", dir: "french/parfumeuse/", draft: true},
     {id: "iqtinas-thuban", subject: "reading", level: 6, icon: "🥁", title: "اقتناص الثعبان: أدمج: سرد وتوجيه وسلامة", desc: "صيّاد يواجه ثعبانًا بدفّ وبيض: أدمج ما تعلّمته وأصحّح قواعد الإسعاف.", date: "2026-12-24", dir: "reading/iqtinas-thuban/", draft: true},
     {id: "nahfadh-tharwa", subject: "reading", level: 6, icon: "🚰", title: "لنحفظ هذه الثروة: أقيّم: نصائح لاقتصاد الماء", desc: "فاتورة ماء مرتفعة وحفيدان يلعبان بالخرطوم: أقيّم فهمي للنصائح بمفردي.", date: "2026-12-24", dir: "reading/nahfadh-tharwa/", draft: true},
     {id: "laka-ikhtiyar", subject: "reading", level: 6, icon: "🚭", title: "لك الاختيار: نصائح للإقلاع عن التدخين", desc: "أب يختنق بسبب السجائر وابن يخاف عليه: أقرأ نصائح الطبيب وأصوغها بطرق مختلفة.", date: "2026-12-24", dir: "reading/laka-ikhtiyar/", draft: true},
@@ -254,10 +256,10 @@ window.SITE = {
         {t: "🎤 Au travail · Le boulanger (poèmes)", p: 10},
         {t: "📖 Apprentie comédienne", p: 11, lesson: "apprentie-comedienne"},
         {t: "🧩 Les déterminants, les noms et les pronoms personnels", p: 13, lesson: "apprentie-comedienne"},
-        {t: "⏱️ Les verbes conjugués et les verbes à l’infinitif", p: 14},
-        {t: "📖 Une parfumeuse en herbe", p: 15},
-        {t: "✍️ L’infinitif après à, de, par, pour, sans", p: 17},
-        {t: "📖 Témoignages", p: 18},
+        {t: "⏱️ Les verbes conjugués et les verbes à l’infinitif", p: 14, lesson: "parfumeuse"},
+        {t: "📖 Une parfumeuse en herbe", p: 15, lesson: "parfumeuse"},
+        {t: "✍️ L’infinitif après à, de, par, pour, sans", p: 17, lesson: "temoignages"},
+        {t: "📖 Témoignages", p: 18, lesson: "temoignages"},
         {t: "📰 Quel métier choisir plus tard ?", p: 20},
         {t: "✂️ Le « tableau » découpé", p: 24}]},
       {e: "📡", unit: "Module 2 : Communiquer avec les autres", items: [

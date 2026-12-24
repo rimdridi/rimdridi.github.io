@@ -6,7 +6,7 @@ global.window = {}; eval(fs.readFileSync(R + "/data.js", "utf8")); const S = win
 (async () => {
   const b = await chromium.launch(), bad = (...x) => { console.log("✗", ...x); process.exitCode = 1; };
   for (const L of LS) {
-    window = {}; global.FR = {typo: x => x}; eval(fs.readFileSync(`${R}/${L.dir}mudhakkira.js`, "utf8")); const F = window.FICHE;
+    window = {}; global.FR = {typo: x => x, fiche: x => x}; eval(fs.readFileSync(`${R}/${L.dir}mudhakkira.js`, "utf8")); const F = window.FICHE;
     for (const [k, n] of Object.entries({rev: 3, explore: 3, conclude: 3, practice: 6, integ: 3, assess: 3})) if (F[k]?.length !== n || F[k].some(x => x.length !== 2)) bad(L.id, "mudhakkira", k, F[k]?.length);
     for (const w of [375, 1200]) for (const f of ["index", "rappel", "worksheet", "correction", "simulator", "mudhakkira", "fiche-1", "fiche-2", ...(fs.existsSync(`${R}/${L.dir}fiche-3.html`) ? ["fiche-3"] : [])]) {
       const sheet = f.startsWith("fiche"); if (sheet && w === 375) continue;

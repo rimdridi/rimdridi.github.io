@@ -4,7 +4,11 @@
    Nouveau libellé arabe dans un moteur → l'ajouter à DICO (tools/check.js signale ce qui reste en arabe).
    Un mot arabe voulu dans une leçon : FR.ar("…"). Bouton d'écoute : FR.dire("texte"), visible seulement si l'appareil a une voix française.
    FR.typo({…}) : à mettre autour de LESSON et de FICHE (espaces insécables avant : ; ! ? »).
-   FR.theatre() : jeu des mots sur scène, construit depuis LESSON.words. */
+   FR.lecon({…}) : construit LESSON à partir d'un contenu court (modèle : french/parfumeuse/content.js) :
+     mod, n (numéro du texte), titre, auteur, source, p (pages du livre), cahier (pages), obs [3 questions sur l'image], mots [[mot, nature, sens, sens en arabe, phrase] × 6],
+     qa [6], nass {title, parts [3 textes], qa [6]}, intro, langue [titre, html], ecrire (html), points, cards, quiz, steps [[emoji, titre, texte, décor] × 6], sort [titre, familles, items],
+     jeu {qui, but, bg, t, dir} (voyage des mots), machine {t, items [[avant, [3 formes], bonne, après] × 6]} (jeu de langue), memo, ex [6 exercices].
+   FR.jeux() : dans sim.js, installe le voyage des mots, la machine de langue et la lecture guidée. FR.theatre() : jeu du modèle « Apprentie comédienne ». */
 window.FR = (() => {
   const DICO = {
     // site et signature
@@ -33,7 +37,7 @@ window.FR = (() => {
   const K = Object.keys(DICO).sort((a, b) => b.length - a.length), AR = /[ء-ي]/, SKIP = ".topbar,footer,script,style,[lang=ar]";
   const tr = t => { if (!AR.test(t)) return t; RX.forEach(([r, v]) => t = t.replace(r, v)); for (const k of K) { if (!AR.test(t)) break; t = t.split(k).join(DICO[k]); } return t.replace(/([^\s\d]|sur \d+):(?=\s|$)/g, "$1\u00a0:"); };
   // espaces insécables de la ponctuation française, dans tout le contenu de la leçon
-  const typo = x => typeof x === "string" ? x.replace(/ (?=[:;!?»])/g, "\u00a0").replace(/« /g, "«\u00a0") : Array.isArray(x) ? x.map(typo) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, typo(v)])) : x;
+  const typo = x => typeof x === "string" ? x.replace(/'/g, "’").replace(/ (?=[:;!?»])/g, "\u00a0").replace(/« /g, "«\u00a0") : Array.isArray(x) ? x.map(typo) : x && typeof x === "object" ? Object.fromEntries(Object.entries(x).map(([k, v]) => [k, typo(v)])) : x;
   const node = n => { if (n.nodeType === 3) { if (AR.test(n.data) && !n.parentElement?.closest(SKIP)) { const t = tr(n.data); if (t !== n.data) n.data = t; } }
     else if (n.nodeType === 1 && !n.closest(SKIP)) for (const a of ["aria-label", "data-l"]) { const v = n.getAttribute(a); if (v && AR.test(v)) n.setAttribute(a, tr(v)); } };
   const walk = r => { node(r); if (r.nodeType !== 1) return; const w = document.createTreeWalker(r, 5); while (w.nextNode()) node(w.currentNode); };
@@ -46,6 +50,9 @@ window.FR = (() => {
     .dire{display:none;border:0;background:#efeaff;border-radius:50%;width:44px;height:44px;font-size:20px;cursor:pointer;vertical-align:middle}.dire.l{width:auto;border-radius:99px;padding:0 18px;font-weight:800;color:var(--ink)}.voix .dire{display:inline-block}
     .bank2{display:flex;flex-wrap:wrap;gap:8px;padding:0!important;list-style:none}.bank2 li{background:#fff7d6;border:2px solid var(--sun);border-radius:99px;padding:1px 14px;font-weight:700}
     #frt .rid{transition:transform 1.1s ease-in-out}#frt .shut .rid{animation:frs .5s}#frt .hand{transform-box:fill-box;transform-origin:50% 100%}#frt .clap .hand{animation:frc .28s ease-in-out 5 alternate}#frt .bow .act{animation:frb 1.5s ease-in-out 2;transform-origin:450px 262px}
+    .qui{transition:transform 1s ease-in-out}.hopf{transform-box:fill-box;transform-origin:50% 100%}.hopf.va{animation:frh .35s ease-in-out 3}.hopf.non{animation:frs .5s}.colis{transition:opacity .4s .7s}.gear{transform-origin:0 0}.run .gear{animation:frg 1.2s linear infinite}.run .tapis{animation:frt .5s linear infinite}
+    @keyframes frh{50%{transform:translateY(-22px)}}@keyframes frg{to{transform:rotate(360deg)}}@keyframes frt{from{stroke-dashoffset:32}}
+    .conj{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin:12px 0}.conj div{background:#f6faff;border:2px solid #c7daf0;border-radius:16px;padding:10px 16px}.conj b{color:#b32d66}
     @keyframes frs{25%,75%{translate:8px 0}50%{translate:-8px 0}}@keyframes frc{to{transform:translateY(-16px)}}@keyframes frb{50%{transform:rotate(24deg)}}
   </style>`);
   addEventListener("DOMContentLoaded", () => {
@@ -84,5 +91,61 @@ window.FR = (() => {
       if (z.length) { play("clap"); $("#frm").textContent = `✅ ${W[k][0]} : ${W[k][1]}`; ask(); } else { play("clap", "bow"); $("#frm").textContent = `🏆 Le rideau est ouvert et le public applaudit ! ${ok} sur ${N} du premier coup.`; $("#frq").textContent = "Bravo l’artiste !"; $("#fro").innerHTML = '<button type="button" class="btn small blue" data-new="1">🔄 Je recommence</button>'; } };
     start();
   };
-  return {ar, dire, theatre, typo};
+
+  // leçon complète à partir d'un contenu court
+  const mots = r => QR.words(r.map(m => [m[0] + " " + dire(m[0]), m[1], m[2] + ar(m[3]), m[4]]));
+  const lecon = o => {
+    o = typo(o); const n = {...o.nass, short: o.nass.title, parts: o.nass.parts.map((p, i) => [["Le début", "La suite", "La fin"][i], p])}, un = o.p.split(/\D+/)[0];
+    const low = t => (t[0].toLowerCase() + t.slice(1)).replace(/\.$/, "");
+    return {short: o.titre, sheets: [["Fiche résumé en couleurs", "fiche-1.html"], ["Fiche d’exercices en couleurs", "fiche-2.html"], ["Fiche de lecture : texte et questions", "fiche-3.html"]], nass: n,
+      cours: [
+        ["Avant de lire", QR.card([["Titre", o.titre], ["D’après", o.auteur + (o.source ? `, «\u00a0${o.source}\u00a0»` : "")], ["Mon livre", `<b>Un pas de plus vers le collège</b>, module ${o.mod}, texte n° ${o.n}, pages ${o.p}`], ["Mon cahier", `Cahier d’activités, pages ${o.cahier}`]]) + `<p class="tip">📕 J’ouvre mon livre à la page ${un}. ${o.regarde || "Je regarde seulement le titre et l’image, puis je réponds."}</p><ol>${o.obs.map(q => `<li>${q}</li>`).join("")}</ol><p>J’écris mes idées sur une feuille. Après la lecture, je vérifie\u00a0: est-ce que j’ai bien deviné\u00a0?</p>`],
+        ["Les mots du texte", `<p>Je cherche chaque mot dans mon livre et je lis la phrase où il se trouve. Ensuite, je lis notre phrase.</p>` + mots(o.mots)],
+        ["Je lis et je comprends", `<ol><li><b>Première lecture\u00a0:</b> je lis tout le texte en silence, sans m’arrêter.</li><li><b>Deuxième lecture\u00a0:</b> je relis et je souligne au crayon les mots difficiles.</li><li><b>Troisième lecture\u00a0:</b> je lis à voix haute, avec expression.</li></ol><p>Je réponds d’abord sur mon cahier, puis je clique sur la question pour comparer.</p>` + QR.qa(o.qa.map(([q, a], i) => [`${i + 1}. ${q}`, a]))],
+        [`Je lis un autre texte\u00a0: «\u00a0${n.title}\u00a0»`, `<p>${o.intro}</p>` + dire(o.nass.parts.join(" "), "J’écoute le texte") + QR.text(n) + QR.qa(n.qa.map(([q, a], i) => [`${i + 1}. ${q}`, a]))],
+        [`La langue\u00a0: ${o.langue[0]}`, o.langue[1]], ["J’écris", o.ecrire + `<p>Un exemple de texte se trouve dans la correction, à l’exercice 6.</p>`]],
+      recap: {points: o.points, cards: o.cards, quiz: o.quiz}, simT: "Je voyage dans le texte", stepsT: "Les moments de l’histoire", ...(o.stepsT ? {stepsT: o.stepsT} : {}),
+      steps: o.steps.map(([e, t, x, bg]) => ({e, d: "", t, x, bg})), sort: {t: o.sort[0], bins: o.sort[1], items: o.sort[2]}, words: o.mots.map(m => [m[0], low(m[2])]), jeu: o.jeu, machine: o.machine, memo: o.memo, exercises: o.ex};
+  };
+
+  const rnd = a => a.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const decors = () => {
+    const B = DR.BG, rid = x => [0, 1, 2, 3].map(i => `<path d="M${x + i * 34} 0h34V246q-17 12-34 0Z" fill="${i % 2 ? "#c22f3c" : "#d9414e"}"/>`).join("");
+    B.maison = () => `<rect width="900" height="320" fill="#ffeeda"/><rect y="244" width="900" height="76" fill="#c99a6b"/><rect x="70" y="50" width="150" height="120" rx="8" fill="#bfe3ff" stroke="#fff" stroke-width="10"/><path d="M145 50v120M70 110h150" stroke="#fff" stroke-width="7"/><path d="M56 40h34q-4 70-26 146H56ZM234 40h-34q4 70 26 146h8Z" fill="#ff9f8f"/><rect x="650" y="150" width="190" height="76" rx="22" fill="#7c5cff"/><rect x="634" y="184" width="222" height="58" rx="20" fill="#9a82ff"/><path d="M590 246V110" stroke="#6b5a44" stroke-width="7"/><path d="M562 112h56l-14-42h-28Z" fill="#ffd23f"/>`;
+    B.neige = () => `<rect y="170" width="900" height="150" fill="#5aa9d6"/><path d="M0 190Q160 150 330 186L360 214H0ZM900 184Q720 148 560 190L540 220H900Z" fill="#fff"/><path d="M0 250Q230 214 450 246T900 240V320H0Z" fill="#f4fbff"/><path d="M0 268Q230 236 450 262T900 258" stroke="#cfe6f3" stroke-width="5" fill="none"/>${[...Array(16)].map((_, i) => `<circle cx="${(i * 137) % 900}" cy="0" r="${4 + i % 3}" fill="#fff"><animate attributeName="cy" values="-10;320" dur="${6 + i % 5}s" begin="${-i * .7}s" repeatCount="indefinite"/></circle>`).join("")}`;
+    B.scene = () => `<rect width="900" height="320" fill="#3a2a55"/><path d="M450 0L230 250H670Z" fill="#fff6d8" opacity=".55"/><rect y="244" width="900" height="76" fill="#b57b48"/>${rid(0)}${rid(764)}`;
+    B.mer = () => `<rect width="900" height="320" fill="#2f86c1"/><path d="M0 268Q230 240 450 264T900 258V320H0Z" fill="#f0d59a"/>${[90, 210, 640, 800].map((x, i) => `<path d="M${x} 280q-16-30 0-56t0-52" stroke="${i % 2 ? "#3f8f4f" : "#d6457f"}" stroke-width="9" fill="none" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="-3 ${x} 280;3 ${x} 280;-3 ${x} 280" dur="4s" repeatCount="indefinite"/></path>`).join("")}${[...Array(12)].map((_, i) => `<circle cx="${(i * 191) % 900}" cy="300" r="${4 + i % 4 * 2}" fill="none" stroke="#fff" stroke-width="2" opacity=".7"><animate attributeName="cy" values="300;-10" dur="${5 + i % 4}s" begin="${-i * .8}s" repeatCount="indefinite"/></circle>`).join("")}`;
+  };
+  // voyage des mots : le personnage avance vers son but à chaque bon sens. dir: 1 si l'emoji regarde déjà à droite
+  const voyage = () => {
+    const box = document.getElementById("sim"), L = window.LESSON, o = L.jeu, W = L.words, N = W.length, $ = s => box.querySelector(s);
+    box.insertAdjacentHTML("beforeend", `<h2>${o.t}</h2><div class="stage" id="frv"><svg viewBox="0 0 900 320" role="img" aria-label="Un personnage avance vers son but"><rect width="900" height="320" fill="#cbeaff"/>${(DR.BG[o.bg] || DR.BG.land)()}<path d="M80 284H820" stroke="#fff" stroke-width="7" stroke-dasharray="2 20" stroke-linecap="round" opacity=".9"/>${[...Array(N + 1)].map((_, i) => `<circle class="pas" cx="${90 + i * 700 / N}" cy="284" r="11" fill="#fff" stroke="#2b2350" stroke-width="4"/>`).join("")}<circle cx="834" cy="236" r="46" fill="#fff" stroke="#ffc93c" stroke-width="7"/><text x="834" y="256" font-size="56" text-anchor="middle">${o.but}</text><g class="qui"><g class="hopf"><text ${o.dir ? "" : 'transform="scale(-1 1)"'} y="0" font-size="86" text-anchor="middle">${o.qui}</text></g></g></svg><p class="feedback" id="vq"></p><div class="ctrl" id="vo"></div><div class="say" id="vm">Chaque bonne réponse fait avancer le personnage.</div></div>`);
+    let z, ok, first, tm; const G = $(".qui"), H = $(".hopf"), at = d => { G.style.transform = `translate(${90 + d * 700 / N}px,268px)`; box.querySelectorAll(".pas").forEach((c, i) => c.setAttribute("fill", i <= d ? "#2ec4a6" : "#fff")); };
+    const mv = c => { clearTimeout(tm); H.classList.remove("va", "non"); void H.getBoundingClientRect(); H.classList.add(c); tm = setTimeout(() => H.classList.remove(c), 1100); };
+    const ask = () => { const k = z[0]; first = true; $("#vq").textContent = `Que veut dire «\u00a0${W[k][0]}\u00a0»\u00a0?`; $("#vo").innerHTML = rnd([k, ...rnd(W.map((_, j) => j).filter(j => j !== k)).slice(0, 2)]).map(j => `<button type="button" class="btn small alt" data-j="${j}">${W[j][1]}</button>`).join(""); };
+    const start = () => { z = rnd(W.map((_, i) => i)); ok = 0; at(0); ask(); };
+    $("#vo").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.new) { $("#vm").textContent = "On repart du début !"; return start(); }
+      const k = z[0]; if (+b.dataset.j !== k) { first = false; b.disabled = true; mv("non"); $("#vm").textContent = "❌ Ce n’est pas le bon sens. J’essaie encore."; return; }
+      if (first) ok++; z.shift(); mv("va"); at(N - z.length);
+      if (z.length) { $("#vm").textContent = `✅ ${W[k][0]}\u00a0: ${W[k][1]}`; ask(); } else { $("#vm").textContent = `🏆 Arrivé ! ${ok} sur ${N} du premier coup.`; $("#vq").textContent = "Bravo !"; $("#vo").innerHTML = '<button type="button" class="btn small blue" data-new="1">🔄 Je recommence</button>'; } };
+    start();
+  };
+  // machine de langue : choisir la bonne forme pour compléter la phrase
+  const machine = () => {
+    const box = document.getElementById("sim"), M = window.LESSON.machine, N = M.items.length, $ = s => box.querySelector(s);
+    const gear = (x, y, r, c, k) => `<g transform="translate(${x} ${y})"><g class="gear" style="animation-direction:${k ? "reverse" : "normal"}"><circle r="${r}" fill="none" stroke="${c}" stroke-width="13" stroke-dasharray="${r * .35} ${r * .22}"/><circle r="${r - 6}" fill="${c}"/><circle r="${r * .35}" fill="#fff"/></g></g>`;
+    box.insertAdjacentHTML("beforeend", `<h2>${M.t}</h2><div class="stage" id="frm2"><svg viewBox="0 0 900 230" role="img" aria-label="Une machine qui fabrique des phrases"><rect width="900" height="230" rx="18" fill="#eaf6ff"/><path d="M60 196H840" stroke="#8a83a3" stroke-width="16" stroke-linecap="round"/><path class="tapis" d="M60 196H840" stroke="#fff" stroke-width="5" stroke-dasharray="16 16"/><path d="M390 20h120l-26 44h-68Z" fill="#ff9f1c"/><rect x="320" y="60" width="260" height="118" rx="20" fill="#7c5cff"/>${gear(385, 118, 32, "#ffc93c")}${gear(446, 132, 22, "#2ec4a6", 1)}<circle class="lampe" cx="540" cy="92" r="13" fill="#fff"/><rect x="496" y="118" width="62" height="40" rx="8" fill="#2b2350"/><text x="527" y="146" font-size="24" font-weight="800" fill="#fff" text-anchor="middle" id="mn">0</text>${[...Array(N)].map((_, i) => `<g class="colis" style="opacity:0" transform="translate(${600 + i * 42} 0)"><rect y="152" width="36" height="36" rx="6" fill="#2ec4a6" stroke="#1f8f79" stroke-width="3"/><path d="M9 171l7 7 12-14" stroke="#fff" stroke-width="5" fill="none"/></g>`).join("")}</svg><p class="feedback" id="mq"></p><div class="ctrl" id="mo"></div><div class="say" id="mm">Je choisis le mot qui complète la phrase.</div></div>`);
+    let z, ok, first, tm; const st = $("#frm2 svg"), lamp = $(".lampe"), P = box.querySelectorAll(".colis"), run = c => { clearTimeout(tm); st.classList.add("run"); lamp.setAttribute("fill", c); tm = setTimeout(() => { st.classList.remove("run"); lamp.setAttribute("fill", "#fff"); }, 1300); };
+    const e2 = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;"), ask = () => { const m = M.items[z[0]]; first = true; $("#mq").innerHTML = `${e2(m[0])} <span class="k">.....</span> ${e2(m[3])}`; $("#mo").innerHTML = rnd([0, 1, 2]).map(j => `<button type="button" class="btn small alt" data-j="${j}">${e2(m[1][j])}</button>`).join(""); };
+    const start = () => { z = rnd(M.items.map((_, i) => i)); ok = 0; P.forEach(p => p.style.opacity = 0); $("#mn").textContent = 0; ask(); };
+    $("#mo").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.new) { $("#mm").textContent = "La machine redémarre !"; return start(); }
+      const m = M.items[z[0]]; if (+b.dataset.j !== m[2]) { first = false; b.disabled = true; run("#ff6b6b"); $("#mm").textContent = "❌ La machine refuse ce mot. J’essaie encore."; return; }
+      if (first) ok++; z.shift(); const d = N - z.length; P[d - 1].style.opacity = 1; $("#mn").textContent = d; run("#2ec4a6"); const ph = `${m[0]} ${m[1][m[2]]} ${m[3]}`.trim().replace(/’ /g, "’").replace(/ ([.,])/g, "$1");
+      if (z.length) { $("#mm").textContent = "✅ " + ph; ask(); } else { $("#mm").textContent = `🏆 ${ph} Toutes les phrases sont prêtes ! ${ok} sur ${N} du premier coup.`; $("#mq").textContent = "Bravo !"; $("#mo").innerHTML = '<button type="button" class="btn small blue" data-new="1">🔄 Je recommence</button>'; } };
+    start();
+  };
+  // fiche de préparation : noms des étapes communs à toutes les leçons
+  const fiche = o => typo({names: {rev: "Rappel des acquis", explore: "Avant la lecture et découverte du texte", conclude: "Compréhension et règle", practice: "Entraînement : mots, texte et langue", integ: "Production orale et écrite"}, ...o});
+  const jeux = () => { decors(); voyage(); machine(); QR.reader(); };
+  return {ar, dire, theatre, typo, lecon, fiche, jeux};
 })();
