@@ -51,6 +51,11 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "manzil-jadid", subject: "reading", level: 6, icon: "🏠", title: "المنزل الجديد: أدمج مكتسباتي", desc: "زوج متفائل وزوجة متبرّمة أمام بيت واحد: أقارن بين موقفين وأكتب نصًّا كاملًا.", date: "2026-12-24", dir: "reading/manzil-jadid/", draft: true},
+    {id: "samak-dulfin", subject: "reading", level: 6, icon: "🐬", title: "سمك ودلفين: أقيّم مكتسباتي", desc: "ليلة صيد انتهت بشباك فارغة: أطبّق وحدي ما تعلّمته في الوحدة الأولى.", date: "2026-12-24", dir: "reading/samak-dulfin/", draft: true},
+    {id: "rai-maa", subject: "reading", level: 6, icon: "🐑", title: "الراعي والماء: الواقع والخيال", desc: "راعٍ يحلم بالماء لقريته الجافّة: أفرّق بين الأحداث الواقعيّة والخياليّة.", date: "2026-12-24", dir: "reading/rai-maa/", draft: true},
+    {id: "tifl-hamamatan", subject: "reading", level: 6, icon: "🕊️", title: "الطفل والحمامتان: الحدث الرئيسي وأثره", desc: "طفل يفقد حمامتيه: أحدّد الحدث الرئيسي وأقارن بين مواقف الشخصيّات.", date: "2026-12-24", dir: "reading/tifl-hamamatan/", draft: true},
+    {id: "siraa", subject: "reading", level: 6, icon: "🌊", title: "صراع: البطل والعراقيل", desc: "رجل يتحدّى نهرًا هائجًا: أميّز صعوبات البطل وقوّة عزيمته.", date: "2026-12-24", dir: "reading/siraa/", draft: true},
     {id: "ikhtiyar-saab", subject: "reading", level: 6, icon: "⚖️", title: "الاختيار الصعب: مشكل وحلّ", desc: "أب مريض وابن على أبواب الامتحان: كيف تتجاوز العائلة الأزمة؟", date: "2026-12-24", dir: "reading/ikhtiyar-saab/", draft: true},
     {id: "umuma", subject: "reading", level: 6, icon: "🐺", title: "أمومة: تسارع الأحداث وتباطؤها", desc: "ذئبة تطارد سيّارة لتستعيد جروها: ألاحظ كيف تسرع الأحداث ثمّ تبطؤ.", date: "2026-12-24", dir: "reading/umuma/", draft: true},
     {id: "ghurab-thaalab", subject: "reading", level: 6, icon: "🦊", title: "الغراب والثعلب: الحيلة في القصّة", desc: "قصيدة قصصيّة: مديح كاذب وجبنة ضائعة. أحدّد مشروع كلّ شخصيّة والعبرة.", date: "2026-12-24", dir: "reading/ghurab-thaalab/", draft: true},
@@ -279,11 +284,11 @@ window.SITE = {
         {t: "الغراب والثعلب – نقولا أبو هنا", p: 9, lesson: "ghurab-thaalab"},
         {t: "أمومة – محمود طرشونة", p: 12, lesson: "umuma"},
         {t: "الاختيار الصعب – نجيب محفوظ", p: 15, lesson: "ikhtiyar-saab"},
-        {t: "صراع – عمر بن سالم", p: 18},
-        {t: "الطفل والحمامتان – هند عزّوز", p: 22},
-        {t: "الراعي والماء – ريم العيساوي", p: 26},
-        {t: "سمك ودلفين (للتقييم) – عبد الوهاب الفقيه رمضان", p: 29},
-        {t: "المنزل الجديد (للإدماج) – عبد الحميد جودة السحّار", p: 31}]},
+        {t: "صراع – عمر بن سالم", p: 18, lesson: "siraa"},
+        {t: "الطفل والحمامتان – هند عزّوز", p: 22, lesson: "tifl-hamamatan"},
+        {t: "الراعي والماء – ريم العيساوي", p: 26, lesson: "rai-maa"},
+        {t: "سمك ودلفين (للتقييم) – عبد الوهاب الفقيه رمضان", p: 29, lesson: "samak-dulfin"},
+        {t: "المنزل الجديد (للإدماج) – عبد الحميد جودة السحّار", p: 31, lesson: "manzil-jadid"}]},
       {e: "🧵", unit: "أقرأ نصوصًا يكون السرد فيها خطّيًّا أو غير خطّيّ", items: [
         {t: "المسؤوليّة – علي الحوسي", p: 33},
         {t: "غزالة – حسن نصر", p: 37},
