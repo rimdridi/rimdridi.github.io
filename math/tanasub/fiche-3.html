@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>ورقة الرابع المتناسب – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚖️</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="jadwal.js"></script>
+<script>
+{
+  const {d, b, two} = WQ, {cross} = TANASUB, e = t => `<span class="eq">${t}</span>`, f = t => `<span lang="fr" dir="ltr">${t}</span>`;
+  const one = (t, h1, v, how) => `<div style="text-align:center"><b>${t}</b>${cross(h1, "الثمن (د)", v, 235)}${d(how, "l")}</div>`;
+  const row = ([a, b, c, x], ok) => `<tr><td>${a} كغ بـ ${b} د، و${c} كغ بـ ${x} د</td><td>${d(e(`${a} × ${x} = ${a * x}`))}</td><td>${d(e(`${b} × ${c} = ${b * c}`))}</td><td>${d(ok ? "تناسب" : "ليس تناسبًا")}</td></tr>`;
+  WARAQA({
+    subject: "الرياضيات", level: "السنة الخامسة ابتدائي", title: "الرابع المتناسب", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: b("القاعدة", two(`<p style="text-align:center">${e("4 ÷ 10 = 6 ÷ 15")}</p><p><b style="color:#d43c3c">الطرفان</b> ${f("(les extrêmes)")}: 4 و15<br><b style="color:#2b6fd6">الوسطان</b> ${f("(les moyens)")}: 10 و6<br>${e("4 × 15 = 60")} و${e("10 × 6 = 60")}</p><p class="sand" style="text-align:center"><b>جداء الطرفين = جداء الوسطين</b><br>${f("produit des extrêmes = produit des moyens")}</p>`, cross("الكرّاسات", "الثمن (د)", [4, 10, 6, 15], 300), "1fr 300px"))
+      + b("1. أحسب الرابع المتناسب", `<p>أضرب العددين المتقابلين في القطر الكامل، ثمّ أقسم على العدد الثالث.</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 16px">${one("أ) المجهول طرف", "الكتلة (كغ)", [3, 21, 5, "؟"], `${e("21 × 5 = 105")} ثمّ ${e("105 ÷ 3 = 35")}`)}${one("ب) المجهول طرف", "العلب", ["؟", 18, 7, 63], `${e("18 × 7 = 126")} ثمّ ${e("126 ÷ 63 = 2")}`)}${one("ج) المجهول وسط", "الأقلام", [8, "؟", 6, 9], `${e("8 × 9 = 72")} ثمّ ${e("72 ÷ 6 = 12")}`)}${one("د) المجهول وسط", "القماش (م)", [2, 15, "؟", 60], `${e("2 × 60 = 120")} ثمّ ${e("120 ÷ 15 = 8")}`)}</div>`)
+      + b("2. أتحقّق من التناسب بالجداءين", `<table><tr><th>الوضعيّة</th><th>جداء الطرفين</th><th>جداء الوسطين</th><th>الجواب</th></tr>${row([4, 14, 6, 21], 1)}${row([3, 10, 9, 28], 0)}${row([5, 8, 15, 24], 1)}</table>`),
+    memo: ["الرابع المتناسب (quatrième proportionnelle): جداء العددين المتقابلين ÷ العدد الثالث."]
+  });
+}
+</script>
+</body>
+</html>

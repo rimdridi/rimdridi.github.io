@@ -586,7 +586,7 @@ window.SITE = {
     {id: "irtifaat", subject: "math", level: 5, icon: "📐", title: "ارتفاعات المثلّث ورسمها", desc: "الكوس المنزلق ونقطة التقاء الارتفاعات الثلاثة.", date: "2026-12-24", dir: "math/irtifaat/", draft: true},
     {id: "darb-zaman", subject: "math", level: 5, icon: "🏃", title: "الضرب على الأعداد التي تقيس الزمن", desc: "أضرب كلّ وحدة ثمّ أحوّل، مع سباق الدورات.", date: "2026-12-24", dir: "math/darb-zaman/", draft: true},
     {id: "masail-5", subject: "math", level: 5, icon: "🕵️", title: "حلّ المسائل وتوظيف المكتسبات", desc: "أقرأ وأستخرج وأخطّط: مسائل من الفترات الخمس، ومحقّق المسائل.", date: "2026-12-24", dir: "math/masail-5/", draft: true},
-    {id: "tanasub", subject: "math", level: 5, icon: "⚖️", title: "التناسب الطردي وخصائصه", desc: "معامل التناسب والجدول والمستقيم، والبحث عن القيمة المجهولة.", date: "2026-12-23", dir: "math/tanasub/", draft: true},
+    {id: "tanasub", subject: "math", level: 5, icon: "⚖️", title: "التناسب الطردي وخصائصه", desc: "معامل التناسب والجدول والمستقيم، والرابع المتناسب: جداء الطرفين = جداء الوسطين.", with: ["nisba"], date: "2026-12-23", dir: "math/tanasub/", draft: true},
     {id: "qabiliyya", subject: "math", level: 6, icon: "➗", title: "قابليّة القسمة على 2 و3 و5 و9", desc: "قواعد سريعة: رقم الآحاد ومجموع الأرقام، مع آلة الفحص وقطار الأعداد.", date: "2026-12-23", dir: "math/qabiliyya/", draft: true},
     {id: "utla", subject: "math", level: 5, icon: "🏖️", title: "كرّاس العطلة: وضعيّات للمراجعة", desc: "6 وضعيّات مع الإصلاح: وحدات المساحة، المستطيل، المال والتقسيط.", date: "2026-12-23", dir: "math/utla/", draft: true},
     {id: "nisba", subject: "math", level: 6, icon: "💯", title: "النسبة المائوية", desc: "توظيف التناسب لحساب الجزء والنسبة والكلّ، والتخفيض والزيادة والربح.", date: "2026-12-23", dir: "math/nisba/", draft: true},
@@ -1444,6 +1444,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "أُضيف «الرابع المتناسب» وقاعدة «جداء الطرفين = جداء الوسطين» إلى درس التناسب الطردي", url: "annee-5/#kitab-math"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "history", text: "🏛️ التاريخ للسنة الخامسة: 20 درسًا على كتاب المواد الاجتماعيّة، من الخطّ الزمني إلى مدن الإسلام", url: "annee-5/#kitab-history"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "geography", text: "🗺️ الجغرافيا للسنة الخامسة: 23 درسًا مع خرائط ورسوم تفاعليّة", url: "annee-5/#kitab-geography"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "civics", text: "🤝 التربية المدنيّة للسنة الخامسة: 21 درسًا ومشروعًا مع وضعيّات تفاعليّة", url: "annee-5/#kitab-civics"},
