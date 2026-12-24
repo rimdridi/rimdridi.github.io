@@ -122,3 +122,17 @@ svg text{direction:ltr;unicode-bidi:embed}
 .crumbs{font-size:16px;font-weight:700;color:var(--soft);margin-inline-start:auto;display:flex;gap:6px;flex-wrap:wrap}
 .crumbs a{text-decoration:none;color:var(--blue)}
 .crumbs a:hover{text-decoration:underline}
+
+/* رسوم المكوّنات والأدوار */
+.cards4{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+.cards4 article{border:3px solid #ffe7a3;border-radius:22px;padding:12px 16px 14px;background:#fffdf6}
+.cards4 h3{margin:10px 0 4px;font-size:24px}
+.cards4 .r{border-color:#ffc9cf;background:#fff8f8}.cards4 .w{border-color:#d5d0f7;background:#fafaff}.cards4 .p{border-color:#dccfff;background:#fbf9ff}
+.big{max-width:680px;margin:14px auto 0}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps3 li{background:#eafaf0;border:3px solid #bfe8cf;border-radius:18px;padding:12px;text-align:center;font-weight:700}
+.steps3 b{display:block;font-size:34px;line-height:1.3}
+.dv{animation:dv 4.5s ease-in-out infinite}
+@keyframes dv{50%{transform:translate(-3px,4px)}}
+@media (max-width:800px){.cards4{grid-template-columns:1fr}.steps3{grid-template-columns:1fr}table.tb{font-size:16px}.tb th,.tb td{padding:7px 5px}}
+@media print,(prefers-reduced-motion:reduce){.dv{animation:none}}
