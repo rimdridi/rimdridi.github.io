@@ -51,6 +51,9 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "indien", subject: "french", level: 6, icon: "🏕️", title: "L'Indien qui ne savait pas courir", desc: "قراءة وفهم (الكتاب ص 50)، الفرق بين son و sont، والكتابة عن موهبة نكتشفها.", date: "2026-12-24", dir: "french/indien/", draft: true},
+    {id: "nouveau-costume", subject: "french", level: 6, icon: "🧥", title: "Le nouveau costume", desc: "قراءة وفهم (الكتاب ص 47)، être و avoir في الماضي والمستقبل، وكتابة حوار.", date: "2026-12-24", dir: "french/nouveau-costume/", draft: true},
+    {id: "lapin-blanc", subject: "french", level: 6, icon: "🐇", title: "Le petit lapin tout blanc", desc: "قراءة وفهم (الكتاب ص 43)، النعت المجاور والنعت المسند (épithète, attribut)، والكتابة عن استقبال تلميذ جديد.", date: "2026-12-24", dir: "french/lapin-blanc/", draft: true},
     {id: "journalisme", subject: "french", level: 6, icon: "📰", title: "Le monde du journalisme", desc: "قراءة وفهم (الكتاب ص 35)، مهن الصحافة، الفرق بين a و à، وكتابة مقال قصير.", date: "2026-12-24", dir: "french/journalisme/", draft: true},
     {id: "tele-canal", subject: "french", level: 6, icon: "📺", title: "Une télé pas comme les autres", desc: "قراءة وفهم (الكتاب ص 31)، صيغة الأمر (impératif)، وكتابة نصائح لاستعمال الشاشات.", date: "2026-12-24", dir: "french/tele-canal/", draft: true},
     {id: "vieux-robot", subject: "french", level: 6, icon: "🤖", title: "Le vieux robot", desc: "قراءة وفهم (الكتاب ص 27)، وصف آلة، أسماء الإشارة وضمائر الملك (ce, cette, son, sa…)، وكتابة تتمّة قصّة.", date: "2026-12-24", dir: "french/vieux-robot/", draft: true},
@@ -277,12 +280,12 @@ window.SITE = {
         {t: "✂️ La maquette de la « Une »", p: 40}]},
       {e: "🤗", unit: "Module 3 : Accepter les autres", items: [
         {t: "🎤 Marie et moi · Donne autour de toi (poèmes)", p: 42},
-        {t: "📖 Le petit lapin tout blanc", p: 43},
-        {t: "🧩 L’adjectif épithète et l’adjectif attribut", p: 45},
-        {t: "⏱️ Être et avoir au passé composé et au futur", p: 46},
-        {t: "📖 Le nouveau costume", p: 47},
-        {t: "✍️ son ou sont", p: 49},
-        {t: "📖 L’Indien qui ne savait pas courir", p: 50},
+        {t: "📖 Le petit lapin tout blanc", p: 43, lesson: "lapin-blanc"},
+        {t: "🧩 L’adjectif épithète et l’adjectif attribut", p: 45, lesson: "lapin-blanc"},
+        {t: "⏱️ Être et avoir au passé composé et au futur", p: 46, lesson: "nouveau-costume"},
+        {t: "📖 Le nouveau costume", p: 47, lesson: "nouveau-costume"},
+        {t: "✍️ son ou sont", p: 49, lesson: "indien"},
+        {t: "📖 L’Indien qui ne savait pas courir", p: 50, lesson: "indien"},
         {t: "📰 Tous différents et tous semblables", p: 52},
         {t: "✂️ Un bouquet de bienvenue", p: 55}]},
       {e: "🧑‍🤝‍🧑", unit: "Module 4 : S’entraider pour mieux réussir", items: [
