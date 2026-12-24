@@ -206,7 +206,7 @@ ${LY.F({x: [-0.5, 5.4], y: [-0.6, 5.6], u: 52, p: {O: [2.4, 4, "g"], A: [1.2, 1.
 
 **b)** $(LC)$ est dans $(OCD)$. Son intersection avec $(OAB)$ est donc sur la droite trouvée au a) : on trace la parallèle à $(AB)$ passant par $O$, et on la coupe par $(LC)$ pour obtenir $M$.
 
-# 19 | 143 | Un parallélogramme coupé par deux plans
+# 19 | 144 | Un parallélogramme coupé par deux plans
 **1)** Le plan $(ABCD)$ coupe les plans parallèles $P$ et $P'$ suivant $(AB)$ et $(IJ)$ : $(AB)\parallel(IJ)$. De plus $(AI)\parallel(BJ)$, car $(AD)\parallel(BC)$. $AIJB$ est un parallélogramme.
 
 **2)** Si le plan $(MIJ)$ était parallèle à $P$, il serait parallèle à $P'$ et passerait par $I\in P'$ : il serait confondu avec $P'$. Alors $M$ serait dans $P'$. Or $M\in P$, et $P$ et $P'$ n'ont aucun point commun. Donc $P$ et $(MIJ)$ sont sécants.

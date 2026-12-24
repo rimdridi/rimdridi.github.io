@@ -63,10 +63,10 @@
       s.push(`<path d="${d}" ${st(k || "b")} class="tr" fill="none"/>`);
     }
     for (const [a, b, k] of o.d || []) { const A = pt(a), B = pt(b), v = [B[0] - A[0], B[1] - A[1]], L = 60; s.push(`<path d="M${X(A[0] - L * v[0])} ${Y(A[1] - L * v[1])}L${X(A[0] + L * v[0])} ${Y(A[1] + L * v[1])}" ${st(k)} class="tr"/>`); }
-    for (const [a, b, k] of o.s || []) s.push(`<path d="M${X(pt(a)[0])} ${Y(pt(a)[1])}L${X(pt(b)[0])} ${Y(pt(b)[1])}" ${st(k)} class="tr"/>`);
+    for (const [a, b, k, cl] of o.s || []) s.push(`<path d="M${X(pt(a)[0])} ${Y(pt(a)[1])}L${X(pt(b)[0])} ${Y(pt(b)[1])}" ${st(k)} class="${cl || "tr"}"/>`);
     for (const [a, b, k] of o.v || []) s.push(`<path d="M${X(pt(a)[0])} ${Y(pt(a)[1])}L${X(pt(b)[0])} ${Y(pt(b)[1])}" ${st(k || "r")} class="tr" marker-end="url(#fv${id})" color="${coul[(k || "r")[0]]}"/>`);
     for (const n in P) { if (P[n][2] === "x") continue; const q = P[n], dx = {g: -13, d: 13}[q[2]] || 0, dy = {h: -9, b: 19}[q[2]] || (dx ? 5 : -9); s.push(`<circle cx="${X(q[0])}" cy="${Y(q[1])}" r="3.2" fill="#2b2350"/><text x="${X(q[0]) + dx}" y="${Y(q[1]) + dy}" class="nm">${n}</text>`); }
-    for (const [x, y, t, k] of o.t || []) s.push(`<text x="${X(x)}" y="${Y(y)}" class="nm" fill="${coul[k] || coul.n}">${t}</text>`);
+    for (const [x, y, t, k, cl] of o.t || []) s.push(`<text x="${X(x)}" y="${Y(y)}" class="${cl || "nm"}" fill="${coul[k] || coul.n}">${t}</text>`);
     return `<figure><svg viewBox="-24 -14 ${W + 48} ${H + 32}" style="max-width:${W + 48}px" role="img" aria-label="${(o.l || "Figure").replace(/"/g, "")}"><defs><marker id="fl${id}" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#5d557e"/></marker><marker id="fv${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="context-stroke"/></marker><clipPath id="cp${id}"><rect x="-22" y="-12" width="${W + 44}" height="${H + 28}"/></clipPath></defs><g clip-path="url(#cp${id})">${s.join("")}</g></svg>${o.l ? `<figcaption>${enLigne(o.l)}</figcaption>` : ""}</figure>`;
   }
 
