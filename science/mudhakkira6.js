@@ -9,7 +9,7 @@ window.MD6 = main => {
   const E = 'contenteditable="true" spellcheck="false"';
   const cell = t => (Array.isArray(t) ? t.join("\n") : t || "").split("\n").map(l => l.trim()).filter(Boolean).map(l => l === "@fig" ? fig : /^<(svg|table|div|figure)/.test(l) ? l : l[0] === "!" ? `<p class="r">${l.slice(1).trim()}</p>` : `<p>${l}</p>`).join("");
   // «@fig» في خانة = رسم الدرس من content.js. map قائمة [[عنوان, [أسطر]]] = خارطة بأسهم
-  const C = window.LESSON || {}, fig = C.fig || (C.exercises || []).find(x => x.fig)?.fig || "";
+  const C = window.LESSON || {}, fig = C.fig || (C.cours || []).join().match(/<svg[^]*?<\/svg>/)?.[0] || "";
   SS.forEach(s => { if (Array.isArray(s.map)) { const m = s.map; s.map = full => MD6.arrows(m, full); } });
   const row = (l, v) => `<p><u>${l}:</u> <span ${E}>${v}</span></p>`;
   const sheet = (s, n) => `<section class="fiche m6" data-n="${n}"><h1>مذكّرة بيداغوجيّة لحصّة إيقاظ علمي سنة ${F.sana || "سادسة"}<small>${by}</small></h1>
@@ -29,7 +29,7 @@ window.MD6 = main => {
     .m6t{width:100%;border-collapse:collapse;table-layout:fixed}.m6t th,.m6t td{border:2px solid #444;padding:8px 9px;vertical-align:top;overflow-wrap:break-word}.m6t thead th{background:#b9b9b9;vertical-align:middle}
     .m6t th:nth-child(1){width:14%}.m6t th:nth-child(2){width:34%}.m6t th:nth-child(3){width:29%}.m6t th:nth-child(4){width:11%}.m6t tbody th{text-align:center}
     .m6t>tbody>tr>td:nth-last-child(-n+2){font-size:.86em}.m6t>tbody>tr:not(:last-child)>*{border-bottom:0}.m6t>tbody>tr:not(:first-child)>*{border-top:0}
-    .m6t .r{color:#a3201b;font-weight:700}.m6t svg{display:block;width:100%;max-width:330px;height:auto;margin:6px auto}.m6t figure{margin:0}
+    .m6t .r{color:#a3201b;font-weight:700}.m6t svg{display:block;direction:ltr;width:100%;max-width:330px;height:auto;margin:6px auto}.m6t figure{margin:0}
     .m6 table.in{width:100%;border-collapse:collapse;margin:5px 0;font-size:.92em;table-layout:fixed}.m6 table.in :is(th,td){border:1px solid #555;padding:3px 5px;font-size:1em;width:auto;text-align:start}.m6 table.in th{background:#ececec}
     .m6e{background:#a9c0dc;border:2px solid #2f4668;border-radius:14px;max-width:620px;margin:18px auto 0;padding:10px 18px;font-weight:700}.m6e u{text-decoration:none}
     .m6m{break-inside:avoid;margin-top:18px}.m6m h3{text-align:center;text-decoration:underline;text-underline-offset:5px;margin:0 0 8px}.m6m svg{display:block;width:100%;max-width:640px;height:auto;margin:auto}

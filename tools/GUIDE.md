@@ -38,7 +38,7 @@ Même mise en page que `reading/`, en français et de gauche à droite. `french/
 Anglais de 5e année : dossiers `english/w-…`, `level: 5`, programme `plan.english5Kitab` (livre Wonderland Junior A, affiché sur `annee-5/#english`). Mêmes champs, plus `book` (titre du livre) et `drill` : le jeu « My book, page by page », des questions originales dans l'ordre des pages (6 par partie). Aucun personnage ni texte du livre. Modèle : `english/w-u01/`.
 
 ### Fiches de sciences, 6e année (modèle choisi par Rim)
-`science/mudhakkira6.js` : titre, cadres, tableau à 5 colonnes et 6 étapes, taux de réussite, carte mentale. Dans `mudhakkira.js`, ajouter aux champs habituels `rendu: main => MD6(main)` et `sessions: [...]` (champs décrits en tête du fichier). Le générateur charge le script. Modèle : `science/wajba/`. `dam` et `aghdhiya` ont des pages écrites à la main : ne pas les régénérer.
+`science/mudhakkira6.js` : titre, cadres, tableau à 5 colonnes et 6 étapes, taux de réussite, carte mentale. Dans `mudhakkira.js`, ajouter aux champs habituels `rendu: main => MD6(main)` et `sessions: [...]` (champs décrits en tête du fichier). Le générateur charge le script. `map` : liste `[[titre, [lignes]]]` (carte à flèches) ; une ligne `@fig` dans une cellule = la figure de `content.js`. Toutes les leçons de 6e l’utilisent. Modèle : `science/wajba/` ou `science/jild/`. `dam`, `aghdhiya`, `tanaffus` et `ihtiraq` ont des pages écrites à la main : ne pas les régénérer.
 
 5e année : même modèle, mais avec `rendu: main => MD5(main)` et une seule `hissa: {...}` plus courte (`science/mudhakkira5.js`, champs décrits en tête du fichier). Modèle : `science/masadir-daw/`.
 
