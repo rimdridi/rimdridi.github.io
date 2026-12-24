@@ -53,6 +53,12 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "idmaj-6", subject: "writing", level: 6, icon: "🐍", title: "إدماج الوحدة السادسة: التوجيه والمركّبات والمشتقّات", desc: "أنصح، أصف، أروي: آخر محطّة تجمع كلّ ما تعلّمت.", date: "2026-12-24", dir: "writing/idmaj-6/", with: ["iqtinas-thuban","mutawwaqa"], draft: true},
+    {id: "idmaj-5", subject: "writing", level: 6, icon: "💧", title: "إدماج الوحدة الخامسة: التفسير وعلامات الإعراب", desc: "كيف يتكوّن المطر؟ أفسّر دورة الماء داخل قصّة.", date: "2026-12-24", dir: "writing/idmaj-5/", with: ["maa","nahfadh-tharwa"], draft: true},
+    {id: "idmaj-4", subject: "writing", level: 6, icon: "⚽", title: "إدماج الوحدة الرابعة: الحوار واسم الفاعل واسم المفعول", desc: "خلاف في الملعب: أخطّط حوارًا متعدّد الأطراف وأحلّ المشكل.", date: "2026-12-24", dir: "writing/idmaj-4/", with: ["lab-sighar","fursa-nadira"], draft: true},
+    {id: "idmaj-3", subject: "writing", level: 6, icon: "🌊", title: "إدماج الوحدة الثالثة: الوصف والمصدر والمفعول المطلق", desc: "أصف مشهدًا بكلّ حواسّي، وأوظّف إنّ والمصدر والمفعول المطلق.", date: "2026-12-24", dir: "writing/idmaj-3/", with: ["bahr","shallal"], draft: true},
+    {id: "idmaj-2", subject: "writing", level: 6, icon: "🌳", title: "إدماج الوحدة الثانية: زمن السرد وتصريف الأفعال", desc: "ترتيب الرواية وترتيب الوقوع، ثمّ أكتب قصّة عمل جماعي.", date: "2026-12-24", dir: "writing/idmaj-2/", with: ["hulm-yatahaqqaq","nida"], draft: true},
+    {id: "idmaj-1", subject: "writing", level: 6, icon: "🏠", title: "إدماج الوحدة الأولى: البنية السرديّة والمعرفة والنكرة", desc: "أفهم، أوظّف القواعد، ثمّ أكتب: بيت جديد وسرّ على الجدار.", date: "2026-12-24", dir: "writing/idmaj-1/", with: ["manzil-jadid","tifl-hamamatan"], draft: true},
     {id: "a5-nakira", subject: "writing", level: 5, icon: "🎯", title: "النكرة والمعرّف بـ «ال» واسم العلم", desc: "قطّة أم القطّة؟ أميّز الاسم النكرة من الاسم المعرفة.", date: "2026-12-24", dir: "writing/a5-nakira/", draft: true},
     {id: "a5-ishara", subject: "writing", level: 5, icon: "👉", title: "الاسم المعرفة: أسماء الإشارة", desc: "هذا، هذه، أولئك: أختار الإشارة المناسبة للقريب والبعيد.", date: "2026-12-24", dir: "writing/a5-ishara/", draft: true},
     {id: "a5-mujarrad", subject: "writing", level: 5, icon: "🧱", title: "الفعل الثلاثي: المجرّد والمزيد", desc: "خرج، أخرج، استخرج: ثلاثة حروف أصليّة وعائلة كبيرة.", date: "2026-12-24", dir: "writing/a5-mujarrad/", draft: true},
@@ -572,12 +578,12 @@ window.SITE = {
         {t: "النصّ السردي مغنى بالوصف والحوار", p: 217, lesson: "mughna-wasf-hiwar"},
         {t: "النصّ السردي مغنى بالحوار والتفسير", p: 220, lesson: "mughna-hiwar-tafsir"}]},
       {e: "🏆", unit: "أنشطة الإدماج", items: [
-        {t: "إدماج الوحدة الأولى", p: 225},
-        {t: "إدماج الوحدة الثانية", p: 228},
-        {t: "إدماج الوحدة الثالثة", p: 231},
-        {t: "إدماج الوحدة الرابعة", p: 234},
-        {t: "إدماج الوحدة الخامسة", p: 237},
-        {t: "إدماج الوحدة السادسة", p: 241}]}
+        {t: "إدماج الوحدة الأولى", p: 225, lesson: "idmaj-1"},
+        {t: "إدماج الوحدة الثانية", p: 228, lesson: "idmaj-2"},
+        {t: "إدماج الوحدة الثالثة", p: 231, lesson: "idmaj-3"},
+        {t: "إدماج الوحدة الرابعة", p: 234, lesson: "idmaj-4"},
+        {t: "إدماج الوحدة الخامسة", p: 237, lesson: "idmaj-5"},
+        {t: "إدماج الوحدة السادسة", p: 241, lesson: "idmaj-6"}]}
     ],
     // برنامج كتاب الفرنسيّة «Un pas de plus vers le collège»: العناوين والصفحات فقط
     french: [
