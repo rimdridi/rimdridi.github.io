@@ -53,6 +53,9 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "harakat-adalat", subject: "science", level: 5, icon: "🏋️", title: "حركة العضلات", desc: "الانقباض والارتخاء والأوتار، مع ذراع شفّافة أثنيها وأحمّلها فتتعب وترتاح.", date: "2026-12-24", dir: "science/harakat-adalat/", draft: true},
+    {id: "mafasil", subject: "science", level: 5, icon: "🦵", title: "المفاصل", desc: "متحرّكة ونصف متحرّكة وثابتة، ومكوّنات المفصل، مع عدّاء أثبّت مفاصله.", date: "2026-12-24", dir: "science/mafasil/", draft: true},
+    {id: "hawadith-jism", subject: "science", level: 5, icon: "🩹", title: "الحوادث التي تصيب العضلات والعظام والمفاصل", desc: "الكسر والالتواء والخلع والتمزّق، والتصرّف السليم، مع عيادة أشعّة.", date: "2026-12-24", dir: "science/hawadith-jism/", draft: true},
     {id: "en-welcome-a", subject: "english", level: 6, icon: "🎧", title: "Welcome to English A", desc: "أفعال القسم: look, listen, say, read, write… أفهم تعليمات المعلّمة (الكتاب ص 4).", date: "2026-12-24", dir: "english/welcome-a/", draft: true},
     {id: "en-welcome-b", subject: "english", level: 6, icon: "🚪", title: "Welcome to English B", desc: "Stand up, sit down, open, close… والعمل الفردي والثنائي والجماعي (الكتاب ص 7).", date: "2026-12-24", dir: "english/welcome-b/", draft: true},
     {id: "en-hello", subject: "english", level: 6, icon: "👋", title: "Hello, I’m…", desc: "أحيّي وأقدّم نفسي: Hello, I'm… / What's your name? (الكتاب ص 12)", date: "2026-12-24", dir: "english/hello/", draft: true},
