@@ -81,3 +81,6 @@ Contrôle : nombre de propositions, erreurs JavaScript, liens cassés, débordem
 ## Leçons du manuel de lecture de 5e année
 
 Les 64 leçons `reading/a5q-*` suivent « مسالك القراءة » (programme `reading5Kitab` dans `data.js`). Les textes et images du manuel sont protégés : on ne publie que le titre, l'auteur et la page, et chaque `nass` est un texte original. `with` relie chaque leçon à une leçon d'écriture `a5-*`. `QR.star` et `QR.chain` (`reading/adawat.js`) dessinent les schémas.
+
+## 2e année secondaire
+Section à part, en français, dans `lycee-2/` (une matière par dossier : leçon expliquée et exercices corrigés, rien d'autre). Elle n'utilise ni `data.js` ni les listes de 5e et 6e. Mode d'emploi : `lycee-2/LISEZMOI.md`.

@@ -1,0 +1,12 @@
+/* python3 -m http.server 8123, puis : node tools/lycee2-check.js [--shots DIR] [maths maths/t1-01 ...]
+   Vérifie : erreurs JavaScript, formules KaTeX, débordement, dollars oubliés, nom de l'enseignante. */
+const {chromium} = require("playwright"), fs = require("fs"); let a = process.argv.slice(2), dir = ""; if (a[0] === "--shots") { dir = a[1]; a = a.slice(2); fs.mkdirSync(dir, {recursive: true}); }
+const D = __dirname + "/../lycee-2/", pages = d => fs.readdirSync(D + d).filter(f => f.endsWith(".html")).map(f => d + "/" + f.slice(0, -5));
+a = a.length ? a.flatMap(x => x === "index" || x.includes("/") ? [x] : pages(x)) : ["index", ...fs.readdirSync(D).filter(d => fs.existsSync(`${D}${d}/plan.js`)).flatMap(pages)];
+(async () => { const b = await chromium.launch(); await Promise.all(a.map(async id => { const er = []; let n = 0;
+  for (const w of [375, 1200]) { const p = await b.newPage({viewport: {width: w, height: 900}}); p.on("pageerror", e => er.push(e.message)); p.on("response", r => r.status() >= 400 && er.push(r.status() + " " + r.url())); await p.route(u => !u.href.startsWith("http://localhost"), r => r.abort());
+    await p.goto(`http://localhost:8123/lycee-2/${id}.html`); await p.evaluate(() => document.querySelectorAll("details").forEach(d => d.open = true)); await p.waitForTimeout(300);
+    const r = await p.evaluate(() => { const o = [], W = document.documentElement.clientWidth; if (document.documentElement.scrollWidth > W + 1) o.push("LARGE " + document.documentElement.scrollWidth); const c = document.body.cloneNode(true); c.querySelectorAll("script,.katex,style").forEach(e => e.remove()); const t = c.textContent; for (const m of t.matchAll(/.{0,30}(\$|\*\*|undefined|NaN|\u0001|\\).{0,30}/g)) o.push("TEXTE " + m[0]); if (!t.includes("Rim Dridi")) o.push("NOM"); document.querySelectorAll(".sol,article").forEach(e => e.textContent.trim() || o.push("VIDE")); const ids = [...document.querySelectorAll("[id^=ex-]")].map(e => e.id); ids.forEach((x, i) => ids.indexOf(x) < i && o.push("DOUBLE " + x));
+      document.querySelectorAll("p,li").forEach(e => { if (e.scrollWidth > e.clientWidth + 2) o.push("DEPASSE " + e.textContent.slice(0, 50)); }); return [o, ids.length]; }); er.push(...r[0].map(x => w + " " + x)); n = r[1];
+    if (dir) await p.screenshot({path: `${dir}/${id.replace("/", "-")}-${w}.png`, fullPage: true}); await p.close(); }
+  console.log(er.length ? "✗" : "•", id, n, "corrigés", er.join("\n   ")); if (er.length) process.exitCode = 1; })); await b.close(); })();

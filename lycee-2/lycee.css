@@ -1,0 +1,56 @@
+:root{--encre:#2b2350;--doux:#5d557e;--bleu:#2f6fd6;--fond:#f5f8fd;--trait:#dbe4f2;--vert:#1f8f79;--or:#c76a00;--rouge:#c23b3b}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--fond);color:var(--encre);font:18px/1.65 "Baloo 2","Segoe UI",system-ui,sans-serif;overflow-x:hidden}
+.w{max-width:900px;margin:0 auto;padding:0 18px}
+a{color:var(--bleu)}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px;border-radius:6px}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--trait)}
+.top .w{max-width:1100px;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;min-height:58px}
+.marque{display:flex;gap:9px;align-items:center;font-weight:800;color:var(--encre);text-decoration:none}
+.marque>span{width:34px;height:34px;border-radius:10px;background:var(--bleu);color:#fff;display:grid;place-items:center}
+.top nav{margin-left:auto;display:flex;gap:16px}
+.top nav a{text-decoration:none;font-weight:700}
+.hero{background:color-mix(in srgb,var(--bleu) 14%,#fff);padding:38px 0 30px}
+.hero h1{font-size:clamp(30px,5.4vw,46px);line-height:1.12;margin:0 0 10px;font-weight:800}
+.hero p{margin:0 0 6px;max-width:620px}
+.kic{color:var(--bleu);font-weight:700}
+.prof{color:var(--doux)}
+sup{font-size:.6em;line-height:0}
+section{padding:26px 0 8px}
+h2{font-size:30px;line-height:1.2;margin:10px 0 14px}
+.grille{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:12px}
+.carte{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--trait);border-radius:16px;padding:14px;text-decoration:none;color:var(--encre)}
+.non{opacity:.6}
+a.carte:hover{border-color:var(--bleu)}
+.carte i,h3 i{font-style:normal;font-weight:800;background:color-mix(in srgb,var(--bleu) 14%,#fff);color:var(--bleu);border-radius:10px;min-width:38px;height:38px;display:inline-grid;place-items:center;font-size:19px}
+.carte b{display:block;line-height:1.3}.carte small{color:var(--doux);font-size:15px;line-height:1.35;display:block}
+.som{background:#fff;border:1px solid var(--trait);border-radius:16px;padding:14px 18px 14px 42px;margin:0 0 18px}
+article{background:#fff;border:1px solid var(--trait);border-radius:18px;padding:18px 22px;margin:0 0 16px}
+h3{font-size:22px;line-height:1.3;margin:0 0 10px;display:flex;gap:10px;align-items:center}
+.gp{margin:26px 0 10px;color:var(--bleu)}
+p{margin:0 0 11px}ul{margin:0 0 11px;padding-left:24px}li{margin:3px 0}
+.bx{border-radius:12px;padding:11px 16px 3px;margin:0 0 13px;border:1px solid}
+.bx .et{display:block;font-size:15px}
+.ret{background:#e9f7f3;border-color:#b5e0d5}.ret .et{color:var(--vert)}
+.att{background:#fdeeee;border-color:#f0c6c6}.att .et{color:var(--rouge)}
+.meth{background:#fff5e6;border-color:#f0d7ae}.meth .et{color:#a35600}
+.dm{overflow-x:auto;overflow-y:hidden;margin:4px 0 12px;padding:3px 0}
+.katex{font-size:1.08em}.katex-display{margin:0}
+.tw{overflow-x:auto;margin:0 0 13px}
+table{border-collapse:collapse;background:#fff}th,td{border:1px solid #c9d4e6;padding:5px 12px;text-align:center}th{background:#eef3fb;font-weight:700}
+figure{margin:6px 0 14px;text-align:center}figure svg{width:100%;height:auto}
+figcaption{color:var(--doux);font-size:16px}
+.gr{stroke:#e6ebf4}.ax{stroke:#5d557e;stroke-width:1.3;fill:none}.tr{stroke-width:2.1}
+.gd{font:12px system-ui;fill:#5d557e;text-anchor:middle}.nm{font:700 15px system-ui;text-anchor:middle}
+.intro{color:var(--doux)}
+#tout{font:700 16px/1.3 inherit;font-family:inherit;border:1px solid var(--bleu);background:#fff;color:var(--bleu);border-radius:10px;padding:5px 13px;cursor:pointer}
+.ex{background:#fff;border:1px solid var(--trait);border-radius:14px;margin:0 0 9px}
+.ex summary{cursor:pointer;padding:11px 16px;line-height:1.45}
+.ex summary em{font-style:normal;color:var(--doux);font-size:15px;margin:0 5px}
+.ex[open]{border-color:var(--bleu)}.ex[open] summary{border-bottom:1px solid var(--trait)}
+.sol{padding:13px 18px 4px}
+.pn{display:flex;justify-content:space-between;gap:14px;padding:16px 0 30px;font-weight:700}
+footer{text-align:center;border-top:1px solid var(--trait);background:#fff;padding:22px 18px;color:var(--doux)}footer b{color:var(--encre)}
+@media(max-width:600px){body{font-size:17px}article{padding:15px 14px}.sol{padding:12px 13px 3px}.top nav{gap:13px;font-size:16px;margin:0 0 6px}}
+@media print{.top,.pn,#tout,.som{display:none}body{background:#fff;font-size:12pt}.ex,article{border-color:#bbb}.ex summary,h3{break-after:avoid}}
