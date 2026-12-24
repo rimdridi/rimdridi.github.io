@@ -5,8 +5,8 @@ LY.matiere({id: "physique", nom: "Physique", icone: "⚡", c: "#a3440b", section
     {court: "", de: 1, titre: "Partie 1 : les circuits électriques", ch: [
       ["c01", "Puissance et énergie électrique", "P = U·I, E = P·Δt, wattmètre, récepteurs actifs et passifs"],
       ["c02", "Conductibilité électrique", "Conducteurs, isolants et semi-conducteurs"],
-      ["c03", "Récepteurs passifs (1)", "Résistor, loi d’Ohm, effet Joule, associations"],
-      ["c04", "Récepteurs passifs (2)", "Récepteurs non linéaires : diode, VDR, thermistance"],
+      ["c03", "Récepteurs passifs (1)", "Caractéristique, loi d’Ohm, code des couleurs, puissance"],
+      ["c04", "Récepteurs passifs (2)", "Associations de résistors, loi de Joule"],
       ["c05", "Récepteurs actifs", "Moteur, électrolyseur, force contre-électromotrice"],
       ["c06", "Le dipôle générateur", "Force électromotrice, résistance interne, rendement"],
       ["c07", "Adaptation : loi de Pouillet", "Point de fonctionnement d’un circuit"],
