@@ -51,6 +51,12 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "nida", subject: "reading", level: 6, icon: "✈️", title: "نداء: البدء من النهاية", desc: "طبيب يطلب مقعدًا لمريضة في طائرة ممتلئة: أكتشف قصّة تبدأ من آخرها.", date: "2026-12-24", dir: "reading/nida/", draft: true},
+    {id: "hudn-waha", subject: "reading", level: 6, icon: "🌴", title: "حضن الواحة: العودة إلى الماضي في قصيدة", desc: "شاعر يعود إلى واحته ويتذكّر رحيله: أكتشف السرد غير الخطّي في الشعر.", date: "2026-12-24", dir: "reading/hudn-waha/", draft: true},
+    {id: "nida-marai", subject: "reading", level: 6, icon: "🐄", title: "نداء المراعي البعيدة: سرد خطّي بين الريف والمدينة", desc: "فلّاح شيخ وبقرته في المدينة: أتتبّع رحلة الذهاب والعودة وأقارن بين مكانين.", date: "2026-12-24", dir: "reading/nida-marai/", draft: true},
+    {id: "kanz-fuqara", subject: "reading", level: 6, icon: "🐈", title: "كنز الفقراء: سرد خطّي ونهاية مفاجئة", desc: "زوجان فقيران وقطّ وجمرتان: أكتشف كيف يخفي الراوي المفاجأة إلى الآخر.", date: "2026-12-24", dir: "reading/kanz-fuqara/", draft: true},
+    {id: "ghazala", subject: "reading", level: 6, icon: "🦌", title: "غزالة: السرد الخطّي والمطاردة", desc: "مطاردة في الصحراء تنتهي بحزن: أتتبّع الأحداث وأناقش الصيد.", date: "2026-12-24", dir: "reading/ghazala/", draft: true},
+    {id: "masuliyya", subject: "reading", level: 6, icon: "🚉", title: "المسؤوليّة: السرد الخطّي", desc: "مسافر يعتني بعجوز في محطّة القطار: أتتبّع الأحداث كما وقعت.", date: "2026-12-24", dir: "reading/masuliyya/", draft: true},
     {id: "manzil-jadid", subject: "reading", level: 6, icon: "🏠", title: "المنزل الجديد: أدمج مكتسباتي", desc: "زوج متفائل وزوجة متبرّمة أمام بيت واحد: أقارن بين موقفين وأكتب نصًّا كاملًا.", date: "2026-12-24", dir: "reading/manzil-jadid/", draft: true},
     {id: "samak-dulfin", subject: "reading", level: 6, icon: "🐬", title: "سمك ودلفين: أقيّم مكتسباتي", desc: "ليلة صيد انتهت بشباك فارغة: أطبّق وحدي ما تعلّمته في الوحدة الأولى.", date: "2026-12-24", dir: "reading/samak-dulfin/", draft: true},
     {id: "rai-maa", subject: "reading", level: 6, icon: "🐑", title: "الراعي والماء: الواقع والخيال", desc: "راعٍ يحلم بالماء لقريته الجافّة: أفرّق بين الأحداث الواقعيّة والخياليّة.", date: "2026-12-24", dir: "reading/rai-maa/", draft: true},
@@ -290,12 +296,12 @@ window.SITE = {
         {t: "سمك ودلفين (للتقييم) – عبد الوهاب الفقيه رمضان", p: 29, lesson: "samak-dulfin"},
         {t: "المنزل الجديد (للإدماج) – عبد الحميد جودة السحّار", p: 31, lesson: "manzil-jadid"}]},
       {e: "🧵", unit: "أقرأ نصوصًا يكون السرد فيها خطّيًّا أو غير خطّيّ", items: [
-        {t: "المسؤوليّة – علي الحوسي", p: 33},
-        {t: "غزالة – حسن نصر", p: 37},
-        {t: "كنز الفقراء – علي الدوعاجي", p: 41},
-        {t: "نداء المراعي البعيدة – عبد الواحد براهم", p: 45},
-        {t: "حضن الواحة – أحمد اللغماني", p: 49},
-        {t: "نداء – علي دب", p: 52},
+        {t: "المسؤوليّة – علي الحوسي", p: 33, lesson: "masuliyya"},
+        {t: "غزالة – حسن نصر", p: 37, lesson: "ghazala"},
+        {t: "كنز الفقراء – علي الدوعاجي", p: 41, lesson: "kanz-fuqara"},
+        {t: "نداء المراعي البعيدة – عبد الواحد براهم", p: 45, lesson: "nida-marai"},
+        {t: "حضن الواحة – أحمد اللغماني", p: 49, lesson: "hudn-waha"},
+        {t: "نداء – علي دب", p: 52, lesson: "nida"},
         {t: "الأخ المنقذ – محمّد المصمودي", p: 56},
         {t: "في سيّارة الأجرة – الحسن واد الرحمان", p: 60},
         {t: "فيض أمومة – بوراوي عجينة", p: 63},
