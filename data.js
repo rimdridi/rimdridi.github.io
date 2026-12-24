@@ -53,6 +53,10 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "inbat", subject: "science", level: 5, icon: "🌱", title: "الظروف الملائمة للإنبات", desc: "ماء وهواء ودفء وبذرة سليمة: أغيّر شرطًا واحدًا وأقارن بالشاهد.", date: "2026-12-24", dir: "science/inbat/", draft: true},
+    {id: "imtisas", subject: "science", level: 5, icon: "🍃", title: "امتصاص الماء وعمليّة التبخّر عند النبتة", desc: "الجذر يمتصّ والساق تنقل والورقة تطرح البخار، مع أنبوب مرقّم وزهرة تتلوّن.", date: "2026-12-24", dir: "science/imtisas/", draft: true},
+    {id: "amlah", subject: "science", level: 5, icon: "🌽", title: "حاجة النبتة إلى الماء والأملاح المعدنيّة", desc: "لا نقص ولا زيادة: أبحث عن المقدار المناسب للأملاح في مزرعة بلا تربة.", date: "2026-12-24", dir: "science/amlah/", draft: true},
+    {id: "tawazun", subject: "science", level: 5, icon: "⚖️", title: "التوازن البيئي", desc: "لكلّ كائن دور: حقل الأفاعي والفئران، وبحر السلاحف والقناديل.", date: "2026-12-24", dir: "science/tawazun/", draft: true},
     {id: "mughna-hiwar-tafsir", subject: "writing", level: 6, icon: "🔬", title: "النصّ السردي مغنى بالحوار والتفسير", desc: "شخصيّة تسأل وأخرى تفسّر: قصّة نتعلّم منها ونستمتع.", date: "2026-12-24", dir: "writing/mughna-hiwar-tafsir/", with: ["markaba","bahr","maa"], draft: true},
     {id: "mughna-wasf-hiwar", subject: "writing", level: 6, icon: "🎨", title: "النصّ السردي مغنى بالوصف والحوار", desc: "هيكل السرد + ألوان الوصف + أصوات الحوار = قصّة حيّة.", date: "2026-12-24", dir: "writing/mughna-wasf-hiwar/", with: ["lab-sighar","maduba"], draft: true},
     {id: "tawjihi-masadir", subject: "writing", level: 6, icon: "📋", title: "المقطع التوجيهي (2): استعمال المصادر", desc: "غَسْل، تجفيف، ترتيب: تعليمات بالمصدر تصلح للجميع.", date: "2026-12-24", dir: "writing/tawjihi-masadir/", with: ["iwazza","sihhat-radi","iqtinas-thuban"], draft: true},
@@ -1046,6 +1050,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-24", type: "دروس جديدة", subject: "science", text: "⚖️ السنة الخامسة: الإنبات، امتصاص الماء، الأملاح المعدنيّة، التوازن البيئي", url: "annee-5/#kitab-science"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "science", text: "💧 السنة الخامسة: التربة، الماء في الطبيعة، الماء الصالح للشرب، التكاثر بالبذور", url: "annee-5/#kitab-science"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "science", text: "🌳 السنة الخامسة: 4 دروس في الوسط البيئي وطرق الصيد عند الحيوانات", url: "annee-5/#kitab-science"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "science", text: "🔌 السنة الخامسة: محور الكهرباء، 3 دروس: الدارة، الناقل والعازل، المصباح", url: "annee-5/#kitab-science"},
