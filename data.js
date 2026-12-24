@@ -23,6 +23,16 @@ window.SITE = {
 
   // ركن الفضوليّين : صفحات اكتشاف حرّة، خارج البرنامج. id = اسم المجلّد داخل decouvertes/
   discover: [
+    {id: "wasat-bii", subject: "science", level: 5, icon: "🌳", title: "عناصر الوسط البيئي والسلسلة الغذائيّة", desc: "حيّ وغير حيّ، المناخ وسكّانه، ومن يأكل من؟ أعمّر الغابة والصحراء والبحر.", date: "2026-12-24", dir: "science/wasat-bii/", draft: true},
+    {id: "sayd-mutarada", subject: "science", level: 5, icon: "🐆", title: "الحيوانات التي تصطاد بالمطاردة", desc: "السنّوريّات والكواسر: ستّ مراحل للصيد، مع لعبة الفهد والغزال.", date: "2026-12-24", dir: "science/sayd-mutarada/", draft: true},
+    {id: "sayd-mubaghata", subject: "science", level: 5, icon: "🦎", title: "الحيوانات التي تصطاد بالمباغتة", desc: "الحرباء والبومة والسرعوفة: التمويه والانتظار ثمّ المفاجأة.", date: "2026-12-24", dir: "science/sayd-mubaghata/", draft: true},
+    {id: "sayd-hila", subject: "science", level: 5, icon: "🕸️", title: "الحيوانات التي تصطاد بالحيلة والفخّ", desc: "شبكة العنكبوت وحفرة الدعموص وطعم عفريت البحر، مع محاكاة لكلّ حيلة.", date: "2026-12-24", dir: "science/sayd-hila/", draft: true},
+    {id: "dara-kahrabaiyya", subject: "science", level: 5, icon: "🔋", title: "الدارة الكهربائيّة وتمثيلها، القاطعة والصهيرة", desc: "دارة مفتوحة أم مغلقة؟ الرموز والرسم البياني، مع مخبر آمن أشغّل فيه القاطعة والصهيرة.", date: "2026-12-24", dir: "science/dara-kahrabaiyya/", draft: true},
+    {id: "naqil-aazil", subject: "science", level: 5, icon: "🔌", title: "الموادّ الناقلة والعازلة للتيّار الكهربائي", desc: "المعادن تنقل والبلاستيك يعزل: أتوقّع ثمّ أختبر ثمانية أجسام.", date: "2026-12-24", dir: "science/naqil-aazil/", draft: true},
+    {id: "misbah", subject: "science", level: 5, icon: "💡", title: "أجزاء المصباح الكهربائي", desc: "السليك والزجاج والقطبان، والفولط المناسب، ومصابيح LED اليوم.", date: "2026-12-24", dir: "science/misbah/", draft: true},
+    {id: "dawra-damawiyya", subject: "science", level: 5, icon: "❤️", title: "الدورة الدمويّة: الصغرى والكبرى", desc: "القلب والشرايين والأوردة، ومسار الدم إلى الرئتين والجسم، مع قلب يسرع حسب النشاط.", date: "2026-12-24", dir: "science/dawra-damawiyya/", draft: true},
+    {id: "jihaz-tanaffusi", subject: "science", level: 5, icon: "🫁", title: "الجهاز التنفّسي: أعضاء التنفّس لدى الإنسان", desc: "من الأنف إلى الرئتين، الشهيق والزفير، مع جسم شفّاف يتنفّس.", date: "2026-12-24", dir: "science/jihaz-tanaffusi/", draft: true},
+    {id: "wiqayat-tanaffus", subject: "science", level: 5, icon: "🚭", title: "قواعد صحّيّة لوقاية الجهاز التنفّسي", desc: "التدخين والتلوّث والكانون والعدوى: كيف أحمي رئتيّ كلّ يوم؟", date: "2026-12-24", dir: "science/wiqayat-tanaffus/", draft: true},
     {id: "robot",         icon: "🤖", c: "#0a7c86", kind: "روبوتيك", title: "أركّب روبوتي المتنقّل", desc: "من 12 سنة: أركّب روبوت أردوينو، أوصله، أبرمجه وأجرّبه في الحلبة."},
     {id: "espace",        icon: "🪐", c: "#5a3fd6", kind: "علوم",  title: "النظام الشمسي",      desc: "كواكب تدور أمامي، أحجامها، وعمري على كلّ كوكب."},
     {id: "plante",        icon: "🌱", c: "#1f8f79", kind: "علوم",  title: "كيف تنمو النبتة؟",   desc: "أسقي بذرة الفاصولياء وأضيئها وأتابع نموّها يومًا بيوم."},
@@ -990,6 +1000,9 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-24", type: "دروس جديدة", subject: "science", text: "🌳 السنة الخامسة: 4 دروس في الوسط البيئي وطرق الصيد عند الحيوانات", url: "annee-5/#kitab-science"},
+    {date: "2026-12-24", type: "دروس جديدة", subject: "science", text: "🔌 السنة الخامسة: محور الكهرباء، 3 دروس: الدارة، الناقل والعازل، المصباح", url: "annee-5/#kitab-science"},
+    {date: "2026-12-24", type: "دروس جديدة", subject: "science", text: "🦴 السنة الخامسة: اكتمل محور جسم الإنسان، 8 دروس من الهيكل العظمي إلى وقاية الجهاز التنفّسي", url: "annee-5/#kitab-science"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "english", text: "🔤 الإنجليزيّة للسنة السادسة: كلّ دروس كتاب Prime English مع حوارات وألعاب ومذكّرات عمل", url: "english/"},
     {date: "2026-12-24", type: "درس مراجَع", subject: "math", text: "المضاعفات: الأعداد الأوّليّة والمتتالية، أصغر مضاعف مشترك، ومضاعف محصور بين عددين كبيرين", url: "math/mudaafat/"},
     {date: "2026-12-24", type: "مادّة جديدة", subject: "writing", text: "قواعد اللغة والكتابة: برنامج كتاب «مسالك الكتابة» للسنة الخامسة وأوّل الدروس", url: "annee-5/#kitab-writing"},
