@@ -12,6 +12,7 @@
 - Encadrés : ligne qui commence par `> ` (à retenir), `! ` (attention), `? ` (méthode).
 - Formules KaTeX : `$…$` dans le texte, `$$…$$` centrée. Raccourcis `\R \N \Z \Q \D`, `\v{AB}` (vecteur). Virgule décimale normale (`2,5`), séparateur de couples `\,;`. Pas de `|` seul dans un tableau : écrire `\lvert`.
 - Figure : `${LY.F({x: [min, max], y: [min, max], axes: 1, grille: 1, p: {A: [1, 2, "h"]}, s: [["A", "B", "r-"]], f: [["x*x", "b"]], c: [["O", 2]], poly, v, d, t, l: "légende"})}` ou un `<figure><svg>…</svg></figure>` original.
+- Solides en perspective : `${LY.F({x: [-0.6, 5.6], y: [-0.7, 5.2], ...LY.tetra("ABCD", {I: [1.1, 2.95, "g"]}, [["I", "C", "r"]], "légende")})}` ; pour un cube, `LY.cube("ABCDEFGH")` donne `p` (points) et `s` (arêtes).
 - `$` suivi de `{` est réservé aux figures : ne jamais commencer une formule par une accolade.
 
 Le nom de l'enseignante, Rim Dridi, est ajouté par le moteur. Aucun énoncé, page ni image du manuel : numéro, page et corrigé rédigé.

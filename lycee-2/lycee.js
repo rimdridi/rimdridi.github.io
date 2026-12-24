@@ -70,6 +70,13 @@
     return `<figure><svg viewBox="-24 -14 ${W + 48} ${H + 32}" style="max-width:${W + 48}px" role="img" aria-label="${(o.l || "Figure").replace(/"/g, "")}"><defs><marker id="fl${id}" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="#5d557e"/></marker><marker id="fv${id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L8 4L0 8z" fill="context-stroke"/></marker><clipPath id="cp${id}"><rect x="-22" y="-12" width="${W + 44}" height="${H + 28}"/></clipPath></defs><g clip-path="url(#cp${id})">${s.join("")}</g></svg>${o.l ? `<figcaption>${enLigne(o.l)}</figcaption>` : ""}</figure>`;
   }
 
+  /* solides en perspective, à compléter : F({x, y, ...tetra("ABCD", points, segments, légende)}) (1re lettre = sommet du haut) ; cube("ABCDEFGH") = {p, s}, points (E au-dessus de A) et arêtes */
+  const tetra = ([h, g, b, d], pts = {}, segs = [], l) => ({u: 50, l, p: {[h]: [2.2, 4.6, "h"], [g]: [0, 1.3, "g"], [b]: [1.8, 0, "b"], [d]: [5, 1, "d"], ...pts},
+    s: [[h, g, "b"], [h, b, "b"], [h, d, "b"], [g, b, "b"], [b, d, "b"], [g, d, "b-"], ...segs]});
+  const cube = (n = ["A", "B", "C", "D", "A′", "B′", "C′", "D′"]) => ({
+    p: Object.fromEntries([[0, 0, "g"], [2.6, -0.5, "b"], [4, 0.5, "d"], [1.4, 1, "h"], [0, 2.8, "g"], [2.6, 2.3, "b"], [4, 3.3, "d"], [1.4, 3.8, "h"]].map((q, i) => [n[i], q])),
+    s: ["01", "12", "23-", "30-", "45", "56", "67", "74", "04", "15", "26", "37-"].map(a => [n[a[0]], n[a[1]], a[2] ? "b-" : "b"])});
+
   const haut = (r, fil) => `<header class="top"><div class="w"><a class="marque" href="${r}index.html"><span>2</span><b>2<sup>e</sup> année secondaire</b></a><nav>${fil || ""}<a href="${r}../">Accueil du site</a></nav></div></header>`;
   const bas = m => `<footer><b>${prof}</b><br>${m ? m.nom + ", " : ""}2<sup>e</sup> année de l'enseignement secondaire<br><small>Explications et corrigés rédigés pour cette page. Les énoncés sont à lire dans le manuel officiel${m && m.sections ? ` (${m.sections})` : ""}.</small></footer>`;
   const heros = (k, t, s) => `<div class="hero"><div class="w"><p class="kic">${k}</p><h1>${t}</h1><p>${s}</p><p class="prof">Avec <b>${prof}</b></p></div></div>`;
@@ -108,5 +115,5 @@
     T.addEventListener("click", () => maj(T.textContent === "Tout ouvrir")); addEventListener("beforeprint", () => maj(true));
     const va = () => { const e = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1))); if (e) { if (e.matches("details")) e.open = true; e.scrollIntoView(); } }; va(); addEventListener("hashchange", va);
   }
-  window.LY = {page, accueil, niveau, matiere, matieres, F, R, md};
+  window.LY = {page, accueil, niveau, matiere, matieres, F, tetra, cube, R, md};
 })();
