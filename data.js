@@ -53,6 +53,14 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "mughna-hiwar-tafsir", subject: "writing", level: 6, icon: "🔬", title: "النصّ السردي مغنى بالحوار والتفسير", desc: "شخصيّة تسأل وأخرى تفسّر: قصّة نتعلّم منها ونستمتع.", date: "2026-12-24", dir: "writing/mughna-hiwar-tafsir/", with: ["markaba","bahr","maa"], draft: true},
+    {id: "mughna-wasf-hiwar", subject: "writing", level: 6, icon: "🎨", title: "النصّ السردي مغنى بالوصف والحوار", desc: "هيكل السرد + ألوان الوصف + أصوات الحوار = قصّة حيّة.", date: "2026-12-24", dir: "writing/mughna-wasf-hiwar/", with: ["lab-sighar","maduba"], draft: true},
+    {id: "tawjihi-masadir", subject: "writing", level: 6, icon: "📋", title: "المقطع التوجيهي (2): استعمال المصادر", desc: "غَسْل، تجفيف، ترتيب: تعليمات بالمصدر تصلح للجميع.", date: "2026-12-24", dir: "writing/tawjihi-masadir/", with: ["iwazza","sihhat-radi","iqtinas-thuban"], draft: true},
+    {id: "tawjihi-amr-nahy", subject: "writing", level: 6, icon: "☝️", title: "المقطع التوجيهي (1): الأمر والنهي", desc: "اِفعل! لا تفعل! أوجّه بوضوح ولطف.", date: "2026-12-24", dir: "writing/tawjihi-amr-nahy/", with: ["mutawwaqa","nahfadh-tharwa","husn-tadbir"], draft: true},
+    {id: "asbab-nataij", subject: "writing", level: 6, icon: "🎳", title: "المقطع التفسيري: الأسباب والنتائج", desc: "سبب واحد ونتائج كثيرة، أو العكس: أرسم سهام التفسير.", date: "2026-12-24", dir: "writing/asbab-nataij/", with: ["maa","faris"], draft: true},
+    {id: "tafsir-limadha", subject: "writing", level: 6, icon: "⛈️", title: "المقطع التفسيري: لماذا؟", desc: "لأنّ، بسبب، إذ، لذلك: أفسّر السبب وأقنع.", date: "2026-12-24", dir: "writing/tafsir-limadha/", with: ["graham","dars-qamar"], draft: true},
+    {id: "madha-araf", subject: "writing", level: 6, icon: "🦊", title: "المقطع التفسيري: ماذا أعرف عن...؟", desc: "بطاقة معلومات تصبح مقطعًا تفسيريًّا: الفنك نموذجًا.", date: "2026-12-24", dir: "writing/madha-araf/", with: ["ghaba-sunduq","batal-qartaj"], draft: true},
+    {id: "tafsir-kayfa", subject: "writing", level: 6, icon: "🐝", title: "المقطع التفسيري: كيف؟", desc: "كيف يصنع النحل العسل؟ أفسّر الطريقة مرحلة بعد مرحلة.", date: "2026-12-24", dir: "writing/tafsir-kayfa/", with: ["hasharat","tarwid-saqr"], draft: true},
     {id: "a5-nakira", subject: "writing", level: 5, icon: "🎯", title: "النكرة والمعرّف بـ «ال» واسم العلم", desc: "قطّة أم القطّة؟ أميّز الاسم النكرة من الاسم المعرفة.", date: "2026-12-24", dir: "writing/a5-nakira/", draft: true},
     {id: "a5-ishara", subject: "writing", level: 5, icon: "👉", title: "الاسم المعرفة: أسماء الإشارة", desc: "هذا، هذه، أولئك: أختار الإشارة المناسبة للقريب والبعيد.", date: "2026-12-24", dir: "writing/a5-ishara/", draft: true},
     {id: "a5-mujarrad", subject: "writing", level: 5, icon: "🧱", title: "الفعل الثلاثي: المجرّد والمزيد", desc: "خرج، أخرج، استخرج: ثلاثة حروف أصليّة وعائلة كبيرة.", date: "2026-12-24", dir: "writing/a5-mujarrad/", draft: true},
@@ -537,14 +545,14 @@ window.SITE = {
         {t: "من الخطاب المباشر إلى الخطاب المنقول", p: 184, lesson: "mubashir-manqul"},
         {t: "المقطع الحواري المتعدّد الأطراف", p: 189, lesson: "hiwar-atraf"}]},
       {e: "💡", unit: "الإنتاج الكتابي: التفسير والتوجيه وإغناء النصّ", items: [
-        {t: "المقطع التفسيري: كيف...؟", p: 193},
-        {t: "المقطع التفسيري: ماذا أعرف عن...؟", p: 197},
-        {t: "المقطع التفسيري: لماذا...؟", p: 202},
-        {t: "المقطع التفسيري: الأسباب والنتائج", p: 206},
-        {t: "المقطع التوجيهي: الأمر والنهي", p: 210},
-        {t: "المقطع التوجيهي: استعمال المصادر", p: 213},
-        {t: "النصّ السردي مغنى بالوصف والحوار", p: 217},
-        {t: "النصّ السردي مغنى بالحوار والتفسير", p: 220}]},
+        {t: "المقطع التفسيري: كيف...؟", p: 193, lesson: "tafsir-kayfa"},
+        {t: "المقطع التفسيري: ماذا أعرف عن...؟", p: 197, lesson: "madha-araf"},
+        {t: "المقطع التفسيري: لماذا...؟", p: 202, lesson: "tafsir-limadha"},
+        {t: "المقطع التفسيري: الأسباب والنتائج", p: 206, lesson: "asbab-nataij"},
+        {t: "المقطع التوجيهي: الأمر والنهي", p: 210, lesson: "tawjihi-amr-nahy"},
+        {t: "المقطع التوجيهي: استعمال المصادر", p: 213, lesson: "tawjihi-masadir"},
+        {t: "النصّ السردي مغنى بالوصف والحوار", p: 217, lesson: "mughna-wasf-hiwar"},
+        {t: "النصّ السردي مغنى بالحوار والتفسير", p: 220, lesson: "mughna-hiwar-tafsir"}]},
       {e: "🏆", unit: "أنشطة الإدماج", items: [
         {t: "إدماج الوحدة الأولى", p: 225},
         {t: "إدماج الوحدة الثانية", p: 228},
