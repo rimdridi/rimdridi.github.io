@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>فضاء المعلّمة – قسم الأستاذة ريم الدريدي</title>
+<title>فضاء الأستاذة ريم الدريدي</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="lesson.css">
@@ -38,8 +38,8 @@ pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;ba
   const now = new Date(), today = [now.getFullYear(), now.getMonth() + 1, now.getDate()].map(n => String(n).padStart(2, "0")).join("-");
   const subjOpts = Object.entries(S.subjects).map(([k, s]) => `<option value="${k}">${s.name}</option>`).join("");
   const edit = `https://github.com/${S.repo}/edit/main/data.js`;
-  document.body.insertAdjacentHTML("afterbegin", header("<span>فضاء المعلّمة</span>") + `
-  <div class="l-hero"><span class="kicker">📋 متابعة وتحيين</span><h1>فضاء المعلّمة</h1><p>أتابع دروسي، وأضيف درسًا أو نشاطًا جديدًا</p></div>
+  document.body.insertAdjacentHTML("afterbegin", header("<span>فضاء الأستاذة ريم الدريدي</span>") + `
+  <div class="l-hero"><span class="kicker">📋 متابعة وتحيين</span><h1>فضاء الأستاذة ريم الدريدي</h1><p>أتابع دروسي، وأضيف درسًا أو نشاطًا جديدًا</p></div>
   <main class="page">
     <div class="stats"><div><b>${S.lessons.length}</b>دروس منشورة</div><div><b>${ready.length}</b>دروس كاملة الأجزاء</div><div><b>${S.lessons.filter(l => l.draft).length}</b>دروس للمراجعة</div><div><b>${S.activities.length}</b>أنشطة</div></div>
 

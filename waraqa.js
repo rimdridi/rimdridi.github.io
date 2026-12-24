@@ -11,7 +11,7 @@ window.WQ = (() => {
   };
   // المعلّمة : portrait.svg، نفس الصورة في كامل الموقع
   const F = {
-    teacher: () => `<img src="${ROOT}portrait.svg" width="400" height="400" alt="المعلّمة" style="width:100%;height:auto;display:block">`,
+    teacher: () => `<img src="${ROOT}portrait.svg" width="400" height="400" alt="الأستاذة ريم الدريدي" style="width:100%;height:auto;display:block">`,
     leaf: () => svg(80, 110, "", at(36, 66, .85, O.leaf)), leaf2: () => svg(80, 110, "", at(36, 66, .85, O.leaf) + at(56, 84, .9, O.flower) + at(18, 40, .7, O.flower))
   };
   return {
@@ -27,7 +27,7 @@ window.WARAQA = ({subject, level, title, name, back, answers, body, memo}) => {
   const T = SITE.teacher, {fig} = WQ;
   document.title = `${title} (${level}) – ${T.title} ${T.name}`;
   document.body.innerHTML = `<nav class="bar"><button type="button" onclick="print()">🖨️ أطبع الورقة</button>${answers ? `<button type="button" class="s" id="s" aria-pressed="false">👁️ أظهر الإجابات</button>` : ""}<a href="${back[0]}">↩️ ${back[1]}</a></nav>
-    <div class="scroll"><main class="a4"><div class="in"><header class="top">${fig("leaf")}<div class="tt"><span class="pill">${subject} – ${level}</span><h1>${title}</h1>${name ? `<span class="pill nm">الاسم واللقب: ................................ القسم: ............</span>` : ""}</div><div class="who"><b>المعلّمة<br>${T.name}</b>${fig("teacher")}</div></header>
+    <div class="scroll"><main class="a4"><div class="in"><header class="top">${fig("leaf")}<div class="tt"><span class="pill">${subject} – ${level}</span><h1>${title}</h1>${name ? `<span class="pill nm">الاسم واللقب: ................................ القسم: ............</span>` : ""}</div><div class="who"><b>${T.title}<br>${T.name}</b>${fig("teacher")}</div></header>
     ${body}${memo ? `<section class="mem">${fig("leaf2")}<h2>أحفظ وأتذكّر</h2>${memo.map(t => `<p>${t}</p>`).join("")}${fig("leaf2")}</section>` : ""}<p class="sig">إعداد ${T.title} ${T.name} · ${T.school}</p></div></main></div>`;
   // 17 564 406 : فراغ غير فاصل حتّى لا ينقلب ترتيب مجموعات الأرقام
   const w = document.createTreeWalker(document.querySelector(".a4"), 4);

@@ -70,7 +70,7 @@ section{padding:70px 0}
 .title .ar{display:block;color:var(--violet);font-size:26px}
 
 .about{background:#fff}
-.about-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.about-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .fact{background:var(--sky2);border-radius:var(--r);padding:26px;text-align:center;transition:transform .25s}
 .fact:hover{transform:translateY(-6px) rotate(-1deg)}
 .fact .ico{font-size:52px;line-height:1;display:inline-block;animation:wobble 3s ease-in-out infinite}

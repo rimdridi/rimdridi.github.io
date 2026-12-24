@@ -19,10 +19,10 @@ window.FR = (() => {
   const DICO = {
     // site et signature
     "إعداد الأستاذة ريم الدريدي": "Préparé par Rim Dridi", "الأستاذة ريم الدريدي": "Rim Dridi", "ريم الدريدي": "Rim Dridi", "مدرسة بلال الابتدائية – المنزه 6": "École primaire Bilel – El Menzah 6",
-    "الفرنسيّة": "Français", "السنة السادسة ابتدائي": "6e année de base", "السنة السادسة": "6e année", "أجزاء الدرس": "Les parties de la leçon", "المعلّمة": "Enseignante",
+    "الفرنسيّة": "Français", "السنة السادسة ابتدائي": "6e année de base", "السنة السادسة": "6e année", "أجزاء الدرس": "Les parties de la leçon", "الأستاذة": "Enseignante",
     "أقرأ، ألاحظ وأفهم": "Je lis, j’observe et je comprends", "أهمّ ما في الدرس في دقائق": "L’essentiel en quelques minutes", "أجيب على الشاشة أو أطبع الورقة": "Je réponds à l’écran ou j’imprime la feuille", "أحاول أوّلًا، ثمّ أقارن إجاباتي": "J’essaie d’abord, puis je compare mes réponses", "ألعب، أجرّب وأكتشف": "Je joue, j’essaie et je découvre", "وضعيّات استكشافيّة، استنتاج وتدريبات للاختيار": "Situations de départ, règle et exercices au choix",
     "الدرس": "Leçon", "التذكير": "Rappel", "التمارين": "Exercices", "التصحيح": "Correction", "المحاكي": "Jeux", "مذكّرة العمل": "Fiche de préparation",
-    "قسم الأستاذة ريم الدريدي": "La classe de Rim Dridi", "قسم الأستاذة ريم": "La classe de Rim Dridi", "الرئيسيّة": "Accueil", "المسار": "Chemin", "مدرسة بلال الابتدائية – المنزه 6 – أريانة – تونس": "École primaire Bilel – El Menzah 6 – Ariana – Tunisie", "فضاء المعلّمة": "Espace de l’enseignante",
+    "قسم الأستاذة ريم الدريدي": "La classe de Rim Dridi", "قسم الأستاذة ريم": "La classe de Rim Dridi", "الرئيسيّة": "Accueil", "المسار": "Chemin", "مدرسة بلال الابتدائية – المنزه 6 – أريانة – تونس": "École primaire Bilel – El Menzah 6 – Ariana – Tunisie", "فضاء الأستاذة ريم الدريدي": "Espace de Rim Dridi",
     "دروس الفرنسيّة": "Leçons de français", "المواد": "Matières", "السنة الخامسة": "5e année", "نموذج للمراجعة": "À relire", "الكتاب ص": "Livre p.", "دروس جديدة في الطريق…": "D’autres leçons arrivent…", "تمّت": "Déjà vu", "قريبًا": "Bientôt", "أنجزتُ": "Parties vues :",
     "الرياضيات": "Mathématiques", "الإيقاظ العلمي": "Éveil scientifique", "التاريخ": "Histoire", "الجغرافيا": "Géographie", "التربية المدنيّة": "Éducation civique", "القراءة": "Lecture en arabe", "قواعد اللغة والكتابة": "Grammaire et écriture en arabe", "الإنجليزيّة": "Anglais", "نقرأ ونكتب بالفرنسيّة": "Lire, comprendre et écrire",
     // rappel, exercices, correction

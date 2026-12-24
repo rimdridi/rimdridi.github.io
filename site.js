@@ -72,7 +72,7 @@ window.UI = (() => {
     <a class="logo" href="${root}"><span class="bubble"><img src="${root}portrait.svg" alt=""></span> قسم الأستاذة ريم</a>
     ${crumbs ? `<nav class="crumbs" aria-label="المسار"><a href="${root}">الرئيسيّة</a> › ${crumbs}</nav>` : ""}</div></header>`;
   const footer = () => `<footer><p class="stars">★ ★ ★</p><p><b>قسم الأستاذة ريم الدريدي</b></p>
-    <p>مدرسة بلال الابتدائية – المنزه 6 – أريانة – تونس</p><p><a href="${root}suivi.html">فضاء المعلّمة</a></p></footer>`;
+    <p>مدرسة بلال الابتدائية – المنزه 6 – أريانة – تونس</p><p><a href="${root}suivi.html">فضاء الأستاذة ريم الدريدي</a></p></footer>`;
 
   // برنامج السنة : les leçons prêtes sont des liens
   const plan = (key, id = "plan") => !S.plan?.[key] ? "" : `<h2 id="${id}">${esc(S.planTitles[key])}</h2>` + S.plan[key].map((u, i) => `<div class="box"><h3>${u.e || `الوحدة ${i + 1}:`} <bdi>${esc(u.unit)}</bdi></h3><ul class="planl">${u.items.map(x => {
