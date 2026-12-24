@@ -53,6 +53,14 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "a5q-rihla", subject: "reading", level: 5, icon: "🚀", title: "رحلة ممتعة: من الأرض إلى القمر", desc: "تذكرة وتدريب وصاروخ: أرتّب أحداث رحلة خياليّة إلى القمر.", date: "2026-12-24", dir: "reading/a5q-rihla/", with: ["a5-idafa-jarr"], draft: true},
+    {id: "a5q-khatar", subject: "reading", level: 5, icon: "🩺", title: "زال الخطر: طبيبة تسابق الوقت", desc: "مكالمة في الثانية صباحًا وقلب ضعيف: أرتّب أعمال الطبيبة خطوة خطوة.", date: "2026-12-24", dir: "reading/a5q-khatar/", with: ["a5-nati-atfi"], draft: true},
+    {id: "a5q-zawj", subject: "reading", level: 5, icon: "🌊", title: "وعاد الزوج: ليلة عاصفة وانتظار", desc: "زوجة صيّاد تنتظر في ليلة عاصفة: أتتبّع خوفها ساعة بعد ساعة.", date: "2026-12-24", dir: "reading/a5q-zawj/", with: ["a5-nati-atfi"], draft: true},
+    {id: "a5q-araba", subject: "reading", level: 5, icon: "🥖", title: "دون عربة: يوم من حياة بائع خبز", desc: "عائد إلى قريته يتذكّر عربته: أرتّب يوم عمل من الفجر إلى المغرب.", date: "2026-12-24", dir: "reading/a5q-araba/", with: ["a5-mahmuz-marfu"], draft: true},
+    {id: "a5q-bahhar", subject: "reading", level: 5, icon: "⚓", title: "حكاية بحّار: قصّة داخل قصّة", desc: "جدّ يروي لأحفاده ليلة عاصفة أنقذ فيها الميناء: أميّز زمن الحكي من زمن الأحداث.", date: "2026-12-24", dir: "reading/a5q-bahhar/", with: ["a5-mahmuz-marfu"], draft: true},
+    {id: "a5q-nasiha", subject: "reading", level: 5, icon: "🪵", title: "نصيحة أب: في الاتّحاد قوّة", desc: "شيخ وأولاده وحزمة عصيّ: أكتشف درسًا يُرى بالعين قبل أن يُقال.", date: "2026-12-24", dir: "reading/a5q-nasiha/", with: ["a5-mahmuz-mansub"], draft: true},
+    {id: "a5q-aziz", subject: "reading", level: 5, icon: "🛶", title: "العمّ عزيّز: أقيّم: من البحر إلى الشفاء", desc: "بحّار يسقط في الماء وأصدقاء لا يتركونه: أرتّب الأحداث وحدي.", date: "2026-12-24", dir: "reading/a5q-aziz/", with: ["a5-nati-atfi"], draft: true},
+    {id: "a5q-khuttaf", subject: "reading", level: 5, icon: "🐦", title: "الخطّاف الحكيم: أدمج: حكاية الربيع الضائع", desc: "مملكة بلا ربيع وفراشة في مهمّة: أدمج ترتيب الأحداث والمركّبات.", date: "2026-12-24", dir: "reading/a5q-khuttaf/", with: ["a5-mahmuz-mansub"], draft: true},
     {id: "a5q-yad-wahida", subject: "reading", level: 5, icon: "🤝", title: "وكانوا يدًا واحدة: التعاون يغيّر القلوب", desc: "بقرة في بئر وقرية كاملة تنقذها: أكتشف كيف يجمع الخطر بين الناس.", date: "2026-12-24", dir: "reading/a5q-yad-wahida/", with: ["a5-nakira"], draft: true},
     {id: "a5q-awdat-ghaib", subject: "reading", level: 5, icon: "🧳", title: "عودة غائب: عائلة تستقبل ابنها", desc: "محمود يعود من العاصمة ناجحًا: أتتبّع فرحة كلّ فرد من عائلته.", date: "2026-12-24", dir: "reading/a5q-awdat-ghaib/", with: ["a5-ishara"], draft: true},
     {id: "a5q-hafnat-tamr", subject: "reading", level: 5, icon: "🌴", title: "حفنة تمر: علاقة الإنسان بالأرض", desc: "طفل يأكل تمر جاره ثمّ يحزن لأجله: أقارن بين رجلين وأرضهما.", date: "2026-12-24", dir: "reading/a5q-hafnat-tamr/", with: ["a5-mujarrad"], draft: true},
@@ -1033,14 +1041,14 @@ window.SITE = {
         {t: "الشيخ مفتاح (للتقييم) – مصطفى الفارسي", p: 18, lesson: "a5q-miftah"},
         {t: "كأنّها قطع من المرمر (للإدماج) – محمّد رشاد الحمزاوي", p: 19, lesson: "a5q-marmar"}]},
       {e: "🧵", unit: "أعيّن تعاقب أحداث النصّ السردي", items: [
-        {t: "رحلة ممتعة", p: 22, lesson: "a5q-rihla"},
-        {t: "زال الخطر", p: 24, lesson: "a5q-khatar"},
-        {t: "وعاد الزوج", p: 27, lesson: "a5q-zawj"},
-        {t: "دون عربة", p: 30, lesson: "a5q-araba"},
-        {t: "حكاية بحّار", p: 33, lesson: "a5q-bahhar"},
-        {t: "نصيحة أب (قصيدة)", p: 36, lesson: "a5q-nasiha"},
-        {t: "العمّ عزيّز (للتقييم)", p: 38, lesson: "a5q-aziz"},
-        {t: "الخطّاف الحكيم (للإدماج)", p: 39, lesson: "a5q-khuttaf"}]},
+        {t: "رحلة ممتعة – الطيّب التريكي", p: 22, lesson: "a5q-rihla"},
+        {t: "زال الخطر – نوال السعداوي", p: 24, lesson: "a5q-khatar"},
+        {t: "وعاد الزوج – الشاذلي الفلّاح", p: 27, lesson: "a5q-zawj"},
+        {t: "دون عربة – رضوان الكوني", p: 30, lesson: "a5q-araba"},
+        {t: "حكاية بحّار – حنّا مينة", p: 33, lesson: "a5q-bahhar"},
+        {t: "نصيحة أب (قصيدة) – مصطفى عزّوز", p: 36, lesson: "a5q-nasiha"},
+        {t: "العمّ عزيّز (للتقييم) – عبد المجيد الحاج قاسم", p: 38, lesson: "a5q-aziz"},
+        {t: "الخطّاف الحكيم (للإدماج) – محمّد الغزّي", p: 39, lesson: "a5q-khuttaf"}]},
       {e: "🧩", unit: "أحدّد أركان النصّ السردي", items: [
         {t: "عمّي حطّاب", p: 42, lesson: "a5q-hattab"},
         {t: "فارس رغم أنفي", p: 45, lesson: "a5q-faris"},
@@ -1049,7 +1057,7 @@ window.SITE = {
         {t: "تآزر صديقين", p: 54, lesson: "a5q-taazur"},
         {t: "العنزة وابنها (قصيدة)", p: 57, lesson: "a5q-anza"},
         {t: "رحلة في الصحراء (للتقييم)", p: 59, lesson: "a5q-sahra"},
-        {t: "ابني يفاجئني (للإدماج)", p: 61, lesson: "a5q-ibni"}]},
+        {t: "ابني يفاجئني (للإدماج)", p: 60, lesson: "a5q-ibni"}]},
       {e: "✂️", unit: "ألخّص النصّ السردي", items: [
         {t: "سرّ الحافظة", p: 63, lesson: "a5q-hafidha"},
         {t: "وقرع القلب صدري", p: 66, lesson: "a5q-qalb"},
