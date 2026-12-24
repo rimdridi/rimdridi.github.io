@@ -1,0 +1,28 @@
+/* مخبر التربة : ترسيب، هواء، كلس، نفاذ الماء */
+{
+  const {T, E, b} = LAB; let v = "jar", t0 = 0, mix = 0;
+  const G = [...Array(150)].map((_, i) => { const k = i < 20 ? 0 : i < 70 ? 1 : i < 120 ? 2 : 3; return {k, x: 292 + (i * 47.3) % 216, r: [10, 5, 2.6, 5][k], c: ["#77715f", "#dcb45c", "#a5683a", "#4a3322"][k], y0: 90 + (i * 61.7) % 230, s: [260, 110, 30, 60][k], y1: k === 0 ? 326 - (i % 2) * 14 : k === 1 ? 304 - (i % 6) * 7 : k === 2 ? 262 - (i % 6) * 5 : 84 + i % 3 * 5}; });
+  const S = {jar: "أحرّك الخليط ثمّ أنتظر: أيّ طبقة تتكوّن أوّلًا؟", air: "كتلة تراب جافّة في الماء: فقاقيع تخرج! في التربة هواء.", lime: "نقطة خلّ على تربة كلسيّة: فوران! أمّا التربة الأخرى فلا تتفاعل.", flow: "نفس كمّيّة الماء على رمل وعلى طين. من يحتفظ بالماء؟"};
+  const m = LAB({t: "مخبر التربة", h: 370, label: "إناء فيه ماء وتراب", bg: "#fdf5e6", svg: `<g class="g"></g>`, ctrl: `${b("jar", "🫙 الترسيب", "blue")} ${b("air", "🫧 الهواء", "blue")} ${b("lime", "💧 الكلس", "blue")} ${b("flow", "🚿 مرور الماء", "blue")} <button type="button" class="btn small mint go">🥄 أحرّك</button>`, say: "", note: "هذه التجارب الأربع تُنجز في القسم مع المعلّمة: ماء وخلّ فقط، ثمّ أغسل يديّ."});
+  m.pick("[data-v]", x => { v = x; t0 = 0; mix = x === "jar" ? 1 : 0; m.$(".go").textContent = {jar: "🥄 أحرّك", air: "🟤 كتلة جديدة", lime: "💧 نقطة خلّ", flow: "🚿 أصبّ الماء"}[x]; m.say(S[x]); })("jar");
+  m.on(".go", () => { t0 = 0; m.say(S[v]); });
+  const glass = (x, y, w, h) => `<path d="M${x} ${y}V${y + h}H${x + w}V${y}" stroke="#6f8fb0" stroke-width="8" fill="none" stroke-linejoin="round"/>`; let told = "";
+  const once = (k, s) => { if (told !== v + k + (t0 < .1)) { told = v + k + (t0 < .1); m.say(s); } };
+  m.loop((t, d) => {
+    t0 += d; let s = `<rect width="800" height="370" fill="#fdf5e6"/><rect y="340" width="800" height="30" fill="#c79a6a"/>`;
+    if (v === "jar") {
+      const w = Math.max(0, 1 - t0 / 2), q = Math.max(0, t0 - 2), cl = Math.min(1, q / 7);
+      s += `<rect x="280" y="70" width="240" height="270" fill="rgb(${150 + 60 * cl},${110 + 115 * cl},${70 + 165 * cl})"/>`; G.forEach((p, i) => { let y = p.y0 + Math.sin(t * 9 + i) * 26 * w; if (q) y = p.y1 > p.y0 ? Math.min(p.y1, p.y0 + p.s * q) : Math.max(p.y1, p.y0 - p.s * q); const x = p.x + Math.cos(t * 8 + i) * 22 * w; s += `<circle cx="${Math.max(290, Math.min(510, x)).toFixed(1)}" cy="${Math.min(330, y).toFixed(1)}" r="${p.r}" fill="${p.c}"/>`; });
+      s += glass(276, 40, 248, 300); if (w > 0) s += `<g transform="rotate(${Math.sin(t * 9) * 12} 400 60)"><rect x="392" y="6" width="14" height="220" rx="7" fill="#c9ccd6"/></g>`;
+      [[1.2, 324, "حصى"], [2.6, 288, "رمل"], [6.5, 246, "طين"], [4.5, 90, "دبال"]].forEach(([a, y, n]) => { if (q > a) s += `<path d="M530 ${y}H590" stroke="#2b2350" stroke-width="3"/>${T(640, y + 8, n, 24)}`; }); if (q > 7) { s += T(400, 170, "ماء", 24, "#33607a"); once(1, "🎉 طبقات واضحة: الأثقل في القاع، والدبال الخفيف فوق الماء."); }
+    } else if (v === "air") {
+      const y = Math.min(280, 60 + t0 * 260), br = Math.max(0, 1 - Math.max(0, t0 - 1) / 9); s += `<rect x="250" y="110" width="300" height="230" fill="#bfe3f5"/><path d="M340 ${y}q10-44 60-46t64 40q6 46-58 50t-66-44Z" fill="#8a5a34"/>`;
+      if (t0 > .9) s += [...Array(18)].map((_, i) => { const p = (t * .55 + i * .137) % 1; return i / 18 < br ? `<circle cx="${358 + (i * 37) % 92 + Math.sin(t * 4 + i) * 5}" cy="${270 - p * 156}" r="${3 + i % 4 * 2 + p * 3}" fill="#fff" stroke="#5aa5cf" stroke-width="2" opacity="${1 - p * .3}"/>` : ""; }).join(""); s += glass(246, 60, 308, 280) + T(660, 200, "فقاقيع هواء", 24, "#2f77a3");
+    } else if (v === "lime") {
+      const hit = t0 > .7; [[560, "#e9dfc6", "تربة كلسيّة", 1], [240, "#9a5f38", "تربة دون كلس", 0]].forEach(([x, c, n, k]) => { s += `<ellipse cx="${x}" cy="306" rx="130" ry="30" fill="#c9d3df"/><path d="M${x - 105} 300Q${x - 60} 214 ${x} 212T${x + 105} 300Z" fill="${c}"/>${hit ? "" : `<path d="M${x} ${40 + t0 * 230}q-12 20 0 28q12-8 0-28Z" fill="#c98b2e"/>`}`; if (hit && k && t0 < 9) s += [...Array(26)].map((_, i) => { const p = (t * 1.3 + i * .23) % 1; return `<circle cx="${x - 44 + (i * 29) % 88}" cy="${222 - p * 40 + Math.abs(i % 9 - 4) * 3}" r="${4 + i % 4 * 2}" fill="#fff" stroke="#c9b98a" stroke-width="1.500" opacity="${1 - p}"/>`; }).join(""); else if (hit) s += `<ellipse cx="${x}" cy="216" rx="20" ry="6" fill="#0003"/>`; s += T(x, 360, n, 21, "#fff"); }); if (hit) s += T(560, 120, "فوران!", 30, "#d62839") + T(240, 120, "لا شيء", 26);
+    } else {
+      const up = Math.max(0, 1 - t0 / 3); [[560, "#e6c477", "رمل", .8, 3.2], [240, "#a5683a", "طين", .2, 11]].forEach(([x, c, n, f, dur]) => { const g = Math.min(1, Math.max(0, t0 - 1) / dur), lv = g * f * 90; s += `<path d="M${x - 80} 70H${x + 80}L${x + 24} 190H${x - 24}Z" fill="#fff" stroke="#8a9ab0" stroke-width="6"/><path d="M${x - 58} 106H${x + 58}L${x + 22} 187H${x - 22}Z" fill="${c}"/><path d="M${x - 58} 106H${x + 58}L${x + 22} 187H${x - 22}Z" fill="#2f77a3" opacity="${Math.min(1, t0 / 2) * (1 - f) * .5}"/>${up ? `<rect x="${x - 66 + 0}" y="${104 - up * 24}" width="132" height="${up * 24}" fill="#7cc4ea"/>` : ""}${g > 0 && g < 1 ? [0, 1, 2].map(i => `<circle cx="${x}" cy="${194 + ((t * (f > .5 ? 2.4 : .7) + i / 3) % 1) * (130 - lv)}" r="5" fill="#4aa3df"/>`).join("") : ""}<rect x="${x - 56}" y="${334 - lv}" width="112" height="${lv}" fill="#7cc4ea"/>${glass(x - 60, 226, 120, 110)}${T(x, 44, n, 24)}${T(x + 108, 300, Math.round(g * f * 200) + " مل", 22, "#2f77a3")}`; });
+      s += T(400, 24, "صببنا 200 مل على كلّ تربة", 19); if (t0 > 12.5) once(2, "الرمل مرّر 160 مل، والطين 40 مل فقط: التربة الطينيّة تحتفظ بالماء.");
+    } m.$(".g").innerHTML = s;
+  });
+}

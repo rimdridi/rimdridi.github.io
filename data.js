@@ -53,6 +53,10 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "turba", subject: "science", level: 5, icon: "🟤", title: "التربة ومكوّناتها", desc: "رمل وطين وكلس ودبال وهواء وماء: أربع تجارب في مخبر التربة.", date: "2026-12-24", dir: "science/turba/", draft: true},
+    {id: "maa-tabia", subject: "science", level: 5, icon: "💧", title: "الماء في الطبيعة", desc: "حالات الماء ودورته ومياه تونس، مع محاكاة أتحكّم فيها في الشمس والسحاب.", date: "2026-12-24", dir: "science/maa-tabia/", draft: true},
+    {id: "maa-shurb", subject: "science", level: 5, icon: "🚰", title: "الماء الصالح للشرب وكيفيّة الحصول عليه", desc: "صاف لا يعني صالحًا: ترسيب وترشيح وتعقيم، مع محطّة ومجهر.", date: "2026-12-24", dir: "science/maa-shurb/", draft: true},
+    {id: "budhur", subject: "science", level: 5, icon: "🫘", title: "التكاثر بالبذور", desc: "أجزاء البذرة ومراحل الإنبات، مع بذرة أفتحها وثلاث بذور أزرعها.", date: "2026-12-24", dir: "science/budhur/", draft: true},
     {id: "wasat-bii", subject: "science", level: 5, icon: "🌳", title: "عناصر الوسط البيئي والسلسلة الغذائيّة", desc: "حيّ وغير حيّ، المناخ وسكّانه، ومن يأكل من؟ أعمّر الغابة والصحراء والبحر.", date: "2026-12-24", dir: "science/wasat-bii/", draft: true},
     {id: "sayd-mutarada", subject: "science", level: 5, icon: "🐆", title: "الحيوانات التي تصطاد بالمطاردة", desc: "السنّوريّات والكواسر: ستّ مراحل للصيد، مع لعبة الفهد والغزال.", date: "2026-12-24", dir: "science/sayd-mutarada/", draft: true},
     {id: "sayd-mubaghata", subject: "science", level: 5, icon: "🦎", title: "الحيوانات التي تصطاد بالمباغتة", desc: "الحرباء والبومة والسرعوفة: التمويه والانتظار ثمّ المفاجأة.", date: "2026-12-24", dir: "science/sayd-mubaghata/", draft: true},
@@ -1008,6 +1012,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-24", type: "دروس جديدة", subject: "science", text: "💧 السنة الخامسة: التربة، الماء في الطبيعة، الماء الصالح للشرب، التكاثر بالبذور", url: "annee-5/#kitab-science"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "science", text: "🌳 السنة الخامسة: 4 دروس في الوسط البيئي وطرق الصيد عند الحيوانات", url: "annee-5/#kitab-science"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "science", text: "🔌 السنة الخامسة: محور الكهرباء، 3 دروس: الدارة، الناقل والعازل، المصباح", url: "annee-5/#kitab-science"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "science", text: "🦴 السنة الخامسة: اكتمل محور جسم الإنسان، 8 دروس من الهيكل العظمي إلى وقاية الجهاز التنفّسي", url: "annee-5/#kitab-science"},
