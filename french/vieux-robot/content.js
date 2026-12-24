@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 2, n: 4, titre: "Le vieux robot", auteur: "Tilde Michels", source: "Galamax appelle la Terre !", p: "27 et 28", cahier: "19 et 20",
   obs: ["Que voit le garçon sur l'image ?", "Le robot a l'air neuf ou vieux ? À quoi le vois-tu ?", "À ton avis, le robot va-t-il marcher ?"],
   mots: [
-    ["une décharge", "nom féminin", "Un lieu où l'on jette les vieux objets.", "مَصَبُّ النفايات", "Le camion va à la décharge."],
-    ["un automate", "nom masculin", "Une machine qui bouge toute seule, comme une personne.", "آلَةٌ تتحرّك وحدها", "Cet automate joue du tambour."],
-    ["articulé", "adjectif", "Qui peut se plier.", "ذُو مَفَاصِلَ، قابل للثني", "Ma poupée a des bras articulés."],
-    ["un bricoleur", "nom masculin", "Une personne qui aime réparer ou fabriquer des objets.", "مُحِبٌّ لإصلاح الأشياء وصنعها", "Mon oncle est un bon bricoleur."],
-    ["intact", "adjectif", "En bon état, pas abîmé.", "سَلِيمٌ لم يَفْسُدْ", "Le verre est tombé, mais il est intact."],
-    ["détraqué", "adjectif", "Qui ne marche plus bien.", "مُعَطَّلٌ", "Ma montre est détraquée."]],
+    ["une décharge", "nom féminin", "Un lieu où l'on jette les vieux objets.", "Le camion va à la décharge."],
+    ["un automate", "nom masculin", "Une machine qui bouge toute seule, comme une personne.", "Cet automate joue du tambour."],
+    ["articulé", "adjectif", "Qui peut se plier.", "Ma poupée a des bras articulés."],
+    ["un bricoleur", "nom masculin", "Une personne qui aime réparer ou fabriquer des objets.", "Mon oncle est un bon bricoleur."],
+    ["intact", "adjectif", "En bon état, pas abîmé.", "Le verre est tombé, mais il est intact."],
+    ["détraqué", "adjectif", "Qui ne marche plus bien.", "Ma montre est détraquée."]],
   qa: [["Où Takim trouve-t-il le robot ?", "Près d'une décharge, en dehors de la ville."], ["Décris le robot avec trois détails.", "Il a un corps en métal, une tête en forme de cube et des bras qui se plient."], ["Que découvre Takim derrière la petite porte ?", "Un tableau de commande avec des boutons."], ["Quel outil utilise-t-il ? Pour quoi faire ?", "Une clé, pour ouvrir le tableau et regarder à l'intérieur."], ["Pourquoi le robot ne peut-il plus bouger ?", "Il n'a plus d'énergie."], ["Que ressent Takim à la fin ? Et toi, que ferais-tu ?", "Il est très déçu. Exemple : je chercherais une nouvelle batterie."]],
   intro: "Dans cette histoire, une fille trouve elle aussi une vieille machine.",
   nass: {title: "La radio de grand-père", parts: [

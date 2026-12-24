@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 6, n: 17, titre: "Des vignettes pour un ballon", auteur: "Jacques Charpentreau", source: "Comment devenir champion de football en mangeant du fromage", p: "93 et 94", cahier: "72 à 77",
   obs: ["Que mangent les enfants ?", "À quoi pensent-ils ?", "Quel lien y a-t-il entre un fromage et un ballon ?"],
   mots: [
-    ["une vignette", "nom féminin", "Une petite image collée sur un produit.", "صُورَةٌ صغيرة ملصقة", "Je colle la vignette dans mon album."],
-    ["la consommation", "nom féminin", "Le fait d'utiliser ou de manger un produit.", "الاِسْتِهْلَاكُ", "La consommation d'eau augmente en été."],
-    ["exiger", "verbe", "Demander avec force.", "يُلِحُّ في الطلب", "Le client exige une réponse."],
-    ["se lasser", "verbe", "Ne plus avoir envie de quelque chose.", "يَمَلُّ", "Je ne me lasse pas de ce jeu."],
-    ["une astuce", "nom féminin", "Une bonne idée pour réussir.", "حِيلَةٌ ذكيّة", "Mon père connaît une astuce pour ouvrir ce pot."],
-    ["l'audace", "nom féminin", "Le courage de faire une chose difficile.", "جُرْأَةٌ", "Il a eu l'audace de parler au directeur."]],
+    ["une vignette", "nom féminin", "Une petite image collée sur un produit.", "Je colle la vignette dans mon album."],
+    ["la consommation", "nom féminin", "Le fait d'utiliser ou de manger un produit.", "La consommation d'eau augmente en été."],
+    ["exiger", "verbe", "Demander avec force.", "Le client exige une réponse."],
+    ["se lasser", "verbe", "Ne plus avoir envie de quelque chose.", "Je ne me lasse pas de ce jeu."],
+    ["une astuce", "nom féminin", "Une bonne idée pour réussir.", "Mon père connaît une astuce pour ouvrir ce pot."],
+    ["l'audace", "nom féminin", "Le courage de faire une chose difficile.", "Il a eu l'audace de parler au directeur."]],
   qa: [["Que faut-il réunir pour recevoir le ballon ?", "Cinq cents vignettes découpées dans des fromages."], ["Comment les enfants mangent-ils à cette période ?", "Ils mangent du fromage à tous les repas, et même entre les repas."], ["Pourquoi cette méthode ne suffit-elle pas ?", "Ils n'ont qu'une cinquantaine de vignettes en une semaine."], ["Quelle est l'astuce de Gaston ?", "Il demande les vignettes aux personnes qui achètent ce fromage."], ["Combien de temps faut-il pour réussir ?", "Un mois."], ["Est-ce bon pour la santé de manger tant de fromage ? Pourquoi ?", "Non. Il faut manger de tout, en quantité raisonnable."]],
   intro: "Amine et ses amis, eux, trouvent une idée plus saine.",
   nass: {title: "Les bouchons d'Amine", parts: [

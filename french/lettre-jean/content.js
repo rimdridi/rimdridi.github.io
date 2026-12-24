@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 6, n: 18, titre: "La lettre de Jean", auteur: "auteur non cité dans le manuel", source: "", p: "96 et 97", cahier: "78 et 79",
   obs: ["Quel est ce type de texte ? À quoi le vois-tu ?", "Où est écrite la date ?", "Qui a signé ?"],
   mots: [
-    ["constant", "adjectif", "Qui ne s'arrête pas.", "دَائِمٌ مستمرّ", "Le bébé demande une attention constante."],
-    ["un embarras", "nom masculin", "Une situation difficile, on ne sait pas quoi faire.", "حَيْرَةٌ، حَرَجٌ", "Ta question me met dans l'embarras."],
-    ["rendre service", "expression", "Aider quelqu'un.", "يُسْدِي خِدْمَةً", "Tu m'as rendu un grand service."],
-    ["le dévouement", "nom masculin", "Le fait de donner son temps pour aider les autres.", "التَّفَانِي", "L'infirmière travaille avec dévouement."],
-    ["se rétablir", "verbe", "Retrouver la santé.", "يَتَعَافَى", "Le malade se rétablit peu à peu."],
-    ["prévenir", "verbe", "Donner une information à l'avance.", "يُخْبِرُ مسبقًا", "Préviens ta mère si tu es en retard."]],
+    ["constant", "adjectif", "Qui ne s'arrête pas.", "Le bébé demande une attention constante."],
+    ["un embarras", "nom masculin", "Une situation difficile, on ne sait pas quoi faire.", "Ta question me met dans l'embarras."],
+    ["rendre service", "expression", "Aider quelqu'un.", "Tu m'as rendu un grand service."],
+    ["le dévouement", "nom masculin", "Le fait de donner son temps pour aider les autres.", "L'infirmière travaille avec dévouement."],
+    ["se rétablir", "verbe", "Retrouver la santé.", "Le malade se rétablit peu à peu."],
+    ["prévenir", "verbe", "Donner une information à l'avance.", "Préviens ta mère si tu es en retard."]],
   qa: [["À qui Jean écrit-il ? Qui est cette personne ?", "À sa tante, la sœur de sa mère."], ["Quelle mauvaise nouvelle annonce-t-il ?", "Sa mère est malade et doit rester au lit au moins deux semaines."], ["Pourquoi Jean et son père ont-ils besoin d'aide ?", "Le père travaille et Jean va à l'école : la mère serait seule."], ["Quelles qualités Jean trouve-t-il à sa tante ?", "Elle est gentille et dévouée."], ["Que veut savoir Jean à la fin ? Pourquoi ?", "L'heure d'arrivée de sa tante, pour aller la chercher à la gare."], ["Si tu étais la tante, que répondrais-tu ?", "Exemple : Mon cher Jean, j'arrive samedi à dix heures. Courage !"]],
   intro: "Meriem, elle aussi, écrit une lettre pour demander quelque chose.",
   nass: {title: "La lettre de Meriem", parts: [

@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 5, n: 14, titre: "La ménagère de la mer", auteur: "Benoît Desombre", source: "Crevette Grise", p: "78 et 79", cahier: "61 à 65",
   obs: ["Quels animaux vois-tu ?", "Que font-ils ?", "Une ménagère s'occupe de la maison. Quelle est la maison ici ?"],
   mots: [
-    ["une crevette", "nom féminin", "Un petit animal de mer avec dix pattes.", "قَمْرُونٌ (جمبري)", "La crevette nage à reculons."],
-    ["une carapace", "nom féminin", "Une partie dure qui protège le corps.", "دِرْعٌ صلبة", "La tortue rentre dans sa carapace."],
-    ["une algue", "nom féminin", "Une plante qui vit dans l'eau.", "طُحْلُبٌ بحري", "Il y a des algues sur le sable."],
-    ["traîner", "verbe", "Ne pas être rangé à sa place.", "مُلْقًى في غير مكانه", "Tes jouets traînent partout."],
-    ["un souci", "nom masculin", "Une chose qui inquiète.", "هَمٌّ", "Mon père a des soucis."],
-    ["venir à bout de", "expression", "Réussir à finir.", "يُنْجِزُ إلى النهاية", "Je suis venu à bout de mon travail."]],
+    ["une crevette", "nom féminin", "Un petit animal de mer avec dix pattes.", "La crevette nage à reculons."],
+    ["une carapace", "nom féminin", "Une partie dure qui protège le corps.", "La tortue rentre dans sa carapace."],
+    ["une algue", "nom féminin", "Une plante qui vit dans l'eau.", "Il y a des algues sur le sable."],
+    ["traîner", "verbe", "Ne pas être rangé à sa place.", "Tes jouets traînent partout."],
+    ["un souci", "nom masculin", "Une chose qui inquiète.", "Mon père a des soucis."],
+    ["venir à bout de", "expression", "Réussir à finir.", "Je suis venu à bout de mon travail."]],
   qa: [["Comment est le corps de Crevette Grise ?", "Il est mou, avec une carapace, des pattes et deux longues antennes."], ["Quels déchets trouve-t-on dans la mer du texte ? Donne trois exemples.", "Exemples : une bouteille, un soulier, un ballon, du pétrole."], ["Pourquoi Crevette Grise travaille-t-elle tant ?", "La mer est sa maison et elle la veut propre."], ["Que pense Petit Poisson Bleu de ce travail ?", "Il pense que c'est inutile, car la mer est trop grande."], ["Lequel est sérieux ? Lequel est insouciant ?", "Crevette Grise est sérieuse. Petit Poisson Bleu ne pense qu'à jouer."], ["Avec qui es-tu d'accord ? Pourquoi ?", "Exemple : avec Crevette Grise, car chaque petit geste est utile."]],
   intro: "À Mahdia, des élèves font comme Crevette Grise.",
   nass: {title: "Une plage toute neuve", parts: [

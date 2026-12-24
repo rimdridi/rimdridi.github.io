@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 6, n: 16, titre: "La jeune acrobate", auteur: "Louis Guilloux", source: "Le pain des Rêves", p: "89 et 90", cahier: "70 et 71",
   obs: ["Où est la fille ?", "Que porte-t-elle ?", "Que ressent le public, à ton avis ?"],
   mots: [
-    ["une piste", "nom féminin", "Le lieu rond où travaillent les artistes du cirque.", "حَلْبَةُ السيرك", "Le clown entre sur la piste."],
-    ["un chapiteau", "nom masculin", "La grande tente du cirque.", "خَيْمَةُ السيرك", "On monte le chapiteau sur la place."],
-    ["une cabriole", "nom féminin", "Un petit saut, une culbute.", "شَقْلَبَةٌ", "Le chevreau fait des cabrioles."],
-    ["un escabeau", "nom masculin", "Une petite échelle avec des marches.", "سُلَّمٌ صغير", "Je monte sur l'escabeau pour prendre le livre."],
-    ["l'angoisse", "nom féminin", "Une très grande peur.", "قَلَقٌ شديد", "Il attend le résultat avec angoisse."],
-    ["entasser", "verbe", "Mettre des choses les unes sur les autres.", "يُكَدِّسُ", "Il entasse les caisses."]],
+    ["une piste", "nom féminin", "Le lieu rond où travaillent les artistes du cirque.", "Le clown entre sur la piste."],
+    ["un chapiteau", "nom masculin", "La grande tente du cirque.", "On monte le chapiteau sur la place."],
+    ["une cabriole", "nom féminin", "Un petit saut, une culbute.", "Le chevreau fait des cabrioles."],
+    ["un escabeau", "nom masculin", "Une petite échelle avec des marches.", "Je monte sur l'escabeau pour prendre le livre."],
+    ["l'angoisse", "nom féminin", "Une très grande peur.", "Il attend le résultat avec angoisse."],
+    ["entasser", "verbe", "Mettre des choses les unes sur les autres.", "Il entasse les caisses."]],
   qa: [["Quel âge a Tatiana ? Où travaille-t-elle ?", "Elle a dix ans. Elle travaille dans un cirque de Moscou."], ["À quel animal compare-t-on sa façon de bouger ?", "À un singe."], ["Qu'est-ce qui change à chaque nouveau saut ?", "On ajoute un escabeau : elle saute de plus en plus haut."], ["Combien d'escabeaux y a-t-il à la fin ?", "Dix."], ["Comment changent les sentiments du public ?", "Il applaudit, puis il se tait, puis il a peur et crie d'arrêter."], ["Comment Tatiana peut-elle réussir un numéro si difficile ?", "Elle s'entraîne beaucoup, avec des professionnels."]],
   intro: "Nada commence la gymnastique. Elle aussi doit vaincre sa peur.",
   nass: {title: "Le premier saut de Nada", parts: [

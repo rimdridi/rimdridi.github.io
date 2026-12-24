@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 1, n: 2, titre: "Une parfumeuse en herbe", auteur: "Nathalie Daladier", source: "Parfum volé", p: "15 et 16", cahier: "7, 8 et 11 à 13",
   obs: ["Que vois-tu sur l'image ?", "« Une parfumeuse » : que fait cette personne ?", "« En herbe » veut dire « qui débute ». Qui est la parfumeuse en herbe, à ton avis ?"],
   mots: [
-    ["un flacon", "nom masculin", "Une petite bouteille.", "قَارُورَةٌ صغيرة", "Le flacon de parfum est sur la table."],
-    ["une essence", "nom féminin", "Un liquide très parfumé tiré d'une plante.", "عِطْرٌ مُرَكَّزٌ يُستخرج من النبات", "L'essence de rose sent très bon."],
-    ["les agrumes", "nom masculin pluriel", "Les oranges, les citrons et les mandarines.", "القَوَارِصُ", "Le Cap Bon produit beaucoup d'agrumes."],
-    ["tenace", "adjectif", "Qui dure longtemps.", "ثَابِتٌ يدوم طويلًا", "L'odeur de l'ail est tenace."],
-    ["tremper", "verbe", "Mettre dans un liquide.", "يَغْمِسُ في سائل", "Je trempe mon pain dans le lait."],
-    ["une narine", "nom féminin", "Un des deux trous du nez.", "مِنْخَرٌ، فتحة الأنف", "La poussière pique mes narines."]],
+    ["un flacon", "nom masculin", "Une petite bouteille.", "Le flacon de parfum est sur la table."],
+    ["une essence", "nom féminin", "Un liquide très parfumé tiré d'une plante.", "L'essence de rose sent très bon."],
+    ["les agrumes", "nom masculin pluriel", "Les oranges, les citrons et les mandarines.", "Le Cap Bon produit beaucoup d'agrumes."],
+    ["tenace", "adjectif", "Qui dure longtemps.", "L'odeur de l'ail est tenace."],
+    ["tremper", "verbe", "Mettre dans un liquide.", "Je trempe mon pain dans le lait."],
+    ["une narine", "nom féminin", "Un des deux trous du nez.", "La poussière pique mes narines."]],
   qa: [["Qui apprend un métier dans ce texte ? Avec qui ?", "Camilla apprend à reconnaître les parfums avec Léon, son père."], ["D'où viennent les matières premières ?", "De la nature : des fruits, des fleurs, des racines, du bois, des plantes."], ["Quelle famille de parfums Léon choisit-il pour commencer ?", "Les parfums d'agrumes, comme le citron et l'orange."], ["À quoi servent les petites bandes de papier ?", "On les trempe dans le flacon, puis on les sent."], ["Que doit écrire Camilla dans son carnet ?", "La description de chaque parfum et le souvenir qu'il lui rappelle."], ["Quelles qualités faut-il pour faire ce métier ?", "Exemples : un bon nez, de la mémoire, de la patience et du vocabulaire."]],
   intro: "Cette histoire parle d'une autre jeune fille qui apprend un métier, à Nabeul.",
   nass: {title: "La potière de Nabeul", parts: [

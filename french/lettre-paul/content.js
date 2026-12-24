@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 7, n: 19, titre: "La lettre de Paul", auteur: "auteur non cité dans le manuel", source: "", p: "104 et 105", cahier: "85 et 86",
   obs: ["D'où vient cette lettre ?", "Quand a-t-elle été écrite ?", "Que raconte-t-on dans une lettre de vacances ?"],
   mots: [
-    ["un chalet", "nom masculin", "Une maison en bois, à la montagne.", "بَيْتٌ خشبي في الجبل", "Il y a un chalet au bord de la forêt."],
-    ["un quai", "nom masculin", "L'endroit où l'on attend le train.", "رَصِيفُ المحطّة", "Le train arrive au quai numéro deux."],
-    ["l'appétit", "nom masculin", "L'envie de manger.", "شَهِيَّةٌ", "Je mange avec appétit."],
-    ["avouer", "verbe", "Dire une vérité que l'on cachait.", "يَعْتَرِفُ", "Il avoue sa bêtise."],
-    ["projeter", "verbe", "Avoir l'idée de faire quelque chose plus tard.", "يَنْوِي، يُخَطِّطُ", "Nous projetons un voyage à Tozeur."],
-    ["prudent", "adjectif", "Qui fait attention au danger.", "حَذِرٌ", "Sois prudent quand tu traverses."]],
+    ["un chalet", "nom masculin", "Une maison en bois, à la montagne.", "Il y a un chalet au bord de la forêt."],
+    ["un quai", "nom masculin", "L'endroit où l'on attend le train.", "Le train arrive au quai numéro deux."],
+    ["l'appétit", "nom masculin", "L'envie de manger.", "Je mange avec appétit."],
+    ["avouer", "verbe", "Dire une vérité que l'on cachait.", "Il avoue sa bêtise."],
+    ["projeter", "verbe", "Avoir l'idée de faire quelque chose plus tard.", "Nous projetons un voyage à Tozeur."],
+    ["prudent", "adjectif", "Qui fait attention au danger.", "Sois prudent quand tu traverses."]],
   qa: [["Où est Paul ? Chez qui ?", "Il est à la montagne, à Montserrat, chez son oncle et sa tante."], ["Comment a-t-il voyagé ?", "D'abord en train, puis en voiture."], ["Qu'est-ce que la famille a fait pour l'accueillir ?", "Elle l'a embrassé et a préparé un bon repas avec une tarte."], ["Pourquoi promet-il de faire attention ?", "Il va marcher en montagne et sa mère peut s'inquiéter."], ["Paul est-il content ? Qu'est-ce qui le montre ?", "Oui. Il pense passer de bonnes vacances et il a des projets."], ["Quels autres projets peut-il avoir ?", "Exemple : cueillir des fruits, dessiner un paysage, faire du vélo avec Ludovic."]],
   intro: "Ranim écrit, elle aussi, pendant ses vacances.",
   nass: {title: "Carte postale de Tabarka", parts: [

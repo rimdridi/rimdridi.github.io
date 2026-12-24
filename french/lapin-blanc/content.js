@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 3, n: 7, titre: "Le petit lapin tout blanc", auteur: "André Fayol", source: "On raconte", p: "43 et 44", cahier: "32 et 33",
   obs: ["Combien de lapins vois-tu ? De quelle couleur sont-ils ?", "Quel lapin est différent des autres ?", "Comment se sent-il, à ton avis ?"],
   mots: [
-    ["taquiner", "verbe", "Embêter quelqu'un pour s'amuser.", "يُشَاكِسُ", "Mon frère taquine toujours le chat."],
-    ["pincer", "verbe", "Serrer la peau très fort.", "يَقْرُصُ", "Aïe ! Tu m'as pincé le bras."],
-    ["errer", "verbe", "Marcher sans savoir où l'on va.", "يَهِيمُ على وجهه", "Le chat perdu erre dans la rue."],
-    ["grelotter", "verbe", "Trembler de froid.", "يَرْتَجِفُ من البرد", "Sans manteau, je grelotte."],
-    ["inquiet", "adjectif", "Qui a peur qu'il arrive un malheur.", "قَلِقٌ", "Il est tard, ma mère est inquiète."],
-    ["reconnaître son tort", "expression", "Dire qu'on a mal agi.", "يعترف بخطئه", "Sami reconnaît son tort et s'excuse."]],
+    ["taquiner", "verbe", "Embêter quelqu'un pour s'amuser.", "Mon frère taquine toujours le chat."],
+    ["pincer", "verbe", "Serrer la peau très fort.", "Aïe ! Tu m'as pincé le bras."],
+    ["errer", "verbe", "Marcher sans savoir où l'on va.", "Le chat perdu erre dans la rue."],
+    ["grelotter", "verbe", "Trembler de froid.", "Sans manteau, je grelotte."],
+    ["inquiet", "adjectif", "Qui a peur qu'il arrive un malheur.", "Il est tard, ma mère est inquiète."],
+    ["reconnaître son tort", "expression", "Dire qu'on a mal agi.", "Sami reconnaît son tort et s'excuse."]],
   qa: [["En quoi le héros est-il différent de ses frères ?", "Il est blanc et ses frères sont noirs."], ["Que lui font ses frères pendant la nuit ?", "Ils le mordent, le pincent et le tapent."], ["Quel temps fait-il quand il part ?", "Il pleut, il y a du vent et il fait noir."], ["L'oiseau est gentil, mais il ne peut pas l'aider. Pourquoi ?", "Son nid est en haut d'un arbre et un lapin ne grimpe pas."], ["Qu'est-ce qui change à la fin ?", "Ses frères ont compris leur erreur et le laissent dormir."], ["Que dirais-tu à un camarade qui se moque d'un autre ?", "Exemple : Arrête, tu lui fais de la peine. Chacun est différent."]],
   intro: "Voici un autre animal qui n'est pas de la même couleur que les autres.",
   nass: {title: "Le mouton noir", parts: [

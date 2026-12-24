@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 8, n: 23, titre: "Une sortie de classe au Canada", auteur: "Annie Paquet", source: "À la rencontre des phoques", p: "123 et 124", cahier: "99 à 105",
   obs: ["Quel temps fait-il au Canada en hiver ?", "Que portent les élèves ?", "Quels animaux peuvent-ils voir ?"],
   mots: [
-    ["un phoque", "nom masculin", "Un gros animal des mers froides, qui respire de l'air.", "فُقْمَةٌ", "Le phoque se repose sur la glace."],
-    ["la banquise", "nom féminin", "Une épaisse couche de glace sur la mer.", "الجليد البحري", "L'ours marche sur la banquise."],
-    ["imperméable", "adjectif", "Qui ne laisse pas passer l'eau.", "عازل للماء", "Mon manteau est imperméable."],
-    ["ramer", "verbe", "Faire avancer une barque avec des rames.", "يُجَدِّفُ", "Le pêcheur rame vers le port."],
-    ["débarquer", "verbe", "Descendre d'un bateau.", "يَنْزِلُ من المركب", "Les voyageurs débarquent à La Goulette."],
-    ["une inspiration", "nom féminin", "Le fait de prendre de l'air.", "شَهِيقٌ", "Prends une grande inspiration avant de plonger."]],
+    ["un phoque", "nom masculin", "Un gros animal des mers froides, qui respire de l'air.", "Le phoque se repose sur la glace."],
+    ["la banquise", "nom féminin", "Une épaisse couche de glace sur la mer.", "L'ours marche sur la banquise."],
+    ["imperméable", "adjectif", "Qui ne laisse pas passer l'eau.", "Mon manteau est imperméable."],
+    ["ramer", "verbe", "Faire avancer une barque avec des rames.", "Le pêcheur rame vers le port."],
+    ["débarquer", "verbe", "Descendre d'un bateau.", "Les voyageurs débarquent à La Goulette."],
+    ["une inspiration", "nom féminin", "Le fait de prendre de l'air.", "Prends une grande inspiration avant de plonger."]],
   qa: [["Pourquoi l'instituteur attend-il la fin du mois de mars ?", "Il fait moins froid et les jours sont plus longs."], ["Avec quoi la barque est-elle fabriquée ?", "Avec du bois et des peaux cousues ensemble."], ["Où les élèves se placent-ils pour voir les phoques ?", "Ils se couchent au bord d'un trou dans la glace."], ["Pourquoi gardent-ils le silence ?", "Pour ne pas faire fuir les animaux."], ["Pourquoi le phoque monte-t-il au trou ?", "Il vient respirer."], ["Quelle sortie aimerais-tu faire avec ta classe ?", "Exemple : j'aimerais visiter le parc de l'Ichkeul pour voir les oiseaux."]],
   intro: "En Tunisie aussi, une classe part observer des animaux.",
   nass: {title: "Les flamants de Korba", parts: [

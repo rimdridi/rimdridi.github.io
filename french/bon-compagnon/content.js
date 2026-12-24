@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 4, n: 10, titre: "Un bon compagnon", auteur: "Joseph Chipparfiel", source: "Bravo Duke", p: "58 et 59", cahier: "45 et 46",
   obs: ["Qui vois-tu sur l'image ?", "Que porte le chien ?", "Comment un chien peut-il aider une personne ?"],
   mots: [
-    ["un non-voyant", "nom masculin", "Une personne qui ne voit pas.", "كَفِيفٌ", "Le non-voyant lit avec ses doigts."],
-    ["dresser", "verbe", "Apprendre à un animal à obéir.", "يُدَرِّبُ (حيوانًا)", "Il dresse son chien à rapporter la balle."],
-    ["une laisse", "nom féminin", "Une bande qui sert à tenir le chien.", "رِبَاطُ الكلب", "Tiens bien la laisse !"],
-    ["un carrefour", "nom masculin", "Un endroit où plusieurs rues se croisent.", "مُفْتَرَقُ طرق", "L'agent est au milieu du carrefour."],
-    ["un obstacle", "nom masculin", "Une chose qui gêne le passage.", "عَائِقٌ", "Le cheval saute par-dessus l'obstacle."],
-    ["la tendresse", "nom féminin", "Un sentiment doux pour quelqu'un que l'on aime.", "حَنَانٌ", "Maman me regarde avec tendresse."]],
+    ["un non-voyant", "nom masculin", "Une personne qui ne voit pas.", "Le non-voyant lit avec ses doigts."],
+    ["dresser", "verbe", "Apprendre à un animal à obéir.", "Il dresse son chien à rapporter la balle."],
+    ["une laisse", "nom féminin", "Une bande qui sert à tenir le chien.", "Tiens bien la laisse !"],
+    ["un carrefour", "nom masculin", "Un endroit où plusieurs rues se croisent.", "L'agent est au milieu du carrefour."],
+    ["un obstacle", "nom masculin", "Une chose qui gêne le passage.", "Le cheval saute par-dessus l'obstacle."],
+    ["la tendresse", "nom féminin", "Un sentiment doux pour quelqu'un que l'on aime.", "Maman me regarde avec tendresse."]],
   qa: [["Quel est le travail de Duke ?", "Il guide un homme qui ne voit pas."], ["Quel progrès Duke a-t-il fait ?", "Il ne court plus après les chats."], ["Pourquoi le chien fait-il tomber son maître ?", "Pour le protéger d'un gros tonneau qui roule vers lui."], ["Le vieil homme se fâche-t-il ? Pourquoi ?", "Non, il comprend que Duke lui a sauvé la vie."], ["Comment Duke montre-t-il sa joie ?", "Ses yeux brillent et il remue la queue."], ["Et toi, comment peux-tu aider une personne non voyante ?", "Exemple : je lui demande si elle a besoin d'aide, puis je lui propose mon bras."]],
   intro: "Dans ce texte, ce sont deux enfants qui aident un voisin non voyant.",
   nass: {title: "La canne de monsieur Salah", parts: [

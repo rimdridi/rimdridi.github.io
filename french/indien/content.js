@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 3, n: 9, titre: "L'Indien qui ne savait pas courir", auteur: "Leigh Sauerwein", source: "L'Indien qui ne savait pas courir", p: "50 et 51", cahier: "40 à 42",
   obs: ["Où se passe cette histoire ?", "Que font les enfants sur l'image ?", "Pourquoi un enfant ne peut-il pas courir ?"],
   mots: [
-    ["une tribu", "nom féminin", "Un groupe de familles qui vivent ensemble.", "قَبِيلَةٌ", "Le chef parle à sa tribu."],
-    ["un tipi", "nom masculin", "La tente des Indiens d'Amérique.", "خَيْمَةُ الهنود", "La famille dort dans le tipi."],
-    ["boitiller", "verbe", "Marcher en penchant un peu d'un côté.", "يَعْرُجُ قليلًا", "Le joueur blessé boitille."],
-    ["déformé", "adjectif", "Qui n'a pas sa forme normale.", "مُشَوَّهُ الشكل", "Mon vieux chapeau est déformé."],
-    ["se surpasser", "verbe", "Faire mieux que d'habitude.", "يَتَفَوَّقُ على نفسه", "Pour le concours, Ali se surpasse."],
-    ["indispensable", "adjectif", "Très utile, dont on ne peut pas se passer.", "ضَرُورِيٌّ لا غنى عنه", "L'eau est indispensable à la vie."]],
+    ["une tribu", "nom féminin", "Un groupe de familles qui vivent ensemble.", "Le chef parle à sa tribu."],
+    ["un tipi", "nom masculin", "La tente des Indiens d'Amérique.", "La famille dort dans le tipi."],
+    ["boitiller", "verbe", "Marcher en penchant un peu d'un côté.", "Le joueur blessé boitille."],
+    ["déformé", "adjectif", "Qui n'a pas sa forme normale.", "Mon vieux chapeau est déformé."],
+    ["se surpasser", "verbe", "Faire mieux que d'habitude.", "Pour le concours, Ali se surpasse."],
+    ["indispensable", "adjectif", "Très utile, dont on ne peut pas se passer.", "L'eau est indispensable à la vie."]],
   qa: [["Pourquoi Hutché marche-t-il différemment ?", "Son pied n'a pas une forme normale."], ["Que fait-il pendant que les autres courent ?", "Il reste près de la tente, garde son frère et surveille le repas."], ["Que ressent-il quand on rit de lui ? À quoi le vois-tu ?", "Il a honte : il marche plus vite pour s'éloigner."], ["Quel conseil lui donne son père ?", "Regarder autour de lui et trouver ce qu'il sait bien faire."], ["Comment gagne-t-il le respect de la tribu ?", "Il aide tout le monde et fait de grands efforts."], ["Et toi, que sais-tu bien faire ?", "Exemple : Je sais bien dessiner et j'aide mes camarades."]],
   intro: "Rayen, lui aussi, trouve sa place grâce à ses qualités.",
   nass: {title: "La course de Rayen", parts: [

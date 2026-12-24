@@ -1,7 +1,7 @@
 /* اتّجاه العمليّات : الحدّ الأوّل على يمين الثاني في كلّ عمليّة أفقيّة، داخل النصّ والأوراق والرسوم.
    node tools/ittijah.js [page.html ...]   (بلا أسماء : كلّ الموقع ; serveur sur le port 8123). Utilisé aussi par check.js. */
 const inPage = () => {
-  const out = [], NUM = /[\d؟…]/, skip = ".mono,.pv,pre,code,.code,script,style,select,option";
+  const out = [], NUM = /[\d؟…]/, skip = "[lang=fr],.mono,.pv,pre,code,.code,script,style,select,option";
   const re = /\d[\d.,\u00a0\u202f ]*[^\d؟?.,،؛()«»|–:←→⬅=+×÷−<>]{0,8}[)\s]*[+×÷=−≈<>≠][\s(\u200f\u2066-\u2069]*(?:[^\d؟?.،؛()«»|–:←→⬅=+×÷−<>]{0,3})\d/g;
   const by = new Map(), w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT); let n;
   while ((n = w.nextNode())) {

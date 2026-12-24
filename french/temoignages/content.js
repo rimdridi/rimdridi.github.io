@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 1, n: 3, titre: "Témoignages", auteur: "un document du manuel (témoignages de jeunes)", source: "", p: "18 et 19", cahier: "16 à 18",
   obs: ["Combien de personnes parlent dans ce texte ?", "Un témoignage, qu'est-ce que c'est ?", "À ton avis, de quoi vont parler ces jeunes ?"],
   mots: [
-    ["un témoignage", "nom masculin", "Le récit d'une personne qui raconte ce qu'elle a vécu.", "شَهَادَةٌ، يروي شخص ما عاشه", "J'ai lu le témoignage d'un pompier."],
-    ["un animateur", "nom masculin", "Une personne qui organise des jeux et des activités.", "مُنَشِّطٌ", "L'animateur prépare un jeu pour les enfants."],
-    ["un horticulteur", "nom masculin", "Une personne qui cultive des fleurs et des plantes.", "بُسْتَانِيٌّ يزرع الأزهار", "L'horticulteur vend des rosiers."],
-    ["un bibliothécaire", "nom masculin", "Une personne qui s'occupe des livres d'une bibliothèque.", "قَيِّمُ المكتبة", "Le bibliothécaire range les romans."],
-    ["renseigner", "verbe", "Donner une information.", "يُعْطِي معلومات", "La dame renseigne les voyageurs."],
-    ["regretter", "verbe", "Être triste de ce qu'on a fait.", "يَنْدَمُ", "Je regrette ma colère."]],
+    ["un témoignage", "nom masculin", "Le récit d'une personne qui raconte ce qu'elle a vécu.", "J'ai lu le témoignage d'un pompier."],
+    ["un animateur", "nom masculin", "Une personne qui organise des jeux et des activités.", "L'animateur prépare un jeu pour les enfants."],
+    ["un horticulteur", "nom masculin", "Une personne qui cultive des fleurs et des plantes.", "L'horticulteur vend des rosiers."],
+    ["un bibliothécaire", "nom masculin", "Une personne qui s'occupe des livres d'une bibliothèque.", "Le bibliothécaire range les romans."],
+    ["renseigner", "verbe", "Donner une information.", "La dame renseigne les voyageurs."],
+    ["regretter", "verbe", "Être triste de ce qu'on a fait.", "Je regrette ma colère."]],
   qa: [["Qui sont les quatre jeunes ? Relève leurs prénoms.", "Joël, Sylvie, Laurent et Mathilde."], ["Où a-t-on entendu leurs témoignages ?", "À la radio. Ils ont ensuite été publiés dans un journal."], ["Quel jeune a choisi son métier grâce à un souvenir d'enfance ?", "Laurent : il aimait aider son père au jardin."], ["Sylvie veut-elle rester vendeuse ? Explique.", "Non. Elle veut continuer ses études et travailler un jour avec les livres."], ["Quel jeune voyage beaucoup ? Dans quel métier ?", "Mathilde, elle est hôtesse de l'air."], ["Par quel mot commence chaque témoignage ? Pourquoi ?", "Par « Moi », parce que chaque jeune parle de lui-même."]],
   intro: "Voici d'autres personnes qui parlent de leur travail, en Tunisie.",
   nass: {title: "Trois métiers, trois voix", parts: [

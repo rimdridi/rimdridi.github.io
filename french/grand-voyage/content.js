@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 8, n: 22, titre: "Le grand voyage", auteur: "André Rebouille", source: "Lire en français", p: "119 et 120", cahier: "97 et 98",
   obs: ["Où vont ces jeunes ?", "Qu'ont-ils avec eux ?", "Comment peut-on se comprendre quand on ne parle pas la même langue ?"],
   mots: [
-    ["un festival", "nom masculin", "Une grande fête avec des spectacles.", "مِهْرَجَانٌ", "Il y a un festival de musique à Carthage."],
-    ["faire de l'auto-stop", "expression", "Demander à une voiture de nous transporter sans payer.", "يَطْلُبُ الركوب مجّانًا", "L'auto-stop est dangereux pour les enfants."],
-    ["un harmonica", "nom masculin", "Un petit instrument dans lequel on souffle.", "هَارْمُونِيكَا", "Il joue de l'harmonica."],
-    ["une langue étrangère", "groupe nominal", "La langue d'un autre pays.", "لُغَةٌ أجنبيّة", "Le français est une langue étrangère."],
-    ["indiquer", "verbe", "Montrer, dire où se trouve quelque chose.", "يَدُلُّ على", "La dame indique le chemin."],
-    ["ennuyé", "adjectif", "Qui a un problème et ne sait pas quoi faire.", "مُحْتَارٌ، منزعج", "Il est ennuyé : il a perdu ses clés."]],
+    ["un festival", "nom masculin", "Une grande fête avec des spectacles.", "Il y a un festival de musique à Carthage."],
+    ["faire de l'auto-stop", "expression", "Demander à une voiture de nous transporter sans payer.", "L'auto-stop est dangereux pour les enfants."],
+    ["un harmonica", "nom masculin", "Un petit instrument dans lequel on souffle.", "Il joue de l'harmonica."],
+    ["une langue étrangère", "groupe nominal", "La langue d'un autre pays.", "Le français est une langue étrangère."],
+    ["indiquer", "verbe", "Montrer, dire où se trouve quelque chose.", "La dame indique le chemin."],
+    ["ennuyé", "adjectif", "Qui a un problème et ne sait pas quoi faire.", "Il est ennuyé : il a perdu ses clés."]],
   qa: [["Quel est le but du voyage de Claire et d'Alain ?", "Ils vont au Festival des Jeunes d'Europe, à Athènes."], ["Pourquoi voyagent-ils en auto-stop jusqu'à Rome ?", "Parce que le voyage coûte cher."], ["Comment vont-ils de l'Italie à la Grèce ?", "En bateau, avec leurs amis italiens."], ["Quel problème ont-ils à Athènes ? Qui les aide ?", "Personne du groupe ne parle grec. Une dame leur montre le chemin."], ["À quoi peuvent servir la guitare et l'harmonica ?", "À jouer avec les autres : la musique se comprend sans parler."], ["Les jeunes n'ont pas d'argent. Qu'ont-ils gagné ?", "Beaucoup d'amis."]],
   intro: "Voici une autre rencontre entre des jeunes de plusieurs pays.",
   nass: {title: "Le camp de l'amitié", parts: [

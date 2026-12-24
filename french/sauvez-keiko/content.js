@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 5, n: 13, titre: "Sauvez Keiko", auteur: "Claire Laurens", source: "Infos Junior", p: "74 et 75", cahier: "58 à 60",
   obs: ["Quel animal vois-tu ?", "Où vit-il d'habitude ?", "Le titre dit « Sauvez » : quel est le danger, à ton avis ?"],
   mots: [
-    ["un orque", "nom masculin", "Un grand animal marin noir et blanc.", "الحوت القاتل (الأوركا)", "L'orque nage très vite."],
-    ["la captivité", "nom féminin", "La vie d'un animal enfermé.", "الأَسْرُ", "Ce lion est né en captivité."],
-    ["alarmant", "adjectif", "Qui inquiète beaucoup.", "مُقْلِقٌ جدًّا", "La nouvelle est alarmante."],
-    ["le milieu naturel", "groupe nominal", "L'endroit où un animal vit normalement.", "الوَسَطُ الطبيعي", "La forêt est le milieu naturel du cerf."],
-    ["survivre", "verbe", "Rester en vie malgré les dangers.", "يَبْقَى على قيد الحياة", "Le chameau survit longtemps sans boire."],
-    ["se décourager", "verbe", "Perdre l'envie de continuer.", "يَفْقِدُ العزيمة", "Ne te décourage pas, essaie encore !"]],
+    ["un orque", "nom masculin", "Un grand animal marin noir et blanc.", "L'orque nage très vite."],
+    ["la captivité", "nom féminin", "La vie d'un animal enfermé.", "Ce lion est né en captivité."],
+    ["alarmant", "adjectif", "Qui inquiète beaucoup.", "La nouvelle est alarmante."],
+    ["le milieu naturel", "groupe nominal", "L'endroit où un animal vit normalement.", "La forêt est le milieu naturel du cerf."],
+    ["survivre", "verbe", "Rester en vie malgré les dangers.", "Le chameau survit longtemps sans boire."],
+    ["se décourager", "verbe", "Perdre l'envie de continuer.", "Ne te décourage pas, essaie encore !"]],
   qa: [["Où vit Keiko au début du texte ?", "Dans un petit bassin, dans un parc de Mexico."], ["Pourquoi est-il malade ?", "Le bassin est trop petit et il ne peut pas assez bouger."], ["Quel point commun y a-t-il entre Jesse et Keiko ?", "Les deux sont séparés de leur famille."], ["Que veut obtenir Jesse ?", "Que Keiko retrouve la liberté."], ["Pourquoi la liberté peut-elle être difficile pour Keiko ?", "Après dix ans dans un bassin, il ne sait peut-être plus vivre seul en mer."], ["Comment peut-on connaître les animaux sans les enfermer ?", "On peut les observer dans la nature ou regarder des documentaires."]],
   intro: "En Tunisie aussi, des enfants protègent un animal de la mer.",
   nass: {title: "La tortue de Kuriat", parts: [

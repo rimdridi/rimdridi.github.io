@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 7, n: 21, titre: "La lettre de Monsieur Crêpe", auteur: "auteur non cité dans le manuel", source: "", p: "111 et 112", cahier: "92 à 94",
   obs: ["Qui est Monsieur Crêpe ? Est-ce une vraie personne ?", "À qui écrit-il ? Pourquoi vont-ils bien ensemble ?", "As-tu déjà préparé des crêpes ?"],
   mots: [
-    ["une pincée", "nom féminin", "La petite quantité que l'on prend entre deux doigts.", "رَشَّةٌ، ما يؤخذ بإصبعين", "Ajoute une pincée de sel."],
-    ["délayer", "verbe", "Mélanger avec un liquide.", "يُذَوِّبُ في سائل", "Je délaie la farine dans le lait."],
-    ["lisse", "adjectif", "Sans grumeaux, sans bosses.", "أَمْلَسُ", "La pâte est bien lisse."],
-    ["une poêle", "nom féminin", "Un plat rond avec une queue pour faire cuire.", "مِقْلَاةٌ", "L'œuf cuit dans la poêle."],
-    ["étaler", "verbe", "Mettre en couche fine sur une surface.", "يَبْسُطُ", "J'étale le beurre sur le pain."],
-    ["la confiture", "nom féminin", "Des fruits cuits avec du sucre.", "مُرَبًّى", "J'aime la confiture de figues."]],
+    ["une pincée", "nom féminin", "La petite quantité que l'on prend entre deux doigts.", "Ajoute une pincée de sel."],
+    ["délayer", "verbe", "Mélanger avec un liquide.", "Je délaie la farine dans le lait."],
+    ["lisse", "adjectif", "Sans grumeaux, sans bosses.", "La pâte est bien lisse."],
+    ["une poêle", "nom féminin", "Un plat rond avec une queue pour faire cuire.", "L'œuf cuit dans la poêle."],
+    ["étaler", "verbe", "Mettre en couche fine sur une surface.", "J'étale le beurre sur le pain."],
+    ["la confiture", "nom féminin", "Des fruits cuits avec du sucre.", "J'aime la confiture de figues."]],
   qa: [["Pourquoi Monsieur Crêpe écrit-il cette lettre ?", "Il veut se présenter et inviter Madame Confiture."], ["Qui appelle-t-il « ma mère » ?", "La personne qui prépare la crêpe."], ["Quels ingrédients faut-il ?", "De la farine, des œufs, de l'huile, du sel et du lait."], ["Pourquoi laisse-t-on la pâte une heure ?", "Elle doit se reposer pour être meilleure."], ["D'où écrit Monsieur Crêpe à la fin ?", "D'une assiette."], ["Qu'est-ce qui te fait sourire dans cette lettre ?", "Exemple : une crêpe qui parle, ouvre les yeux et écrit !"]],
   intro: "Madame Confiture a bien reçu la lettre. Voici sa réponse.",
   nass: {title: "La réponse de Madame Confiture", parts: [

@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 3, n: 8, titre: "Le nouveau costume", auteur: "A. J. Cronin", source: "Les Vertes Années", p: "47 et 48", cahier: "34 à 39",
   obs: ["Que porte le garçon ?", "Ses vêtements sont-ils à sa taille ?", "Est-il content ? Qu'est-ce qui le montre ?"],
   mots: [
-    ["un costume", "nom masculin", "Une veste et un pantalon du même tissu.", "بَدْلَةٌ", "Mon père met un costume pour le mariage."],
-    ["une étoffe", "nom féminin", "Un tissu pour faire des vêtements.", "قُمَاشٌ", "Cette étoffe est douce."],
-    ["ample", "adjectif", "Très large.", "فَضْفَاضٌ", "Elle porte une robe ample."],
-    ["user", "verbe", "Abîmer un vêtement à force de le porter.", "يُبْلِي (الثوب)", "J'ai usé mes chaussures."],
-    ["trébucher", "verbe", "Perdre l'équilibre en marchant.", "يَتَعَثَّرُ", "Il trébuche sur une pierre."],
-    ["bienveillant", "adjectif", "Gentil, qui veut du bien aux autres.", "لَطِيفٌ، يريد الخير", "La maîtresse a un sourire bienveillant."]],
+    ["un costume", "nom masculin", "Une veste et un pantalon du même tissu.", "Mon père met un costume pour le mariage."],
+    ["une étoffe", "nom féminin", "Un tissu pour faire des vêtements.", "Cette étoffe est douce."],
+    ["ample", "adjectif", "Très large.", "Elle porte une robe ample."],
+    ["user", "verbe", "Abîmer un vêtement à force de le porter.", "J'ai usé mes chaussures."],
+    ["trébucher", "verbe", "Perdre l'équilibre en marchant.", "Il trébuche sur une pierre."],
+    ["bienveillant", "adjectif", "Gentil, qui veut du bien aux autres.", "La maîtresse a un sourire bienveillant."]],
   qa: [["Pourquoi Cédric est-il inquiet ce matin-là ?", "C'est son premier jour dans une nouvelle école."], ["Qui a cousu le costume ? Est-elle contente de son travail ?", "Sa grand-mère. Elle en est très fière."], ["Quels défauts Cédric voit-il dans ce costume ?", "La couleur est trop vive et le pantalon est trop long."], ["Pourquoi le met-il quand même ?", "Il ne veut pas désobéir ni faire de peine à sa grand-mère."], ["Pourquoi choisit-il un autre chemin ?", "Il a honte et veut rencontrer moins de monde."], ["Comment Cédric change-t-il le regard des élèves ?", "Il répond très bien aux questions de géographie."]],
   intro: "Voici une autre élève qui a peur des moqueries.",
   nass: {title: "Les lunettes rouges", parts: [

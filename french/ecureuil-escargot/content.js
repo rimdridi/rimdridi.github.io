@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 4, n: 11, titre: "L'écureuil et l'escargot", auteur: "Jean Knappert", source: "Trente-sept fables d'Afrique", p: "62 et 63", cahier: "47 à 49",
   obs: ["Quels animaux vois-tu ?", "Lequel est rapide ? Lequel est lent ?", "Qui va gagner la course, à ton avis ?"],
   mots: [
-    ["une allure", "nom féminin", "La vitesse quand on marche ou quand on court.", "سُرْعَةُ السير", "Le train roule à grande allure."],
-    ["un traînard", "nom masculin", "Quelqu'un qui est toujours en retard, très lent.", "بَطِيءٌ متأخّر", "Dépêche-toi, traînard !"],
-    ["un défi", "nom masculin", "On dit à quelqu'un : « Essaie de faire mieux que moi ! »", "تَحَدٍّ", "Il accepte mon défi au jeu d'échecs."],
-    ["une ruse", "nom féminin", "Une idée maligne pour tromper quelqu'un.", "حِيلَةٌ", "Le renard utilise une ruse."],
-    ["hors d'haleine", "expression", "Qui a du mal à respirer parce qu'il a couru.", "لَاهِثٌ", "Après la course, il est hors d'haleine."],
-    ["une défaite", "nom féminin", "Le fait de perdre.", "هَزِيمَةٌ", "Notre équipe accepte sa défaite."]],
+    ["une allure", "nom féminin", "La vitesse quand on marche ou quand on court.", "Le train roule à grande allure."],
+    ["un traînard", "nom masculin", "Quelqu'un qui est toujours en retard, très lent.", "Dépêche-toi, traînard !"],
+    ["un défi", "nom masculin", "On dit à quelqu'un : « Essaie de faire mieux que moi ! »", "Il accepte mon défi au jeu d'échecs."],
+    ["une ruse", "nom féminin", "Une idée maligne pour tromper quelqu'un.", "Le renard utilise une ruse."],
+    ["hors d'haleine", "expression", "Qui a du mal à respirer parce qu'il a couru.", "Après la course, il est hors d'haleine."],
+    ["une défaite", "nom féminin", "Le fait de perdre.", "Notre équipe accepte sa défaite."]],
   qa: [["Quel caractère a l'écureuil au début ?", "Il est moqueur et trop sûr de lui."], ["Que lui propose l'escargot ?", "De faire une course avec lui."], ["À qui l'escargot demande-t-il de l'aide ?", "À son frère."], ["Combien d'escargots y a-t-il en vrai ? L'écureuil le sait-il ?", "Il y en a deux, mais l'écureuil croit que c'est toujours le même."], ["Dans quel état est l'écureuil à la fin ?", "Il est fatigué, étonné et il a perdu."], ["L'escargot a-t-il bien agi ? Qu'en penses-tu ?", "Exemple : il a triché, mais il a donné une leçon à un moqueur."]],
   intro: "Dans cette fable aussi, un petit animal étonne un grand.",
   nass: {title: "La fourmi et la feuille", parts: [

@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 7, n: 20, titre: "La lettre de Daniel", auteur: "auteur non cité dans le manuel", source: "", p: "108 et 109", cahier: "87 à 91",
   obs: ["Qui écrit ? À qui ?", "Quel instrument de musique vois-tu ?", "Pourquoi écrit-on à son grand-père ?"],
   mots: [
-    ["offrir", "verbe", "Donner en cadeau.", "يُهْدِي", "J'offre des fleurs à maman."],
-    ["un instrument", "nom masculin", "Un objet pour faire de la musique.", "آلَةٌ موسيقيّة", "Le oud est un instrument à cordes."],
-    ["embêtant", "adjectif", "Qui ennuie, qui gêne.", "مُزْعِجٌ", "Cette panne est embêtante."],
-    ["le bricolage", "nom masculin", "De petits travaux faits à la maison.", "أشغال يدويّة وإصلاحات", "Papa fait du bricolage le dimanche."],
-    ["un portrait", "nom masculin", "Le dessin ou la photo d'une personne.", "صُورَةُ شخص", "Je dessine le portrait de ma sœur."],
-    ["intervenir", "verbe", "Entrer dans une discussion pour aider ou changer les choses.", "يَتَدَخَّلُ", "Le maître intervient quand on se dispute."]],
+    ["offrir", "verbe", "Donner en cadeau.", "J'offre des fleurs à maman."],
+    ["un instrument", "nom masculin", "Un objet pour faire de la musique.", "Le oud est un instrument à cordes."],
+    ["embêtant", "adjectif", "Qui ennuie, qui gêne.", "Cette panne est embêtante."],
+    ["le bricolage", "nom masculin", "De petits travaux faits à la maison.", "Papa fait du bricolage le dimanche."],
+    ["un portrait", "nom masculin", "Le dessin ou la photo d'une personne.", "Je dessine le portrait de ma sœur."],
+    ["intervenir", "verbe", "Entrer dans une discussion pour aider ou changer les choses.", "Le maître intervient quand on se dispute."]],
   qa: [["Pourquoi Daniel dit-il merci ?", "Son grand-père lui a offert un piano."], ["Quels progrès a-t-il faits ?", "Il apprend petit à petit et sait jouer un morceau."], ["Quel est son problème ?", "Il ne sait pas où il ira en vacances."], ["Que fait-il en attendant ?", "Il bricole, il dessine et il peint."], ["Que demande-t-il à son grand-père ?", "De parler des vacances à ses parents."], ["Que peut répondre le grand-père ?", "Exemple : il peut inviter Daniel chez lui ou téléphoner aux parents."]],
   intro: "Aziz écrit aussi pour dire merci.",
   nass: {title: "Le cadeau de tante Leïla", parts: [

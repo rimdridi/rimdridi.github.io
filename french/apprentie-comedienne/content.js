@@ -9,29 +9,33 @@ const nass = FR.typo({
   ],
   qa: [["Où et quand se passe l’histoire ?", "Dans une boulangerie, très tôt le matin."], ["Pourquoi Yassine a-t-il un peu peur ?", "Parce que c’est son premier jour de travail."], ["Pourquoi recommence-t-il à pétrir la pâte ?", "Parce qu’elle colle à ses doigts."], ["« Elle colle à ses doigts » : que remplace le pronom « elle » ?", "Il remplace « la pâte »."], ["Trouve trois groupes de mots qui remplacent « Yassine ».", "Le jeune apprenti, l’apprenti, le garçon."], ["Pourquoi le garçon rougit-il à la fin ?", "Il est ému et fier : une cliente aime son pain."]]
 });
+const mots = FR.typo([
+  ["une apprentie", "nom féminin", "Une personne qui apprend un métier.", "L’apprentie coiffeuse regarde sa patronne."],
+  ["une réplique", "nom féminin", "Une phrase dite par un acteur.", "Sami a oublié sa réplique."],
+  ["immobile", "adjectif", "Qui ne bouge pas.", "Le chat reste immobile devant la souris."],
+  ["un bruissement", "nom masculin", "Un bruit léger et continu.", "J’entends le bruissement des feuilles."],
+  ["enfler", "verbe", "Grossir, devenir plus fort.", "Mon doigt enfle après la piqûre."],
+  ["s’embuer", "verbe", "Se remplir de larmes (pour les yeux).", "Ses yeux s’embuent quand son ami part."]
+]);
+const qa = FR.typo([
+  ["Quel métier Joséphine apprend-elle ?", "Elle apprend le métier de comédienne : elle joue des rôles au théâtre."],
+  ["Où est-elle au début du texte ?", "Elle est sur la scène, devant le public. La pièce est finie."],
+  ["Pourquoi ne voit-elle pas tout de suite que les gens applaudissent ?", "La salle est dans le noir : la lumière revient seulement après."],
+  ["L’auteur utilise le mot « comme » pour comparer. À quoi compare-t-il Joséphine quand elle ne bouge pas ?", "À une statue."],
+  ["Trouve deux mots ou groupes de mots qui annoncent une surprise.", "« Tout à coup » et « brusquement ». On peut dire aussi « soudain »."],
+  ["À la fin, Joséphine a envie de pleurer. Est-elle triste ? Explique.", "Non, elle est très heureuse et émue, parce que le public a aimé son travail."]]);
+const langue = FR.typo(`<p>J’observe : <span class="k">Joséphine</span> joue une pièce. <span class="k">La jeune actrice</span> est émue. <span class="k">Elle</span> salue le public.</p><p>Ces trois groupes parlent de la même personne.</p><table class="tbl"><tr><th>Le groupe</th><th>Sa forme</th><th>Autres exemples</th></tr><tr><td>Joséphine</td><td>nom propre (avec une majuscule)</td><td>Yassine, Tunis, la Tunisie</td></tr><tr><td>la jeune actrice</td><td>déterminant + nom commun (ici avec un adjectif)</td><td>un pain, les gens, le boulanger</td></tr><tr><td>elle</td><td>pronom personnel</td><td>je, tu, il, nous, vous, ils, elles</td></tr></table><p>Le <b>déterminant</b> se place devant le nom : <b>le</b> four, <b>une</b> pelle, <b>des</b> clients.</p><p>Le <b>pronom</b> remplace un nom. Il prend le même genre et le même nombre : la pâte → <b>elle</b> ; les clients → <b>ils</b>.</p>`);
 window.LESSON = FR.typo({
   short: "Apprentie comédienne",
   sheets: [["Fiche résumé en couleurs", "fiche-1.html"], ["Fiche d’exercices en couleurs", "fiche-2.html"], ["Fiche de lecture : texte et questions", "fiche-3.html"]],
   nass,
+  prep: {qa, mots, langue: ["le groupe nominal et le pronom", langue], machine: {items: [["Joséphine salue.", ["Elle", "Il", "Ils"], 0, "est heureuse."], ["Les acteurs sont là.", ["Il", "Ils", "Elles"], 1, "saluent."], ["J’achète", ["le", "la", "les"], 1, "farine."], ["La pâte colle.", ["Elle", "Il", "Elles"], 0, "est molle."], ["Le boulanger rit.", ["Elle", "Il", "Ils"], 1, "est content."], ["Karim et moi lisons.", ["Vous", "Ils", "Nous"], 2, "aimons ce livre."]]}},
   cours: [
     ["Avant de lire", QR.card([["Titre", "Apprentie comédienne"], ["D’après", "Anne Mirman, « Marinier cherche marinière »"], ["Mon livre", "<b>Un pas de plus vers le collège</b>, module 1, texte n° 1, pages 11 et 12"], ["Mon cahier", "Cahier d’activités, pages 4 à 6, 9 et 10"]]) + `<p class="tip">📕 J’ouvre mon livre à la page 11. Je regarde seulement le titre et l’image, puis je réponds.</p><ol><li>Où est la jeune fille ?</li><li>Qui sont les personnes en bas de l’image ? Que font-elles ?</li><li>À mon avis, que va-t-il se passer ?</li></ol><p>J’écris mes idées sur une feuille. Après la lecture, je vérifie : est-ce que j’ai bien deviné ?</p>`],
-    ["Les mots du texte", `<p>Je cherche chaque mot dans mon livre et je lis la phrase où il se trouve. Ensuite, je lis notre phrase.</p>` + QR.words([
-      ["une apprentie", "nom féminin", "Une personne qui apprend un métier." + FR.ar("مُتَدَرِّبَةٌ، تتعلّم مهنة"), "L’apprentie coiffeuse regarde sa patronne."],
-      ["une réplique", "nom féminin", "Une phrase dite par un acteur." + FR.ar("جملة يقولها الممثّل على المسرح"), "Sami a oublié sa réplique."],
-      ["immobile", "adjectif", "Qui ne bouge pas." + FR.ar("سَاكِنٌ، لا يتحرّك"), "Le chat reste immobile devant la souris."],
-      ["un bruissement", "nom masculin", "Un bruit léger et continu." + FR.ar("حَفِيفٌ، صوت خفيف متواصل"), "J’entends le bruissement des feuilles."],
-      ["enfler", "verbe", "Grossir, devenir plus fort." + FR.ar("يَنْتَفِخُ، يَكْبُرُ"), "Mon doigt enfle après la piqûre."],
-      ["s’embuer", "verbe", "Se remplir de larmes (pour les yeux)." + FR.ar("تَغْرَوْرِقُ العينان بالدموع"), "Ses yeux s’embuent quand son ami part."]
-    ].map(r => [r[0] + " " + FR.dire(r[0]), ...r.slice(1)]))],
-    ["Je lis et je comprends", `<ol><li><b>Première lecture :</b> je lis tout le texte en silence, sans m’arrêter.</li><li><b>Deuxième lecture :</b> je relis et je souligne au crayon les mots difficiles.</li><li><b>Troisième lecture :</b> je lis à voix haute, avec expression.</li></ol><p>Je réponds d’abord sur mon cahier, puis je clique sur la question pour comparer.</p>` + QR.qa([
-      ["1. Quel métier Joséphine apprend-elle ?", "Elle apprend le métier de comédienne : elle joue des rôles au théâtre."],
-      ["2. Où est-elle au début du texte ?", "Elle est sur la scène, devant le public. La pièce est finie."],
-      ["3. Pourquoi ne voit-elle pas tout de suite que les gens applaudissent ?", "La salle est dans le noir : la lumière revient seulement après."],
-      ["4. L’auteur utilise le mot « comme » pour comparer. À quoi compare-t-il Joséphine quand elle ne bouge pas ?", "À une statue."],
-      ["5. Trouve deux mots ou groupes de mots qui annoncent une surprise.", "« Tout à coup » et « brusquement ». On peut dire aussi « soudain »."],
-      ["6. À la fin, Joséphine a envie de pleurer. Est-elle triste ? Explique.", "Non, elle est très heureuse et émue, parce que le public a aimé son travail."]])],
+    ["Les mots du texte", `<p>Je cherche chaque mot dans mon livre et je lis la phrase où il se trouve. Ensuite, je lis notre phrase.</p>` + QR.words(mots.map(r => [r[0] + " " + FR.dire(r[0]), ...r.slice(1)]))],
+    ["Je lis et je comprends", `<ol><li><b>Première lecture :</b> je lis tout le texte en silence, sans m’arrêter.</li><li><b>Deuxième lecture :</b> je relis et je souligne au crayon les mots difficiles.</li><li><b>Troisième lecture :</b> je lis à voix haute, avec expression.</li></ol><p>Je réponds d’abord sur mon cahier, puis je clique sur la question pour comparer.</p>` + QR.qa(qa.map(([q, a], i) => [`${i + 1}. ${q}`, a]))],
     ["Je lis un autre texte : « Le premier pain »", `<p>Cette histoire parle aussi d’un premier jour de travail. Elle a trois parties : <b>le début</b>, <b>la suite</b> et <b>la fin</b>.</p>` + FR.dire(nass.parts.map(p => p[1]).join(" "), "J’écoute le texte") + QR.text(nass) + QR.qa(nass.qa.map(([q, a], i) => [`${i + 1}. ${q}`, a]))],
-    ["La langue : le groupe nominal et le pronom", `<p>J’observe : <span class="k">Joséphine</span> joue une pièce. <span class="k">La jeune actrice</span> est émue. <span class="k">Elle</span> salue le public.</p><p>Ces trois groupes parlent de la même personne.</p><table class="tbl"><tr><th>Le groupe</th><th>Sa forme</th><th>Autres exemples</th></tr><tr><td>Joséphine</td><td>nom propre (avec une majuscule)</td><td>Yassine, Tunis, la Tunisie</td></tr><tr><td>la jeune actrice</td><td>déterminant + nom commun (ici avec un adjectif)</td><td>un pain, les gens, le boulanger</td></tr><tr><td>elle</td><td>pronom personnel</td><td>je, tu, il, nous, vous, ils, elles</td></tr></table><p>Le <b>déterminant</b> se place devant le nom : <b>le</b> four, <b>une</b> pelle, <b>des</b> clients.</p><p>Le <b>pronom</b> remplace un nom. Il prend le même genre et le même nombre : la pâte → <b>elle</b> ; les clients → <b>ils</b>.</p>`],
+    ["La langue : le groupe nominal et le pronom", langue],
     ["J’écris sans répéter", `<p>Je compare ces deux textes :</p><div class="grid2"><p class="tip">❌ <b>Sonia</b> arrive au garage. <b>Sonia</b> met sa salopette. <b>Sonia</b> répare un moteur.</p><p class="tip">✅ <b>Sonia</b> arrive au garage. <b>Elle</b> met sa salopette. <b>La jeune mécanicienne</b> répare un moteur.</p></div><p><b>À moi d’écrire :</b> je raconte en 5 ou 6 phrases le premier jour de travail d’un personnage.</p><ol><li>Je choisis un métier et un prénom.</li><li>Le début : où et quand ? Que ressent le personnage ?</li><li>La suite : que fait-il ? Quel problème rencontre-t-il ?</li><li>La fin : comment l’histoire se termine-t-elle ?</li></ol><p>Des mots pour m’aider :</p><ul class="bank2"><li>un tablier</li><li>un outil</li><li>un client</li><li>réussir</li><li>fier, fière</li><li>soudain</li></ul><p><b>Je relis mon texte :</b></p><ul><li>☐ Mon histoire a un début, une suite et une fin.</li><li>☐ J’ai remplacé le prénom par un pronom ou un groupe nominal.</li><li>☐ J’ai mis les majuscules et les points.</li></ul><p>Un exemple de texte se trouve dans la correction, à l’exercice 6.</p>`]
   ],
   recap: {

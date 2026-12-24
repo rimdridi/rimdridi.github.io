@@ -123,7 +123,8 @@
     document.getElementById("all").onclick = () => main.querySelectorAll("details").forEach(d => d.open = true);
   }
 
-  if (part === "mudhakkira") {
+  if (part === "mudhakkira" && window.FICHE.rendu) window.FICHE.rendu(main); // الفرنسيّة : جذاذتها الخاصّة في french/adawat.js
+  else if (part === "mudhakkira") {
     // fiche de préparation : le modèle de tableau des مذكّرات de Rim, avec des propositions à cocher
     const F = window.FICHE, math = L.subject === "math", sheetW = "السبّورة + كرّاسات المحاولات";
     const T = [

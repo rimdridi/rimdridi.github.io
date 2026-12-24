@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 2, n: 6, titre: "Le monde du journalisme", auteur: "Georges Capelle", source: "", p: "35 et 36", cahier: "24 à 27",
   obs: ["Combien de personnes vois-tu ?", "Quels objets utilisent-elles ?", "Qui travaille pour fabriquer un journal, à ton avis ?"],
   mots: [
-    ["un reporter", "nom masculin", "Un journaliste qui va sur place pour raconter ou filmer.", "مُرَاسِلٌ صحفي", "Le reporter filme la fête du village."],
-    ["un article", "nom masculin", "Un texte écrit dans un journal.", "مَقَالٌ", "J'ai lu un article sur les dauphins."],
-    ["une rubrique", "nom féminin", "Une partie du journal sur un même sujet.", "رُكْنٌ في الجريدة", "Je lis d'abord la rubrique des sports."],
-    ["une légende", "nom féminin", "La petite phrase placée sous une photo.", "تَعْلِيقٌ تحت الصورة", "La légende explique la photo."],
-    ["un maquettiste", "nom masculin", "La personne qui place les textes et les images sur la page.", "مُصَمِّمُ الصفحات", "Le maquettiste agrandit la photo."],
-    ["vérifier", "verbe", "Regarder si c'est juste.", "يَتَثَبَّتُ", "Je vérifie mon opération."]],
+    ["un reporter", "nom masculin", "Un journaliste qui va sur place pour raconter ou filmer.", "Le reporter filme la fête du village."],
+    ["un article", "nom masculin", "Un texte écrit dans un journal.", "J'ai lu un article sur les dauphins."],
+    ["une rubrique", "nom féminin", "Une partie du journal sur un même sujet.", "Je lis d'abord la rubrique des sports."],
+    ["une légende", "nom féminin", "La petite phrase placée sous une photo.", "La légende explique la photo."],
+    ["un maquettiste", "nom masculin", "La personne qui place les textes et les images sur la page.", "Le maquettiste agrandit la photo."],
+    ["vérifier", "verbe", "Regarder si c'est juste.", "Je vérifie mon opération."]],
   qa: [["Avec quel appareil François travaille-t-il ?", "Avec une caméra."], ["Quelles études a-t-il faites ?", "Des études de géographie, puis une école de journalisme."], ["Que cherche Sophie dans les textes ?", "Elle cherche les fautes et les corrige."], ["De quoi parle la rubrique de Lucie ? Pour quels lecteurs ?", "Des émissions de télévision, pour les jeunes."], ["Que se passerait-il sans Emmanuel ?", "Les textes, les titres et les photos ne seraient pas bien placés sur la page."], ["Ce texte raconte-t-il une histoire ?", "Non, il informe. Il présente des personnes et leur métier."]],
   intro: "Voici comment des élèves de sixième ont fabriqué leur journal.",
   nass: {title: "Le journal de la classe", parts: [

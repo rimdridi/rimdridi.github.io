@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 5, n: 15, titre: "Les parapluies", auteur: "André Dhôtel", source: "Le bois enchanté", p: "81 et 82", cahier: "66 et 67",
   obs: ["Combien de jardins vois-tu ? Sont-ils pareils ?", "Où sont les parapluies ? Est-ce normal ?", "Cette histoire est-elle vraie ou imaginaire ?"],
   mots: [
-    ["récolter", "verbe", "Ramasser les fruits et les légumes mûrs.", "يَجْنِي المحصول", "En hiver, on récolte les olives."],
-    ["jaloux", "adjectif", "Qui voudrait avoir ce que les autres ont.", "غَيُورٌ، حَسُودٌ", "Il est jaloux de mon vélo."],
-    ["faire enrager", "expression", "Mettre quelqu'un en colère exprès.", "يُغِيظُ", "Arrête de faire enrager ta sœur !"],
-    ["un dégât", "nom masculin", "Le mal causé à une chose.", "ضَرَرٌ", "L'orage a fait des dégâts."],
-    ["un débris", "nom masculin", "Un morceau d'un objet cassé.", "حُطَامٌ", "Ramasse les débris du verre avec un balai."],
-    ["un sanglot", "nom masculin", "Le bruit d'une personne qui pleure fort.", "شَهِيقُ البكاء", "L'enfant éclate en sanglots."]],
+    ["récolter", "verbe", "Ramasser les fruits et les légumes mûrs.", "En hiver, on récolte les olives."],
+    ["jaloux", "adjectif", "Qui voudrait avoir ce que les autres ont.", "Il est jaloux de mon vélo."],
+    ["faire enrager", "expression", "Mettre quelqu'un en colère exprès.", "Arrête de faire enrager ta sœur !"],
+    ["un dégât", "nom masculin", "Le mal causé à une chose.", "L'orage a fait des dégâts."],
+    ["un débris", "nom masculin", "Un morceau d'un objet cassé.", "Ramasse les débris du verre avec un balai."],
+    ["un sanglot", "nom masculin", "Le bruit d'une personne qui pleure fort.", "L'enfant éclate en sanglots."]],
   qa: [["Qu'est-ce qui sépare les deux voisines ?", "Un mur entre leurs jardins."], ["Compare les deux jardins.", "Celui d'Irène est plein de fleurs et de gros légumes. Celui d'Estelle ne donne presque rien."], ["Quel sentiment ressent Estelle ? Que fait-elle ?", "Elle est jalouse et jette des objets chez sa voisine."], ["De quoi Irène prévient-elle Estelle ?", "Un malheur arrivera quand le tas de débris sera aussi haut que le mur."], ["Qu'est-ce qui pousse dans le jardin d'Estelle ?", "Des parapluies ouverts qu'elle ne peut pas arracher."], ["Que devrait faire Estelle maintenant ?", "Exemple : s'excuser, nettoyer et demander des conseils à Irène."]],
   intro: "Voici deux voisins qui trouvent une meilleure solution.",
   nass: {title: "Le citronnier de la terrasse", parts: [

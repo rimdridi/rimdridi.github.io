@@ -4,12 +4,12 @@ window.LESSON = FR.lecon({
   regarde: "Je regarde d'abord toutes les images sans lire les bulles. J'essaie de deviner l'histoire.",
   obs: ["Quels personnages reconnais-tu ?", "Comment sont-ils arrivés ?", "Que cherchent-ils sur cette île ?"],
   mots: [
-    ["une bande dessinée", "nom féminin", "Une histoire racontée en dessins, avec des bulles.", "قِصَّةٌ مصوَّرة", "Je lis une bande dessinée."],
-    ["une bulle", "nom féminin", "La forme où l'on écrit les paroles.", "فُقَّاعَةُ الحوار", "Lis ce qui est écrit dans la bulle."],
-    ["un trésor", "nom masculin", "Des objets précieux cachés.", "كَنْزٌ", "Le pirate cache son trésor."],
-    ["une épave", "nom féminin", "Ce qui reste d'un bateau perdu.", "حُطَامُ سفينة", "Les plongeurs visitent une épave."],
-    ["creuser", "verbe", "Faire un trou.", "يَحْفِرُ", "Le chien creuse dans le sable."],
-    ["un indice", "nom masculin", "Un petit détail qui aide à trouver.", "دَلِيلٌ، علامة", "Le policier cherche des indices."]],
+    ["une bande dessinée", "nom féminin", "Une histoire racontée en dessins, avec des bulles.", "Je lis une bande dessinée."],
+    ["une bulle", "nom féminin", "La forme où l'on écrit les paroles.", "Lis ce qui est écrit dans la bulle."],
+    ["un trésor", "nom masculin", "Des objets précieux cachés.", "Le pirate cache son trésor."],
+    ["une épave", "nom féminin", "Ce qui reste d'un bateau perdu.", "Les plongeurs visitent une épave."],
+    ["creuser", "verbe", "Faire un trou.", "Le chien creuse dans le sable."],
+    ["un indice", "nom masculin", "Un petit détail qui aide à trouver.", "Le policier cherche des indices."]],
   qa: [["Comment les personnages arrivent-ils sur l'île ?", "En barque, depuis leur bateau."], ["Qu'arrive-t-il au capitaine Haddock au début ?", "Il trébuche sur un morceau de bois et un coup de feu part."], ["Quel animal attaque les deux policiers ? Où ?", "Un crabe leur pince les pieds."], ["Que trouvent Tintin et Haddock en creusant ?", "Les restes d'un ancien bateau."], ["Où peut être le trésor, d'après eux ?", "Sous la mer."], ["Dans une bande dessinée, à quoi sert une bulle ? Et un gros « BOUM ! » ?", "La bulle contient les paroles. Le gros mot dessiné représente un bruit."]],
   intro: "Des enfants tunisiens partent, eux aussi, à la recherche d'un trésor.",
   nass: {title: "Le trésor de la plage", parts: [

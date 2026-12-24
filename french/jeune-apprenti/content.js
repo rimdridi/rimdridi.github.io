@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 4, n: 12, titre: "Le courage d'un jeune apprenti", auteur: "Georges Duhamel", source: "Le notaire du Havre", p: "65 et 66", cahier: "50 à 52",
   obs: ["Quel danger vois-tu sur l'image ?", "Qui peut aider l'enfant ?", "Que ferais-tu si tu étais là ?"],
   mots: [
-    ["un apprenti", "nom masculin", "Un jeune qui apprend un métier.", "صَانِعٌ متعلّم للحرفة", "L'apprenti aide le menuisier."],
-    ["s'attarder", "verbe", "Rester longtemps en chemin.", "يَتَأَخَّرُ في الطريق", "Ne t'attarde pas après l'école !"],
-    ["guetter", "verbe", "Attendre en regardant bien.", "يَتَرَقَّبُ", "Le chat guette la souris."],
-    ["accourir", "verbe", "Venir en courant.", "يُهْرَعُ", "Les voisins accourent."],
-    ["sain et sauf", "expression", "Qui n'a rien de grave après un danger.", "سَالِمٌ مُعَافًى", "Le marin est rentré sain et sauf."],
-    ["soigner", "verbe", "S'occuper d'un malade ou d'un blessé.", "يُعَالِجُ", "Le médecin soigne ma blessure."]],
+    ["un apprenti", "nom masculin", "Un jeune qui apprend un métier.", "L'apprenti aide le menuisier."],
+    ["s'attarder", "verbe", "Rester longtemps en chemin.", "Ne t'attarde pas après l'école !"],
+    ["guetter", "verbe", "Attendre en regardant bien.", "Le chat guette la souris."],
+    ["accourir", "verbe", "Venir en courant.", "Les voisins accourent."],
+    ["sain et sauf", "expression", "Qui n'a rien de grave après un danger.", "Le marin est rentré sain et sauf."],
+    ["soigner", "verbe", "S'occuper d'un malade ou d'un blessé.", "Le médecin soigne ma blessure."]],
   qa: [["Quel métier Laurent apprend-il ?", "Le métier de pâtissier."], ["Que faisait Ludovic avant l'attaque ?", "Il jouait dans la rue en balançant son cartable."], ["Comment Laurent réagit-il ?", "Il se jette tout de suite sur le chien et le tient par le cou."], ["Qui vient l'aider ?", "Un voisin, qui a entendu les cris de la mère."], ["Pourquoi emmène-t-on Laurent à l'Institut Pasteur ?", "Le chien l'a mordu : il faut le soigner et le vacciner contre la rage."], ["Que faut-il faire si un chien t'a mordu ?", "Laver la plaie longtemps avec de l'eau et du savon, prévenir un adulte et aller vite chez le médecin."]],
   intro: "Voici un autre sauvetage, au bord de la mer.",
   nass: {title: "Le sauvetage", parts: [

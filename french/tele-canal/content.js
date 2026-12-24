@@ -3,12 +3,12 @@ window.LESSON = FR.lecon({
   mod: 2, n: 5, titre: "Une télé pas comme les autres", auteur: "Nicolas Hirching", source: "Canal Différent", p: "31 à 33", cahier: "21 à 23",
   obs: ["Que regarde la fille ?", "Elle a l'air comment : contente, étonnée, triste ?", "« Pas comme les autres » : que peut faire cette télé, à ton avis ?"],
   mots: [
-    ["un interrupteur", "nom masculin", "Le bouton qui allume ou éteint un appareil.", "زِرُّ التشغيل والإطفاء", "J'appuie sur l'interrupteur de la lampe."],
-    ["une panne", "nom féminin", "Un arrêt parce que quelque chose ne marche plus.", "عُطْلٌ", "La voiture est en panne."],
-    ["en gros plan", "expression", "Filmé de très près.", "لقطة قريبة جدًّا", "On voit son visage en gros plan."],
-    ["une grimace", "nom féminin", "Un mouvement drôle du visage.", "تَكْشِيرَةٌ مضحكة", "Mon frère fait des grimaces."],
-    ["muet", "adjectif", "Qui ne parle pas.", "صَامِتٌ لا يتكلّم", "Il reste muet de surprise."],
-    ["avaler", "verbe", "Faire descendre dans la gorge.", "يَبْلَعُ", "J'avale mon médicament avec de l'eau."]],
+    ["un interrupteur", "nom masculin", "Le bouton qui allume ou éteint un appareil.", "J'appuie sur l'interrupteur de la lampe."],
+    ["une panne", "nom féminin", "Un arrêt parce que quelque chose ne marche plus.", "La voiture est en panne."],
+    ["en gros plan", "expression", "Filmé de très près.", "On voit son visage en gros plan."],
+    ["une grimace", "nom féminin", "Un mouvement drôle du visage.", "Mon frère fait des grimaces."],
+    ["muet", "adjectif", "Qui ne parle pas.", "Il reste muet de surprise."],
+    ["avaler", "verbe", "Faire descendre dans la gorge.", "J'avale mon médicament avec de l'eau."]],
   qa: [["Jeanne est-elle seule à la maison ? Pourquoi ?", "Oui. Ses parents sont encore au travail."], ["Pourquoi ne voit-elle pas son émission ?", "Il y a une panne générale : toutes les chaînes montrent la même image."], ["Que fait-elle quand elle est en colère ?", "Elle appuie très vite sur tous les boutons."], ["Que voit-elle enfin sur l'écran ?", "Une bouche qui sourit, filmée de très près."], ["Qu'est-ce qui surprend le plus Jeanne ?", "La bouche connaît son prénom et lui répond."], ["Une télé peut-elle vraiment nous répondre ? Que penses-tu de cette histoire ?", "Une télé ordinaire ne répond pas. C'est une histoire imaginaire et amusante."]],
   intro: "Voici une autre machine étonnante qui donne des conseils.",
   nass: {title: "La tablette bavarde", parts: [
