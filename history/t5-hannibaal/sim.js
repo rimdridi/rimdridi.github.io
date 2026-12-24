@@ -1,0 +1,9 @@
+IJ.tartib("حياة حنّبعل على الخطّ الزمني", [[-247, "ولادة حنّبعل", "👶"], [-218, "عبور جبال الألب", "🏔️"], [-216, "انتصار كاناي", "⚔️"], [-202, "معركة زامة", "🛡️"], [-183, "وفاة حنّبعل", "🕯️"], [-146, "تدمير قرطاج", "🔥"]]);
+{ // معركة كاناي : منزلقة تحرّك الجناحين
+  const el = IJ.stage("خطّة كاناي: أحرّك الزمن", `<svg viewBox="0 0 900 340" role="img" aria-label="رسم متحرّك لخطّة التطويق"></svg><input type="range" min="0" max="100" value="0" aria-label="مراحل المعركة" style="width:100%;height:36px;direction:rtl;accent-color:#d6322d"><div class="say" aria-live="polite"></div>`), s = el.querySelector("svg"), r = el.querySelector("input"), f = el.querySelector(".say");
+  const draw = () => { const p = r.value / 100, a = Math.min(1, p * 2), b = Math.max(0, p * 2 - 1), C = (x, y, w, h, c, t) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" fill="${c}" stroke="#2b2350" stroke-width="3"/>${IJ.tx(x + w / 2, y + h / 2 + 6, t, 17, "#fff")}`;
+    s.innerHTML = `<rect width="900" height="340" fill="#e6d9a8"/>` + C(330, 40 + 60 * a, 240, 56, "#3a6ea5", "المشاة الرومان") + C(200 + 60 * a, 46 + 50 * a, 100, 44, "#6f9bd1", "خيّالة") + C(600 - 60 * a, 46 + 50 * a, 100, 44, "#6f9bd1", "خيّالة").replace(/>/g, a > .7 ? ' opacity=".25">' : ">").replace(/\/ opacity="\.25">/g, "/>")
+      + `<path d="M290 ${230}Q450 ${170 + 130 * a} 610 230" stroke="#d6322d" stroke-width="42" fill="none" stroke-linecap="round"/>${IJ.tx(450, 214 + 66 * a, "المشاة القرطاجيّون", 17, "#fff")}` + C(110 + 110 * b, 220 - 140 * a - 50 * b, 110, 44, "#b0361e", "خيّالة") + C(680 - 110 * b, 220 - 140 * a - 50 * b, 110, 44, "#b0361e", "خيّالة");
+    f.textContent = p < .15 ? "1. الجيشان متقابلان. الأزرق للرومان والأحمر لقرطاج." : p < .6 ? "2. وسط الجيش القرطاجي يتراجع عمدًا، والرومان يتقدّمون في الفخّ." : p < .95 ? "3. الخيّالة القرطاجيّة تهزم الخيّالة الرومانيّة وتلتفّ من الخلف." : "4. طُوّق الجيش الروماني من كلّ الجهات. هذا هو التطويق!"; };
+  r.oninput = draw; draw();
+}
