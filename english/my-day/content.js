@@ -44,7 +44,7 @@ window.LESSON = EN.lesson({
     "Midday = twelve o'clock [[الثانية عشرة]]"],
   quiz: [
     ["Lunch is in the middle of the day.",true,"At midday"],
-    ["We say: in the night, I sleep. “At night” is also right and shorter.",true,"The usual form is “at night”."],
+    ["We say: I sleep at night.",true,"The usual form is “at night”."],
     ["Dinner is in the morning.",false,"Breakfast is in the morning."],
     ["We say: at the evening.",false,"in the evening"],
     ["Midday is twelve o'clock.",true,"12:00"],

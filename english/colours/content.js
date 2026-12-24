@@ -34,7 +34,7 @@ window.LESSON = EN.lesson({
     "Now there is a blue house, a pink house and a green house. The town is beautiful! The children are happy."],
     qa: [["What colour are the houses at the start?", "They are grey."], ["What colour is the first door?", "It's red."], ["Are the children happy at the end?", "Yes, they are."]]},
   gram: ["What colour is…?", [["Question", "Answer"], ["What colour is the bag?", "It's red."], ["What colour are the pens?", "They're blue."], ["Is the door green?", "No, it isn't. It's white."]], "اللون يأتي قبل الاسم: a red bag، أو بعد الفعل: The bag is red. اللون لا يتغيّر في الجمع: two red bags."],
-  sound: ["في blue و two وshoe نسمع نفس الصوت الطويل «أو».", [["blue", "two",true], ["red", "read",false], ["green", "sheep",true]]],
+  sound: ["في blue و two وshoe نسمع نفس الصوت الطويل «أو».", [["blue", "two",true], ["red", "rain",false], ["green", "sheep",true]]],
   rhyme: ["Red is the apple, green is the tree,", "Blue is the sky and blue is the sea!", "Yellow is the sun, white is the snow,", "Seven bright colours in a rainbow!"],
   pair: [["What colour is your bag?", "It's black and red."], ["What's your favourite colour?", "It's blue."], ["What colour is the sun?", "It's yellow."]],
   write: ["Write five sentences about colours around you.", "أكتب خمس جمل عن ألوان الأشياء من حولي.", "The door is brown. My bag is blue. The board is white. My pen is green. The sky is grey."],

@@ -30,7 +30,7 @@ window.LESSON = EN.lesson({
     "And who is this? He's wearing a big hat, a red nose and very big shoes. It's our teacher, the clown!"],
     qa: [["What is Lina wearing?", "She's wearing a pink dress and white shoes."], ["What is Adam doing?", "He's playing the drum."], ["Who is the clown?", "The teacher is the clown."]]},
   gram: ["I'm wearing…", [["Who?", "Now", "Example"], ["I", "am + verb + ing", "I'm wearing a cap."], ["he / she", "is + verb + ing", "She's wearing a dress."], ["they", "are + verb + ing", "They're wearing jeans."]], "أصف ما يحدث الآن: am / is / are ثمّ الفعل مع ing. مثال: I'm wearing. وبعدها اللون ثمّ اللباس: a red cap."],
-  sound: ["في النهاية ing لا نسمع حرف g بقوّة: singing, wearing.", [["wearing", "playing",true], ["red", "bed",true], ["blue", "black",false]]],
+  sound: ["في النهاية ing لا نسمع حرف g بقوّة: singing, wearing.", [["dress", "yes",true], ["red", "bed",true], ["blue", "black",false]]],
   rhyme: ["What are you wearing? Tell me true!", "A yellow hat and one big shoe!", "What are you doing? Can't you see?", "I'm dancing under a lemon tree!"],
   pair: [["What are you wearing today?", "I'm wearing a grey pullover."], ["What is your friend wearing?", "He's wearing black trousers."], ["Are you wearing a cap?", "No, I'm not."]],
   write: ["Describe what two people are wearing.", "أصف لباس شخصين من قسمي أو من عائلتي.", "Mariem is wearing a pink T-shirt and blue jeans. Sami is wearing a green pullover and black trousers."],

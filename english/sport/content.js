@@ -30,7 +30,7 @@ window.LESSON = EN.lesson({
     "Omar doesn't run and he doesn't jump. He claps and shouts: “Go, go, go!” Omar's favourite sport is… clapping!"],
     qa: [["What sport does Yasmine like?", "She likes running."], ["What does Sam play today?", "He plays basketball."], ["What does Omar do?", "He claps and shouts."]]},
   gram: ["I like / he likes", [["I, you, we, they", "he, she"], ["I like tennis.", "He likes tennis."], ["We like football.", "My sister likes handball."], ["They like running.", "Hatem likes swimming."]], "like تعني «أحبّ». مع he وshe أضيف s: he likes. وfavourite تعني «المفضّل»: My favourite sport is tennis = I like tennis very much."],
-  sound: ["في favourite ننطق جزأين فقط: «فيفْرِت».", [["ball", "tall",true], ["running", "swimming",false], ["like", "bike",true]]],
+  sound: ["في favourite ننطق جزأين فقط: «فيفْرِت».", [["ball", "tall",true], ["swim", "run",false], ["like", "bike",true]]],
   rhyme: ["Kick the ball and run, run, run,", "Football, handball, so much fun!", "Swim and jump and play all day,", "Sport is good, hip hip hooray!"],
   pair: [["What's your favourite sport?", "It's handball."], ["Do you like swimming?", "Yes, I do."], ["What sport does your dad like?", "He likes tennis."]],
   write: ["Write about the favourite sports in your family.", "أكتب عن الرياضات المفضّلة في عائلتي، وأنتبه: I like لكن he likes.", "I like basketball. My father likes football. My mother likes running. My brothers like swimming."],

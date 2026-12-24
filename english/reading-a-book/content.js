@@ -31,7 +31,7 @@ window.LESSON = EN.lesson({
     "Now the baby isn't sleeping. The baby is crying! “Skander!” say Mum and Dad."],
     qa: [["What is Dad doing?", "He's reading a newspaper."], ["What is Lina drawing?", "She's drawing a cat."], ["Why is the baby crying?", "Because Skander is playing the drum."]]},
   gram: ["am / is / are + verb + ing", [["Who?", "Verb", "Now"], ["I", "am", "reading"], ["he / she", "is", "playing"], ["we / you / they", "are", "watching"]], "أستعمل هذه الصيغة لما يحدث الآن. ألاحظ الكتابة: write تصير writing (يسقط حرف e) وrun تصير running (يتضاعف n)."],
-  sound: ["في watching نسمع «تش»، وفي washing نسمع «ش».", [["watching", "washing",false], ["reading", "eating",true], ["running", "coming",true]]],
+  sound: ["في watching نسمع «تش»، وفي washing نسمع «ش».", [["watching", "washing",false], ["reading", "eating",true], ["book", "look",true]]],
   rhyme: ["I am reading, you are too,", "The cat is sleeping in my shoe!", "Dad is cooking, Mum is singing,", "The door is open, the phone is ringing!"],
   pair: [["What are you doing?", "I'm writing a letter."], ["What is the baby doing?", "She's sleeping."], ["Are they playing tennis?", "No, they're reading."]],
   write: ["Look around you. What are people doing now?", "أنظر حولي وأكتب أربع جمل: ماذا يفعل الناس الآن؟", "The teacher is writing. Two girls are reading. Sami is drawing. I'm writing in English!"],
