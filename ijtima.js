@@ -17,7 +17,7 @@ window.IJ = (() => {
   const I = "#2b2350", esc = t => String(t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]);
   const rnd = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const yr = y => typeof y === "number" ? (y < 0 ? `${-y} ق.م` : String(y)) : y;
-  const tx = (x, y, t, s = 17, c = I, a = "middle") => String(t).split("|").map((l, i) => `<text x="${x}" y="${y + i * s * 1.25}" font-size="${s}" font-weight="800" text-anchor="${a}" fill="${c}" direction="rtl">${esc(l)}</text>`).join("");
+  const tx = (x, y, t, s = 17, c = I, a = "middle") => String(t).split("|").map((l, i) => `<text x="${x}" y="${y + i * s * 1.25}" font-size="${s}" font-weight="800" text-anchor="${a}" fill="${c}" direction="rtl">${esc(l).replace(/ﷺ/g, "<tspan>ﷺ</tspan>")}</text>`).join("");
   const svg = (w, h, label, g, max = w) => `<svg viewBox="0 0 ${w} ${h}" style="width:100%;max-width:${max}px;height:auto;display:block;margin:10px auto;direction:ltr" role="img" aria-label="${esc(label)}">${g}</svg>`;
 
   const T = (h, r) => `<table class="tbl"><tr>${h.map(x => `<th>${x}</th>`).join("")}</tr>${r.map(l => `<tr>${l.map(x => `<td>${x}</td>`).join("")}</tr>`).join("")}</table>`;
