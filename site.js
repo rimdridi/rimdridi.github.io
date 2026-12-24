@@ -57,7 +57,7 @@ window.UI = (() => {
       <div class="pic" aria-hidden="true">${esc(l.icon || s.e)}</div>
       <div>
         <p class="tags"><span style="background:${s.c}">${s.e} ${s.name}</span><span class="lv">${levels(l)}</span>${l.draft ? '<span class="draft">نموذج للمراجعة</span>' : ""}</p>
-        <h3>${esc(l.title)}</h3><p class="d">${esc(l.desc)}</p>
+        <h3><bdi>${esc(l.title)}</bdi></h3><p class="d">${esc(l.desc)}</p>
         <div class="parts">${parts}</div>
         ${done.length ? `<p class="prog"><i style="--w:${done.length / total * 100}%"></i> أنجزتُ ${done.length} من ${total}</p>` : ""}
       </div></article>`;

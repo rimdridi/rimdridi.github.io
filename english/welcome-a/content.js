@@ -1,0 +1,62 @@
+/* Welcome to English A : Prime English, p. 4 to 6 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  u: "Welcome to English", n: 0, t: "Welcome to English A", p: "4 to 6", bg: "school",
+  talk: [
+    ["Teacher", "Welcome to English!", "مرحبا بكم في درس الإنجليزيّة!"],
+    ["Yasmine", "Thank you, teacher!", "شكرًا، يا معلّمتي!"],
+    ["Teacher", "Look at the picture and listen.", "أنظروا إلى الصورة واسمعوا."],
+    ["Adam", "A song! Can we sing?", "أنشودة! هل يمكننا أن نغنّي؟"],
+    ["Teacher", "Yes! Listen, then sing.", "نعم! اسمعوا ثمّ غنّوا."],
+    ["Yasmine", "I like English!", "أحبّ الإنجليزيّة!"]],
+  words: [
+    ["👀", "look", "أنظر"],
+    ["👂", "listen", "أسمع"],
+    ["🗣️", "say", "أقول"],
+    ["📖", "read", "أقرأ"],
+    ["✍️", "write", "أكتب"],
+    ["🔢", "count", "أعدّ"],
+    ["🎲", "play", "ألعب"],
+    ["🎤", "sing", "أغنّي"],
+    ["🖍️", "colour", "ألوّن"],
+    ["🎨", "draw", "أرسم"],
+    ["✂️", "cut", "أقصّ"],
+    ["👉", "point", "أشير"]],
+  say: [
+    ["👀", "Look at the picture.", "أنظر إلى الصورة."],
+    ["👂", "Listen to the song.", "أسمع الأنشودة."],
+    ["📖", "Read the word.", "أقرأ الكلمة."],
+    ["✍️", "Write your name.", "أكتب اسمك."],
+    ["🖍️", "Colour the star.", "لوّن النجمة."],
+    ["🎤", "Sing with me.", "غنّ معي."]],
+  text: {t: "Our English class", parts: [
+    "Welcome to the English class! Look at the board. Listen to the teacher.",
+    "Read the word: “sun”. Write the word. Draw a sun. Colour it yellow.",
+    "Now sing the song. Play a game with your friend. Well done!"],
+    qa: [["What word do the pupils read?", "They read the word “sun”."], ["What do they draw?", "They draw a sun."], ["What colour is the sun?", "It's yellow."]]},
+  gram: ["Do this!", [["Action", "What?", "Sentence"], ["Read", "the word", "Read the word."], ["Draw", "a sun", "Draw a sun."], ["Sing", "the song", "Sing the song."]], "عندما أطلب شيئًا أبدأ الجملة بالفعل مباشرة: Read the word. ولا أقول You قبله. أضيف please لأكون مؤدّبًا."],
+  sound: ["في كلمة write لا ننطق الحرف w: نقول «رايت». وفي كلمة listen لا ننطق الحرف t.", [["read", "sing",false], ["write", "right",true], ["say", "play",true]]],
+  rhyme: ["Look and listen, one, two, three,", "Read and write and sing with me!", "Draw a flower, colour it red,", "Say the words I just said!"],
+  pair: [["What do you do with a book?", "I read."], ["What do you do with a pen?", "I write."], ["What do you do with a song?", "I sing."]],
+  write: ["Write three instructions for your friend.", "أكتب ثلاث تعليمات لزميلي، وأبدأ كلّ جملة بفعل.", "Look at the board. Read the word. Draw a cat."],
+  sort: ["With my eyes, my mouth or my hand?", ["Eyes", "Mouth", "Hand"], [["look", "Eyes"], ["read in silence", "Eyes"], ["sing", "Mouth"], ["say", "Mouth"], ["write", "Hand"], ["draw", "Hand"]]],
+  points: [
+    "Look, listen, say: three class actions [[أفعال نسمعها كثيرًا في القسم]]",
+    "Start with the action: Read the word. [[أبدأ بالفعل عندما أطلب شيئًا]]",
+    "Please = [[من فضلك]]",
+    "A sentence starts with a big letter. [[تبدأ الجملة بحرف كبير]]",
+    "A sentence ends with a full stop. [[تنتهي الجملة بنقطة]]",
+    "Well done! = [[أحسنت!]]"],
+  quiz: [
+    ["I read with a book.",true,"Read: a book."],
+    ["I sing with a pen.",false,"I write with a pen."],
+    ["“Listen” is for my ears.",true,"I listen with my ears."],
+    ["“Draw” and “write” are the same.",false,"I draw a picture. I write a word."],
+    ["“Look” is for my eyes.",true,"I look with my eyes."],
+    ["“Sing” is an action.",true,"Sing the song!"]],
+  fill: [["Please", "read", "the book."], ["Listen and", "sing", "the song."], ["Take a pencil and", "draw", "a sun."]],
+  tf: [["The pupils read the word “sun”.",true,"Read the word: “sun”."], ["They colour the sun blue.",false,"They colour it yellow."], ["They sing a song.",true,"“Now sing the song.”"]],
+  mcq: [
+    ["🎤 What is the action?", ["read", "sing", "cut"],1,"🎤 is for singing."],
+    ["✂️ What is the action?", ["cut", "count", "play"],0,"✂️ is for cutting."],
+    ["I hear “Point to the door”. What do I do?", ["I draw a door.", "I close my eyes.", "I show the door with my finger."],2,"Point = show with your finger."]]
+});

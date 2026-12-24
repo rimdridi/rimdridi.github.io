@@ -16,7 +16,8 @@ window.SITE = {
     geography: {name: "الجغرافيا",       sub: "نقرأ الخرائط ونعرف العالم", e: "🗺️", c: "#3a86ff"},
     civics:    {name: "التربية المدنيّة", sub: "مواطن صغير، حقوق وواجبات", e: "🤝", c: "#7c5cff"},
     reading:   {name: "القراءة",         sub: "نقرأ ونفهم ونعبّر",         e: "📚", c: "#d6457f"},
-    french:    {name: "الفرنسيّة",       sub: "نقرأ ونكتب بالفرنسيّة",      e: "🗼", c: "#0a7c86"}
+    french:    {name: "الفرنسيّة",       sub: "نقرأ ونكتب بالفرنسيّة",      e: "🗼", c: "#0a7c86"},
+    english:   {name: "الإنجليزيّة",     sub: "نسمع ونتكلّم ونكتب بالإنجليزيّة", e: "🔤", c: "#b0361e"}
   },
 
   // ركن الفضوليّين : صفحات اكتشاف حرّة، خارج البرنامج. id = اسم المجلّد داخل decouvertes/
@@ -51,6 +52,11 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "en-welcome-a", subject: "english", level: 6, icon: "🎧", title: "Welcome to English A", desc: "أفعال القسم: look, listen, say, read, write… أفهم تعليمات المعلّمة (الكتاب ص 4).", date: "2026-12-24", dir: "english/welcome-a/", draft: true},
+    {id: "en-welcome-b", subject: "english", level: 6, icon: "🚪", title: "Welcome to English B", desc: "Stand up, sit down, open, close… والعمل الفردي والثنائي والجماعي (الكتاب ص 7).", date: "2026-12-24", dir: "english/welcome-b/", draft: true},
+    {id: "en-hello", subject: "english", level: 6, icon: "👋", title: "Hello, I’m…", desc: "أحيّي وأقدّم نفسي: Hello, I'm… / What's your name? (الكتاب ص 12)", date: "2026-12-24", dir: "english/hello/", draft: true},
+    {id: "en-alphabet", subject: "english", level: 6, icon: "🔠", title: "The alphabet", desc: "الحروف الستّة والعشرون، أتهجّى اسمي: Can you spell it, please? (الكتاب ص 17)", date: "2026-12-24", dir: "english/alphabet/", draft: true},
+    {id: "en-where-from", subject: "english", level: 6, icon: "🌍", title: "Where are you from?", desc: "البلدان والجنسيّات: Where are you from? I'm from Tunisia. I'm Tunisian. (الكتاب ص 22)", date: "2026-12-24", dir: "english/where-from/", draft: true},
     {id: "jeune-apprenti", subject: "french", level: 6, icon: "💪", title: "Le courage d'un jeune apprenti", desc: "قراءة وفهم (الكتاب ص 65)، الفرق بين et و est، والكتابة عن المساعدة وقت الخطر.", date: "2026-12-24", dir: "french/jeune-apprenti/", draft: true},
     {id: "ecureuil-escargot", subject: "french", level: 6, icon: "🐌", title: "L'écureuil et l'escargot", desc: "قراءة وفهم خرافة (الكتاب ص 62)، أفعال مثل finir في الماضي والمستقبل، وكتابة خرافة قصيرة.", date: "2026-12-24", dir: "french/ecureuil-escargot/", draft: true},
     {id: "bon-compagnon", subject: "french", level: 6, icon: "🦮", title: "Un bon compagnon", desc: "قراءة وفهم (الكتاب ص 58)، النفي بـ ne… plus و ne… jamais، وكتابة قصّة حيوان ينقذ إنسانًا.", date: "2026-12-24", dir: "french/bon-compagnon/", draft: true},
@@ -257,8 +263,68 @@ window.SITE = {
   ],
 
   // برنامج السنة (من المخطّط السنوي للأستاذة ريم): lesson = معرّف الدرس عندما يصبح جاهزًا
-  planTitles: {science: "برنامج السنة السادسة – الإيقاظ العلمي", mathKitab: "برنامج كتاب الرياضيات – السنة السادسة", science5Kitab: "برنامج كتاب الإيقاظ العلمي – السنة الخامسة", math5Kitab: "برنامج كتاب الرياضيات – السنة الخامسة", math: "برنامج الثلاثي الثاني – السنة السادسة", history: "برنامج السنة السادسة – التاريخ", geography: "برنامج السنة السادسة – الجغرافيا", civics: "برنامج السنة السادسة – التربية المدنيّة", reading: "برنامج كتاب «عالم القراءة» – السنة السادسة", french: "برنامج كتاب الفرنسيّة – السنة السادسة"},
+  planTitles: {english: "برنامج كتاب الإنجليزيّة Prime English – السنة السادسة", science: "برنامج السنة السادسة – الإيقاظ العلمي", mathKitab: "برنامج كتاب الرياضيات – السنة السادسة", science5Kitab: "برنامج كتاب الإيقاظ العلمي – السنة الخامسة", math5Kitab: "برنامج كتاب الرياضيات – السنة الخامسة", math: "برنامج الثلاثي الثاني – السنة السادسة", history: "برنامج السنة السادسة – التاريخ", geography: "برنامج السنة السادسة – الجغرافيا", civics: "برنامج السنة السادسة – التربية المدنيّة", reading: "برنامج كتاب «عالم القراءة» – السنة السادسة", french: "برنامج كتاب الفرنسيّة – السنة السادسة"},
   plan: {
+    // برنامج كتاب الإنجليزيّة «Prime English»: العناوين والصفحات فقط
+    english: [
+      {e: "👋", unit: "Welcome to English", items: [
+        {t: "Welcome to English A", p: 4, lesson: "en-welcome-a"},
+        {t: "Welcome to English B", p: 7, lesson: "en-welcome-b"}]},
+      {e: "🇹🇳", unit: "Unit 1: I’m Tunisian", items: [
+        {t: "1. Hello, I’m…", p: 12, lesson: "en-hello"},
+        {t: "2. The alphabet", p: 17, lesson: "en-alphabet"},
+        {t: "3. Where are you from?", p: 22, lesson: "en-where-from"}]},
+      {e: "🔢", unit: "Unit 2: I’m 12", items: [
+        {t: "4. Let’s count", p: 28},
+        {t: "5. How old are you?", p: 32},
+        {t: "6. What’s your phone number?", p: 36}]},
+      {e: "👨‍👩‍👧‍👦", unit: "Unit 3: My family", items: [
+        {t: "7. My family", p: 42},
+        {t: "8. Parents and children", p: 46},
+        {t: "9. My photo album", p: 49}]},
+      {e: "🧍", unit: "Unit 4: Parts of the body", items: [
+        {t: "10. My body", p: 54},
+        {t: "11. Billy the clown", p: 58},
+        {t: "12. My friends", p: 62}]},
+      {e: "🏫", unit: "Unit 5: My school", items: [
+        {t: "13. My schoolbag", p: 66},
+        {t: "14. My classroom", p: 71},
+        {t: "15. My school", p: 75}]},
+      {e: "👕", unit: "Unit 6: My clothes", items: [
+        {t: "16. Colours", p: 80},
+        {t: "17. Clothes", p: 84},
+        {t: "18. What are you wearing?", p: 89}]},
+      {e: "🕕", unit: "Unit 7: It’s 6 o’clock", items: [
+        {t: "19. What time is it?", p: 96},
+        {t: "20. Twenty, thirty", p: 102},
+        {t: "21. I’m reading a book", p: 106}]},
+      {e: "📅", unit: "Unit 8: Days of the week", items: [
+        {t: "22. My school day", p: 110},
+        {t: "23. My timetable", p: 115},
+        {t: "24. My favourite TV programme", p: 119}]},
+      {e: "🍂", unit: "Unit 9: Months and seasons", items: [
+        {t: "25. Months and seasons", p: 124},
+        {t: "26. It’s my birthday", p: 130},
+        {t: "27. Is it cold?", p: 135}]},
+      {e: "🏠", unit: "Unit 10: In my house", items: [
+        {t: "28. My house", p: 144},
+        {t: "29. In my house", p: 149},
+        {t: "30. What’s my family doing?", p: 153}]},
+      {e: "🪥", unit: "Unit 11: My activities", items: [
+        {t: "31. Every day I…", p: 158},
+        {t: "32. My day", p: 162},
+        {t: "33. A day in the life of…", p: 166}]},
+      {e: "⚽", unit: "Unit 12: My favourite sports and pets", items: [
+        {t: "34. My favourite sport", p: 170},
+        {t: "35. My hobbies", p: 174},
+        {t: "36. At the zoo", p: 178}]},
+      {e: "🏙️", unit: "Unit 13: In my town", items: [
+        {t: "37. My home town", p: 184},
+        {t: "38. At the market", p: 189},
+        {t: "39. An afternoon out", p: 194}]},
+      {e: "🎓", unit: "Goodbye", items: [
+        {t: "Words, numbers and information about me", p: 200}]}],
+    // نهاية برنامج الإنجليزيّة
     // برنامج كتاب الفرنسيّة «Un pas de plus vers le collège»: العناوين والصفحات فقط
     french: [
       {e: "🛠️", unit: "Module 1 : Travailler pour s’épanouir", items: [
@@ -663,6 +729,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-24", type: "مادّة جديدة", subject: "english", text: "الإنجليزيّة للسنة السادسة: برنامج كتاب Prime English والدروس الأولى", url: "english/"},
     {date: "2026-12-24", type: "جديد", subject: "science", text: "برنامج كتاب الإيقاظ العلمي للسنة الخامسة", url: "annee-5/#kitab-science"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "reading", text: "📚 اكتملت دروس كتاب «عالم القراءة»: 64 درسًا في 6 وحدات، مع مذكّرة عمل ومحاكاة لكلّ درس", url: "reading/"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "درسان جديدان من الكتاب: التدرّب على حلّ المسائل، التصرّف في الأعداد الكسريّة", url: "math/#kitab"},
