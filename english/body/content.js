@@ -1,0 +1,62 @@
+/* My body : Prime English, p. 54 to 57 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  u: "Unit 4: Parts of the body", n: 10, t: "My body", p: "54 to 57", bg: "clinic",
+  talk: [
+    ["Mum", "Adam, what's wrong?", "آدم، ما بك؟"],
+    ["Adam", "Ouch! My knee!", "آه! ركبتي!"],
+    ["Mum", "Can you move your leg?", "هل يمكنك تحريك ساقك؟"],
+    ["Adam", "Yes, I can. But my hand is dirty.", "نعم. لكنّ يدي متّسخة."],
+    ["Mum", "Wash your hands and your knee.", "اغسل يديك وركبتك."],
+    ["Adam", "OK, Mum. Now I'm fine!", "حسنًا يا أمّي. الآن أنا بخير!"]],
+  words: [
+    ["b:head", "head", "رأس"],
+    ["👁️", "eye", "عين"],
+    ["👂", "ear", "أذن"],
+    ["👃", "nose", "أنف"],
+    ["👄", "mouth", "فم"],
+    ["b:shoulder", "shoulder", "كتف"],
+    ["b:arm", "arm", "ذراع"],
+    ["b:hand", "hand", "يد"],
+    ["b:fingers", "fingers", "أصابع اليد"],
+    ["b:leg", "leg", "ساق"],
+    ["b:knee", "knee", "ركبة"],
+    ["b:foot", "foot", "قدم"]],
+  say: [
+    ["👃", "Touch your nose.", "المس أنفك."],
+    ["👂", "I have two ears.", "عندي أذنان."],
+    ["🖐️", "I have ten fingers.", "عندي عشر أصابع."],
+    ["👀", "Close your eyes.", "أغمض عينيك."],
+    ["🙌", "Clap your hands!", "صفّق بيديك!"],
+    ["🦶", "These are my feet.", "هاتان قدماي."]],
+  text: {t: "Mr Robot", parts: [
+    "This is Mr Robot. He has one big head and three eyes!",
+    "He has four arms and four hands. He can carry many books.",
+    "But he has only one leg and one foot. He jumps, jumps, jumps!"],
+    qa: [["How many eyes has Mr Robot got?", "He's got three eyes."], ["How many arms has he got?", "He's got four arms."], ["Why does he jump?", "Because he has only one leg."]]},
+  gram: ["a or an?", [["a", "an"], ["a nose", "an eye"], ["a hand", "an ear"], ["a leg", "an arm"]], "أكتب an قبل الكلمة التي تبدأ بصوت علّة (a, e, i, o, u)، مثل an eye، وأكتب a قبل بقيّة الكلمات. وانتبه للجمع الشاذّ: one foot, two feet."],
+  sound: ["في knee لا ننطق الحرف k: نقول «ني».", [["eye", "I",true], ["knee", "me",true], ["foot", "feet",false]]],
+  rhyme: ["Two little eyes to look around,", "Two little ears to hear each sound,", "One little nose to smell a rose,", "Ten little fingers and ten little toes!"],
+  pair: [["What's this?", "It's my shoulder."], ["How many fingers have you got?", "I've got ten fingers."], ["Is this your knee?", "No, it's my foot."]],
+  write: ["Draw a monster and write three sentences.", "أرسم وحشًا مضحكًا وأصفه في ثلاث جمل.", "This is my monster. He has five eyes and one ear. He has six legs."],
+  sort: ["A or an?", ["a", "an"], [["nose", "a"], ["hand", "a"], ["leg", "a"], ["eye", "an"], ["ear", "an"], ["arm", "an"]]],
+  points: [
+    "an + a, e, i, o, u: an eye, an arm [[an قبل حروف العلّة]]",
+    "a + other letters: a nose, a leg [[a قبل البقيّة]]",
+    "one foot, two feet [[جمع شاذّ]]",
+    "The k in “knee” is silent. [[k لا يُنطق]]",
+    "Touch your nose! [[المس أنفك!]]",
+    "I've got two hands. [[عندي يدان]]"],
+  quiz: [
+    ["We say: an ear.",true,"E is a vowel."],
+    ["We say: an nose.",false,"a nose"],
+    ["The plural of “foot” is “feet”.",true,"one foot, two feet"],
+    ["The knee is in the arm.",false,"The knee is in the leg."],
+    ["I see with my eyes.",true,"Eyes: look"],
+    ["I hear with my mouth.",false,"I hear with my ears."]],
+  fill: [["This is", "an", "eye."], ["This is", "a", "hand."], ["One foot, two", "feet", "."]],
+  tf: [["Mr Robot has three eyes.",true,"“One big head and three eyes!”"], ["He has two arms.",false,"He has four arms."], ["He has one leg.",true,"“Only one leg and one foot.”"]],
+  mcq: [
+    ["I smell with my:", ["ear", "nose", "knee"],1,"The nose is for smelling."],
+    ["Which is correct?", ["an arm", "a arm", "an leg"],0,"A is a vowel: an arm."],
+    ["I write with my:", ["foot", "shoulder", "hand"],2,"I hold the pen in my hand."]]
+});

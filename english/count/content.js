@@ -1,0 +1,62 @@
+/* Let's count : Prime English, p. 28 to 31 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  u: "Unit 2: I'm 12", n: 4, t: "Let's count", p: "28 to 31", bg: "garden",
+  talk: [
+    ["Yasmine", "Look, Adam! Bees!", "انظر يا آدم! نحل!"],
+    ["Adam", "Let's count: one, two, three!", "هيّا نعدّ: واحد، اثنان، ثلاثة!"],
+    ["Yasmine", "Four, five… there are five bees!", "أربعة، خمسة… هناك خمس نحلات!"],
+    ["Adam", "And how many flowers?", "وكم زهرة؟"],
+    ["Yasmine", "Ten flowers. It's a big garden!", "عشر زهرات. إنّها حديقة كبيرة!"],
+    ["Adam", "Let's count again!", "هيّا نعدّ من جديد!"]],
+  words: [
+    ["n:1", "one", "واحد"],
+    ["n:2", "two", "اثنان"],
+    ["n:3", "three", "ثلاثة"],
+    ["n:4", "four", "أربعة"],
+    ["n:5", "five", "خمسة"],
+    ["n:6", "six", "ستّة"],
+    ["n:7", "seven", "سبعة"],
+    ["n:8", "eight", "ثمانية"],
+    ["n:9", "nine", "تسعة"],
+    ["n:10", "ten", "عشرة"],
+    ["n:11", "eleven", "أحد عشر"],
+    ["n:12", "twelve", "اثنا عشر"]],
+  say: [
+    ["🔢", "Let's count to ten.", "هيّا نعدّ إلى عشرة."],
+    ["🐝", "I can see five bees.", "أرى خمس نحلات."],
+    ["🌸", "How many flowers are there?", "كم زهرة هناك؟"],
+    ["🐘", "One big elephant.", "فيل كبير واحد."],
+    ["🐭", "Three little mice.", "ثلاثة فئران صغيرة."],
+    ["➕", "Six and four is ten.", "ستّة وأربعة تساوي عشرة."]],
+  text: {t: "In the garden", parts: [
+    "Yasmine and Adam are in the garden. They count the birds: one, two, three, four.",
+    "There is one cat, too. The cat looks at the birds. Four birds and one cat: that's five animals.",
+    "The birds fly away! Now there are no birds. The cat is alone."],
+    qa: [["Where are Yasmine and Adam?", "They are in the garden."], ["How many birds are there?", "There are four birds."], ["How many cats are there?", "There is one cat."]]},
+  gram: ["One bee, two bees", [["One", "Two, three, four…"], ["one bee", "two bees"], ["one flower", "ten flowers"], ["one cat", "three cats"]], "في الجمع أضيف s في آخر الاسم: one bee, two bees. في الإنجليزيّة لا يوجد مثنّى: من 2 فما فوق كلّه جمع."],
+  sound: ["في three نضع طرف اللسان بين الأسنان مثل الثاء. وفي two لا ننطق w: نقول «تو».", [["three", "tree",false], ["two", "you",true], ["nine", "five",false]]],
+  rhyme: ["One, two, three, look at me!", "Four, five, six, pick up sticks!", "Seven, eight, nine, stand in line!", "Ten, eleven, twelve, count yourselves!"],
+  pair: [["How many bees are there?", "There are five bees."], ["What's four and three?", "It's seven."], ["Can you count to twelve?", "Yes: one, two, three, four…"]],
+  write: ["Look around you. Write three sentences with numbers.", "أنظر حولي وأكتب ثلاث جمل فيها أعداد بالحروف.", "I can see one door. I can see four windows. I can see two trees."],
+  sort: ["One or many?", ["One", "Many"], [["a bee", "One"], ["one flower", "One"], ["the cat", "One"], ["birds", "Many"], ["six pens", "Many"], ["elephants", "Many"]]],
+  points: [
+    "one, two, three, four, five, six [[1 إلى 6]]",
+    "seven, eight, nine, ten, eleven, twelve [[7 إلى 12]]",
+    "One bee, two bees: add s. [[أضيف s في الجمع]]",
+    "How many…? asks for a number. [[كم…؟]]",
+    "How many + many: How many birds? [[بعد How many يأتي الجمع]]",
+    "Let's count! [[هيّا نعدّ!]]"],
+  quiz: [
+    ["After seven comes eight.",true,"six, seven, eight"],
+    ["“Twelve” is 11.",false,"Eleven is 11. Twelve is 12."],
+    ["We say: two bee.",false,"Two bees, with s."],
+    ["Five and five is ten.",true,"Ten!"],
+    ["“How many” asks for a number.",true,"How many cats? Two cats."],
+    ["Nine comes before eight.",false,"eight, nine"]],
+  fill: [["Five, six,", "seven", ", eight."], ["One cat and two", "dogs", "."], ["How", "many", "birds are there?"]],
+  tf: [["There are five birds.",false,"There are four birds."], ["There is one cat.",true,"“There is one cat, too.”"], ["The birds fly away.",true,"“The birds fly away!”"]],
+  mcq: [
+    ["What's six and five?", ["ten", "eleven", "twelve"],1,"Six and five is eleven."],
+    ["Which is correct?", ["three flowers", "three flower", "one flowers"],0,"Three: many, add s."],
+    ["What comes before four?", ["five", "two", "three"],2,"two, three, four"]]
+});
