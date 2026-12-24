@@ -1,7 +1,7 @@
 /* reading/adawat.js : أدوات مشتركة لدروس القراءة (يحمّلها المولّد قبل content.js في كلّ درس من reading/).
    النصّ المدرسي محميّ بحقوق التأليف : نذكر عنوانه وصاحبه وصفحته فقط، ولا ننقله. نصّ التطبيق LESSON.nass من تأليفنا.
    nass : {title, short: العنوان بلا شكل للورقة, parts: [[القسم, النصّ المشكول] × 3], qa: [[سؤال, جواب] × 6]}،  words : [[كلمة, معنى] × 6]
-   QR.card بطاقة النصّ · QR.words جدول المعجم · QR.qa أسئلة بأجوبة مخفيّة · QR.text النصّ · QR.arc رسم الأقسام الثلاثة · QR.star و QR.chain رسم العلاقات والمراحل · QR.kitab(من, إلى) فتح كتاب التلميذ من جهازه
+   QR.card بطاقة النصّ · QR.words جدول المعجم · QR.qa أسئلة بأجوبة مخفيّة · QR.text النصّ · QR.arc رسم الأقسام الثلاثة · QR.star و QR.chain رسم العلاقات والمراحل · QR.kitab(من, إلى) فتح كتاب التلميذ من جهازه وتسجيل قراءته · QR.sawt(عنصر) الاستماع إلى نصّ الدرس
    QR.reader() القراءة بالمؤشّر وقيس السرعة · QR.ride() لعبة الكلمات · QR.sheet3() ورقة النصّ المشكول A4 */
 window.QR = (() => {
   const HERE = document.currentScript.src.replace(/[^/]*$/, "");
@@ -87,9 +87,12 @@ window.QR = (() => {
       body: b("أقرأ النصّ قراءة معبّرة", `<div style="font-size:${Math.round(Math.max(20, Math.min(26, 31 - n.parts.map(p => p[1]).join("").replace(/[\u064B-\u0652]/g, "").length / 45)))}px;line-height:2">${n.parts.map(p => `<p style="text-indent:18px">${p[1]}</p>`).join("")}</div>`) + b("أجيب عن الأسئلة", n.qa.map(([q, a], i) => `<p style="margin-bottom:0">${i + 1}. ${q}</p>${d(a, "l")}`).join(""), "", "v")});
   };
   // kitab(من, إلى) : زرّ يفتح نسخة المستعمل من الكتاب من جهازه على صفحة النصّ (kitab.js)، ولا يُنشر منه شيء
+  const load = f => { if (!document.querySelector(`script[data-${f}]`)) { const s = document.createElement("script"); s.src = `${HERE}${f}.js`; s.setAttribute(`data-${f}`, 1); document.head.append(s); } };
+  // sawt(عنصر) : زرّ الاستماع فوق نصّ الدرس إذا كان له تسجيل (nass.sawt و sawt.mp3)
+  const sawt = el => { if (!nass().sawt) return; el.dataset.sawt = 1; load("sawt"); dispatchEvent(new Event("sawt")); };
   const kitab = (from, to) => {
-    if (!document.querySelector("script[data-kitab]")) { const s = document.createElement("script"); s.src = HERE + "kitab.js"; s.dataset.kitab = 1; document.head.append(s); }
-    return `<div class="qkt" data-from="${from}" data-to="${to}"></div>`;
+    load("kitab"); load("sawt");
+    return `<div class="qkt" data-from="${from}" data-to="${to}"></div><div class="qsj" data-id="${document.body?.dataset.lesson || location.pathname.split("/").at(-2)}"></div>`;
   };
-  return {card, words, qa, text, arc, star, chain, reader, ride, sheet3, kitab};
+  return {card, words, qa, text, arc, star, chain, reader, ride, sheet3, kitab, sawt};
 })();
