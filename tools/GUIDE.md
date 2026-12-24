@@ -77,3 +77,7 @@ Contrôle : nombre de propositions, erreurs JavaScript, liens cassés, débordem
 - On n'écrit que `math/<id>/content.js` (`K5.lesson`), `mudhakkira.js` et `sim.js`. Puis `node tools/lesson5.js <id>` crée toutes les pages et les trois fiches A4.
 - Outils communs : `math/khamisa.js` (opérations posées, opérations sur les durées, tableaux de conversion, horloge, rapporteur ; mode d'emploi en tête du fichier).
 - `node tools/hisab.js <id>` recalcule chaque opération écrite : les seules lignes « ✗ » admises sont les énoncés volontairement faux. Puis `node tools/check.js <id>`.
+
+## Leçons du manuel de lecture de 5e année
+
+Les 64 leçons `reading/a5q-*` suivent « مسالك القراءة » (programme `reading5Kitab` dans `data.js`). Les textes et images du manuel sont protégés : on ne publie que le titre, l'auteur et la page, et chaque `nass` est un texte original. `with` relie chaque leçon à une leçon d'écriture `a5-*`. `QR.star` et `QR.chain` (`reading/adawat.js`) dessinent les schémas.
