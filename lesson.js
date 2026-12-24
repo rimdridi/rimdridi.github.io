@@ -78,6 +78,7 @@
     const col = ["coral", "blue", "mint", "violet", "orange"];
     const V = C.video; // حكاية الدرس (فيديو اختياري)
     main.innerHTML = (V ? `<h2>🎬 ${esc(V.title)}</h2><div class="stage"><video src="${V.src}" poster="${V.poster}" controls playsinline preload="none" style="display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#2b2350"></video></div><p class="tip">${esc(V.note)} <a href="${V.src}" download>⬇️ أنزّل الفيديو</a></p>` : "") + C.cours.map(([t, h], i) => `<h2><span class="n" style="background:var(--${col[i % 5]})">${i + 1}</span> ${esc(t)}</h2><div class="box c-${col[i % 5]}">${UI.eq(h).replace(/\{(\w+)\/(\w+)\}/g, '<span class="fr"><i>$1</i><i>$2</i></span>')}</div>`).join("")
+      + (K => K.length ? `<p class="tip">🔗 <b>دروس مرتبطة:</b> ${K.map(l => `<a href="${UI.partUrl(l, "cours")}">${l.icon || ""} ${esc(l.title)}</a>`).join(" · ")}</p>` : "")(S.lessons.filter(l => L.with?.includes(l.id) || l.with?.includes(id)).slice(0, 6)) // with : روابط بين درسين، تظهر في الاتّجاهين
       + `<div class="remember"><ul>${C.recap.points.slice(0, 3).map(p => `<li>${esc(p)}</li>`).join("")}</ul></div>`;
   }
 

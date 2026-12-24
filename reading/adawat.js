@@ -76,7 +76,7 @@ window.QR = (() => {
   // ورقة A4 : نصّ التطبيق المشكول وأسئلته
   const sheet3 = () => {
     const L = window.LESSON, n = L.nass, {b, d} = WQ, l = SITE.lessons.find(x => x.id === document.body.dataset.lesson);
-    WARAQA({subject: SITE.subjects[l.subject].name, level: "السنة السادسة ابتدائي", title: n.short, name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    WARAQA({subject: SITE.subjects[l.subject].name, level: `السنة ${{5: "الخامسة", 6: "السادسة"}[l.level]} ابتدائي`, title: n.short, name: true, answers: true, back: ["worksheet.html", "التمارين"],
       body: b("أقرأ النصّ قراءة معبّرة", `<div style="font-size:${Math.round(Math.max(20, Math.min(26, 31 - n.parts.map(p => p[1]).join("").replace(/[\u064B-\u0652]/g, "").length / 45)))}px;line-height:2">${n.parts.map(p => `<p style="text-indent:18px">${p[1]}</p>`).join("")}</div>`) + b("أجيب عن الأسئلة", n.qa.map(([q, a], i) => `<p style="margin-bottom:0">${i + 1}. ${q}</p>${d(a, "l")}`).join(""), "", "v")});
   };
   return {card, words, qa, text, arc, reader, ride, sheet3};

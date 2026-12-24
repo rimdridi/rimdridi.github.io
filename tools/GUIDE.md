@@ -26,6 +26,9 @@ Modèle complet (matières sociales) : `history/uthmani/`. Modèle de maths : `m
 ### Leçons de lecture (`reading/`)
 Les textes du manuel sont protégés : citer seulement titre, auteur et page. Le texte à lire en ligne (`nass`) est toujours un texte original, entièrement vocalisé. Outils dans `reading/adawat.js` (chargé par le générateur) : carte du texte, vocabulaire, questions, lecture guidée, jeu des mots, `fiche-3`. Modèle : `reading/darraja-safra/`. `FICHE.names` renomme les étapes de la مذكّرة.
 
+### Leçons de langue et d'écriture (`writing/`, matière `writing`)
+Grammaire, conjugaison, orthographe et production écrite, dans la même mise en page. `writing/adawat.js` (chargé par le générateur quel que soit le dossier de la leçon, 5e ou 6e année) : `content.js` appelle `LQ.lesson({...})` au lieu de `window.LESSON =`. Dans `nass.parts`, entourer de `[[ ]]` **tous** les mots visés par `hunt` : sinon le jeu refuse une bonne réponse. `sim.js` : `LQ.forge(); LQ.hunt();`. Modèle : `writing/naqis-madi/`. Dans `data.js`, `with: ["id"]` relie deux leçons, dans les deux sens.
+
 ### Leçons de français (`french/`)
 Même mise en page que `reading/`, en français et de gauche à droite. `french/adawat.js` traduit les boutons des moteurs communs (`DICO`) ; `tools/check.js` signale tout libellé resté en arabe. Titre, auteur et page du manuel seulement ; `nass` est un texte original. Mot arabe voulu : `FR.ar`, écoute : `FR.dire`. Pour une nouvelle leçon : `FR.lecon({…})` dans `content.js`, `FR.fiche({…})` dans `mudhakkira.js` et `FR.jeux();` dans `sim.js`. Modèle : `french/parfumeuse/` (champs décrits en tête de `french/adawat.js`).
 
