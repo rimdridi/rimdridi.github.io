@@ -1,10 +1,10 @@
-/* 1) غربال الأعداد الأوّليّة. 2) سباق الضفدعين. 3) أبراج متتالية. 4) آلة المضاعف المحصور. 5) مسابقة */
+/* 1) غربال الأعداد الأوّليّة. 2) سباق الضفدعين. 3) أبراج متتالية. 4) آلة المضاعف المحصور. 5) مسابقتان */
 {
   const box = document.getElementById("sim"), $ = s => box.querySelector(s), {T, I, R, F} = GEO, {isP, lcm} = MD, op = (v, n = 9) => Array.from({length: n}, (_, i) => `<option${i + 2 === v ? " selected" : ""}>${i + 2}</option>`).join("");
   box.innerHTML = `<h2>غربال الأعداد الأوّليّة</h2><div class="stage"><svg viewBox="0 0 800 420" id="h" role="img" aria-label="الأعداد من 1 إلى 100"></svg><div class="opt" id="k">${[2, 3, 5, 7].map(n => `<button type="button" data-n="${n}">أحذف مضاعفات ${n}</button>`).join("")}<button type="button" data-n="0">من جديد</button></div><div class="say" id="u" aria-live="polite"></div></div>
     <h2>سباق الضفدعين</h2><div class="stage"><svg viewBox="0 0 860 300" id="g" role="img" aria-label="ضفدعان على خطّ الأعداد"></svg><div class="ctrl"><label>الأخضر يقفز بـ <select id="a">${op(4)}</select></label><label>الأحمر يقفز بـ <select id="b">${op(6)}</select></label></div><div class="ctrl"><button class="btn small mint" id="go">🐸 أقفز!</button><button class="btn small alt" id="re">من جديد</button></div><div class="say" id="s" aria-live="polite"></div></div>
     <h2>الأبراج المتتالية</h2><div class="stage"><svg viewBox="0 0 800 330" id="w" role="img" aria-label="ثلاثة أبراج متتالية"></svg><div class="ctrl"><button class="btn small mint" id="wn">الخطوة التالية</button><button class="btn small alt" id="wr">أبراج أخرى</button></div><div class="say" id="wt" aria-live="polite"></div></div>
-    <h2>آلة المضاعف المحصور</h2><div class="stage"><svg viewBox="0 0 860 280" id="m" role="img" aria-label="قفزات نحو المنطقة الصفراء"></svg><div class="ctrl"><label>مضاعف لـ <select id="ma">${op(8, 14)}</select></label><label>ولـ <select id="mb"><option value="1">لا شيء</option>${op(12, 14)}</select></label><label>أكبر من <input type="range" id="mo" min="300" max="2000" step="10" value="1000"> <b id="mv"></b></label></div><div class="ctrl"><button class="btn small mint" id="mn">الخطوة التالية</button><button class="btn small alt" id="mr">من جديد</button></div><div class="say" id="mt" aria-live="polite"></div></div><div id="z"></div>`;
+    <h2>آلة المضاعف المحصور</h2><div class="stage"><svg viewBox="0 0 860 280" id="m" role="img" aria-label="قفزات نحو المنطقة الصفراء"></svg><div class="ctrl"><label>مضاعف لـ <select id="ma">${op(8, 14)}</select></label><label>ولـ <select id="mb"><option value="1">لا شيء</option>${op(12, 14)}</select></label><label>أكبر من <input type="range" id="mo" min="300" max="2000" step="10" value="1000"> <b id="mv"></b></label></div><div class="ctrl"><button class="btn small mint" id="mn">الخطوة التالية</button><button class="btn small alt" id="mr">من جديد</button></div><div class="say" id="mt" aria-live="polite"></div></div><div id="zr"></div><div id="z"></div>`;
 
   // 1. الغربال
   const COL = {2: "#ffc9c2", 3: "#b8efd9", 5: "#bfe0ff", 7: "#ddd0ff"}; let out = {}, tk = 0;
@@ -50,6 +50,12 @@
   };
   $("#mn").onclick = () => { ms++; mgo(); }; $("#mr").onclick = $("#ma").onchange = $("#mb").onchange = $("#mo").oninput = () => { ms = 0; mgo(); }; $("#mb").value = "12"; mgo();
 
+  // 5. ما القاعدة المناسبة؟
+  const {RULES, solve} = MD, kinds = () => [...RULES].sort(() => Math.random() - .5).slice(0, 6); let deck = kinds();
+  GEO.quiz($("#zr"), "مسابقة القواعد السريعة", i => {
+    if (!i) deck = kinds(); const [t, d, k, x] = deck[i], l = R(x), r = solve(l, k), P = l.reduce((a, b) => a * b), n = v => String(v > 9999 ? v.toLocaleString("en").replace(",", "\u00a0") : v), pool = [P, P / 2, P / 4, P / 8, Math.max(...l), P * 2].filter((v, j, a) => v !== r[3] && v % 1 === 0 && a.indexOf(v) === j);
+    return {q: `ما أصغر مضاعف مشترك مخالف للصفر للأعداد ${r[0]}؟`.replace("للأعداد", l.length === 2 ? "للعددين" : "للأعداد"), ...GEO.opts([r[3], ...pool.slice(0, 2)].map(n)), how: `${t}: ${r[1]}`, tip: `${t}: ${d}.`};
+  });
   GEO.quiz($("#z"), "مسابقة المضاعفات", i => {
     if (i === 0) { const [p, x, y] = R([[23, 21, 25], [31, 33, 27], [47, 49, 45], [59, 57, 51]]); return {q: "ما العدد الأوّلي؟", ...GEO.opts([p, x, y].map(String)), how: `${p} له قاسمان فقط: 1 و${p}`, tip: "أقسم كلّ عدد على 3 ثمّ 5 ثمّ 7."}; }
     if (i === 1) { const n = R([6, 7, 8, 9]), k = 11 + Math.floor(Math.random() * 8), v = n * k; return {q: `أيّ عدد مضاعف لـ ${n}؟`, ...GEO.opts([v, v + 2, v - 1].map(String)), how: `${v} = ${n} × ${k}`, tip: `أقسم على ${n} وأبحث عن الباقي 0.`}; }
