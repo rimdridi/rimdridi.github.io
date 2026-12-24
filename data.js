@@ -51,6 +51,10 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "ikhtiyar-saab", subject: "reading", level: 6, icon: "⚖️", title: "الاختيار الصعب: مشكل وحلّ", desc: "أب مريض وابن على أبواب الامتحان: كيف تتجاوز العائلة الأزمة؟", date: "2026-12-24", dir: "reading/ikhtiyar-saab/", draft: true},
+    {id: "umuma", subject: "reading", level: 6, icon: "🐺", title: "أمومة: تسارع الأحداث وتباطؤها", desc: "ذئبة تطارد سيّارة لتستعيد جروها: ألاحظ كيف تسرع الأحداث ثمّ تبطؤ.", date: "2026-12-24", dir: "reading/umuma/", draft: true},
+    {id: "ghurab-thaalab", subject: "reading", level: 6, icon: "🦊", title: "الغراب والثعلب: الحيلة في القصّة", desc: "قصيدة قصصيّة: مديح كاذب وجبنة ضائعة. أحدّد مشروع كلّ شخصيّة والعبرة.", date: "2026-12-24", dir: "reading/ghurab-thaalab/", draft: true},
+    {id: "dawa-biyadik", subject: "reading", level: 6, icon: "🩺", title: "الدواء بيدك: السرد والحوار", desc: "محامٍ متعب يبحث عن دواء عند صديقه الطبيب: أفهم الحوار وأحدّد مكوّنات السرد.", date: "2026-12-24", dir: "reading/dawa-biyadik/", draft: true},
     {id: "jam-tarh", subject: "math", level: 6, icon: "🧮", title: "الجمع والطرح في مجموعة الأعداد العشريّة", desc: "الفاصلة تحت الفاصلة، التقدير قبل الحساب، البحث عن العدد الناقص وحلّ المسائل.", date: "2026-12-23", dir: "math/jam-tarh/", draft: true},
     {id: "wahdat-misaha", subject: "math", level: 6, icon: "🟩", title: "وحدات قيس المساحة", desc: "من المم² إلى الكم²، والآر والهكتار: التحويل بالجدول وحلّ مسائل الأراضي.", date: "2026-12-23", dir: "math/wahdat-misaha/", draft: true},
     {id: "darb-qisma-ashari", subject: "math", level: 6, icon: "✖️", title: "الضرب والقسمة في مجموعة الأعداد العشريّة", desc: "أين أضع الفاصلة؟ الضرب والقسمة على 0,1 و0,01، والقسمة على عدد عشري، وحلّ المسائل.", date: "2026-12-23", dir: "math/darb-qisma-ashari/", draft: true},
@@ -270,11 +274,11 @@ window.SITE = {
     // برنامج كتاب «عالم القراءة»: العنوان والكاتب والصفحة فقط، النصوص محميّة بحقوق التأليف
     reading: [
       {e: "🧱", unit: "أحدّد بنية النصّ السردي ومكوّناته", items: [
-        {t: "الدواء بيدك – نجيب محفوظ", p: 3},
+        {t: "الدواء بيدك – نجيب محفوظ", p: 3, lesson: "dawa-biyadik"},
         {t: "الدرّاجة الصفراء – محمود بلعيد", p: 6, lesson: "darraja-safra"},
-        {t: "الغراب والثعلب – نقولا أبو هنا", p: 9},
-        {t: "أمومة – محمود طرشونة", p: 12},
-        {t: "الاختيار الصعب – نجيب محفوظ", p: 15},
+        {t: "الغراب والثعلب – نقولا أبو هنا", p: 9, lesson: "ghurab-thaalab"},
+        {t: "أمومة – محمود طرشونة", p: 12, lesson: "umuma"},
+        {t: "الاختيار الصعب – نجيب محفوظ", p: 15, lesson: "ikhtiyar-saab"},
         {t: "صراع – عمر بن سالم", p: 18},
         {t: "الطفل والحمامتان – هند عزّوز", p: 22},
         {t: "الراعي والماء – ريم العيساوي", p: 26},

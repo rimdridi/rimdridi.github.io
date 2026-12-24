@@ -46,25 +46,30 @@ window.QR = (() => {
   };
 
   // لعبة الكلمات : كلّ معنى صحيح يدفع الدرّاجة إلى الأمام
-  const ride = () => {
+  // o = {e: "🦊", bg: خلفيّة من DR.BG, t: عنوان} : مسافر آخر مكان الدرّاجة
+  const ride = o => {
     const box = document.getElementById("sim"), K = window.LESSON.words, N = K.length, $ = s => box.querySelector(s), rnd = a => a.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
     const wheel = x => `<g class="wh"><circle cx="${x}" cy="0" r="25" fill="#fff" fill-opacity=".5" stroke="${INK}" stroke-width="6"/><path d="M${x - 24} 0h48M${x} -24v48M${x - 17} -17l34 34M${x + 17} -17l-34 34" stroke="#8a83a3" stroke-width="2"/></g>`;
     const tree = (x, c) => `<path d="M${x} 214v-42" stroke="#7a5230" stroke-width="9"/><circle cx="${x}" cy="150" r="32" fill="${c}"/>`;
     const house = (x, c) => `<rect x="${x}" y="122" width="90" height="92" fill="${c}" stroke="#c9c2d8" stroke-width="3"/><path d="M${x + 33} 214v-34a12 12 0 0 1 24 0v34Z" fill="#3a86c8"/><rect x="${x + 12}" y="138" width="20" height="20" fill="#bfe3ff"/><rect x="${x + 58}" y="138" width="20" height="20" fill="#bfe3ff"/>`;
-    box.insertAdjacentHTML("beforeend", `<h2>أقود الدرّاجة بالكلمات</h2><div class="stage"><svg viewBox="0 0 900 300" role="img" aria-label="طفل يقود درّاجة صفراء نحو خطّ الوصول"><rect width="900" height="300" fill="#cbeaff"/><circle cx="90" cy="50" r="28" fill="#ffd23f"/><g fill="#fff" opacity=".85"><ellipse cx="330" cy="50" rx="50" ry="17"/><ellipse cx="350" cy="38" rx="28" ry="17"/><ellipse cx="660" cy="66" rx="42" ry="14"/></g>
-      <rect y="206" width="900" height="94" fill="#a9d77f"/>${house(200, "#fff6e4")}${house(520, "#fff")}${tree(150, "#5e9e54")}${tree(400, "#6fae5c")}${tree(700, "#5e9e54")}${tree(840, "#6fae5c")}<rect y="226" width="900" height="56" fill="#8a8f9c"/><path d="M0 254H900" stroke="#fff" stroke-width="4" stroke-dasharray="28 22"/>
+    box.insertAdjacentHTML("beforeend", `<h2>${o?.t || "أقود الدرّاجة بالكلمات"}</h2><div class="stage"><svg viewBox="0 0 900 300" role="img" aria-label="طفل يقود درّاجة صفراء نحو خطّ الوصول"><g id="qrsc"><rect width="900" height="300" fill="#cbeaff"/><circle cx="90" cy="50" r="28" fill="#ffd23f"/><g fill="#fff" opacity=".85"><ellipse cx="330" cy="50" rx="50" ry="17"/><ellipse cx="350" cy="38" rx="28" ry="17"/><ellipse cx="660" cy="66" rx="42" ry="14"/></g>
+      <rect y="206" width="900" height="94" fill="#a9d77f"/>${house(200, "#fff6e4")}${house(520, "#fff")}${tree(150, "#5e9e54")}${tree(400, "#6fae5c")}${tree(700, "#5e9e54")}${tree(840, "#6fae5c")}<rect y="226" width="900" height="56" fill="#8a8f9c"/><path d="M0 254H900" stroke="#fff" stroke-width="4" stroke-dasharray="28 22"/></g>
       <path d="M52 262v-120" stroke="${INK}" stroke-width="5"/><g transform="translate(52 142)">${[0, 1, 2, 3].map(a => [0, 1, 2].map(b => `<rect x="${a * 14}" y="${b * 14}" width="14" height="14" fill="${(a + b) % 2 ? "#fff" : INK}"/>`).join("")).join("")}</g>
       <g id="qrb" style="transform:translate(800px,238px)"><g class="in">${wheel(-42)}${wheel(42)}<path d="M42 0L18-42H-26L4 0Z M18-42L4 0H42M-42 0L-24-56M-24-56h-14M22-52L18-42M12-54h20" fill="none" stroke="#ffc400" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M20-56L-6-30L4 2" fill="none" stroke="#d6322d" stroke-width="12" stroke-linejoin="round" stroke-linecap="round"/><path d="M20-58L2-98" stroke="#3f5f8f" stroke-width="22" stroke-linecap="round"/><path d="M2-94L-32-60" stroke="#e2a77c" stroke-width="9" stroke-linecap="round"/><circle cx="-4" cy="-124" r="18" fill="#e8b48c"/><path d="M-22-128q4-22 24-20q18 2 14 24q-6-14-38-4Z" fill="${INK}"/><circle cx="-13" cy="-123" r="2.500" fill="${INK}"/><path d="M-16-114q5 4 10 0" stroke="${INK}" stroke-width="2" fill="none"/></g></g></svg>
       <p class="feedback" id="qrq"></p><div class="ctrl" id="qro"></div><div class="say" id="qrm">كلّ معنى صحيح يدفع الدرّاجة نحو خطّ الوصول.</div></div>`);
+    if (o) { // مسافر آخر في مشهد آخر
+      $("#qrsc").innerHTML = `<rect width="900" height="300" fill="#cbeaff"/><circle cx="820" cy="46" r="26" fill="#ffd23f"/><g transform="translate(0 -20)">${(DR.BG[o.bg] || DR.BG.land)()}</g>`;
+      $("#qrb .in").innerHTML = `<text y="24" font-size="92" text-anchor="middle">${o.e}</text>`; $("#qrsc").parentNode.setAttribute("aria-label", "مسافر يتقدّم نحو خطّ الوصول"); $("#qrm").textContent = "كلّ معنى صحيح خطوة نحو خطّ الوصول.";
+    }
     let q, ok, first, tm; const B = $("#qrb"), at = d => B.style.transform = `translate(${800 - d * 660 / N}px,238px)`;
     const move = c => { clearTimeout(tm); B.classList.remove("go", "shake"); void B.getBoundingClientRect(); B.classList.add(c); tm = setTimeout(() => B.classList.remove(c), 1200); };
     const ask = () => { const k = q[0]; first = true; $("#qrq").textContent = `ما معنى «${K[k][0]}»؟`;
       $("#qro").innerHTML = rnd([k, ...rnd(K.map((_, j) => j).filter(j => j !== k)).slice(0, 2)]).map(j => `<button type="button" class="btn small alt" data-j="${j}">${K[j][1]}</button>`).join(""); };
     const start = () => { q = rnd(K.map((_, i) => i)); ok = 0; at(0); ask(); };
     $("#qro").onclick = e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.new) { $("#qrm").textContent = "نبدأ من جديد!"; return start(); }
-      const k = q[0]; if (+b.dataset.j !== k) { first = false; b.disabled = true; move("shake"); $("#qrm").textContent = "❌ مالت الدرّاجة! أحافظ على توازني وأحاول مرّة أخرى."; return; }
+      const k = q[0]; if (+b.dataset.j !== k) { first = false; b.disabled = true; move("shake"); $("#qrm").textContent = o ? "❌ ليس هذا المعنى. أتذكّر وأحاول مرّة أخرى." : "❌ مالت الدرّاجة! أحافظ على توازني وأحاول مرّة أخرى."; return; }
       if (first) ok++; q.shift(); move("go"); at(N - q.length);
-      if (q.length) { $("#qrm").textContent = `✅ ${K[k][0]}: ${K[k][1]}`; ask(); } else { $("#qrm").textContent = `🏆 وصلت! ${ok} من ${N} من المحاولة الأولى.`; $("#qrq").textContent = "أحسنت القيادة!"; $("#qro").innerHTML = '<button type="button" class="btn small blue" data-new="1">🔄 من جديد</button>'; } };
+      if (q.length) { $("#qrm").textContent = `✅ ${K[k][0]}: ${K[k][1]}`; ask(); } else { $("#qrm").textContent = `🏆 وصلت! ${ok} من ${N} من المحاولة الأولى.`; $("#qrq").textContent = o ? "أحسنت!" : "أحسنت القيادة!"; $("#qro").innerHTML = '<button type="button" class="btn small blue" data-new="1">🔄 من جديد</button>'; } };
     start();
   };
 
@@ -72,7 +77,7 @@ window.QR = (() => {
   const sheet3 = () => {
     const L = window.LESSON, n = L.nass, {b, d} = WQ, l = SITE.lessons.find(x => x.id === document.body.dataset.lesson);
     WARAQA({subject: SITE.subjects[l.subject].name, level: "السنة السادسة ابتدائي", title: n.short, name: true, answers: true, back: ["worksheet.html", "التمارين"],
-      body: b("أقرأ النصّ قراءة معبّرة", `<div style="font-size:20px;line-height:2">${n.parts.map(p => `<p style="text-indent:18px">${p[1]}</p>`).join("")}</div>`) + b("أجيب عن الأسئلة", n.qa.map(([q, a], i) => `<p style="margin-bottom:0">${i + 1}. ${q}</p>${d(a, "l")}`).join(""), "", "v")});
+      body: b("أقرأ النصّ قراءة معبّرة", `<div style="font-size:${Math.round(Math.max(20, Math.min(26, 31 - n.parts.map(p => p[1]).join("").replace(/[\u064B-\u0652]/g, "").length / 45)))}px;line-height:2">${n.parts.map(p => `<p style="text-indent:18px">${p[1]}</p>`).join("")}</div>`) + b("أجيب عن الأسئلة", n.qa.map(([q, a], i) => `<p style="margin-bottom:0">${i + 1}. ${q}</p>${d(a, "l")}`).join(""), "", "v")});
   };
   return {card, words, qa, text, arc, reader, ride, sheet3};
 })();
