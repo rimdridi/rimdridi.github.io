@@ -39,7 +39,7 @@ Exemple : $\frac{5\pi}6=\pi-\frac\pi6$, donc $\sin\frac{5\pi}6=\frac12$ et $\cos
 # Aire d'un triangle et loi des sinus
 Dans un triangle $ABC$ on note $a=BC$, $b=AC$, $c=AB$ : chaque côté porte la lettre du sommet opposé. $S$ est l'aire et $R$ le rayon du cercle circonscrit.
 
-> $$S=\frac12\,bc\sin\widehat A=\frac12\,ac\sin\widehat B=\frac12\,ab\sin\widehat C$$
+> $$S=\frac12bc\sin\widehat A=\frac12ac\sin\widehat B=\frac12ab\sin\widehat C$$
 
 > **Loi des sinus** : $$\frac a{\sin\widehat A}=\frac b{\sin\widehat B}=\frac c{\sin\widehat C}=2R=\frac{abc}{2S}$$
 

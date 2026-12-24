@@ -13,7 +13,7 @@
   const enLigne = s => s.replace(/(\()?\$([^$]+)\$([.,;:)]?)/g, (_, a, t, p) => K((a ? "\\text{(}" : "") + t + (p ? `\\text{${p}}` : ""))).replace(/\*\*([\s\S]+?)\*\*/g, "<b>$1</b>");
   function md(src) {
     const gard = [], met = h => `\u0001${gard.push(h) - 1}\u0001`;
-    src = src.replace(/<figure[\s\S]*?<\/figure>/g, met).replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => met(`<div class="dm">${K(t, true)}</div>`));
+    src = src.replace(/<figure[\s\S]*?<\/figure>/g, met).replace(/\$\$([\s\S]+?)\$\$/g, (_, t) => met(`<div class="dm">${t.replace(/(\\qquad\\text\{[^}]*\})\\qquad/g, "$1\\quad ").split("\\qquad").map(x => `<div>${K(x, true)}</div>`).join("")}</div>`));
     const out = [], boite = {">": ["ret", "À retenir"], "!": ["att", "Attention"], "?": ["meth", "Méthode"]};
     for (const b of src.trim().split(/\n\s*\n/)) {
       const L = b.trim().split("\n").map(x => x.trim());
