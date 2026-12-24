@@ -74,3 +74,34 @@
   const anneaux = (c, l) => fig(0, 0, 360, 82, `<path d="M0 34H360" stroke="#8b8fa8" stroke-width="4"/><rect x="60" y="10" width="240" height="48" rx="17" fill="#f1dcb8" stroke="${C.n}" stroke-width="1.6"/>${c.map((k, i) => { const x = i === c.length - 1 ? 262 : 80 + i * 47; if (!tons[k]) throw Error(k); return `<rect x="${x}" y="10" width="13" height="48" fill="${tons[k]}" stroke="#0002"/>${T(x + 6, 76, k, "", "middle", "gd")}`; }).join("")}`, l);
   window.PH = {circuit, graphe, ecran, anneaux, texte: T, figure: fig, coul: C};
 })();
+
+/* PH.dessin(largeur, hauteur, [éléments], légende) : croquis libre, en pixels, y vers le bas (mécanique, fluides, optique).
+   Couleurs : b bleu, r rouge, v vert, o orange, m violet, g gris, n noir. Un indice s'écrit "P_1".
+   ["l", x1, y1, x2, y2, coul, "-"]  trait (pointillé)      ["v", x1, y1, x2, y2, coul, "F_1", dx, dy]  vecteur, nom près de la pointe
+   ["f", x1, y1, x2, y2, coul, "-"]  flèche simple           ["ray", x1, y1, x2, y2, coul, "-"]  rayon lumineux, flèche au milieu
+   ["t", x, y, texte, coul, "start"|"end"]                   ["pt", x, y, nom, dx, dy]  point nommé
+   ["c", x, y, r, fond, trait]  ["r", x, y, l, h, fond, trait, angle]  ["p", chemin, trait, fond, "-"]
+   ["sol", x1, y1, x2, y2]  support, hachures dessous si x1 < x2     ["res", x1, y1, x2, y2]  ressort
+   ["ang", cx, cy, r, a1, a2, nom, coul]  arc d'angle en degrés (sens direct)     ["eau", x, y, l, h] */
+(() => {
+  const C = {b: "#2f6fd6", r: "#d64545", v: "#1f8f79", o: "#c76a00", m: "#7c5cff", g: "#8b8fa8", n: "#2b2350"}, F = {b: "#dbe8fb", r: "#fbdcdc", v: "#d5efe8", o: "#fde6c8", m: "#e6dfff", g: "#e4e6ee", j: "#ffe58a", w: "#fff", e: "#c9e6fa"};
+  const c = k => C[k] || k || C.n, fd = k => F[k] || k || "none", n = v => +v.toFixed(1), tir = d => d ? ' stroke-dasharray="6 5"' : "";
+  const nom = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/_(\w+)/g, '<tspan dy="4" font-size="11">$1</tspan>');
+  const trait = (x1, y1, x2, y2, k, d, e = 2.1) => `<path d="M${n(x1)} ${n(y1)}L${n(x2)} ${n(y2)}" stroke="${c(k)}" stroke-width="${e}"${tir(d)} fill="none"/>`;
+  const pointe = (x, y, a, k, t = 9) => `<path d="M${n(x)} ${n(y)}L${n(x - t * Math.cos(a - .42))} ${n(y - t * Math.sin(a - .42))}L${n(x - t * Math.cos(a + .42))} ${n(y - t * Math.sin(a + .42))}z" fill="${c(k)}"/>`;
+  const texte = (x, y, s, k, a = "middle") => `<text x="${n(x)}" y="${n(y)}" class="nm" fill="${c(k)}" style="text-anchor:${a}">${nom(s)}</text>`;
+  const fleche = (x1, y1, x2, y2, k, d) => { const a = Math.atan2(y2 - y1, x2 - x1); return trait(x1, y1, x2 - 5 * Math.cos(a), y2 - 5 * Math.sin(a), k, d, 2.4) + pointe(x2, y2, a, k); };
+  const T = {
+    l: ([x1, y1, x2, y2, k, d]) => trait(x1, y1, x2, y2, k, d), f: ([x1, y1, x2, y2, k, d]) => fleche(x1, y1, x2, y2, k, d),
+    v: ([x1, y1, x2, y2, k = "r", s, dx = 16, dy = 5]) => { const X = x2 + dx, Y = y2 + dy; return fleche(x1, y1, x2, y2, k) + (s ? texte(X, Y, s, k) + trait(X - 8, Y - 15, X + 7, Y - 15, k, 0, 1.4) + pointe(X + 9, Y - 15, 0, k, 5) : ""); },
+    ray: ([x1, y1, x2, y2, k = "r", d]) => { const a = Math.atan2(y2 - y1, x2 - x1); return trait(x1, y1, x2, y2, k, d) + pointe((x1 + x2) / 2 + 4 * Math.cos(a), (y1 + y2) / 2 + 4 * Math.sin(a), a, k); },
+    t: ([x, y, s, k, a]) => texte(x, y, s, k, a), pt: ([x, y, s, dx = 0, dy = -9]) => `<circle cx="${x}" cy="${y}" r="3.2" fill="${C.n}"/>` + (s ? texte(x + dx, y + dy, s) : ""),
+    c: ([x, y, r, f, k]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fd(f)}" stroke="${c(k)}" stroke-width="1.8"/>`,
+    r: ([x, y, l, h, f, k, a]) => `<rect x="${x}" y="${y}" width="${l}" height="${h}" fill="${fd(f)}" stroke="${c(k)}" stroke-width="1.8"${a ? ` transform="rotate(${a} ${x + l / 2} ${y + h / 2})"` : ""}/>`,
+    p: ([d, k, f, t]) => `<path d="${d}" stroke="${k === "0" ? "none" : c(k)}" stroke-width="2"${tir(t)} fill="${fd(f)}"/>`,
+    eau: ([x, y, l, h]) => `<rect x="${x}" y="${y}" width="${l}" height="${h}" fill="${F.e}"/>${trait(x, y, x + l, y, "b", 0, 1.5)}`,
+    sol: ([x1, y1, x2, y2]) => { const L = Math.hypot(x2 - x1, y2 - y1), u = (x2 - x1) / L, w = (y2 - y1) / L; let s = trait(x1, y1, x2, y2); for (let i = 4; i < L; i += 11) s += trait(x1 + u * i, y1 + w * i, x1 + u * (i - 6) - w * 8, y1 + w * (i - 6) + u * 8, "g", 0, 1.2); return s; },
+    res: ([x1, y1, x2, y2]) => { const L = Math.hypot(x2 - x1, y2 - y1), u = (x2 - x1) / L, w = (y2 - y1) / L, N = 9; let d = `M${n(x1)} ${n(y1)}L${n(x1 + u * 6)} ${n(y1 + w * 6)}`; for (let i = 0; i < N; i++) { const t = 6 + (L - 12) * (i + .5) / N, q = i % 2 ? 7 : -7; d += `L${n(x1 + u * t - w * q)} ${n(y1 + w * t + u * q)}`; } return `<path d="${d}L${n(x2 - u * 6)} ${n(y2 - w * 6)}L${n(x2)} ${n(y2)}" stroke="${C.n}" stroke-width="1.8" fill="none"/>`; },
+    ang: ([x, y, r, a1, a2, s, k = "m"]) => { const q = a => [x + r * Math.cos(a * Math.PI / 180), y - r * Math.sin(a * Math.PI / 180)], [A, B] = [q(a1), q(a2)], m = (a1 + a2) / 2 * Math.PI / 180; return `<path d="M${n(A[0])} ${n(A[1])}A${r} ${r} 0 ${Math.abs(a2 - a1) > 180 ? 1 : 0} ${a2 > a1 ? 0 : 1} ${n(B[0])} ${n(B[1])}" stroke="${c(k)}" stroke-width="1.6" fill="none"/>` + (s ? texte(x + (r + 14) * Math.cos(m), y - (r + 14) * Math.sin(m) + 5, s, k) : ""); }};
+  window.PH.dessin = (w, h, items, l = "") => `<figure><svg viewBox="0 0 ${w} ${h}" style="max-width:${w}px" role="img" aria-label="${l.replace(/[$"\\*]/g, "").replace(/\{|\}/g, "")}">${items.map(([k, ...a]) => { if (!T[k]) throw Error("dessin " + k); return T[k](a); }).join("")}</svg>${l ? `<figcaption>${l}</figcaption>` : ""}</figure>`;
+})();
