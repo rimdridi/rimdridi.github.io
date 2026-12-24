@@ -41,6 +41,9 @@ Même mise en page que `reading/`, en français et de gauche à droite. `french/
 - Grands nombres : écrire `17 564 406` avec des espaces simples, `site.js` et `waraqa.js` corrigent l’ordre d’affichage.
 - Titres `short` courts (une ligne sur la feuille A4).
 
+### Vidéo (facultatif)
+`video: {src, poster, title, note}` dans `content.js` : affichée en tête du cours. Modèle : `history/himaya/` (`hikaya.mp4`, H.264, moins de 20 Mo, sous-titres incrustés). Personnages inventés signalés comme tels, aucune parole prêtée à un personnage historique.
+
 ### Types d'exercices
 `fill [avant, réponse, après]` · `tf [phrase, bool, pourquoi]` · `mcq {q, opts, a, why}` · `match [gauche, réponse]` (+ `opts`) · `num [question, nombre, unité, comment]` · `order` : `items` dans le bon ordre + `notes` · `open [question, réponse]`. Les feuilles A4 impriment tous les types sauf `mcq`. `{3/4}` s'affiche en fraction.
 
