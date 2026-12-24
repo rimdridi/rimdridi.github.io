@@ -53,6 +53,14 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "a5q-matar", subject: "reading", level: 5, icon: "✈️", title: "في المطار: رحلة قبل الرحلة", desc: "أعمال المسافر وأعمال الطاقم قبل الإقلاع: أحوّل معلومات إلى نصائح.", date: "2026-12-24", dir: "reading/a5q-matar/", with: ["a5-qarina-fail"], draft: true},
+    {id: "a5q-sibaq", subject: "reading", level: 5, icon: "🐌", title: "سباق طريف: مضمار الحلازين", desc: "مروان يربّي الحلازين وأمّه تقترح لعبة: أستخرج قانون اللعبة في قائمة.", date: "2026-12-24", dir: "reading/a5q-sibaq/", with: ["a5-qarina-maful"], draft: true},
+    {id: "a5q-tanju", subject: "reading", level: 5, icon: "🦂", title: "وهكذا تنجو: احذر العقرب", desc: "تلميذان يقدّمان عرضًا عن لدغ العقارب: أتعلّم نصائح الوقاية وأسبابها.", date: "2026-12-24", dir: "reading/a5q-tanju/", with: ["a5-irshad"], draft: true},
+    {id: "a5q-sibaha", subject: "reading", level: 5, icon: "🏊", title: "درس في السباحة: كأنّي سمكة", desc: "تولين تتعلّم السباحة خطوة خطوة: أستخرج تعليمات المدرّب.", date: "2026-12-24", dir: "reading/a5q-sibaha/", with: ["a5-qarina-hal"], draft: true},
+    {id: "a5q-tariq", subject: "reading", level: 5, icon: "🚦", title: "الطريق الآمنة: مشروع القسم", desc: "حادث صغير يصير مشروعًا كبيرًا: أصنّف نصائح السلامة المروريّة.", date: "2026-12-24", dir: "reading/a5q-tariq/", with: ["a5-qarina-mubtada"], draft: true},
+    {id: "a5q-khiwan", subject: "reading", level: 5, icon: "🍽️", title: "على الخوان: تمهّل قليلًا!", desc: "قصيدة طريفة عن آكل متسرّع: أحوّل الأبيات إلى نصائح لصحّتي.", date: "2026-12-24", dir: "reading/a5q-khiwan/", with: ["a5-qarina-maful"], draft: true},
+    {id: "a5q-tadbir", subject: "reading", level: 5, icon: "💧", title: "بالرأي والتدبير: أقيّم: قطرة خير من كنز", desc: "فاتورة كبيرة ومطويّة مفيدة: أصنّف وحدي نصائح الاقتصاد في الماء.", date: "2026-12-24", dir: "reading/a5q-tadbir/", with: ["a5-qarina-mubtada"], draft: true},
+    {id: "a5q-arif", subject: "reading", level: 5, icon: "📠", title: "أحبّ أن أعرف: أدمج: كيف يعمل الفاكس؟", desc: "طفل فضوليّ يكتشف جهازًا قديمًا ويتعلّم استعماله: أدمج التفسير والتوجيه.", date: "2026-12-24", dir: "reading/a5q-arif/", with: ["a5-tariqa"], draft: true},
     {id: "a5q-hammamat", subject: "reading", level: 5, icon: "⛵", title: "مدينة الحمّامات: من سطح الحصن", desc: "جولة في مدينة بيضاء زرقاء الأبواب: أستخرج المعلومات من نصّ يعرّف بمكان.", date: "2026-12-24", dir: "reading/a5q-hammamat/", with: ["a5-ism-nasikh"], draft: true},
     {id: "a5q-qartaj", subject: "reading", level: 5, icon: "🏛️", title: "قرطاج: أميرة تبني مدينة", desc: "علّيسة تصل إلى شاطئ إفريقيّة وتؤسّس قرطاج: أرتّب المراحل وأعنونها.", date: "2026-12-24", dir: "reading/a5q-qartaj/", with: ["a5-khabar-nasikh"], draft: true},
     {id: "a5q-lughz", subject: "reading", level: 5, icon: "🥚", title: "اللغز: ثلاث بيضات وكأس ماء", desc: "بيضة تغرق وأخرى تطفو: طفل يفسّر السرّ بالعلم. أتعلّم الربط بين السبب والنتيجة.", date: "2026-12-24", dir: "reading/a5q-lughz/", with: ["a5-mudaaf-madi"], draft: true},
@@ -1164,14 +1172,14 @@ window.SITE = {
         {t: "اكتشاف النار (للتقييم) – يعقوب الشاروني", p: 147, lesson: "a5q-nar"},
         {t: "ابن سينا (للإدماج) – سلسلة علماء العرب", p: 148, lesson: "a5q-ibn-sina"}]},
       {e: "🧭", unit: "أتبيّن خصائص النصّ التوجيهي", items: [
-        {t: "في المطار", p: 151, lesson: "a5q-matar"},
-        {t: "سباق طريف", p: 154, lesson: "a5q-sibaq"},
-        {t: "وهكذا تنجو", p: 157, lesson: "a5q-tanju"},
-        {t: "درس في السباحة", p: 160, lesson: "a5q-sibaha"},
-        {t: "الطريق الآمنة", p: 163, lesson: "a5q-tariq"},
-        {t: "على الخوان (قصيدة)", p: 166, lesson: "a5q-khiwan"},
-        {t: "بالرأي والتدبير (للتقييم)", p: 169, lesson: "a5q-tadbir"},
-        {t: "أحبّ أن أعرف (للإدماج)", p: 170, lesson: "a5q-arif"}]}],
+        {t: "في المطار – عصام سعد الدين", p: 151, lesson: "a5q-matar"},
+        {t: "سباق طريف – مايكل هولت وآلان ورد، ترجمة عدلي كامل فرج", p: 154, lesson: "a5q-sibaq"},
+        {t: "وهكذا تنجو – وزارة الصحّة العموميّة", p: 157, lesson: "a5q-tanju"},
+        {t: "درس في السباحة – جيلبير دولاهاي ومارسيل مرليه، نقلها إلى العربيّة سهيل مقل", p: 160, lesson: "a5q-sibaha"},
+        {t: "الطريق الآمنة – وزارة الصحّة العموميّة", p: 163, lesson: "a5q-tariq"},
+        {t: "على الخوان (قصيدة) – معروف الرصافي", p: 166, lesson: "a5q-khiwan"},
+        {t: "بالرأي والتدبير (للتقييم) – الشركة التونسيّة لاستغلال وتوزيع المياه", p: 169, lesson: "a5q-tadbir"},
+        {t: "أحبّ أن أعرف (للإدماج) – موسوعة العلم والتكنولوجيا الميسّرة", p: 170, lesson: "a5q-arif"}]}],
     writing5Kitab: [ // برنامج كتاب التمارين «مسالك الكتابة»: العناوين والصفحات فقط
       {e: "🎯", unit: "قواعد اللغة 1: المعرفة والنكرة، المجرّد والمزيد", items: [
         {t: "النكرة والمعرّف بـ «ال» والعلم", p: 3, lesson: "a5-nakira"},
