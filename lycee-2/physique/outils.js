@@ -67,7 +67,7 @@
     for (let i = 0; i <= 10; i++) s.push(`<path d="M${i * u} 0V${8 * u}" stroke="${i === 5 ? "#5d557e" : "#b9cbdc"}"/>`);
     for (let i = 0; i <= 8; i++) s.push(`<path d="M0 ${i * u}H${10 * u}" stroke="${i === 4 ? "#5d557e" : "#b9cbdc"}"/>`);
     for (const [e, k] of o.f) { let d = ""; for (let i = 0; i <= 400; i++) d += (i ? "L" : "M") + (i * 10 * u / 400).toFixed(1) + " " + ((4 - e(i / 40 - 5)) * u).toFixed(1); s.push(`<path d="${d}" stroke="${K(k)}" stroke-width="2.4" fill="none"/>`); }
-    for (const [a, b, c, d, t] of o.m || []) s.push(`<path d="M${(a + 5) * u} ${(4 - b) * u}L${(c + 5) * u} ${(4 - d) * u}" stroke="${C.r}" stroke-width="2"/>`, a === c ? T((a + 5) * u + 6, (4 - (b + d) / 2) * u + 5, t, "r", "start") : T((a + c + 10) / 2 * u, (4 - b) * u - 6, t, "r"));
+    for (const [a, b, c, d, t, g] of o.m || []) s.push(`<path d="M${(a + 5) * u} ${(4 - b) * u}L${(c + 5) * u} ${(4 - d) * u}" stroke="${C.r}" stroke-width="2"/>`, a === c ? T((a + 5) * u + (g ? -5 : 6), (4 - (b + d) / 2) * u + 14, t, "r", g ? "end" : "start") : T((a + c + 10) / 2 * u, (4 - b) * u - 6, t, "r"));
     return fig(-8, -8, 10 * u + 16, 8 * u + 16, s.join(""), o.l, 340);
   }
   const tons = {noir: "#222", marron: "#7a4419", rouge: "#d32f2f", orange: "#f57c00", jaune: "#f5cf1b", vert: "#2e8b3d", bleu: "#2456c4", violet: "#8e44ad", gris: "#8d8d8d", blanc: "#fff", "doré": "#c9a227", "argenté": "#b9bfc6"};
