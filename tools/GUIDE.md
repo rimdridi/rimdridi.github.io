@@ -59,3 +59,10 @@ node tools/check.js <id> ...       # --shots DOSSIER pour les captures
 node tools/ittijah.js [page ...]   # sens des calculs, sur tout le site par défaut
 ```
 Contrôle : nombre de propositions, erreurs JavaScript, liens cassés, débordement sur téléphone et ordinateur, corrigé automatique, simulation, feuille sur une seule page. Regarder ensuite soi-même quelques captures (cours, fiche-1, fiche-2, simulateur).
+
+## Leçons du manuel de maths de 5e année
+
+- Programme : `plan.math5Kitab` dans `data.js` (affiché sur `annee-5/`). Une leçon = `level: 5`.
+- On n'écrit que `math/<id>/content.js` (`K5.lesson`), `mudhakkira.js` et `sim.js`. Puis `node tools/lesson5.js <id>` crée toutes les pages et les trois fiches A4.
+- Outils communs : `math/khamisa.js` (opérations posées, opérations sur les durées, tableaux de conversion, horloge, rapporteur ; mode d'emploi en tête du fichier).
+- `node tools/hisab.js <id>` recalcule chaque opération écrite : les seules lignes « ✗ » admises sont les énoncés volontairement faux. Puis `node tools/check.js <id>`.
