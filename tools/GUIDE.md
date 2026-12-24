@@ -82,5 +82,10 @@ Contrôle : nombre de propositions, erreurs JavaScript, liens cassés, débordem
 
 Les 64 leçons `reading/a5q-*` suivent « مسالك القراءة » (programme `reading5Kitab` dans `data.js`). Les textes et images du manuel sont protégés : on ne publie que le titre, l'auteur et la page, et chaque `nass` est un texte original. `with` relie chaque leçon à une leçon d'écriture `a5-*`. `QR.star` et `QR.chain` (`reading/adawat.js`) dessinent les schémas.
 
+## Leçons du manuel de sciences sociales de 5e année
+- `history/t5-*` (20), `geography/j5-*` (23), `civics/m5-*` (21) : programme `history5Kitab`, `geography5Kitab`, `civics5Kitab` dans `data.js` (titres et pages seulement, jamais les textes ni les images du manuel).
+- `ijtima.js` (objet `IJ`) : tableaux `T`, listes `U`, cartes `G`, frise `zaman`, arbre `nasab`, paysage `mashhad`, plan `tasmim` ; jeux pour `sim.js` : `liba` (situations), `where` (carte), `tartib` (ordre), `zamanSim`, `explore`, `azwaj` (paires), `stage` (cadre libre).
+- `kharaet5.js` : cartes « world », « arab » et « fr » pour `KH.draw`, en plus de « med », « mag » et « tun ».
+
 ## 2e année secondaire
 Section à part, en français, dans `lycee-2/` (une matière par dossier : leçon expliquée et exercices corrigés, rien d'autre). Elle n'utilise ni `data.js` ni les listes de 5e et 6e. Mode d'emploi : `lycee-2/LISEZMOI.md`.
