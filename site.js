@@ -89,24 +89,23 @@ window.UI = (() => {
   }
 
   // صفحة مستوى خاصّ (السنة الخامسة) : بطاقات المواد أوّلًا، ثمّ دروس المادّة المختارة (annee-5/#math)
-  // المواد تأتي آليًّا من lessons و sheets5 و plan في data.js. القراءة والكتابة تُجمعان تحت «العربيّة»
+  // المواد تأتي آليًّا من lessons و sheets5 و plan في data.js، القراءة وقواعد اللغة في المقدّمة. الرابط القديم #arabic يفتح البطاقات
   function levelPage(n) {
     const pk = k => `${k}${n}Kitab`, order = k => (S.plan?.[pk(k)] || []).flatMap(u => u.items.map(x => x.lesson)), // ترتيب الكتاب
       pos = l => (order(l.subject).indexOf(l.id) + 1) || 99, ls = S.lessons.filter(l => has(l, n)).sort((a, b) => pos(a) - pos(b)), sh = S["sheets" + n] || [];
     const of = k => [ls.filter(l => l.subject === k), sh.filter(x => x.subject === k)], full = k => of(k).flat().length || S.plan?.[pk(k)];
-    const AR = ["writing", "reading"], G = [{k: "arabic", keys: AR, name: "العربيّة", sub: "القراءة وقواعد اللغة والكتابة", e: "✍️", c: S.subjects.writing?.c},
-      ...Object.entries(S.subjects).filter(([k]) => !AR.includes(k)).map(([k, s]) => ({k, keys: [k], ...s}))].map(g => ({...g, keys: g.keys.filter(full)})).filter(g => g.keys.length);
+    const first = ["reading", "writing"], G = [...new Set([...first, ...Object.keys(S.subjects)])].filter(k => S.subjects[k] && full(k)).map(k => ({k, ...S.subjects[k]}));
     const sheet = x => { const s = S.subjects[x.subject]; return `<article class="lcard" style="--c:${s.c}"><div class="pic" aria-hidden="true">${x.icon}</div><div><p class="tags"><span style="background:${s.c}">${s.e} ${s.name}</span><span class="lv">${level(n)}</span></p><h3>${esc(x.title)}</h3><p class="d">${esc(x.desc)}</p><div class="parts"><a href="${esc(abs(x.url))}" style="background:#e34f4f">📄 الورقة</a></div></div></article>`; };
     const block = k => { const [a, b] = of(k); return `${S.plan?.[pk(k)] ? `<p class="tip">📋 <a href="#kitab-${k}">${esc(S.planTitles[pk(k)])}</a></p>` : ""}<div class="llist">${a.map(card).join("")}${b.map(sheet).join("")}</div>`; };
-    const count = g => g.keys.reduce((t, k) => t + of(k)[0].length, 0), here = `${root}annee-${n}/`;
+    const count = g => of(g.k)[0].length, here = `${root}annee-${n}/`;
     document.body.innerHTML = header(`<a href="#">${level(n)}</a><span id="cr"></span>`) + `
       <div class="l-hero"><span class="kicker" id="kk"></span><h1 id="hh"></h1><p id="pp"></p>
         <nav class="tabs" aria-label="المواد" id="tb"></nav></div>
       <main class="page"><div data-view=""><div class="lvgrid">${G.map(g => `<a class="subj" href="#${g.k}" style="background:${g.c}"><span class="e" aria-hidden="true">${g.e}</span><span class="fr">${g.name}</span><span class="ar">${g.sub}</span><span class="nb">${count(g) ? nb(count(g)) : "قريبًا"}</span></a>`).join("")}</div></div>
-      ${G.map(g => `<div data-view="${g.k}" hidden>${g.keys.map(k => (g.keys.length > 1 ? `<h2>${S.subjects[k].e} ${S.subjects[k].name}</h2>` : "") + block(k)).join("")}<p class="tip">⏳ دروس جديدة في الطريق…</p>${g.keys.map(k => plan(pk(k), "kitab-" + k)).join("")}<div class="actions no-print"><a class="btn alt" href="#">↩️ كلّ المواد</a></div></div>`).join("")}</main>` + footer();
+      ${G.map(g => `<div data-view="${g.k}" hidden>${block(g.k)}<p class="tip">⏳ دروس جديدة في الطريق…</p>${plan(pk(g.k), "kitab-" + g.k)}<div class="actions no-print"><a class="btn alt" href="#">↩️ كلّ المواد</a></div></div>`).join("")}</main>` + footer();
     const $ = id => document.getElementById(id), base = `${level(n)} – قسم ${S.teacher.title} ${S.teacher.name}`;
     const show = () => {
-      const h = decodeURIComponent(location.hash.slice(1)), k = h.replace(/^kitab-/, ""), g = G.find(x => x.k === k || x.keys.includes(k));
+      const h = decodeURIComponent(location.hash.slice(1)), k = h.replace(/^kitab-/, ""), g = G.find(x => x.k === k);
       document.querySelectorAll("[data-view]").forEach(v => v.hidden = v.dataset.view !== (g?.k || ""));
       $("cr").textContent = g ? ` › ${g.name}` : ""; $("kk").textContent = `5️⃣ ${level(n)} ابتدائي`;
       $("hh").textContent = g ? `${g.e} ${g.name}` : `دروس ${level(n)}`; $("pp").textContent = g ? g.sub : "أختار مادّة لأرى دروسها";

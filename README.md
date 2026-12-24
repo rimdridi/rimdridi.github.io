@@ -8,7 +8,7 @@ https://rimdridi.github.io/ : cours, rappels, exercices, corrections et simulati
 3. La coller dans `data.js`, juste sous le repère « ⬇️ », puis valider avec *Commit changes*.
 
 ## Niveaux
-- `level: 6` : accueil et pages de matière. `level: 5` : uniquement la page `annee-5/` (cartes des matières, puis `annee-5/#math`, `#science`, `#arabic`…). `level: 6, also: [5]` : les deux.
+- `level: 6` : accueil et pages de matière. `level: 5` : uniquement la page `annee-5/` (cartes des matières, puis `annee-5/#math`, `#science`, `#reading`, `#writing`…). `level: 6, also: [5]` : les deux.
 - Feuilles isolées de 5e : liste `sheets5` dans `data.js`. Les dossiers et adresses ne changent pas selon le niveau.
 
 Guide complet pour créer une leçon : `tools/GUIDE.md`.
