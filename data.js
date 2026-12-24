@@ -59,11 +59,13 @@ window.SITE = {
     {id: "zawaya", subject: "math", level: 6, icon: "📐", title: "بناء الزوايا: 90 و60 و45 و30 و15 و120", desc: "أبني زوايا مضبوطة بالمسطرة والبركار فقط، بالمثلّث المتقايس الأضلاع والمنصّف.", date: "2026-12-23", dir: "math/zawaya/", draft: true},
     {id: "binaa-muthallath", subject: "math", level: 6, icon: "🔺", title: "بناء مثلّث حسب أقيسة الأضلاع والزوايا", desc: "ثلاث حالات: ثلاثة أضلاع، ضلعان وزاوية، ضلع وزاويتان. ومتى يكون البناء ممكنًا؟", date: "2026-12-23", dir: "math/binaa-muthallath/", draft: true},
     {id: "shibh-munharif", subject: "math", level: 6, icon: "🔶", title: "شبه المنحرف: أتعرّفه وأرسمه", desc: "رباعي له ضلعان متوازيان فقط: القاعدتان والارتفاع، والقائم والمتقايس الضلعين.", date: "2026-12-23", dir: "math/shibh-munharif/", draft: true},
+    {id: "masail", subject: "math", level: 6, icon: "🕵️", title: "التدرّب على حلّ المسائل", desc: "أقرأ، أستخرج المعطيات، أخطّط، أنجز وأتحقّق: مسائل بالعمليّات الأربع على الأعداد العشريّة.", date: "2026-12-23", dir: "math/masail/", draft: true},
     {id: "mudaafat", subject: "math", level: 6, icon: "🐸", title: "المضاعفات المشتركة لعددين فأكثر", desc: "أبحث عن المضاعفات المشتركة وأصغرها المخالف للصفر، ومتى يلتقي الضفدعان؟", date: "2026-12-23", dir: "math/mudaafat/", draft: true},
     {id: "sullam", subject: "math", level: 6, icon: "🗺️", title: "توظيف التناسب في السلّم", desc: "البعد الحقيقي والبعد على التصميم والسلّم: أقرأ خريطة وأرسم تصميمًا.", date: "2026-12-23", dir: "math/sullam/", draft: true},
     {id: "takwin-kusur", subject: "math", level: 6, icon: "🍕", title: "تكوين الأعداد الكسريّة وكتابتها وقراءتها", desc: "الكسر هو الخارج الصحيح لقسمة: أتقاسم، أكتب، أقرأ، وأعبّر عن جزء من مجموعة.", date: "2026-12-23", dir: "math/takwin-kusur/", draft: true},
     {id: "tafkik-kusur", subject: "math", level: 6, icon: "🧱", title: "تفكيك الأعداد الكسريّة وتركيبها", desc: "مجموع كسور لها نفس المقام، وعدد صحيح مع كسر أصغر من 1، والبحث عن الحدّ الناقص.", date: "2026-12-23", dir: "math/tafkik-kusur/", draft: true},
     {id: "kusur-mutasawiya", subject: "math", level: 6, icon: "🟰", title: "كتابة عدد كسري بطرق مختلفة والمقارنة", desc: "كسور متساوية، اختزال، توحيد المقامات، ثمّ مقارنة الأعداد الكسريّة وترتيبها.", date: "2026-12-23", dir: "math/kusur-mutasawiya/", draft: true},
+    {id: "tasarruf-kusur", subject: "math", level: 6, icon: "🎛️", title: "التصرّف في الأعداد الكسريّة", desc: "أجمع كلّ ما تعلّمته: كتابات متساوية، حصر، مقارنة بالمكمّل إلى 1، تحويل إلى عدد عشري وترتيب.", date: "2026-12-23", dir: "math/tasarruf-kusur/", draft: true},
     {id: "amaliyyat-kusur", subject: "math", level: 6, icon: "🧁", title: "الجمع والطرح والضرب على الأعداد الكسريّة", desc: "مقامات مختلفة، ضرب كسر في عدد صحيح، حساب كسر من كمّيّة والبحث عن الكلّ.", date: "2026-12-23", dir: "math/amaliyyat-kusur/", draft: true},
     {id: "misahat-qurs", subject: "math", level: 6, icon: "🟠", title: "مساحة القرص الدائري", desc: "الشعاع × الشعاع × 3,14: من تقطيع القرص إلى القانون، ونصف القرص والتاج.", date: "2026-12-23", dir: "math/misahat-qurs/", draft: true},
     {id: "sura", subject: "math", level: 6, icon: "🚴", title: "معدّل السرعة والمسافة والزمن", desc: "التناسب بين المسافة والزمن: أحسب السرعة والمسافة والمدّة وساعة الوصول.", date: "2026-12-23", dir: "math/sura/", draft: true},
@@ -446,7 +448,7 @@ window.SITE = {
         {t: "بناء زوايا: 90 و45 و60 و30 و15 و120 درجة", p: 21, lesson: "zawaya"},
         {t: "بناء مثلّث حسب أقيسة الأضلاع والزوايا", p: 24, lesson: "binaa-muthallath"},
         {t: "شبه المنحرف: أتعرّفه وأرسمه", p: 27, lesson: "shibh-munharif"},
-        {t: "التدرّب على حلّ المسائل", p: 19}]},
+        {t: "التدرّب على حلّ المسائل", p: 19, lesson: "masail"}]},
       {e: "2️⃣", unit: "الفترة الثانية", items: [
         {t: "المضاعفات المشتركة لعددين فأكثر", p: 35, lesson: "mudaafat"},
         {t: "توظيف التناسب في السلّم", p: 38, lesson: "sullam"},
@@ -467,7 +469,7 @@ window.SITE = {
       {e: "4️⃣", unit: "الفترة الرابعة", items: [
         {t: "التناسب في حساب النسبة المائوية", p: 107, lesson: "nisba"},
         {t: "مساحة متوازي الأضلاع والمعيّن", p: 111, lesson: "mutawazi"},
-        {t: "التصرّف في مجموعة الأعداد الكسريّة", p: 117, lesson: "kusur-mutasawiya"},
+        {t: "التصرّف في مجموعة الأعداد الكسريّة", p: 117, lesson: "tasarruf-kusur"},
         {t: "مساحة شبه المنحرف", p: 122, lesson: "munharif"},
         {t: "جمع الأعداد الكسريّة وطرحها", p: 126, lesson: "amaliyyat-kusur"}]},
       {e: "5️⃣", unit: "الفترة الخامسة", items: [
@@ -547,6 +549,7 @@ window.SITE = {
   // أنشطة القسم: واجب، اختبار، مشروع، خرجة... (تظهر في الصفحة الرئيسيّة)
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
+    {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "درسان جديدان من الكتاب: التدرّب على حلّ المسائل، التصرّف في الأعداد الكسريّة", url: "math/#kitab"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "3 دروس خاصّة من الكتاب: الضرب والقسمة على الأعداد العشريّة، تكوين الكسور، تفكيك الكسور", url: "math/#kitab"},
     {date: "2026-12-24", type: "مادّة جديدة", subject: "french", text: "الفرنسيّة للسنة السادسة: برنامج كتاب القراءة ودرس نموذجي «Apprentie comédienne»", url: "french/"},
     {date: "2026-12-24", type: "درس جديد", subject: "math", text: "الدرس الأوّل من الكتاب: الجمع والطرح في مجموعة الأعداد العشريّة", url: "math/jam-tarh/"},
