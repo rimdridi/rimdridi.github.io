@@ -51,6 +51,9 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "journalisme", subject: "french", level: 6, icon: "📰", title: "Le monde du journalisme", desc: "قراءة وفهم (الكتاب ص 35)، مهن الصحافة، الفرق بين a و à، وكتابة مقال قصير.", date: "2026-12-24", dir: "french/journalisme/", draft: true},
+    {id: "tele-canal", subject: "french", level: 6, icon: "📺", title: "Une télé pas comme les autres", desc: "قراءة وفهم (الكتاب ص 31)، صيغة الأمر (impératif)، وكتابة نصائح لاستعمال الشاشات.", date: "2026-12-24", dir: "french/tele-canal/", draft: true},
+    {id: "vieux-robot", subject: "french", level: 6, icon: "🤖", title: "Le vieux robot", desc: "قراءة وفهم (الكتاب ص 27)، وصف آلة، أسماء الإشارة وضمائر الملك (ce, cette, son, sa…)، وكتابة تتمّة قصّة.", date: "2026-12-24", dir: "french/vieux-robot/", draft: true},
     {id: "temoignages", subject: "french", level: 6, icon: "🎙️", title: "Témoignages", desc: "قراءة وفهم (الكتاب ص 18)، أسماء المهن، المصدر بعد à, de, par, pour, sans، وكتابة شهادة.", date: "2026-12-24", dir: "french/temoignages/", draft: true},
     {id: "parfumeuse", subject: "french", level: 6, icon: "🌸", title: "Une parfumeuse en herbe", desc: "قراءة وفهم (الكتاب ص 15)، كلمات العطور، الفعل المصرّف والمصدر (infinitif)، وكتابة يوم حِرَفيّ.", date: "2026-12-24", dir: "french/parfumeuse/", draft: true},
     {id: "iqtinas-thuban", subject: "reading", level: 6, icon: "🥁", title: "اقتناص الثعبان: أدمج: سرد وتوجيه وسلامة", desc: "صيّاد يواجه ثعبانًا بدفّ وبيض: أدمج ما تعلّمته وأصحّح قواعد الإسعاف.", date: "2026-12-24", dir: "reading/iqtinas-thuban/", draft: true},
@@ -264,12 +267,12 @@ window.SITE = {
         {t: "✂️ Le « tableau » découpé", p: 24}]},
       {e: "📡", unit: "Module 2 : Communiquer avec les autres", items: [
         {t: "🎤 Les machines · Conversation (poèmes)", p: 26},
-        {t: "📖 Le vieux robot", p: 27},
-        {t: "🧩 Les déterminants démonstratifs et possessifs", p: 29},
-        {t: "⏱️ L’impératif", p: 30},
-        {t: "📖 Une télé pas comme les autres", p: 31},
-        {t: "✍️ a ou à", p: 34},
-        {t: "📖 Le monde du journalisme", p: 35},
+        {t: "📖 Le vieux robot", p: 27, lesson: "vieux-robot"},
+        {t: "🧩 Les déterminants démonstratifs et possessifs", p: 29, lesson: "vieux-robot"},
+        {t: "⏱️ L’impératif", p: 30, lesson: "tele-canal"},
+        {t: "📖 Une télé pas comme les autres", p: 31, lesson: "tele-canal"},
+        {t: "✍️ a ou à", p: 34, lesson: "journalisme"},
+        {t: "📖 Le monde du journalisme", p: 35, lesson: "journalisme"},
         {t: "📰 Fabriquer son journal", p: 37},
         {t: "✂️ La maquette de la « Une »", p: 40}]},
       {e: "🤗", unit: "Module 3 : Accepter les autres", items: [
