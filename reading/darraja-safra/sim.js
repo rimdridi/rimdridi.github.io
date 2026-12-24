@@ -1,0 +1,2 @@
+QR.reader();
+QR.ride();

@@ -23,6 +23,9 @@ Modèle complet (matières sociales) : `history/uthmani/`. Modèle de maths : `m
 3. `node tools/lesson.js <id>` (après toute modification du titre ou de l'icône aussi). S'il y a un `sim.js`, le créer avant.
 4. Vérifier (section 5), pousser.
 
+### Leçons de lecture (`reading/`)
+Les textes du manuel sont protégés : citer seulement titre, auteur et page. Le texte à lire en ligne (`nass`) est toujours un texte original, entièrement vocalisé. Outils dans `reading/adawat.js` (chargé par le générateur) : carte du texte, vocabulaire, questions, lecture guidée, jeu des mots, `fiche-3`. Modèle : `reading/darraja-safra/`. `FICHE.names` renomme les étapes de la مذكّرة.
+
 ### Niveaux
 `level: 6` = accueil et pages de matière. `level: 5` = page `annee-5/` seulement. `level: 6, also: [5]` = les deux. Ne jamais déplacer un dossier : des liens sont déjà imprimés.
 

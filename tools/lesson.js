@@ -15,5 +15,6 @@ for (const id of process.argv.slice(2)) {
       + js(["../../data.js", "../../site.js", ...(m ? ["mudhakkira.js"] : ["../../kharaet.js", ...mgh, ...tn, ...(sim ? ["../../derasat.js"] : []), "content.js"]), "../../lesson.js", ...(sim ? [...jx, L.subject === "science" ? "../makhbar.js" : "", fs.existsSync(path.join(D, "sim.js")) ? "sim.js" : ""].filter(Boolean) : [])]) + (sim ? "\n<script>DR.sim();</script>" : "") + "\n</body>\n</html>\n");
   }
   for (const n of [1, 2]) w(`fiche-${n}.html`, head((n === 1 ? "ورقة التلخيص: " : "ورقة التمارين: ") + L.title, L.icon, ["waraqa.css"]) + `<body data-lesson="${id}">\n${js(["../../data.js", "../../waraqa.js", "../../kharaet.js", ...mgh, ...tn, "../../derasat.js", "content.js"])}\n<script>DR.sheet${n}();</script>\n</body>\n</html>\n`);
+  if (L.subject === "reading") w("fiche-3.html", head("ورقة القراءة: " + L.title, L.icon, ["waraqa.css"]) + `<body data-lesson="${id}">\n${js(["../../data.js", "../../waraqa.js", "../../kharaet.js", ...mgh, "content.js"])}\n<script>QR.sheet3();</script>\n</body>\n</html>\n`);
   console.log("✓", L.dir);
 }
