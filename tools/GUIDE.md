@@ -25,6 +25,11 @@ Modèle complet (matières sociales) : `history/uthmani/`. Modèle de maths : `m
 - Ne jamais écrire le mot de passe ni le texte d'une fiche dans le dépôt, un message de commit ou une page. `qufl.js` ouvre les fiches ; `site.js` ne montre leur lien que sur un appareil déverrouillé (page `suivi.html`).
 - `rebase` : si git signale un conflit « deleted by them » sur un `mudhakkira.js`, garder la suppression (`git rm`), après avoir copié sa version dans le dossier du projet et rechiffré.
 
+### Coin privé de l'enseignante (`khas/`) : التوازيع et autres documents
+- Même mot de passe, une seule saisie par appareil. `khas/#<nom>` ouvre un document, `khas/` en donne la liste (elle aussi chiffrée). Lien dans `suivi.html` une fois l'appareil déverrouillé.
+- `node tools/khas.js <nom> <source.html> "<titre>" "<groupe>"` : chiffre et ajoute ou met à jour ; `--remove <nom>` ; `--list`. `<nom>` : lettres latines, chiffres et tirets, il est visible dans le dépôt. La source reste hors du dépôt ; une copie va dans `mudhakkirat/khas/` du dossier du projet.
+- La source est un fragment HTML (sans `<html>` ni `<body>`), avec ses propres `<style>` et `<script>` si besoin. A4 paysage : `<style>@page{size:A4 landscape;margin:8mm}</style>`. Mettre la feuille dans `<section class="fiche">` ou `<section class="sheet">` pour le filigrane. L'en-tête du site et les boutons ne s'impriment pas. `UI` et `SITE` sont disponibles.
+
 ### Marche à suivre
 1. Écrire `content.js` et `mudhakkira.js` en copiant le modèle.
 2. Dans `data.js` : une ligne dans `lessons` et une dans `activities`, sous les repères « ⬇️ »; puis `lesson: "<id>"` sur la ligne correspondante de `plan` (la page de matière passe alors de ⏳ à ✅). `draft: true` tant que l'enseignante n'a pas relu.

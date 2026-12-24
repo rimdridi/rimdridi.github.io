@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>ركن الأستاذة – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔒</text></svg>">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../lesson.css">
+</head>
+<body data-part="khas">
+<main class="page" style="max-width:1250px"></main>
+<script src="../data.js"></script>
+<script src="../site.js"></script>
+<script src="../qufl.js"></script>
+<script>
+// ركن خاصّ : khas/#name يفتح الصفحة المشفّرة name.enc، وبلا اسم يعرض القائمة (fihris.enc). التشفير : node tools/khas.js
+{
+  const main = document.querySelector("main"), {esc, root} = UI, back = '<div class="actions no-print"><a class="btn alt" href="#">↩️ كلّ الصفحات</a><button class="btn blue" onclick="print()">🖨️ أطبع</button></div>';
+  document.body.insertAdjacentHTML("afterbegin", UI.header(`<a href="${root}suivi.html">فضاء الأستاذة ريم الدريدي</a> › <a href="#">ركن الأستاذة</a>`));
+  let list, turn = 0;
+  const show = async () => {
+    const name = location.hash.slice(1), t = ++turn;
+    try {
+      list ||= JSON.parse(await QUFL.read("fihris.enc")); const x = list.find(x => x.name === name), html = x && await QUFL.read(x.name + ".enc"); if (t !== turn) return;
+      document.title = (x ? x.title : "ركن الأستاذة") + " – " + UI.S.teacher.title + " " + UI.S.teacher.name;
+      if (x) {
+        main.innerHTML = back + `<div id="khas">${html}</div>`;
+        main.querySelectorAll("#khas script").forEach(s => { const n = document.createElement("script"); [...s.attributes].forEach(a => n.setAttribute(a.name, a.value)); n.text = s.text; s.replaceWith(n); }); window.ISM?.();
+      } else main.innerHTML = '<h1 style="text-align:center">🗂️ ركن الأستاذة</h1><p class="tip">هذه الصفحات لا يراها إلّا من فتح الفضاء بكلمة السرّ.</p>' + ([...new Set(list.map(x => x.group))].map(g => `<h2>${esc(g)}</h2><div class="actions" style="justify-content:flex-start">${list.filter(x => x.group === g).map(x => `<a class="btn" href="#${esc(x.name)}">${esc(x.title)}</a>`).join("")}</div>`).join("") || '<p class="tip">⏳ لا توجد صفحات بعد.</p>');
+      scrollTo(0, 0);
+    } catch (e) { if (e.message === "net") main.innerHTML = '<p class="tip">تعذّر تحميل الصفحة. أتثبّت من الإنترنت ثمّ أعيد فتحها.</p>'; else QUFL.lock().finally(() => QUFL.form(main, show)); }
+  };
+  addEventListener("hashchange", show); show();
+  document.body.insertAdjacentHTML("beforeend", UI.footer());
+}
+</script>
+</body>
+</html>

@@ -83,7 +83,7 @@ pre{direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;ba
       <form class="form" id="f-t"><label class="wide">ما الذي أريد إنجازه؟ <input name="t" required></label><div class="wide ctrl"><button class="btn small blue">أضيف إلى مذكّرتي</button></div></form>
       <ul class="todo" id="todo"></ul></div>
   </main>` + footer());
-  if (QUFL.on()) { $("qf").innerHTML = '<div class="box"><p>🔓 المذكّرات مفتوحة على هذا الجهاز فقط: يظهر رابط «📒 مذكّرة العمل» في كلّ درس، ولا يراه التلاميذ. إذا كان الجهاز مشتركًا، أقفلها بعد الاستعمال.</p><button class="btn small alt">🔒 أقفل على هذا الجهاز</button></div>'; $("qf").querySelector("button").onclick = () => QUFL.lock().finally(() => location.reload()); }
+  if (QUFL.on()) { $("qf").innerHTML = '<div class="box"><p>🔓 المذكّرات مفتوحة على هذا الجهاز فقط: يظهر رابط «📒 مذكّرة العمل» في كلّ درس، ولا يراه التلاميذ. إذا كان الجهاز مشتركًا، أقفلها بعد الاستعمال.</p><p>🗂️ <a href="khas/">ركن الأستاذة: التوازيع والوثائق الخاصّة</a></p><button class="btn small alt">🔒 أقفل على هذا الجهاز</button></div>'; $("qf").querySelector("button").onclick = () => QUFL.lock().finally(() => location.reload()); }
   else QUFL.form($("qf"), () => location.reload());
 
   // formulaires → ligne à coller dans data.js
