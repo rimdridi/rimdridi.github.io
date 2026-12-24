@@ -7,7 +7,7 @@ window.SITE = {
   repo: "rimdridi/rimdridi.github.io",
 
   // الإمضاء : يظهر آليًّا في كلّ صفحة وكلّ ورقة مطبوعة (signature automatique, voir site.js)
-  teacher: {name: "ريم الدريدي", title: "الأستاذة", school: "مدرسة بلال الابتدائية – المنزه 6"},
+  teacher: {name: "ريم الدريدي", title: "الأستاذة", school: "مدرسة بلال الابتدائية – المنزه 6", daira: "أريانة"},
 
   subjects: {
     math:      {name: "الرياضيات",       sub: "الأعداد والأشكال الهندسيّة", e: "🔢", c: "#ff6b6b"},

@@ -124,6 +124,7 @@ window.UI = (() => {
 
   // الإمضاء : اسم المعلّمة على الشاشة وفي أعلى كلّ ورقة مطبوعة وأسفلها، حتّى في الصفحات الجديدة
   const T = S.teacher, by = `إعداد ${T.title} ${T.name}`;
+  const who = `${by}<br>${T.school} · الدائرة: ${T.daira}`; // ترويسة المذكّرات
   function sign() {
     const D = document, add = (t, a) => D.head.append(Object.assign(D.createElement(t), a));
     D.documentElement.style.setProperty("--teacher", `"${T.name}"`); D.documentElement.style.setProperty("--by", `"${by}"`);
@@ -145,7 +146,7 @@ window.UI = (() => {
   const init = () => { if (mine) document.querySelectorAll('a[href="mudhakkira.html"][hidden]').forEach(a => a.hidden = false); sign(); watch(); };
   document.readyState === "loading" ? addEventListener("DOMContentLoaded", init) : init();
 
-  return {S, nb, by, eq, root, esc, level, levels, has, day, abs, partUrl, seen, mark, card, discCard, header, footer, subjectPage, levelPage};
+  return {S, nb, by, who, eq, root, esc, level, levels, has, day, abs, partUrl, seen, mark, card, discCard, header, footer, subjectPage, levelPage};
 })();
 if (document.body?.dataset.subject) UI.subjectPage(document.body.dataset.subject);
 if (document.body?.dataset.level) UI.levelPage(+document.body.dataset.level);

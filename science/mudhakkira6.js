@@ -4,7 +4,7 @@
    sana : السنة في العنوان («سادسة» إن غابت)، و comp في الحصّة : مكوّن الكفاية إن لم يكن المجال حيويًّا.
    map : دالّة تأخذ (full) وتعيد رسم الخارطة، فارغة أو معمّرة. الحقول القديمة (rev, explore, practice…) تبقى وتظهر أسفل الصفحة كاقتراحات تُضاف بضغطة. */
 window.MD6 = main => {
-  const F = window.FICHE, SS = F.sessions, by = UI.by, dots = "............................................";
+  const F = window.FICHE, SS = F.sessions, by = UI.who, dots = "............................................";
   const ST = [["rev", "تعهّد المكتسبات السابقة", "#a9ada2"], ["issue", "الإشكاليّة واستجلاء التصوّرات", "#fff"], ["hypo", "بناء الفرضيّات", "#b9cd86"], ["verify", "التحقّق التجريبي وبناء الاستنتاجات", "#fff"], ["use", "توظيف المفهوم العلمي", "#e6b18f"], ["assess", "التقييم", "#9a9090"]];
   const E = 'contenteditable="true" spellcheck="false"';
   const cell = t => (Array.isArray(t) ? t.join("\n") : t || "").split("\n").map(l => l.trim()).filter(Boolean).map(l => l === "@fig" ? fig : /^<(svg|table|div|figure)/.test(l) ? l : l[0] === "!" ? `<p class="r">${l.slice(1).trim()}</p>` : `<p>${l}</p>`).join("");
