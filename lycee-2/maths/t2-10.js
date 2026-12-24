@@ -35,7 +35,7 @@ const G10 = {
   // diagramme circulaire : [nom, part en %, couleur]
   secteurs(parts, l) {
     let a = 90; const at = (d, r = 2) => [r * Math.cos(d * Math.PI / 180), r * Math.sin(d * Math.PI / 180)], poly = [], t = [];
-    for (const [nom, p, k] of parts) { const w = p * 3.6, q = [[0, 0]]; for (let i = 0; i <= 24; i++) q.push(at(a - w * i / 24)); poly.push([q, k]); const m = at(a - w / 2, 2.25); t.push([m[0] * (1 + 0.035 * nom.length), m[1] - 0.1, nom, "n", "gd"]); a -= w; }
+    for (const [nom, p, k] of parts) { const w = p * 3.6, q = [[0, 0]]; for (let i = 0; i <= 24; i++) q.push(at(a - w * i / 24)); poly.push([q, k]); const m = at(a - w / 2, 2.25); t.push([m[0] * (1 + 0.035 * nom.length), m[1] * 1.1 - 0.1, nom, "n", "gd"]); a -= w; }
     return LY.F({x: [-4, 4], y: [-2.8, 2.7], u: 48, l, poly, t});
   }
 };
