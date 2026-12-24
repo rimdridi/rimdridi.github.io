@@ -74,9 +74,13 @@ Je dessine les deux cellules et je légende les éléments communs : **membrane
 | 4 | Membrane plasmique | 13 | Chloroplaste |
 | 5 | Hyaloplasme | 14 | Chromoplaste |
 | 6 | Mitochondrie | 15 | Grande vacuole |
-| 7 | Réticulum endoplasmique | 16 | Inclusions de réserve |
+| 7 | Appareil de Golgi (à discuter) | 16 | Inclusions de réserve |
 | 8 | Membrane nucléaire | 17 | Paroi squelettique |
 | 9 | Nucléoplasme | A et B | A : noyau. B : plastes |
 
-! Le livre ne donne pas de corrigé pour ce schéma. Les numéros 3 et 16 désignent de petits points difficiles à identifier : « inclusions » est la lecture la plus probable.
+**Comment je reconnais les numéros 3 et 16.** Ce sont les mêmes points bleus, dispersés dans le hyaloplasme. Le schéma les range parmi les caractères propres à chaque cellule. Ce ne sont donc pas des ribosomes, qui sont communs aux deux. Ce sont des grains de réserve, dont la nature change : surtout glycogène et lipides chez l’animal, lipides chez le végétal.
+
+**Et le numéro 7 ?** Je vois des sacs aplatis, empilés et sans grains, qui entourent le centrosome dans la cellule animale : cela correspond à l’appareil de Golgi. Mais ils touchent presque le noyau, comme le réticulum endoplasmique du schéma page 182.
+
+! Le livre ne donne pas de corrigé pour ce schéma. Les légendes 3, 16 et 7 sont les plus probables, pas des certitudes. Pour le 7, « réticulum endoplasmique » est aussi une réponse défendable.
 `});
