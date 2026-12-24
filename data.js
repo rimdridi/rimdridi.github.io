@@ -126,6 +126,10 @@ window.SITE = {
     {id: "jam-ashari", subject: "math", level: 5, icon: "🧺", title: "جمع الأعداد العشريّة وطرحها", desc: "الفاصلة تحت الفاصلة، ودكّان الحيّ لحساب الثمن والباقي.", date: "2026-12-24", dir: "math/jam-ashari/", draft: true},
     {id: "wahdat-zaman", subject: "math", level: 5, icon: "⏰", title: "وحدات قيس الزمن: الساعة والدقيقة والثانية", desc: "قراءة الساعة والتحويل: 60 وليس 10.", date: "2026-12-24", dir: "math/wahdat-zaman/", draft: true},
     {id: "jam-zaman", subject: "math", level: 5, icon: "🚆", title: "الجمع والطرح على الأعداد التي تقيس الزمن", desc: "المدّة وساعة الانطلاق وساعة الوصول، مع رحلة القطار.", date: "2026-12-24", dir: "math/jam-zaman/", draft: true},
+    {id: "darb-ashari", subject: "math", level: 5, icon: "✖️", title: "ضرب الأعداد العشريّة", desc: "في عدد صحيح وفي عدد عشري، وفي 10 و100 و0,1 و0,01.", date: "2026-12-24", dir: "math/darb-ashari/", draft: true},
+    {id: "qisma-ashari", subject: "math", level: 5, icon: "✂️", title: "قسمة عدد عشري على عدد صحيح", desc: "موضع الفاصلة في الخارج، والقسمة على 10 و100 و1000.", date: "2026-12-24", dir: "math/qisma-ashari/", draft: true},
+    {id: "qisma-kharij", subject: "math", level: 5, icon: "🧃", title: "القسمة: الخارج عدد عشري والقاسم عدد عشري", desc: "أواصل القسمة بعد الفاصلة، وأحوّل القاسم إلى عدد صحيح.", date: "2026-12-24", dir: "math/qisma-kharij/", draft: true},
+    {id: "mustatil-murabbaa", subject: "math", level: 5, icon: "◻️", title: "رسم المستطيل والمربّع بالقطرين ومحاور التناظر", desc: "قطران متقايسان ومتناصفان، ومتعامدان في المربّع.", date: "2026-12-24", dir: "math/mustatil-murabbaa/", draft: true},
     {id: "tanasub", subject: "math", level: 5, icon: "⚖️", title: "التناسب الطردي وخصائصه", desc: "معامل التناسب والجدول والمستقيم، والبحث عن القيمة المجهولة.", date: "2026-12-23", dir: "math/tanasub/", draft: true},
     {id: "qabiliyya", subject: "math", level: 6, icon: "➗", title: "قابليّة القسمة على 2 و3 و5 و9", desc: "قواعد سريعة: رقم الآحاد ومجموع الأرقام، مع آلة الفحص وقطار الأعداد.", date: "2026-12-23", dir: "math/qabiliyya/", draft: true},
     {id: "utla", subject: "math", level: 5, icon: "🏖️", title: "كرّاس العطلة: وضعيّات للمراجعة", desc: "6 وضعيّات مع الإصلاح: وحدات المساحة، المستطيل، المال والتقسيط.", date: "2026-12-23", dir: "math/utla/", draft: true},
@@ -458,6 +462,7 @@ window.SITE = {
     // ⬇️ أضف نشاطًا جديدًا هنا
     {date: "2026-12-24", type: "درس جديد", subject: "math", text: "الدرس الأوّل من الكتاب: الجمع والطرح في مجموعة الأعداد العشريّة", url: "math/jam-tarh/"},
     {date: "2026-12-24", type: "مادّة جديدة", subject: "reading", text: "القراءة للسنة السادسة: برنامج كتاب «عالم القراءة» ودرس نموذجي «الدرّاجة الصفراء»", url: "reading/"},
+    {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "✖️ السنة الخامسة: ضرب الأعداد العشريّة وقسمتها، ورسم المستطيل والمربّع بالقطرين", url: "annee-5/#kitab-math"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "🔢 السنة الخامسة: دروس الفترة الرابعة: الأعداد العشريّة ومقارنتها وجمعها وطرحها، وحدات الزمن وعمليّاته", url: "annee-5/#kitab-math"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "🧮 السنة الخامسة: دروس الفترة الثالثة: وحدات المساحة، قيس الزوايا، منصّف الزاوية، الوحدات الفلاحيّة", url: "annee-5/#kitab-math"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "math", text: "4 دروس للسنة الخامسة: الدائرة والقرص، الموسّط العمودي، القسمة على عدد ذي 3 أرقام، التعامد والتوازي", url: "annee-5/#kitab-math"},

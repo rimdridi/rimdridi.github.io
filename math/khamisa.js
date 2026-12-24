@@ -179,6 +179,15 @@ window.K5 = (() => {
     $(".pl").onclick = () => { if (timer) return stop(); if (k === S.ms.length - 1) k = 0; show(); $(".pl").textContent = "⏸️ أوقف"; timer = setInterval(() => { k++; show(); if (k === S.ms.length - 1) stop(); }, 2300); }; make();
   };
 
+  // الأرقام تقفز بين المنازل : الضرب في 10 و100 و0,1... أو القسمة. ops : [[العلامة، العدد، القفزة]..] (القفزة موجبة نحو اليسار)
+  const jump = (title, nums, ops) => {
+    const RK = ["عشرات الآلاف", "آلاف", "مئات", "عشرات", "آحاد", "أعشار", "مائويّة", "ألفيّة"], cw = 92, X = i => 32 + cw / 2 + i * cw, L = lab(title, 270, [ops.map((o, i) => btn("o" + i, eq(`${o[0]} ${f(o[1])}`), o[2] > 0 ? "" : "blue")).join(""), btn("n", "🎲 عدد آخر", "alt")], "جدول المنازل وأرقام تتحرّك"); let v = nums[0], stop = () => {};
+    const cells = v => { const [p, q = ""] = String(v).split("."); return [...p].map((c, i) => [4 - (p.length - 1 - i), c]).concat([...q].map((c, i) => [5 + i, c])); };
+    const draw = (v, sh, t, res) => { let c = cells(v); if (c[0][1] === "0" && sh) c = c.filter((x, i) => c.slice(0, i + 1).some(y => y[1] !== "0")); const set = new Set(c.map(x => x[0] - sh)), lo = Math.min(...set), hi = Math.max(...set), z = []; if (res) { for (let i = Math.min(4, lo); i <= Math.max(4, hi); i++) if (!set.has(i)) z.push(i); } L.svg(`<rect width="800" height="270" fill="#fffaf0"/>${RK.map((r, i) => `<rect x="${X(i) - cw / 2}" y="50" width="${cw}" height="160" fill="${i < 5 ? "#e8f3ff" : "#fff1d6"}" stroke="${I}" stroke-width="2.5"/>${T(X(i), 36, r, I, i ? 17 : 13)}`).join("")}${T(X(4) + cw / 2, 178, ",", RED, 84)}${c.map(([i, d]) => T(X(i - sh * t), 150 - Math.sin(Math.PI * t) * 40, d, BLUE, 62)).join("")}${z.map(i => T(X(i), 150, "0", RED, 62)).join("")}${T(400, 250, t && !res ? "" : f(res || v), RED, 30)}`); };
+    ops.forEach((o, i) => L.$(".o" + i).onclick = () => { stop(); const r = +(v * 10 ** o[2]).toPrecision(12), n = Math.abs(o[2]); if (r >= 1e5 || String(r).includes("e") || (String(r).split(".")[1] || "").length > 3) return L.say(`الناتج ${f(r)} لا يدخل في هذا الجدول. أجرّب عمليّة أخرى أو عددًا آخر.`); stop = anim(1100, k => draw(v, o[2], ease(k), k === 1 ? r : 0), () => L.say(`${f(v)} ${o[0]} ${f(o[1])} = ${f(r)}. ${o[2] > 0 ? "كبُر العدد" : "صغُر العدد"} ${10 ** n} ${n > 1 ? "مرّة" : "مرّات"}: كلّ رقم انتقل ${n === 1 ? "رتبة واحدة" : n === 2 ? "رتبتين" : `${n} رتب`}.`)); });
+    L.$(".n").onclick = () => { stop(); v = R(nums.filter(x => x !== v)); draw(v, 0, 0); L.say(`العدد ${f(v)}. أتوقّع الناتج قبل أن أضغط على عمليّة.`); }; draw(v, 0, 0); L.say(`العدد ${f(v)}. الفاصلة ثابتة والأرقام هي التي تتحرّك. أختار عمليّة.`);
+  };
+
   const lri = t => `\u2066${t}\u2069`; // عزل داخل نصّ عادي (بلا HTML)
-  return {lesson, fx, eq, lri, tcol, tfig, tSim, build, col, box, lab, btn, rng, sel, anim, ease, opSim, pv, conv, grid, co, clock, hms, prot, words, sheet};
+  return {lesson, fx, eq, lri, tcol, tfig, tSim, jump, build, col, box, lab, btn, rng, sel, anim, ease, opSim, pv, conv, grid, co, clock, hms, prot, words, sheet};
 })();
