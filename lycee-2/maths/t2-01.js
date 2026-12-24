@@ -28,7 +28,7 @@ ${LY.F({x: [-0.6, 6], y: [-0.6, 5], axes: 1, grille: 1, f: [["1+0.6*x", "g-"]], 
 # Somme de termes consécutifs
 L'idée : on écrit la somme à l'endroit puis à l'envers. Chaque colonne a le même total, premier $+$ dernier.
 
-> $$S=\text{nombre de termes}\times\frac{\text{premier}+\text{dernier}}2$$
+> $$S=\text{nombre de termes}\qquad{}\times\frac{\text{premier terme}+\text{dernier terme}}2$$
 En particulier $1+2+\cdots+n=\frac{n(n+1)}2$.
 
 ! De $U_p$ à $U_n$, il y a $n-p+1$ termes. De $U_0$ à $U_{10}$, il y en a $11$.

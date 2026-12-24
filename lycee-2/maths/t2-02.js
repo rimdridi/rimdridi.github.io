@@ -18,7 +18,7 @@ Exemple : $V_2=20$ et $V_5=160$. $q^3=\frac{160}{20}=8$, donc $q=2$ et $V_0=\fra
 # Somme de termes consécutifs
 L'idée : on calcule $S-qS$. Presque tout se simplifie, il ne reste que le premier terme et un terme de trop.
 
-> Si $q\ne1$ : $$S=\text{premier terme}\times\frac{1-q^{\,\text{nombre de termes}}}{1-q}$$
+> Si $q\ne1$ : $$S=\text{premier terme}\qquad{}\times\frac{1-q^{\,\text{nombre de termes}}}{1-q}$$
 Si $q=1$, tous les termes sont égaux et $S=\text{nombre de termes}\times\text{premier terme}$.
 
 Exemple : $1+3+9+27+81=\frac{1-3^5}{1-3}=\frac{242}2=121$.

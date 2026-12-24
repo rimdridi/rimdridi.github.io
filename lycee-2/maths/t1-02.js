@@ -11,7 +11,7 @@ Tout trinôme $f(x)=ax^2+bx+c$ ($a\ne0$) peut s'écrire avec un seul $x$ : on fa
 
 Exemple : $x^2+6x+2=(x+3)^2-9+2=(x+3)^2-7$.
 
-> $$ax^2+bx+c=a\left[\left(x+\frac b{2a}\right)^2-\frac{b^2-4ac}{4a^2}\right]$$
+> $$ax^2+bx+c\qquad{}=a\left[\left(x+\frac b{2a}\right)^2-\frac{b^2-4ac}{4a^2}\right]$$
 
 Cette écriture sert à résoudre une équation, mais aussi à trouver la plus petite ou la plus grande valeur d'une expression.
 
