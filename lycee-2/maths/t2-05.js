@@ -320,7 +320,7 @@ La différence est $-2a^3-a^2+2a+1=-(a^2-1)(2a+1)$, c'est-à-dire $-AB\times AC$
 
 **b)** De même, le centre de $\mathscr C'$ est l'intersection de la perpendiculaire à $(NP)$ en $N$ et de la médiatrice de $[MN]$.
 
-${LY.F({x: [-2.2, 7.4], y: [-0.7, 6.4], u: 44, p: {N: [0, 0, "b"], P: [5, 0, "b"], M: [1.6, 3, "h"], E: [5, 3.4267, "d"], F: [0, 1.9267, "g"]}, c: [["E", 3.4267, "r"], ["F", 1.9267, "v"]], poly: [["MNP", "b"]], l: "E est le centre de 𝒞 (rouge), F celui de 𝒞′ (vert)."})}
+${LY.F({x: [-2.3, 8.8], y: [-0.7, 7.1], u: 38, p: {N: [0, 0, "b"], P: [5, 0, "b"], M: [1.6, 3, "h"], E: [5, 3.4267, "d"], F: [0, 1.9267, "g"]}, c: [["E", 3.4267, "r"], ["F", 1.9267, "v"]], poly: [["MNP", "b"]], l: "E est le centre de 𝒞 (rouge), F celui de 𝒞′ (vert)."})}
 
 ! **Question 2.** Dans le livre, les rayons $r$ et $r'$ sont échangés dans les questions a) et b). Voici les bonnes relations.
 
