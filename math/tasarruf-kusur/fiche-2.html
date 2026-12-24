@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="ريم الدريدي">
+<title>أتدرّب: التصرّف في الأعداد الكسريّة – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎛️</text></svg>">
+<link rel="stylesheet" href="../../waraqa.css">
+</head>
+<body>
+<script src="../../data.js"></script>
+<script src="../../waraqa.js"></script>
+<script src="../../handasa.js"></script>
+<script>
+{
+  const {d, b, m, op, q, col, big, sand, tb, c} = GEO.kit, G = GEO;
+  GEO.sheet({
+    title: "أتدرّب: التصرّف في الكسور", name: true, answers: true, back: ["worksheet.html", "التمارين"],
+    body: b("1. أكتب الحدّ الناقص", col(3, `<p>{5/8} = ${m("{20/32}")}</p><p style="font-size:.85em">(البسط 20)</p>`, `<p>{42/54} = ${m("{7/9}")}</p><p style="font-size:.85em">(المقام 9)</p>`, `<p>{18/45} = ${m("{2/5}")}</p><p style="font-size:.85em">(المقام 5)</p>`))
++ b("2. أقارن: أكتب أكبر من، أصغر من، أو يساوي", tb(null, ["{8/7}", d("أكبر من"), "{9/10}", "{9/10}", d("أصغر من"), "{10/11}"], ["{5/13}", d("أصغر من"), "{5/8}", "{12/20}", d("يساوي"), "{3/5}"]))
++ b("3. أحوّل ثمّ أرتّب تصاعديًّا", tb(null, ["{3/4}", "0,7", "{4/5}", "{1/2}"], [d("0,75"), d("0,7"), d("0,8"), d("0,5")]) + `<p>الترتيب:</p>${d("{1/2} ثمّ 0,7 ثمّ {3/4} ثمّ {4/5}", "l")}`)
++ b("4. وضعيّة: البستان", `<p>في بستان 9 شجيرات لوز و6 تين و12 رمّان و3 ليمون.</p>${q("أ) أكتب كسر كلّ نوع بالنسبة إلى كلّ الشجيرات.", "المجموع 30: {9/30} و{6/30} و{12/30} و{3/30}")}${q("ب) أختزل كسر الرمّان وأكتبه عددًا عشريًّا.", "{12/30} = {2/5} = 0,4")}`),
+    memo: ["أختار أسرع طريقة، ثمّ أتحقّق."]
+  });
+}
+</script>
+</body>
+</html>
