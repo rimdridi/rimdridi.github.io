@@ -1,7 +1,7 @@
 /* reading/adawat.js : أدوات مشتركة لدروس القراءة (يحمّلها المولّد قبل content.js في كلّ درس من reading/).
    النصّ المدرسي محميّ بحقوق التأليف : نذكر عنوانه وصاحبه وصفحته فقط، ولا ننقله. نصّ التطبيق LESSON.nass من تأليفنا.
    nass : {title, short: العنوان بلا شكل للورقة, parts: [[القسم, النصّ المشكول] × 3], qa: [[سؤال, جواب] × 6]}،  words : [[كلمة, معنى] × 6]
-   QR.card بطاقة النصّ · QR.words جدول المعجم · QR.qa أسئلة بأجوبة مخفيّة · QR.text النصّ · QR.arc رسم الأقسام الثلاثة
+   QR.card بطاقة النصّ · QR.words جدول المعجم · QR.qa أسئلة بأجوبة مخفيّة · QR.text النصّ · QR.arc رسم الأقسام الثلاثة · QR.star و QR.chain رسم العلاقات والمراحل
    QR.reader() القراءة بالمؤشّر وقيس السرعة · QR.ride() لعبة الكلمات · QR.sheet3() ورقة النصّ المشكول A4 */
 window.QR = (() => {
   const COL = ["#dcebff", "#ffe9d6", "#d9f5e6"], INK = "#2b2350", nass = () => window.LESSON.nass;
@@ -21,6 +21,12 @@ window.QR = (() => {
   const qa = rows => rows.map(r => `<details class="qa"><summary>${r[0]}</summary><p>${r[1]}</p></details>`).join("");
   const text = (n, wrap = t => t, label = true) => `<div class="nass">${n.parts.map((p, i) => `<p style="background:${COL[i]}">${label ? `<b class="k3">${p[0]}</b>` : ""}${wrap(p[1])}</p>`).join("")}</div>`;
   const arc = labels => `<svg viewBox="0 0 420 250" role="img" aria-label="${labels.map(l => l[0]).join("، ")}" style="direction:ltr;width:100%;height:auto"><path d="M405 200H300Q250 40 210 40T120 200H15" fill="none" stroke="#7c5cff" stroke-width="8" stroke-linecap="round"/>${[[352, 200, 0], [210, 40, 1], [67, 200, 2]].map(([x, y, i]) => `<circle cx="${x}" cy="${y}" r="24" fill="${["#3a86ff", "#ff9f1c", "#2ec4a6"][i]}" stroke="${INK}" stroke-width="3"/><text x="${x}" y="${y + 9}" font-size="25" font-weight="800" text-anchor="middle" fill="#fff">${i + 1}</text>`).join("")}<g font-weight="800" fill="${INK}" text-anchor="middle" direction="rtl"><g font-size="18"><text x="352" y="164">${labels[0][0]}</text><text x="210" y="158">${labels[1][0]}</text><text x="67" y="164">${labels[2][0]}</text></g><g font-size="15" font-weight="500"><text x="352" y="244">${labels[0][1]}</text><text x="210" y="182">${labels[1][1]}</text><text x="67" y="244">${labels[2][1]}</text></g></g></svg>`;
+
+  // star(المركز, [[العنوان, التفصيل] × 3]) : علاقات حول مركز واحد · chain([[العنوان, التفصيل] × 3 أو 4]) : مراحل متتابعة من أعلى إلى أسفل
+  const FC = ["#3a86ff", "#ff9f1c", "#2ec4a6", "#d6457f"], fsvg = (h, labels, body) => `<svg viewBox="0 0 420 ${h}" role="img" aria-label="${labels.map(l => l[0]).join("، ")}" style="direction:ltr;width:100%;height:auto">${body}</svg>`;
+  const ftxt = (x, y, l) => `<g fill="${INK}" text-anchor="middle" direction="rtl"><text x="${x}" y="${y}" font-size="19" font-weight="800">${l[0]}</text><text x="${x}" y="${y + 22}" font-size="15">${l[1]}</text></g>`;
+  const star = (mid, labels) => fsvg(290, labels, `${[[210, 45], [85, 238], [335, 238]].map(([x, y], i) => `<path d="M210 145L${x} ${y}" stroke="${FC[i]}" stroke-width="7"/><rect x="${x - 82}" y="${y - 34}" width="164" height="68" rx="18" fill="#fff" stroke="${FC[i]}" stroke-width="4"/>${ftxt(x, y - 5, labels[i])}`).join("")}<circle cx="210" cy="145" r="46" fill="#7c5cff"/><text x="210" y="152" font-size="20" font-weight="800" fill="#fff" text-anchor="middle" direction="rtl">${mid}</text>`);
+  const chain = labels => fsvg(labels.length * 84 - 14, labels, labels.map((l, i) => `${i ? `<path d="M210 ${i * 84 - 16}v12m-9-7l9 9l9-9" stroke="${INK}" stroke-width="4" fill="none"/>` : ""}<rect x="30" y="${i * 84 + 3}" width="360" height="62" rx="18" fill="#fff" stroke="${FC[i]}" stroke-width="4"/><circle cx="360" cy="${i * 84 + 34}" r="19" fill="${FC[i]}"/><text x="360" y="${i * 84 + 41}" font-size="20" font-weight="800" fill="#fff" text-anchor="middle">${i + 1}</text>${ftxt(190, i * 84 + 29, l)}`).join(""));
 
   // القراءة بالمؤشّر : كلمة بعد كلمة بالسرعة المختارة، ثمّ أقيس سرعتي وحدي
   const reader = () => {
@@ -79,5 +85,5 @@ window.QR = (() => {
     WARAQA({subject: SITE.subjects[l.subject].name, level: `السنة ${{5: "الخامسة", 6: "السادسة"}[l.level]} ابتدائي`, title: n.short, name: true, answers: true, back: ["worksheet.html", "التمارين"],
       body: b("أقرأ النصّ قراءة معبّرة", `<div style="font-size:${Math.round(Math.max(20, Math.min(26, 31 - n.parts.map(p => p[1]).join("").replace(/[\u064B-\u0652]/g, "").length / 45)))}px;line-height:2">${n.parts.map(p => `<p style="text-indent:18px">${p[1]}</p>`).join("")}</div>`) + b("أجيب عن الأسئلة", n.qa.map(([q, a], i) => `<p style="margin-bottom:0">${i + 1}. ${q}</p>${d(a, "l")}`).join(""), "", "v")});
   };
-  return {card, words, qa, text, arc, reader, ride, sheet3};
+  return {card, words, qa, text, arc, star, chain, reader, ride, sheet3};
 })();

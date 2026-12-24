@@ -53,6 +53,14 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "a5q-yad-wahida", subject: "reading", level: 5, icon: "🤝", title: "وكانوا يدًا واحدة: التعاون يغيّر القلوب", desc: "بقرة في بئر وقرية كاملة تنقذها: أكتشف كيف يجمع الخطر بين الناس.", date: "2026-12-24", dir: "reading/a5q-yad-wahida/", with: ["a5-nakira"], draft: true},
+    {id: "a5q-awdat-ghaib", subject: "reading", level: 5, icon: "🧳", title: "عودة غائب: عائلة تستقبل ابنها", desc: "محمود يعود من العاصمة ناجحًا: أتتبّع فرحة كلّ فرد من عائلته.", date: "2026-12-24", dir: "reading/a5q-awdat-ghaib/", with: ["a5-ishara"], draft: true},
+    {id: "a5q-hafnat-tamr", subject: "reading", level: 5, icon: "🌴", title: "حفنة تمر: علاقة الإنسان بالأرض", desc: "طفل يأكل تمر جاره ثمّ يحزن لأجله: أقارن بين رجلين وأرضهما.", date: "2026-12-24", dir: "reading/a5q-hafnat-tamr/", with: ["a5-mujarrad"], draft: true},
+    {id: "a5q-sura", subject: "reading", level: 5, icon: "🖼️", title: "الصورة: ذكرى مدرسة بناها الجميع", desc: "صورة على الحائط تعيد الراوي إلى طفولته: أميّز الحاضر من الذكرى.", date: "2026-12-24", dir: "reading/a5q-sura/", with: ["a5-mutall"], draft: true},
+    {id: "a5q-rushd", subject: "reading", level: 5, icon: "⌚", title: "سأعيد إليها رشدها: صبر الساعاتي", desc: "ساعة قديمة تعجز محفوظًا الماهر: أتتبّع محاولاته حتّى ينتصر.", date: "2026-12-24", dir: "reading/a5q-rushd/", with: ["a5-mujarrad"], draft: true},
+    {id: "a5q-qubbara", subject: "reading", level: 5, icon: "🐦", title: "القبّرة وابنها: قصّة في قصيدة", desc: "فرخ مستعجل لا يسمع نصيحة أمّه: أقرأ قصّة منظومة وأستخرج عبرتها.", date: "2026-12-24", dir: "reading/a5q-qubbara/", with: ["a5-mujarrad"], draft: true},
+    {id: "a5q-miftah", subject: "reading", level: 5, icon: "🛒", title: "الشيخ مفتاح: أقيّم: طريق إلى البحر", desc: "عربة وأمتعة وأطفال متشوّقون: أقيّم وحدي ما تعلّمته في الوحدة.", date: "2026-12-24", dir: "reading/a5q-miftah/", with: ["a5-mutall"], draft: true},
+    {id: "a5q-marmar", subject: "reading", level: 5, icon: "🐌", title: "كأنّها قطع من المرمر: أدمج: فريق ينجز مشروعًا", desc: "قواقع الحلازين تصير تحفًا وألحانًا: أتتبّع أدوار الفريق ثمّ أروي مشروعي.", date: "2026-12-24", dir: "reading/a5q-marmar/", with: ["a5-ishara"], draft: true},
     {id: "a5-nakira", subject: "writing", level: 5, icon: "🎯", title: "النكرة والمعرّف بـ «ال» واسم العلم", desc: "قطّة أم القطّة؟ أميّز الاسم النكرة من الاسم المعرفة.", date: "2026-12-24", dir: "writing/a5-nakira/", draft: true},
     {id: "a5-ishara", subject: "writing", level: 5, icon: "👉", title: "الاسم المعرفة: أسماء الإشارة", desc: "هذا، هذه، أولئك: أختار الإشارة المناسبة للقريب والبعيد.", date: "2026-12-24", dir: "writing/a5-ishara/", draft: true},
     {id: "a5-mujarrad", subject: "writing", level: 5, icon: "🧱", title: "الفعل الثلاثي: المجرّد والمزيد", desc: "خرج، أخرج، استخرج: ثلاثة حروف أصليّة وعائلة كبيرة.", date: "2026-12-24", dir: "writing/a5-mujarrad/", draft: true},
@@ -921,14 +929,14 @@ window.SITE = {
     ],
     reading5Kitab: [ // برنامج كتاب النصوص «مسالك القراءة»: العناوين والصفحات فقط، النصوص محميّة بحقوق التأليف
       {e: "🧱", unit: "أحدّد العلاقات بين مكوّنات النصّ السردي", items: [
-        {t: "وكانوا يدًا واحدة", p: 3, lesson: "a5q-yad-wahida"},
-        {t: "عودة غائب", p: 6, lesson: "a5q-awdat-ghaib"},
-        {t: "حفنة تمر", p: 9, lesson: "a5q-hafnat-tamr"},
-        {t: "الصورة", p: 11, lesson: "a5q-sura"},
-        {t: "سأعيد إليها رشدها", p: 13, lesson: "a5q-rushd"},
-        {t: "القبّرة وابنها (قصيدة)", p: 16, lesson: "a5q-qubbara"},
-        {t: "الشيخ مفتاح (للتقييم)", p: 18, lesson: "a5q-miftah"},
-        {t: "كأنّها قطع من المرمر (للإدماج)", p: 19, lesson: "a5q-marmar"}]},
+        {t: "وكانوا يدًا واحدة – عبد الرحمان الشرقاوي", p: 3, lesson: "a5q-yad-wahida"},
+        {t: "عودة غائب – عبد المجيد عطيّة", p: 6, lesson: "a5q-awdat-ghaib"},
+        {t: "حفنة تمر – الطيّب صالح", p: 9, lesson: "a5q-hafnat-tamr"},
+        {t: "الصورة – حسّونة المصباحي", p: 11, lesson: "a5q-sura"},
+        {t: "سأعيد إليها رشدها – محمود طرشونة", p: 13, lesson: "a5q-rushd"},
+        {t: "القبّرة وابنها (قصيدة) – أحمد شوقي", p: 16, lesson: "a5q-qubbara"},
+        {t: "الشيخ مفتاح (للتقييم) – مصطفى الفارسي", p: 18, lesson: "a5q-miftah"},
+        {t: "كأنّها قطع من المرمر (للإدماج) – محمّد رشاد الحمزاوي", p: 19, lesson: "a5q-marmar"}]},
       {e: "🧵", unit: "أعيّن تعاقب أحداث النصّ السردي", items: [
         {t: "رحلة ممتعة", p: 22, lesson: "a5q-rihla"},
         {t: "زال الخطر", p: 24, lesson: "a5q-khatar"},
@@ -1236,6 +1244,7 @@ window.SITE = {
   activities: [
     // ⬇️ أضف نشاطًا جديدًا هنا
     {date: "2026-12-24", type: "دروس جديدة", subject: "english", text: "🔤 الإنجليزيّة للسنة الخامسة: 31 درسًا على ترتيب كتاب Wonderland Junior A، مع لعبة «كتابي صفحة بصفحة»", url: "annee-5/#english"},
+    {date: "2026-12-24", type: "دروس جديدة", subject: "reading", text: "📚 القراءة للسنة الخامسة: برنامج كتاب «مسالك القراءة» وأوّل الدروس", url: "annee-5/#kitab-reading"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "writing", text: "✍️ اكتملت دروس كتاب «عالم الكتابة» للسنة السادسة: 61 درسًا في قواعد اللغة والإنتاج الكتابي والإدماج", url: "writing/"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "science", text: "💡 السنة الخامسة: 6 دروس في الضوء مع محاكاة لكلّ درس", url: "annee-5/#kitab-science"},
     {date: "2026-12-24", type: "دروس جديدة", subject: "science", text: "⚖️ السنة الخامسة: الإنبات، امتصاص الماء، الأملاح المعدنيّة، التوازن البيئي", url: "annee-5/#kitab-science"},
