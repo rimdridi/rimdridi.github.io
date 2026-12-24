@@ -168,6 +168,7 @@ window.SITE = {
     {id: "siyaq-tahawwul", subject: "writing", level: 6, icon: "⚡", title: "سياق التحوّل", desc: "حدث طارئ، محاولات، حلّ: أجعل قصّتي تتحرّك.", date: "2026-12-24", dir: "writing/siyaq-tahawwul/", with: ["siraa","ikhtiyar-saab"], draft: true},
     {id: "wad-bidaya", subject: "writing", level: 6, icon: "🌱", title: "وضع البداية", desc: "من؟ أين؟ متى؟ أكتب بداية تجعل القارئ يريد المزيد.", date: "2026-12-24", dir: "writing/wad-bidaya/", with: ["umuma","rai-maa"], draft: true},
     {id: "binyat-sard", subject: "writing", level: 6, icon: "🧱", title: "بنية النصّ السردي", desc: "بداية وتحوّل ونهاية: أكتشف هيكل كلّ قصّة.", date: "2026-12-24", dir: "writing/binyat-sard/", with: ["darraja-safra","dawa-biyadik"], draft: true},
+    {id: "en-w-u01", subject: "english", level: 5, icon: "🦏", title: "It’s a rhino!", desc: "حيوانات البرّيّة: ⁦It’s a lion. Is it an elephant? No, it isn’t.⁩ (الكتاب ص 24)", date: "2026-12-24", dir: "english/w-u01/", draft: true},
     {id: "en-welcome-a", subject: "english", level: 6, icon: "🎧", title: "Welcome to English A", desc: "أفعال القسم: ⁦look, listen, say, read, write…⁩ أفهم تعليمات المعلّمة (الكتاب ص 4).", date: "2026-12-24", dir: "english/welcome-a/", draft: true},
     {id: "en-welcome-b", subject: "english", level: 6, icon: "🚪", title: "Welcome to English B", desc: "⁦Stand up, sit down, open, close…⁩ والعمل الفردي والثنائي والجماعي (الكتاب ص 7).", date: "2026-12-24", dir: "english/welcome-b/", draft: true},
     {id: "en-hello", subject: "english", level: 6, icon: "👋", title: "Hello, I’m…", desc: "أحيّي وأقدّم نفسي: ⁦Hello, I’m… / What’s your name?⁩ (الكتاب ص 12)", date: "2026-12-24", dir: "english/hello/", draft: true},
@@ -472,8 +473,12 @@ window.SITE = {
   ],
 
   // برنامج السنة (من المخطّط السنوي للأستاذة ريم): lesson = معرّف الدرس عندما يصبح جاهزًا
-  planTitles: {writing5Kitab: "برنامج كتاب التمارين «مسالك الكتابة» – السنة الخامسة", writing: "برنامج كتاب التمارين «عالم الكتابة» – السنة السادسة", english: "برنامج كتاب الإنجليزيّة Prime English – السنة السادسة", science: "برنامج السنة السادسة – الإيقاظ العلمي", mathKitab: "برنامج كتاب الرياضيات – السنة السادسة", science5Kitab: "برنامج كتاب الإيقاظ العلمي – السنة الخامسة", math5Kitab: "برنامج كتاب الرياضيات – السنة الخامسة", math: "برنامج الثلاثي الثاني – السنة السادسة", history: "برنامج السنة السادسة – التاريخ", geography: "برنامج السنة السادسة – الجغرافيا", civics: "برنامج السنة السادسة – التربية المدنيّة", reading: "برنامج كتاب «عالم القراءة» – السنة السادسة", french: "Programme du livre de français – 6e année"},
+  planTitles: {english5Kitab: "برنامج كتاب الإنجليزيّة Wonderland Junior A – السنة الخامسة", writing5Kitab: "برنامج كتاب التمارين «مسالك الكتابة» – السنة الخامسة", writing: "برنامج كتاب التمارين «عالم الكتابة» – السنة السادسة", english: "برنامج كتاب الإنجليزيّة Prime English – السنة السادسة", science: "برنامج السنة السادسة – الإيقاظ العلمي", mathKitab: "برنامج كتاب الرياضيات – السنة السادسة", science5Kitab: "برنامج كتاب الإيقاظ العلمي – السنة الخامسة", math5Kitab: "برنامج كتاب الرياضيات – السنة الخامسة", math: "برنامج الثلاثي الثاني – السنة السادسة", history: "برنامج السنة السادسة – التاريخ", geography: "برنامج السنة السادسة – الجغرافيا", civics: "برنامج السنة السادسة – التربية المدنيّة", reading: "برنامج كتاب «عالم القراءة» – السنة السادسة", french: "Programme du livre de français – 6e année"},
   plan: {
+    english5Kitab: [ // كتاب Wonderland Junior A : العناوين والصفحات فقط
+      {e: "🦏", unit: "Units 1, 2, 3", items: [
+        {t: "1. It’s a rhino!", p: 24, lesson: "en-w-u01"}]}
+    ],
     // برنامج كتاب الإنجليزيّة «Prime English»: العناوين والصفحات فقط
     english: [
       {e: "👋", unit: "Welcome to English", items: [

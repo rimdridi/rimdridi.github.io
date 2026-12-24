@@ -1,0 +1,93 @@
+/* It's a rhino! : Wonderland Junior A, p. 24 to 29 (titre et page seulement). Dialogue, texte, comptine et exercices originaux. */
+window.LESSON = EN.lesson({
+  book: "Wonderland Junior A",
+  u: "Unit 1: It's a rhino!",
+  n: 1,
+  t: "It's a rhino!",
+  p: "24 to 29",
+  bg: "garden",
+  talk: [
+    ["Yasmine", "Look! What's this?", "أنظر! ما هذا؟"],
+    ["Adam", "Is it a hippo?", "هل هو فرس نهر؟"],
+    ["Yasmine", "No, it isn't. It isn't a hippo.", "لا، ليس فرس نهر."],
+    ["Adam", "Is it an elephant?", "هل هو فيل؟"],
+    ["Yasmine", "No! It's grey and it's big.", "لا! هو رماديّ وكبير."],
+    ["Adam", "It's a rhino!", "إنّه وحيد القرن!"]],
+  words: [
+    ["🦏", "a rhino", "وحيد القرن"],
+    ["🐘", "an elephant", "فيل"],
+    ["🦛", "a hippo", "فرس النهر"],
+    ["🦓", "a zebra", "حمار وحشيّ"],
+    ["🦁", "a lion", "أسد"],
+    ["🦒", "a giraffe", "زرافة"],
+    ["🦎", "an iguana", "إغوانا"],
+    ["c:#9aa0a8", "grey", "رماديّ"],
+    ["🐋", "big", "كبير"],
+    ["🐜", "small", "صغير"]],
+  say: [
+    ["🦁", "It's a lion.", "إنّه أسد."],
+    ["🐘", "It's an elephant.", "إنّه فيل."],
+    ["❓", "Is it a zebra?", "هل هو حمار وحشيّ؟"],
+    ["👍", "Yes, it is.", "نعم."],
+    ["👎", "No, it isn't.", "لا."],
+    ["🦒", "The giraffe is yellow and brown.", "الزرافة صفراء وبنّيّة."]],
+  text: {t: "At the animal park", parts: [
+    "Look at number one. It's big and it's grey. Is it an elephant? Yes, it is!",
+    "Look at number two. It's black and white. Is it a lion? No, it isn't. It's a zebra.",
+    "Look at number three. It's small and it's green. It's an iguana!"],
+    qa: [["What is number one?", "It's an elephant."], ["What colour is the zebra?", "It's black and white."], ["Is the iguana big?", "No, it isn't. It's small."]]},
+  gram: [
+    "It's a… / It's an…",
+    [["Say", "Ask", "Answer"], ["It's a rhino.", "Is it a rhino?", "Yes, it is."], ["It's an elephant.", "Is it an elephant?", "No, it isn't."]],
+    "It's هي It is مختصرة. للسؤال أقلب الترتيب: Is it…? وأكتب an قبل كلمة تبدأ بـ a, e, i, o, u مثل an elephant و an iguana، وأكتب a في الباقي."],
+  sound: ["حرف h في أوّل hippo يُنطق هاءً، أمّا في rhino فلا يُنطق: نقول راينو.",[["lion", "rhino",false], ["big", "pig",true], ["hat", "cat",true]]],
+  rhyme: ["Big and grey, big and grey,", "Is it a hippo? No, not today!", "Look at the horn, look at the nose,", "It's a rhino! And off it goes!"],
+  pair: [["What's this?", "It's a lion."], ["Is it an elephant?", "Yes, it is."], ["Is it a zebra?", "No, it isn't. It's a giraffe."]],
+  write: ["Write three sentences about an animal.", "أختار حيوانًا وأكتب ثلاث جمل: ما هو، لونه، حجمه.", "It's an elephant. It's grey. It's big."],
+  sort: ["a or an?",["a", "an"], [["elephant", "an"], ["lion", "a"], ["iguana", "an"], ["zebra", "a"], ["hippo", "a"], ["apple", "an"]]],
+  points: [
+    "It's = It is [[إنّه / إنّها]]",
+    "It isn't = It is not [[ليس]]",
+    "a lion, a zebra, a rhino [[a قبل أغلب الكلمات]]",
+    "an elephant, an iguana [[an قبل a, e, i, o, u]]",
+    "To ask: Is it a lion? [[أسأل: هل هو أسد؟]]",
+    "I answer: Yes, it is. / No, it isn't. [[أجيب]]"],
+  quiz: [
+    ["We say “an elephant”.",true,"elephant begins with e: an"],
+    ["We say “a iguana”.",false,"We say: an iguana"],
+    ["A zebra is black and white.",true,"It's black and white."],
+    ["“It isn't” means “It is not”.",true,"isn't = is not"],
+    ["An elephant is small.",false,"An elephant is big."],
+    ["A question begins with “It is”.",false,"A question begins with “Is it”."]],
+  fill: [["Look! It's", "an", "elephant."], ["It's", "a", "zebra."], ["Is it a lion? No, it", "isn't", "."]],
+  tf: [
+    ["The elephant is big and grey.",true,"“It's big and it's grey.”"],
+    ["Number two is a lion.",false,"It's a zebra."],
+    ["The iguana is green.",true,"“It's small and it's green.”"]],
+  mcq: [
+    ["Is it a rhino?",["Yes, it is.", "It's grey.", "Hello!"],0,"We answer: Yes, it is. / No, it isn't."],
+    ["What's this?",["Yes, it is.", "It's a hippo.", "I'm fine."],1,"The question asks for a name."],
+    ["It's ____ iguana.",["a", "an", "is"],1,"iguana begins with i: an"]],
+  drill: [
+    ["1a", "24-25", [
+      ["🦁", "It's ___ lion.",["a", "an"],0],
+      ["🐘", "It's ___ elephant.",["a", "an"],1],
+      ["🦎", "What's this?",["It's an iguana.", "It's a zebra.", "It's a giraffe."],0],
+      ["🦓", "What's this?",["It's a rhino.", "It's a zebra.", "It's a lion."],1],
+      ["🦒", "What's this?",["It's a hippo.", "It's an elephant.", "It's a giraffe."],2],
+      ["🦏", "It ___ a zebra. It's a rhino!",["is", "isn't"],1]]],
+    ["1b", "26-27", [
+      ["🐘", "An elephant is ___.",["grey", "yellow", "green"],0],
+      ["🦓", "A zebra is black and ___.",["brown", "white", "blue"],1],
+      ["🦒", "A giraffe is yellow and ___.",["brown", "grey", "purple"],0],
+      ["🐘", "It's a ___ elephant.",["big", "small"],0],
+      ["🐜", "It's ___.",["big", "small"],1],
+      ["🦏", "It's big and it's grey. Is it a rhino?",["Yes, it is.", "No, it isn't."],0]]],
+    ["1c", "28-29", [
+      ["🦎", "Is it a zebra?",["Yes, it is.", "No, it isn't."],1],
+      ["🍎", "___ it an apple? Yes, it is.",["Is", "It", "Isn't"],0],
+      ["🐱", "Is it a dog? No, it isn't. It's a ___.",["cat", "lion", "fish"],0],
+      ["🐙", "Is it an octopus?",["Yes, it is.", "No, it isn't."],0],
+      ["☂️", "Is it a bag? No. It's an ___.",["egg", "umbrella", "insect"],1],
+      ["🦒", "It isn't green. It isn't purple. It's yellow and brown. What is it?",["It's a hippo!", "It's a giraffe!", "It's a zebra!"],1]]]]
+});
