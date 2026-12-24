@@ -131,7 +131,7 @@ const subs = Object.entries(S.subjects);
 $("years").innerHTML = [[6, "6️⃣", "#ff6b6b"], [5, "5️⃣", "#7c5cff"]].map(([n, e, c]) => {
   const ls = S.lessons.filter(l => UI.has(l, n)), ks = subs.filter(([k]) => ls.some(l => l.subject === k));
   return `<a class="subj reveal" href="annee-${n}/" style="background:${c}"><span class="e" aria-hidden="true">${e}</span><span class="fr">${level(n)}</span><span class="ar">${ks.map(([, s]) => s.name).join("، ")}</span><span class="nb">${nb(ls.length)}</span></a>`;
-}).join("") + `<a class="subj reveal" href="lycee-2/" style="background:#0a7c86"><span class="e" aria-hidden="true">🎓</span><span class="fr">الثانية ثانوي</span><span class="ar">الرياضيات، علوم الحياة والأرض</span><span class="nb">بالفرنسيّة</span></a>`;
+}).join("") + `<a class="subj reveal" href="lycee-2/" style="background:#0a7c86"><span class="e" aria-hidden="true">🎓</span><span class="fr">الثانية ثانوي</span><span class="ar">الرياضيات، الفيزياء، علوم الحياة والأرض</span><span class="nb">بالفرنسيّة</span></a>`;
 $("how").textContent = `في كلّ درس ${Object.keys(S.parts).length === 6 ? "ستّة" : "خمسة"} أجزاء: ` + Object.values(S.parts).map(p => p.e + " " + p.name).join(" · ");
 
 const F = {subject: "", level: "6"};

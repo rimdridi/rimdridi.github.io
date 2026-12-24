@@ -3,6 +3,7 @@
 - `lycee.js`, `lycee.css`, `katex/` : moteur commun. `index.html` : page du niveau, une carte par matière.
 - `<matière>/plan.js` : `LY.matiere({id, nom, icone, c, sous, sections, tomes: [{court, titre, ch: [[id, titre, sous-titre], …]}]})`. `id` = nom du dossier, `c` = couleur foncée (texte blanc lisible dessus), `court` = « Tome 1 » ou `""`.
 - `<matière>/<id>.js` : un chapitre. `LY.page({id, cours: LY.R`…`, ex: LY.R`…`})`. Un chapitre sans fichier s'affiche « Bientôt ».
+- Facultatif : `de: 9` dans une partie de `tomes` = numéro de son premier chapitre (numérotation continue). `<matière>/outils.js` = fonctions de dessin propres à la matière, chargées avant chaque chapitre.
 - `node tools/lycee2.js <matière>` crée les `.html` (jamais à la main). Puis `python3 -m http.server 8123` et `node tools/lycee2-check.js <matière>`.
 
 ## Écrire un chapitre

@@ -4,7 +4,7 @@
   const R = String.raw, prof = "Rim Dridi";
   if (window.document) document.head.append(Object.assign(document.createElement("script"), {src: new URL("../ism.js", document.currentScript.src).href})); // nom en filigrane des feuilles imprimées
   /* Matières : chaque dossier <matière>/ a son plan.js qui appelle LY.matiere({...}) */
-  const matieres = {}, matiere = m => { m.tous = m.tomes.flatMap(t => t.ch.map((c, i) => ({id: c[0], titre: c[1], sous: c[2], tome: t.court, n: i + 1}))); matieres[m.id] = m; };
+  const matieres = {}, matiere = m => { m.tous = m.tomes.flatMap(t => t.ch.map((c, i) => ({id: c[0], titre: c[1], sous: c[2], tome: t.court, n: (t.de || 1) + i}))); matieres[m.id] = m; };
 
   /* ---------- texte : paragraphes, listes « - », **gras**, $formule$, $$formule centrée$$,
      blocs « > » (à retenir), « ! » (attention), « ? » (méthode), tableaux « | a | b | » ---------- */
@@ -94,7 +94,7 @@
     const m = matieres[id]; teinte(m);
     document.title = `${m.nom}, 2e année secondaire – ${prof}`;
     document.body.innerHTML = haut("../") + heros("2<sup>e</sup> année secondaire", m.nom, m.sous) +
-      `<main class="w">${m.tomes.map(t => `<section><h2>${t.titre}</h2><div class="grille">${t.ch.map((c, i) => prets.includes(c[0]) ? `<a class="carte" href="${c[0]}.html"><i>${i + 1}</i><span><b>${c[1]}</b><small>${c[2]}</small></span></a>` : `<div class="carte non"><i>${i + 1}</i><span><b>${c[1]}</b><small>Bientôt</small></span></div>`).join("")}</div></section>`).join("")}</main>` + bas(m);
+      `<main class="w">${m.tomes.map(t => `<section><h2>${t.titre}</h2><div class="grille">${t.ch.map((c, i) => prets.includes(c[0]) ? `<a class="carte" href="${c[0]}.html"><i>${(t.de || 1) + i}</i><span><b>${c[1]}</b><small>${c[2]}</small></span></a>` : `<div class="carte non"><i>${(t.de || 1) + i}</i><span><b>${c[1]}</b><small>Bientôt</small></span></div>`).join("")}</div></section>`).join("")}</main>` + bas(m);
   }
 
   const decoupe = src => src.trim().split(/^# /m).filter(x => x.trim()).map(x => { const i = x.indexOf("\n"); return [x.slice(0, i).trim(), x.slice(i + 1)]; });
