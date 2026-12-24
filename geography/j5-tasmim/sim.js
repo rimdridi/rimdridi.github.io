@@ -1,0 +1,8 @@
+(() => {
+  const Q = [["shatranji", "شوارعها مستقيمة وزواياها قائمة."], ["ishai", "تنطلق الشوارع من المركز وتحيط بها دوائر."], ["tuli", "تتبع المنازل الطريق."], ["atiq", "أنهج ملتوية وجامع في الوسط وسور."]], el = IJ.stage("🛰️ صورة من القمر الصناعي", `<div data-m></div><p style="font-weight:800;text-align:center;font-size:20px">ما تصميم هذه المدينة؟</p><div class="ctrl" data-o></div><div class="say" aria-live="polite" data-f></div>`), $ = k => el.querySelector(`[data-${k}]`);
+  let last, tries = 0, good = 0;
+  const ask = () => { let q; do q = Q[Math.floor(Math.random() * 4)]; while (q === last); last = q; let first = true; $("m").innerHTML = `<div style="transform:rotate(${Math.floor(Math.random() * 4) * 90}deg);max-width:240px;margin:0 auto">${IJ.tasmim(q[0], 240)}</div>`; $("m").querySelector("svg").setAttribute("aria-label", "مخطّط مدينة"); $("f").textContent = tries ? `نتيجتي: ${good} من ${tries}` : "أنظر إلى شكل الشوارع.";
+    $("o").innerHTML = Q.map(([k]) => `<button type="button" class="btn small alt" data-k="${k}">${IJ.PN[k].replace("تصميم ", "")}</button>`).join(""); $("o").querySelectorAll("button").forEach(b => b.onclick = () => { if (b.dataset.k !== q[0]) { first = false; b.disabled = true; $("f").textContent = "❌ ألاحظ اتّجاه الشوارع جيّدًا."; return; } tries++; good += first; $("o").innerHTML = `<button type="button" class="btn small blue">مدينة أخرى</button>`; $("o").firstChild.onclick = ask; $("f").textContent = "✅ " + q[1]; }); };
+  ask();
+})();
+IJ.azwaj("المدينة وتصميمها", [["برشلونة الجديدة", "شطرنجي"], ["ميلانو", "إشعاعي"], ["صفاقس العتيقة", "أنهج ضيّقة"], ["قرية على الطريق", "طولي"], ["زنقة", "نهج مغلق"], ["سور", "أبواب"]]);
