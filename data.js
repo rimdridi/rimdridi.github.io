@@ -38,6 +38,8 @@ window.SITE = {
 
   // مواد السنة الخامسة التي لها صفحة خاصّة (دروس بثلاث مراحل، بلا أجزاء أخرى: seul)
   pages5: {french: "french/5e/"},
+  // صفحة السنة السادسة (annee-6/) : كلّ بطاقة تفتح صفحة المادّة الموجودة (math/ ، history/ ...)
+  pages6: Object.fromEntries(["math", "science", "history", "geography", "civics", "reading", "writing", "french", "english"].map(k => [k, k + "/"])),
 
   // أجزاء كلّ درس، بالترتيب
   parts: {

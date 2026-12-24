@@ -15,7 +15,7 @@
 
   const s = S.subjects[L.subject];
   B.style.setProperty("--c", s.c);
-  B.insertAdjacentHTML("afterbegin", UI.header(`${L.level === 5 ? `<a href="${root}annee-5/">${UI.level(5)}</a> › <a href="${root}annee-5/#${L.subject}">${s.name}</a>` : `<a href="${root}${L.subject}/">${s.name}</a>`} › <span>${esc(L.title)}</span>`) + `
+  B.insertAdjacentHTML("afterbegin", UI.header(`${L.level === 5 ? `<a href="${root}annee-5/">${UI.level(5)}</a> › <a href="${root}annee-5/#${L.subject}">${s.name}</a>` : `<a href="${root}annee-6/">${UI.level(6)}</a> › <a href="${root}${L.subject}/">${s.name}</a>`} › <span>${esc(L.title)}</span>`) + `
     <div class="l-hero"><span class="kicker">${s.e} ${s.name} · ${UI.levels(L)}</span><h1>${esc(L.title)}</h1>
       <p>${{cours: "أقرأ، ألاحظ وأفهم", rappel: "أهمّ ما في الدرس في دقائق", exercices: "أجيب على الشاشة أو أطبع الورقة", correction: "أحاول أوّلًا، ثمّ أقارن إجاباتي", simulation: "ألعب، أجرّب وأكتشف", mudhakkira: "وضعيّات استكشافيّة، استنتاج وتدريبات للاختيار"}[part]}</p>
       <span class="by">${UI.by}</span>

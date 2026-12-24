@@ -85,9 +85,9 @@ window.UI = (() => {
   function subjectPage(key) {
     const s = S.subjects[key], order = (S.plan?.[key] || []).flatMap(u => u.items).filter(x => x.p).map(x => x.lesson), pos = l => (order.indexOf(l.id) + 1) || 99, // ترتيب الكتاب
       ls = S.lessons.filter(l => l.subject === key && has(l, 6)).sort((a, b) => pos(a) - pos(b));
-    document.body.innerHTML = header(`<span>${s.name}</span>`) + `
+    document.body.innerHTML = header(`<a href="${root}annee-6/">${level(6)}</a> › <span>${s.name}</span>`) + `
       <div class="l-hero"><span class="kicker">${s.e} ${s.name} · ${level(6)}</span><h1>دروس ${s.name}</h1><p>${s.sub}</p>
-        <nav class="tabs" aria-label="المواد">${Object.entries(S.subjects).map(([k, x]) => `<a href="${root}${k}/"${k === key ? ' aria-current="page"' : ""}>${x.e} ${x.name}</a>`).join("")}<a href="${root}annee-5/">5️⃣ السنة الخامسة</a></nav></div>
+        <nav class="tabs" aria-label="المواد"><a href="${root}annee-6/">↩️ كلّ المواد</a>${Object.entries(S.subjects).map(([k, x]) => `<a href="${root}${k}/"${k === key ? ' aria-current="page"' : ""}>${x.e} ${x.name}</a>`).join("")}<a href="${root}annee-5/">5️⃣ السنة الخامسة</a></nav></div>
       <main class="page">${S.plan?.[key] ? `<p class="tip">📋 <a href="#plan">${esc(S.planTitles[key])}</a>${S.plan[key + "Kitab"] ? ` · <a href="#kitab">📘 ${esc(S.planTitles[key + "Kitab"])}</a>` : ""}</p>` : ""}<div class="llist">${ls.map(card).join("")}</div><p class="tip">⏳ دروس جديدة في الطريق…</p>${plan(key)}${plan(key + "Kitab", "kitab")}</main>` + footer();
   }
 
@@ -102,7 +102,7 @@ window.UI = (() => {
     const first = ["reading", "writing"], G = [...new Set([...first, ...Object.keys(S.subjects)])].filter(k => S.subjects[k] && full(k)).map(k => ({k, ...S.subjects[k]}));
     const sheet = x => { const s = S.subjects[x.subject]; return `<article class="lcard" style="--c:${s.c}"><div class="pic" aria-hidden="true">${x.icon}</div><div><p class="tags"><span style="background:${s.c}">${s.e} ${s.name}</span><span class="lv">${level(n)}</span></p><h3>${esc(x.title)}</h3><p class="d">${esc(x.desc)}</p><div class="parts"><a href="${esc(abs(x.url))}" style="background:#e34f4f">📄 الورقة</a></div></div></article>`; };
     const block = k => { const [a, b] = of(k); return `${S.plan?.[pk(k)] ? `<p class="tip">📋 <a href="#kitab-${k}">${esc(S.planTitles[pk(k)])}</a></p>` : ""}<div class="llist">${a.map(card).join("")}${b.map(sheet).join("")}</div>`; };
-    const count = g => of(g.k)[0].length, here = `${root}annee-${n}/`;
+    const count = g => of(g.k)[0].length;
     document.body.innerHTML = header(`<a href="#">${level(n)}</a><span id="cr"></span>`) + `
       <div class="l-hero"><span class="kicker" id="kk"></span><h1 id="hh"></h1><p id="pp"></p>
         <nav class="tabs" aria-label="المواد" id="tb"></nav></div>
@@ -113,9 +113,9 @@ window.UI = (() => {
       const h = decodeURIComponent(location.hash.slice(1)), k = h.replace(/^kitab-/, ""), g = G.find(x => x.k === k && !own[k]);
       if (own[k]) return location.replace(root + own[k]);
       document.querySelectorAll("[data-view]").forEach(v => v.hidden = v.dataset.view !== (g?.k || ""));
-      $("cr").textContent = g ? ` › ${g.name}` : ""; $("kk").textContent = `5️⃣ ${level(n)} ابتدائي`;
+      $("cr").textContent = g ? ` › ${g.name}` : ""; $("kk").textContent = `${n}️⃣ ${level(n)} ابتدائي`;
       $("hh").textContent = g ? `${g.e} ${g.name}` : `دروس ${level(n)}`; $("pp").textContent = g ? g.sub : "أختار مادّة لأرى دروسها";
-      $("tb").innerHTML = g ? `<a href="#">↩️ كلّ المواد</a>${G.map(x => `<a href="${to(x.k)}"${x === g ? ' aria-current="page"' : ""}>${x.e} ${x.name}</a>`).join("")}` : `<a href="${here}" aria-current="page">5️⃣ ${level(n)}</a><a href="${root}#lessons">6️⃣ ${level(6)}</a>`;
+      $("tb").innerHTML = g ? `<a href="#">↩️ كلّ المواد</a>${G.map(x => `<a href="${to(x.k)}"${x === g ? ' aria-current="page"' : ""}>${x.e} ${x.name}</a>`).join("")}` : [6, 5].map(x => `<a href="${root}annee-${x}/"${x === n ? ' aria-current="page"' : ""}>${x}️⃣ ${level(x)}</a>`).join("");
       document.title = g ? `${g.name} – ${base}` : base;
       const t = g && h !== g.k && $(h); t ? t.scrollIntoView({behavior: "instant"}) : scrollTo({top: 0, behavior: "instant"});
     };

@@ -56,7 +56,7 @@ Anglais de 5e année : dossiers `english/w-…`, `level: 5`, programme `plan.eng
 5e année : même modèle, mais avec `rendu: main => MD5(main)` et une seule `hissa: {...}` plus courte (`science/mudhakkira5.js`, champs décrits en tête du fichier). Modèle : `science/masadir-daw/`.
 
 ### Niveaux
-`level: 6` = accueil et pages de matière. `level: 5` = page `annee-5/` seulement (cartes des matières, puis `#math`, `#science`, `#reading`, `#writing`…; tout se met à jour depuis `data.js`). `level: 6, also: [5]` = les deux. Ne jamais déplacer un dossier : des liens sont déjà imprimés.
+L'accueil montre les années côte à côte : `annee-6/`, `annee-5/`, `lycee-2/`. `level: 6` = cartes de `annee-6/`, qui ouvrent les pages de matière (`pages6` dans `data.js`). `level: 5` = page `annee-5/` seulement (cartes des matières, puis `#math`, `#science`, `#reading`, `#writing`…; tout se met à jour depuis `data.js`). `level: 6, also: [5]` = les deux. Ne jamais déplacer un dossier : des liens sont déjà imprimés.
 
 ## 3. Règles de contenu
 - Arabe simple, à la première personne (« ألاحظ، أرتّب »), chiffres 0-9, virgule décimale, noms de mois tunisiens (جانفي… ديسمبر).

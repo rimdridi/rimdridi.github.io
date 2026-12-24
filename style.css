@@ -81,6 +81,7 @@ section{padding:70px 0}
 .quote::before{content:"”";position:absolute;top:-30px;right:20px;font-size:90px;color:var(--coral);line-height:1}
 
 .subjects-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.years{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:22px}
 .subj{border:0;cursor:pointer;color:#fff;border-radius:var(--r);padding:24px 12px 20px;text-align:center;font-weight:800;transition:transform .25s;box-shadow:0 8px 0 rgba(0,0,0,.12);position:relative}
 a.subj{text-decoration:none;display:block;padding:28px 12px 22px}
 a.subj .fr{font-size:25px;margin:0;line-height:1.4}
