@@ -37,6 +37,9 @@ Même mise en page que `reading/`, en français et de gauche à droite. `french/
 
 Anglais de 5e année : dossiers `english/w-…`, `level: 5`, programme `plan.english5Kitab` (livre Wonderland Junior A, affiché sur `annee-5/#english`). Mêmes champs, plus `book` (titre du livre) et `drill` : le jeu « My book, page by page », des questions originales dans l'ordre des pages (6 par partie). Aucun personnage ni texte du livre. Modèle : `english/w-u01/`.
 
+### Fiches de sciences, 6e année (modèle choisi par Rim)
+`science/mudhakkira6.js` : titre, cadres, tableau à 5 colonnes et 6 étapes, taux de réussite, carte mentale. Dans `mudhakkira.js`, ajouter aux champs habituels `rendu: main => MD6(main)` et `sessions: [...]` (champs décrits en tête du fichier). Le générateur charge le script. Modèle : `science/wajba/`. `dam` et `aghdhiya` ont des pages écrites à la main : ne pas les régénérer.
+
 ### Niveaux
 `level: 6` = accueil et pages de matière. `level: 5` = page `annee-5/` seulement (cartes des matières, puis `#math`, `#science`, `#arabic`…; tout se met à jour depuis `data.js`). `level: 6, also: [5]` = les deux. Ne jamais déplacer un dossier : des liens sont déjà imprimés.
 
