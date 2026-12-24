@@ -53,6 +53,14 @@ window.SITE = {
   // draft : true = درس نموذجيّ لم تراجعه المعلّمة بعد
   lessons: [
     // ⬇️ أضف درسًا جديدًا هنا
+    {id: "a5q-fidda", subject: "reading", level: 5, icon: "🥯", title: "يحوّل الفضّة ذهبًا: دكّان العمّ سعيد", desc: "صانع فطائر يعمل من الفجر: أميّز ما فعله العمّ سعيد وكيف كان دكّانه.", date: "2026-12-24", dir: "reading/a5q-fidda/", with: ["a5-kana"], draft: true},
+    {id: "a5q-jumhur", subject: "reading", level: 5, icon: "🐯", title: "وصفّق الجمهور: ضحكة أنقذت حياة", desc: "نمر يهجم على مروّضه في السرك: كيف يصنع الوصف التشويق؟", date: "2026-12-24", dir: "reading/a5q-jumhur/", with: ["a5-inna"], draft: true},
+    {id: "a5q-nakhla-1", subject: "reading", level: 5, icon: "👸", title: "النخلة تمضي جنوبًا (1): الأرض ملكة", desc: "الأرض تدعو الأشجار إلى قصرها: أكتشف قصّة عجيبة يتعاقب فيها السرد والوصف والحوار.", date: "2026-12-24", dir: "reading/a5q-nakhla-1/", with: ["a5-nawasikh"], draft: true},
+    {id: "a5q-nakhla-2", subject: "reading", level: 5, icon: "🏜️", title: "النخلة تمضي جنوبًا (2): لم تبقَ إلّا الصحراء", desc: "النخلة تتأخّر فلا يبقى لها غير الصحراء: أتتبّع تحوّل مشاعرها.", date: "2026-12-24", dir: "reading/a5q-nakhla-2/", with: ["a5-nawasikh"], draft: true},
+    {id: "a5q-nakhla-3", subject: "reading", level: 5, icon: "🌴", title: "النخلة تمضي جنوبًا (3): ما أجمل هذا الإقليم!", desc: "الأشجار تزور النخلة فتجد واحة خضراء: أحلّل وصف التمر والواحة.", date: "2026-12-24", dir: "reading/a5q-nakhla-3/", with: ["a5-ajwaf-majzum"], draft: true},
+    {id: "a5q-tashtaki", subject: "reading", level: 5, icon: "😊", title: "كم تشتكي؟: قصيدة تدعو إلى التفاؤل", desc: "شاعر يعدّد كنوز الطبيعة لصديق عابس: أكتشف الوصف الذي يُقنع.", date: "2026-12-24", dir: "reading/a5q-tashtaki/", with: ["a5-inna"], draft: true},
+    {id: "a5q-samaka", subject: "reading", level: 5, icon: "🎣", title: "الطفل والسمكة: أقيّم: فرحة ثمّ شفقة", desc: "أحمد يصطاد أكبر سمكة ثمّ يفكّر في ألمها: أميّز وحدي السرد من الوصف.", date: "2026-12-24", dir: "reading/a5q-samaka/", with: ["a5-nawasikh"], draft: true},
+    {id: "a5q-qarya", subject: "reading", level: 5, icon: "🌇", title: "القرية في المساء: أدمج: عودة بعد سنة", desc: "سعيد يرى قريته عند الغروب: أدمج السرد والوصف والنواسخ في إنتاج نصّ.", date: "2026-12-24", dir: "reading/a5q-qarya/", with: ["a5-nawasikh"], draft: true},
     {id: "a5q-anamil", subject: "reading", level: 5, icon: "🎹", title: "الأنامل المبدعة: من الخوف إلى الإبداع", desc: "تلميذة ترتجف قبل حفل البيانو ثمّ تسحر الحاضرين: أصف الشخصيّة قبل العمل وأثناءه وبعده.", date: "2026-12-24", dir: "reading/a5q-anamil/", with: ["a5-mubtada"], draft: true},
     {id: "a5q-aydi", subject: "reading", level: 5, icon: "🏺", title: "الأيدي الساحرة: من الطين إلى الجرّة", desc: "خالتان تصنعان الفخّار وتزخرفانه: أتتبّع مراحل العمل وأصف الأيدي والأواني.", date: "2026-12-24", dir: "reading/a5q-aydi/", with: ["a5-khabar"], draft: true},
     {id: "a5q-madina", subject: "reading", level: 5, icon: "🚪", title: "في المدينة العتيقة: أبواب كالوجوه", desc: "مهدي يتجوّل بين أزقّة ملتوية وأبواب ملوّنة: أصف مكانًا بأجزائه وبالتشبيه.", date: "2026-12-24", dir: "reading/a5q-madina/", with: ["a5-khabar"], draft: true},
@@ -1117,14 +1125,14 @@ window.SITE = {
         {t: "في انتظار الطبيب (للتقييم) – نجيب محفوظ", p: 101, lesson: "a5q-tabib"},
         {t: "خرجة الربيع (للإدماج) – محمّد صالح الجابري", p: 102, lesson: "a5q-kharja"}]},
       {e: "🎨", unit: "أتبيّن العلاقة بين الوصف والسرد", items: [
-        {t: "يحوّل الفضّة ذهبًا", p: 105, lesson: "a5q-fidda"},
+        {t: "يحوّل الفضّة ذهبًا – عبد المجيد عطيّة", p: 105, lesson: "a5q-fidda"},
         {t: "وصفّق الجمهور", p: 108, lesson: "a5q-jumhur"},
-        {t: "النخلة تمضي جنوبًا (1)", p: 111, lesson: "a5q-nakhla-1"},
-        {t: "النخلة تمضي جنوبًا (2)", p: 114, lesson: "a5q-nakhla-2"},
-        {t: "النخلة تمضي جنوبًا (3)", p: 118, lesson: "a5q-nakhla-3"},
-        {t: "كم تشتكي (قصيدة)", p: 122, lesson: "a5q-tashtaki"},
-        {t: "الطفل والسمكة (للتقييم)", p: 124, lesson: "a5q-samaka"},
-        {t: "القرية في المساء (للإدماج)", p: 125, lesson: "a5q-qarya"}]},
+        {t: "النخلة تمضي جنوبًا (1) – محمّد الغزّي", p: 111, lesson: "a5q-nakhla-1"},
+        {t: "النخلة تمضي جنوبًا (2) – محمّد الغزّي", p: 114, lesson: "a5q-nakhla-2"},
+        {t: "النخلة تمضي جنوبًا (3) – محمّد الغزّي", p: 118, lesson: "a5q-nakhla-3"},
+        {t: "كم تشتكي؟ (قصيدة) – إيليا أبو ماضي", p: 122, lesson: "a5q-tashtaki"},
+        {t: "الطفل والسمكة (للتقييم) – حسن نصر", p: 124, lesson: "a5q-samaka"},
+        {t: "القرية في المساء (للإدماج) – محمود تيمور", p: 125, lesson: "a5q-qarya"}]},
       {e: "💡", unit: "أتبيّن خصائص النصّ التفسيري", items: [
         {t: "مدينة الحمّامات", p: 128, lesson: "a5q-hammamat"},
         {t: "قرطاج", p: 131, lesson: "a5q-qartaj"},
