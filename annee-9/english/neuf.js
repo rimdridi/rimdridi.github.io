@@ -13,7 +13,7 @@
   const esc = t => t.replace(/<[^>]+>/g, "").replace(/\*\*/g, "").replace(/"/g, "&quot;");
   const noms = {"À retenir": "Remember أتذكّر", "Attention": "Be careful أنتبه", "Méthode": "How to do it كيف أفعل؟"};
   // les mots anglais dans une phrase arabe gardent leur sens de lecture
-  const bidi = h => h.split(/(<[^>]+>)/).map(x => x[0] === "<" ? x : x.replace(/[A-Za-z][A-Za-z0-9'’ ,+/-]*[A-Za-z0-9](?:\s?[?!…])?|\b[A-Za-z]\b/g, m => `<bdi dir="ltr">${m}</bdi>`)).join("");
+  const bidi = h => h.split(/(<[^>]+>)/).map(x => x[0] === "<" ? x : x.replace(/\/[^\/\s]{1,4}\/|-?[A-Za-z][A-Za-z0-9'’ ,+/-]*[A-Za-z0-9](?:\s?[?!…])?|\b[A-Za-z]\b/g, m => `<bdi dir="ltr"${m[0] === "/" ? ' style="white-space:nowrap"' : ""}>${m}</bdi>`)).join("");
   const ar = h => h.replace(/\[\[([\s\S]+?)\]\]/g, (_, t) => `<span class="ar x" lang="ar">${bidi(t)}</span>`);
   const mots = h => h.split(/(\[\[[\s\S]+?\]\]|<[^>]+>)/).map(x => /^(<|\[\[)/.test(x) ? x : x.replace(/[\u0621-\u0652]+(?:[ ،]+[\u0621-\u0652]+)*/g, m => tar(m))).join(""); // mots arabes isolés dans une phrase anglaise
   const md = t => ar(mots(LY.md(t))).replace(/<b class="et">([^<]+)<\/b>/g, (_, n) => `<b class="et">${noms[n] || n}</b>`);
@@ -25,7 +25,7 @@
     $$("p,li", zone).forEach(e => {
       if (e.querySelector(".son,p,li,button") || e.closest(".ar,.exp,.q,.barre,.score,header")) return;
       const c = e.cloneNode(true); $$(".ar,.t-ar,s,.et", c).forEach(x => x.replaceWith(""));
-      const t = c.textContent.replace(/\s+/g, " ").trim().replace(/^(\d\. |[a-c]\. |\(\d\) )/, "").replace(/([.?!])? → /g, (_, x) => (x || ".") + " ");
+      const t = c.textContent.replace(/\s+/g, " ").trim().replace(/ ?\(\s*\)/g, "").replace(/^(\d+\. |[a-hA-D]\. |[a-h], picture \d\. |\(\d\) )/, "").replace(/([.?!])? → /g, (_, x) => (x || ".") + " ");
       if (t.split(" ").length < 3 || /\.\.|\(\d|___|\/|=|\+|…|\(paragraph|[ء-ي]/.test(t)) return;
       const b = " " + son(t), a = e.querySelector(".ar"); a ? a.insertAdjacentHTML("beforebegin", b) : e.insertAdjacentHTML("beforeend", b); });
   }
