@@ -20,3 +20,5 @@ figcaption{color:var(--soft);font-size:17px}
 .pt{display:none!important}
 @media(max-width:600px){.mm{font-size:.92em}.page{padding:18px 13px 50px}.ex>summary{padding:11px 14px}.ex>div{padding:2px 14px 6px}}
 @media print{.page .pt{display:block!important;font-size:24px;text-align:center;margin:0 0 10px}.nav9,.tip{display:none}.ex{border:1px solid #bbb;border-radius:8px;margin:0 0 8px}.ex>summary{list-style:none;break-after:avoid}.ex figure,.ex .tw{break-inside:avoid}.page{padding:0}}
+/* الجداول العريضة لا تُقطع عند الطباعة */
+@media print { .tw { overflow: visible; } .tbl th, .tbl td { padding: 4px 5px; font-size: 11.5px; } }
