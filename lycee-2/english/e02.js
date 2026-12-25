@@ -59,7 +59,7 @@ Good adverts do **not only** inform, they **also** sell.
 | an advertising on TV | an **advert** on TV |
 | the most fast | the **fastest** |
 | Don’t to wait! | **Don’t wait!** |
-| the publicity (for un spot) | the **advert** |`,
+| a publicity for shoes | an **advert** for shoes |`,
   rep: [
     ["=", "Stage One: Speaking"],
     ["Discuss the statements", "44", "The functions and benefits of advertising", "Choose one statement and explain it with an example.",

@@ -32,7 +32,7 @@ EL.page({id: "l30", pages: "page 162",
       ["Where is the stress?", LY.R`| Ending | The stress is… | Example |
 | -tion, -sion | just before the ending | edu**CA**tion |
 | -ic, -ical | just before the ending | scien**TI**fic |
-| -ity | on the syllable before | avail**a**BILity |
+| -ity | on the syllable before | availa**BI**lity |
 
 [[النبرة تأتي قبل اللواحق tion و ic و ity مباشرة.]]`]],
     astuce: LY.R`? In a gap exercise, first look at the **words around** the gap. They tell you the type: noun, verb, adjective or preposition.
@@ -86,11 +86,9 @@ There are really two extra words: **programs** and **addicted**.`],
       LY.R`- **have taught**: from the past until now
 - **witnessed**: a finished time
 - **can**: today
-- **filled**: filled of doesn’t exist, but **filled with** does. The book has “of”, and **full** is the only word that goes with of.
+- **full**: the next word is **of**, and we say full **of** but filled **with**
 - **were rapidly followed**: passive with by
-- **using**: how? by using email
-
-! So for the fourth gap, the answer is **full** if you keep “of”.`],
+- **using**: how? by using email`],
     ["Exercise 4", "162", "How to read a lesson", "After can and don’t, use the base verb. Two answers are not verbs.",
       LY.R`1 **read** (or are reading), 2 **reach**, 3 **marking**, 4 **use**, 5 **choose**, 6 **significant**, 7 **don’t overdo**, 8 **better**.`],
     ["Exercise 5", "163", "Four headings", "Some words can go in two columns.",
