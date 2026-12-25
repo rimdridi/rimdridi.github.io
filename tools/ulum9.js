@@ -1,4 +1,5 @@
-/* node tools/ulum9.js : crée les pages HTML de annee-9/ulum/ à partir de plan.js et des leçons <id>.js présentes. */
+/* node tools/ulum9.js : crée les pages HTML de annee-9/ulum/ à partir de plan.js et des leçons <id>.js présentes.
+   Facultatif : t<n>-rusum.js = dessins communs aux leçons du thème n, chargé avant chaque leçon. */
 const fs = require("fs"), path = require("path"), D = path.join(__dirname, "../annee-9/ulum/"), v = Date.now().toString(36);
 global.window = global; eval(fs.readFileSync(D + "ulum.js", "utf8")); eval(fs.readFileSync(D + "plan.js", "utf8"));
 const prets = UL.tous().filter(c => fs.existsSync(`${D}${c.id}.js`)), ids = JSON.stringify(prets.map(c => c.id));
@@ -29,5 +30,5 @@ ${corps}
 </html>
 `;
 fs.writeFileSync(D + "index.html", page("علوم الحياة والأرض، السنة التاسعة", "علوم الحياة والأرض، السنة التاسعة أساسي: شرح الدروس وإصلاح تمارين الكتاب.", "<script>UL.index();</script>"));
-for (const c of prets) fs.writeFileSync(`${D}${c.id}.html`, page(`${c.t} – علوم السنة التاسعة`, `${c.t}: ${c.s}. شرح الدرس وإصلاح التمارين، السنة التاسعة أساسي.`, `<script src="${c.id}.js?v=${v}"></script>`, 1));
+for (const c of prets) fs.writeFileSync(`${D}${c.id}.html`, page(`${c.t} – علوم السنة التاسعة`, `${c.t}: ${c.s}. شرح الدرس وإصلاح التمارين، السنة التاسعة أساسي.`, `${fs.existsSync(`${D}${c.id.slice(0, 2)}-rusum.js`) ? `<script src="${c.id.slice(0, 2)}-rusum.js?v=${v}"></script>\n` : ""}<script src="${c.id}.js?v=${v}"></script>`, 1));
 console.log("•", prets.length + "/" + UL.tous().length, prets.map(c => c.id).join(" "));
