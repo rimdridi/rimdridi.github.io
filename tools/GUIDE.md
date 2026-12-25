@@ -4,6 +4,7 @@ Site statique, sans build. `main` est publié par GitHub Pages. Dépôt public :
 
 ## 1. Travailler à plusieurs
 - `git pull --rebase origin main` avant chaque push, puis `git push origin HEAD:main`. Jamais de force-push.
+- **L'historique a été réécrit le 25 décembre 2026** (anciennes مذكّرات lisibles retirées). Un clone d'avant cette date ne doit plus servir : cloner de nouveau, ou, sans travail en cours, `git fetch origin main && git reset --hard origin/main`. Jamais de `pull --rebase`, de `merge` ni de push depuis un ancien historique : les fichiers retirés reviendraient. Test : `git log --oneline -- history/uthmani/mudhakkira.js` ne doit rien afficher.
 - Chacun ne touche que ses dossiers de leçon. Fichiers partagés (`data.js`, `site.js`, `lesson.js`, `derasat.js`, `kharaet.js`, `*.css`) : modifications minimes, poussées vite. En cas de conflit dans `data.js`, garder les lignes des deux côtés.
 - Une carte ou une simulation propre à une leçon va dans son dossier (`sim.js`), pas dans les fichiers partagés.
 
