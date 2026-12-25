@@ -19,6 +19,21 @@ ${FR.mots([
   ["un espalier", "arbre fruitier qui pousse contre un mur", "Les pêches mûrissent sur l’espalier."]
 ])}
 
+# Écouter le texte
+
+Je suis le texte des yeux pendant l’écoute, puis je le lis moi-même à voix haute. Un clic sur une phrase la répète.
+
+${FR.texte("Gustave Flaubert, Madame Bovary, 1857 (domaine public)", [
+  "– Que tu es charmante ! dit-il en la saisissant dans ses bras.",
+  "– Vrai ? fit-elle avec un rire de volupté. M’aimes-tu ? Jure-le donc !",
+  "– Si je t’aime ! si je t’aime ! mais je t’adore, mon amour !",
+  "La lune, toute ronde et couleur de pourpre, se levait à ras de terre, au fond de la prairie. Elle montait vite entre les branches des peupliers, qui la cachaient de place en place, comme un rideau noir, troué. Puis elle parut, éclatante de blancheur, dans le ciel vide qu’elle éclairait ; et alors, se ralentissant, elle laissa tomber sur la rivière une grande tache, qui faisait une infinité d’étoiles ; et cette lueur d’argent semblait s’y tordre jusqu’au fond, à la manière d’un serpent sans tête couvert d’écailles lumineuses. Cela ressemblait aussi à quelque monstrueux candélabre, d’où ruisselaient, tout du long, des gouttes de diamant en fusion. La nuit douce s’étalait autour d’eux ; des nappes d’ombre emplissaient les feuillages. Emma, les yeux à demi clos, aspirait avec de grands soupirs le vent frais qui soufflait. Ils ne se parlaient pas, trop perdus qu’ils étaient dans l’envahissement de leur rêverie. La tendresse des anciens jours leur revenait au cœur, abondante et silencieuse comme la rivière qui coulait, avec autant de mollesse qu’en apportait le parfum des seringas, et projetait dans leur souvenir des ombres plus démesurées et plus mélancoliques que celles des saules immobiles qui s’allongeaient sur l’herbe. Souvent quelque bête nocturne, hérisson ou belette, se mettant en chasse, dérangeait les feuilles, ou bien on entendait par moments une pêche mûre qui tombait toute seule de l’espalier.",
+  "– Ah ! la belle nuit ! dit Rodolphe.",
+  "– Nous en aurons d’autres ! reprit Emma."
+])}
+
+? Pour bien lire : je marque une courte pause à la virgule, une pause plus longue au point, et je monte la voix aux questions.
+
 # Comprendre le texte
 
 **L’idée générale.** Deux amoureux se parlent un instant, puis se taisent devant un beau paysage de nuit. La nature les fait rêver, mais certains détails annoncent que leur amour finira mal.
