@@ -16,6 +16,6 @@ N9.activites = o => {
   D.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
     if (b.classList.contains("son")) return dire(b);
     if (b.dataset.v) { b.closest(".sol").querySelector(b.dataset.v === "i" ? ".indice" : ".rep").hidden = false; b.hidden = true; } });
-  $$(".rep").forEach(voix);
+  $$(".rep").forEach(voix); $$(".rep .son").forEach(b => b.dataset.dit.trim().endsWith(":") && b.remove()); // un titre ne se lit pas
   if (location.hash.length > 1) $(location.hash.slice(1))?.scrollIntoView();
 };
