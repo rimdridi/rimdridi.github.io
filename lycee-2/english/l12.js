@@ -97,7 +97,7 @@ These linkers introduce a **result**. The cause comes before.
 
 ! Spelling: disast**e**r, but disast**r**ous: the letter **e** disappears.`],
     ["The symbols", "74", "Do you know these symbols?", "You see them in a bank.",
-      LY.R`They are the signs of currencies, the money of different countries. The best known are **$** for the dollar, **£** for the pound sterling, **€** for the euro and **¥** for the yen.`],
+      LY.R`They are the signs of currencies, the money of different countries. The best known are **€** for the euro, **£** for the pound sterling, **€** for the euro and **¥** for the yen.`],
     ["=", "Language Practice"],
     ["The underlined word", "75", "The word therefore", "Is it a verb, a noun or a word that links ideas?",
       LY.R`- It is a **linker** (a conjunctive adverb).
