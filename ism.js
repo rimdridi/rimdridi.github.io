@@ -23,7 +23,10 @@
     // ورقة من عدّة صفحات : عنصر ثابت يعيده المتصفّح في كلّ صفحة مطبوعة
     // (HTML et non SVG : Chrome perd les transformations d'un SVG fixe répété sur plusieurs pages)
     if (!D.querySelector("body>.ism-p")) D.body.insertAdjacentHTML("beforeend", `<div class="ism ism-p" aria-hidden="true">${spots.map(([x, y]) => `<b style="left:${(x / W * 100).toFixed(1)}%;top:${(y / H * 100).toFixed(1)}%">${name}</b>`).join("")}</div>`);
-    D.querySelectorAll(".sheet,.fiche").forEach(e => { if (getComputedStyle(e).position === "static") e.style.position = "relative"; e.classList.add("ism-s"); });
+    // على الشاشة : كامل صفحة الدرس، إلّا القوائم والمحاكيات. وإلّا فالأوراق وحدها
+    const B = D.body.dataset, m = D.querySelector("main"), all = m && !B.subject && !B.level && B.part !== "simulation" && B.part !== "khas";
+    if (all) D.querySelectorAll("main .ism-s").forEach(e => e.classList.remove("ism-s"));
+    (all ? [m] : D.querySelectorAll(".sheet,.fiche")).forEach(e => { if (getComputedStyle(e).position === "static") e.style.position = "relative"; e.classList.add("ism-s"); });
   };
   D.readyState === "complete" ? put() : addEventListener("load", put);
   addEventListener("beforeprint", put);

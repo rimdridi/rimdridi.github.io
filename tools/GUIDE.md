@@ -25,6 +25,8 @@ Modèle complet (matières sociales) : `history/uthmani/`. Modèle de maths : `m
 - Ne jamais écrire le mot de passe ni le texte d'une fiche dans le dépôt, un message de commit ou une page. `qufl.js` ouvre les fiches ; `site.js` ne montre leur lien que sur un appareil déverrouillé (page `suivi.html`).
 - `rebase` : si git signale un conflit « deleted by them » sur un `mudhakkira.js`, garder la suppression (`git rm`), après avoir copié sa version dans le dossier du projet et rechiffré.
 
+- Liste des fiches par année et par matière : `khas/mudhakkirat.html`, tirée de `lessons` et `plan` (rien à faire pour une nouvelle fiche). Un bouton « 📒 مذكّراتي » y mène depuis chaque page, sur un appareil déverrouillé seulement.
+
 ### Coin privé de l'enseignante (`khas/`) : التوازيع et autres documents
 - Même mot de passe, une seule saisie par appareil. `khas/#<nom>` ouvre un document, `khas/` en donne la liste (elle aussi chiffrée). Lien dans `suivi.html` une fois l'appareil déverrouillé.
 - `node tools/khas.js <nom> <source.html> "<titre>" "<groupe>"` : chiffre et ajoute ou met à jour ; `--remove <nom>` ; `--list`. `<nom>` : lettres latines, chiffres et tirets, il est visible dans le dépôt. La source reste hors du dépôt ; une copie va dans `mudhakkirat/khas/` du dossier du projet.
@@ -65,7 +67,7 @@ L'accueil montre les années côte à côte : `annee-6/`, `annee-5/`, `lycee-2/`
 - **Calculs de droite à gauche, comme dans le manuel** : premier terme à droite, puis l'opérateur, le terme suivant, « = », et le résultat à gauche. Les chiffres d'un nombre gardent leur ordre. Écrire dans l'ordre logique (`18 ÷ 6 = 3`, `2 < 5`), avec une espace de chaque côté de l'opérateur : `site.js`, `handasa.js` et `waraqa.js` font le reste, y compris dans les `<text>` des SVG, et le navigateur retourne `<` et `>`. Ne jamais mettre `dir="ltr"` autour d'un calcul ; pour isoler : `<bdi dir="rtl">`. Avec des lettres latines ou π, entourer l'opérateur de `&rlm;`. Les opérations posées (`.mono`) et les tableaux de numération restent en `ltr`, signe à gauche.
 - L'en-tête des مذكّرات (nom, école, « الدائرة: أريانة ») vient de `teacher` dans `data.js`, via `UI.who` ; en français, de `french/adawat.js`. Ne pas l'écrire dans une fiche.
 - Le nom de l'enseignante est ajouté automatiquement (`teacher` dans `data.js`, par `site.js` et `waraqa.js`). Ne pas l'écrire à la main.
-- Le nom en filigrane (écran, impression, PDF) vient de `ism.js`, chargé par `site.js`, `waraqa.js` et `lycee-2/lycee.js` : rien à faire dans une page qui utilise l'un d'eux. Page autonome : ajouter `<script src="…/ism.js"></script>` à la fin. Nom en arabe si `<html lang="ar">`, sinon « Rim Dridi ». Ne pas définir d'autre `::after` sur `.sheet` et `.fiche`. Un PDF ajouté au site doit être produit depuis une de ces pages, pour porter le nom.
+- Le nom en filigrane (écran, impression, PDF) vient de `ism.js`, chargé par `site.js`, `waraqa.js` et `lycee-2/lycee.js` : rien à faire dans une page qui utilise l'un d'eux. Page autonome : ajouter `<script src="…/ism.js"></script>` à la fin. Nom en arabe si `<html lang="ar">`, sinon « Rim Dridi ». Ne pas définir d'autre `::after` sur `main`, `.sheet` et `.fiche`. Un PDF ajouté au site doit être produit depuis une de ces pages, pour porter le nom.
 - Grands nombres : écrire `17 564 406` avec des espaces simples, `site.js` et `waraqa.js` corrigent l’ordre d’affichage.
 - Titres `short` courts (une ligne sur la feuille A4).
 

@@ -153,3 +153,6 @@ html[dir=ltr] .quote::before{right:auto;left:20px;content:"“"}
 .logo .bubble{overflow:hidden;background:#ffe3ee;border:3px solid var(--coral)}.logo .bubble{position:relative}.logo .bubble img{position:absolute;left:-15px;top:-6px;width:68px;height:68px;max-width:none}
 @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
 .eq{direction:rtl;unicode-bidi:isolate;display:inline-block;max-width:100%}
+
+.memos{background:#ffc93c;color:var(--ink);text-decoration:none;font-weight:800;border-radius:99px;padding:6px 16px;white-space:nowrap}
+@media (max-width:640px){.topbar .wrap>.memos{margin-inline-start:auto}.topbar .wrap:has(>.memos) .crumbs{order:3;width:100%;margin:0}}

@@ -71,9 +71,10 @@ window.UI = (() => {
 
   const discCard = d => `<a class="dcard" href="${root}decouvertes/${d.id}/" style="--c:${d.c}"><span class="e" aria-hidden="true">${d.icon}</span><span class="k2">${esc(d.kind)}</span><b>${esc(d.title)}</b><span>${esc(d.desc)}</span></a>`;
 
+  const memos = `<a class="memos no-print" href="${root}khas/mudhakkirat.html">📒 مذكّراتي</a>`; // على جهاز الأستاذة فقط
   const header = (crumbs = "") => `<header class="topbar"><div class="wrap">
     <a class="logo" href="${root}"><span class="bubble"><img src="${root}portrait.svg" alt=""></span> قسم الأستاذة ريم</a>
-    ${crumbs ? `<nav class="crumbs" aria-label="المسار"><a href="${root}">الرئيسيّة</a> › ${crumbs}</nav>` : ""}</div></header>`;
+    ${crumbs ? `<nav class="crumbs" aria-label="المسار"><a href="${root}">الرئيسيّة</a> › ${crumbs}</nav>` : ""}${mine ? memos : ""}</div></header>`;
   const footer = () => `<footer><p class="stars">★ ★ ★</p><p><b>قسم الأستاذة ريم الدريدي</b></p>
     <p>مدرسة بلال الابتدائية – المنزه 6 – أريانة – تونس</p><p><a href="${root}suivi.html">فضاء الأستاذة ريم الدريدي</a></p></footer>`;
 
@@ -143,7 +144,7 @@ window.UI = (() => {
     const m = document.querySelector("main"); if (!m) return; eqDom(m); nbDom(m); svgDom(m);
     new MutationObserver(r => new Set(r.map(x => x.target.nodeType === 1 ? x.target : x.target.parentElement)).forEach(e => e?.isConnected && (eqDom(e), nbDom(e), svgDom(e)))).observe(m, {childList: true, subtree: true, characterData: true});
   }
-  const init = () => { if (mine) document.querySelectorAll('a[href="mudhakkira.html"][hidden]').forEach(a => a.hidden = false); sign(); watch(); };
+  const init = () => { if (mine) document.querySelectorAll('a[href="mudhakkira.html"][hidden]').forEach(a => a.hidden = false); if (mine) document.querySelector(".topbar .menu")?.insertAdjacentHTML("afterbegin", memos); sign(); watch(); };
   document.readyState === "loading" ? addEventListener("DOMContentLoaded", init) : init();
 
   return {S, nb, by, who, eq, root, esc, level, levels, has, day, abs, partUrl, seen, mark, card, discCard, header, footer, subjectPage, levelPage};

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>المذكّرات حسب المواد – الأستاذة ريم الدريدي</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📒</text></svg>">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../lesson.css">
+<style>
+.mq{display:block;width:100%;max-width:520px;margin:0 auto 14px;font:inherit;font-size:19px;padding:12px 20px;border:3px solid #cfd6ee;border-radius:99px;box-sizing:border-box}
+.ml{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:10px}
+.ml a{display:flex;align-items:center;gap:12px;min-height:56px;box-sizing:border-box;padding:8px 16px;background:#fff;border:2px solid var(--c);border-inline-start-width:8px;border-radius:14px;color:var(--ink);text-decoration:none;font-weight:700;line-height:1.4}
+.ml a:hover,.ml a:focus-visible{background:#fff6d8}.ml i{font-style:normal;font-size:26px}.ml small{display:block;color:var(--soft);font-weight:400}
+.mu{margin:18px 0 8px;font-size:20px;color:var(--soft)}
+</style>
+</head>
+<body data-part="khas">
+<main class="page" style="max-width:1100px"></main>
+<script src="../data.js"></script>
+<script src="../site.js"></script>
+<script src="../qufl.js"></script>
+<script>
+// المذكّرات حسب السنة والمادّة : #6-history. القائمة من data.js (العناوين فقط)، والمذكّرات نفسها مشفّرة
+{
+  const main = document.querySelector("main"), {S, esc, root, nb, level, has, partUrl} = UI;
+  document.body.insertAdjacentHTML("afterbegin", UI.header(`<a href="${root}suivi.html">فضاء الأستاذة ريم الدريدي</a> › <a href="#">المذكّرات</a>`));
+  document.body.insertAdjacentHTML("beforeend", UI.footer());
+  const of = (n, k) => S.lessons.filter(l => l.subject === k && has(l, n) && l.dir && !l.seul), subs = n => [...new Set(["reading", "writing", ...Object.keys(S.subjects)])].filter(k => of(n, k).length);
+  const plain = t => t.normalize("NFD").replace(/[\u064B-\u0655\u0670]/g, "").replace(/ى/g, "ي").replace(/ة/g, "ه").toLowerCase();
+  const item = (l, sub) => `<li style="--c:${S.subjects[l.subject].c}"><a href="${esc(partUrl(l, "mudhakkira"))}"><i aria-hidden="true">${esc(l.icon || S.subjects[l.subject].e)}</i><span><bdi>${esc(l.title)}</bdi>${sub ? `<small>${sub}</small>` : ""}</span></a></li>`;
+  const ul = (a, f) => `<ul class="ml">${a.map(l => item(l, f?.(l))).join("")}</ul>`;
+  // ترتيب الكتاب ومحاوره
+  const units = (n, k) => {
+    const ls = of(n, k), left = new Set(ls), P = S.plan || {}, out = [];
+    (n === 6 ? P[k + "Kitab"] || P[k] || [] : P[`${k}${n}Kitab`] || []).forEach(u => { const a = [...new Set(u.items.map(x => ls.find(l => l.id === x.lesson)))].filter(l => left.delete(l)); if (a.length) out.push([u.unit, a]); });
+    if (left.size) out.push([out.length ? "مذكّرات أخرى" : "", [...left]]); return out;
+  };
+  const home = () => {
+    main.innerHTML = `<h1 style="text-align:center">📒 المذكّرات حسب المواد</h1><input type="search" class="mq" placeholder="🔍 أبحث عن مذكّرة بعنوان الدرس" aria-label="أبحث عن مذكّرة"><div id="r" aria-live="polite"></div><div id="g">${[6, 5].map(n => `<h2>${n}️⃣ ${level(n)}</h2><div class="lvgrid" style="max-width:none">${subs(n).map(k => { const s = S.subjects[k], c = of(n, k).length; return `<a class="subj" href="#${n}-${k}" style="background:${s.c}"><span class="e" aria-hidden="true">${s.e}</span><span class="fr">${s.name}</span><span class="nb">${c} ${c < 11 ? "مذكّرات" : "مذكّرة"}</span></a>`; }).join("")}</div>`).join("")}</div>`;
+    const q = main.querySelector(".mq"), all = [6, 5].flatMap(n => subs(n).flatMap(k => of(n, k).filter(l => l.level === n)));
+    q.oninput = () => { const v = plain(q.value.trim()); main.querySelector("#g").hidden = !!v; const a = v ? all.filter(l => plain(l.title + " " + l.desc).includes(v)) : []; main.querySelector("#r").innerHTML = !v ? "" : a.length ? ul(a.slice(0, 60), l => `${S.subjects[l.subject].name} · ${UI.levels(l)}`) : '<p class="empty">لا توجد مذكّرة مطابقة. أجرّب كلمة أخرى.</p>'; };
+  };
+  const show = () => {
+    if (!QUFL.on()) return QUFL.form(main, () => location.reload());
+    const [n, k] = location.hash.slice(1).split("-"), s = S.subjects[k];
+    if (!s || !subs(+n).includes(k)) home();
+    else main.innerHTML = `<nav class="tabs" aria-label="المواد" style="margin:0 0 20px"><a href="#">↩️ كلّ المذكّرات</a>${subs(+n).map(x => `<a href="#${n}-${x}"${x === k ? ' aria-current="page"' : ""}>${S.subjects[x].e} ${S.subjects[x].name}</a>`).join("")}</nav><h1>${s.e} ${s.name} · ${level(+n)}</h1>${units(+n, k).map(([t, a]) => (t ? `<h2 class="mu"><bdi>${esc(t)}</bdi></h2>` : "") + ul(a)).join("")}`;
+    scrollTo(0, 0);
+  };
+  addEventListener("hashchange", show); show();
+}
+</script>
+</body>
+</html>

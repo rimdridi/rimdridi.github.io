@@ -28,7 +28,7 @@
       if (x) {
         main.innerHTML = back + `<div id="khas">${html}</div>`;
         main.querySelectorAll("#khas script").forEach(s => { const n = document.createElement("script"); [...s.attributes].forEach(a => n.setAttribute(a.name, a.value)); n.text = s.text; s.replaceWith(n); }); window.ISM?.();
-      } else main.innerHTML = '<h1 style="text-align:center">🗂️ ركن الأستاذة</h1><p class="tip">هذه الصفحات لا يراها إلّا من فتح الفضاء بكلمة السرّ.</p>' + ([...new Set(list.map(x => x.group))].map(g => `<h2>${esc(g)}</h2><div class="actions" style="justify-content:flex-start">${list.filter(x => x.group === g).map(x => `<a class="btn" href="#${esc(x.name)}">${esc(x.title)}</a>`).join("")}</div>`).join("") || '<p class="tip">⏳ لا توجد صفحات بعد.</p>');
+      } else main.innerHTML = '<h1 style="text-align:center">🗂️ ركن الأستاذة</h1><p class="tip">هذه الصفحات لا يراها إلّا من فتح الفضاء بكلمة السرّ.</p><h2>المذكّرات</h2><div class="actions" style="justify-content:flex-start"><a class="btn mint" href="mudhakkirat.html">📒 المذكّرات حسب المواد</a></div>' + ([...new Set(list.map(x => x.group))].map(g => `<h2>${esc(g)}</h2><div class="actions" style="justify-content:flex-start">${list.filter(x => x.group === g).map(x => `<a class="btn" href="#${esc(x.name)}">${esc(x.title)}</a>`).join("")}</div>`).join("") || '<p class="tip">⏳ لا توجد صفحات بعد.</p>');
       scrollTo(0, 0);
     } catch (e) { if (e.message === "net") main.innerHTML = '<p class="tip">تعذّر تحميل الصفحة. أتثبّت من الإنترنت ثمّ أعيد فتحها.</p>'; else QUFL.lock().finally(() => QUFL.form(main, show)); }
   };
