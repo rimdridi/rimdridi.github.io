@@ -51,7 +51,7 @@ window.D9 = (() => {
     const ex = cut(src).map(([t, s]) => { const [n, p, ti] = t.split(" | "); return `<details class="ex" id="t${n}"><summary>تمرين ${n}<em>ص ${p}</em>${il(ti)}</summary><div>${md(s)}</div></details>`; });
     document.body.innerHTML = UI.header(`${base} › <a href="index.html">الرياضيات</a> › <span>${c[1]}</span>`) + `
       <div class="l-hero"><span class="kicker">📐 الباب ${i + 1}</span><h1>${c[1]}</h1><p>إصلاح تمارين الكتاب، ص ${c[3]}</p></div>
-      <main class="page"><h2 class="pt">${c[1]} : إصلاح التمارين، ص ${c[3]}</h2><p class="tip">أراجع «أحوصل» في الكتاب ص ${c[4]}، أحاول التمرين وحدي، ثمّ أفتح الإصلاح.</p>
+      <main class="page"><h2 class="pt">${c[1]} : إصلاح التمارين، ص ${c[3]}</h2><p class="tip">${c[4] ? `أراجع «أحوصل» في الكتاب ص ${c[4]}، ` : ""}أحاول التمرين وحدي، ثمّ أفتح الإصلاح.</p>
       <div class="actions"><button class="btn small blue" type="button" id="all">أفتح الكلّ</button><button class="btn small mint" type="button" id="pr">🖨️ أطبع الإصلاح</button></div>
       ${ex.join("")}<nav class="nav9">${link(all[i - 1], t => "→ " + t)}${link(all[i + 1], t => t + " ←")}</nav></main>` + UI.footer();
     const D = $$(".ex"), B = $("#all"), open = v => { D.forEach(d => d.open = v); B.textContent = v ? "أغلق الكلّ" : "أفتح الكلّ"; };
