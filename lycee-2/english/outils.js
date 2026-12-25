@@ -2,7 +2,7 @@
    Textes en Markdown de lycee.js (LY.md). [[نص]] = aide arabe cachée derrière un bouton.
    { id, pages, but: [ce que l'élève saura faire],
      mots: [[mot, phonétique, sens arabe, exemple, traduction de l'exemple]],
-     texte: { idee, parties: [[titre, explication]], astuce },
+     texte: { idee, parties: [[titre, explication]], astuce, avant, titre, intro (facultatifs : noms des étapes 1 et 2, phrase d’introduction) },
      regle: LY.R`# titre …`,
      rep: [["=", groupe] | [numéro, page, titre, indice, réponse]],
      ecrire: { sujet, etapes: [], phrases: [[anglais, arabe]], modele },
@@ -84,7 +84,7 @@
   function page(o) {
     const [mid, prets] = LY.ici, m = LY.matieres[mid], tous = m.tous.filter(c => prets.includes(c.id)), i = tous.findIndex(c => c.id === o.id), c = tous[i];
     const nom = c.id[0] === "l" ? `Lesson ${c.n}` : `${c.tome} ${c.n}`, lien = (d, t) => d ? `<a href="${d.id}.html">${t(d)}</a>` : "<span></span>";
-    const etapes = ["Before you read", "Understand the text", "The grammar", "Answers to the exercises", "Write", "Summary and quiz"];
+    const etapes = [o.texte.avant || "Before you read", o.texte.titre || "Understand the text", "The grammar", "Answers to the exercises", "Write", "Summary and quiz"];
     const sec = (n, h) => `<section id="s${n}"><h2>${n}. ${etapes[n - 1]}</h2>${h}</section>`;
     const regle = o.regle.trim().split(/^# /m).filter(x => x.trim()).map(x => { const k = x.indexOf("\n"); return `<article><h3>${li(x.slice(0, k))}</h3>${md(x.slice(k + 1))}</article>`; }).join("");
     const rep = o.rep.map(r => r[0] === "=" ? `<h3 class="gp">${r[1]}</h3>` : `<details class="ex" id="ex-${r[0].replace(/\W+/g, "-").toLowerCase()}-p${r[1]}"><summary><b>${r[0]}</b> <em>p. ${r[1]}</em> <span>${li(r[2])}</span></summary><div class="sol"><div class="indice"><b>Hint.</b> ${li(r[3])}</div><div class="rep"><button type="button" class="act voir">I tried. Show the answer</button><div class="cache" hidden>${md(r[4])}</div></div></div></details>`).join("");
@@ -97,7 +97,7 @@
         <ol class="som six">${etapes.map((t, k) => `<li><a href="#s${k + 1}">${t}</a></li>`).join("")}</ol>
         <div class="barre"><button type="button" class="act vite"></button><button type="button" class="act" id="toutar" lang="ar" dir="rtl" aria-pressed="false">إظهار كلّ الشرح العربي</button></div></section>
       ${sec(1, `<p class="intro">Learn these words first. Listen, repeat, then read the example.</p><div class="mots">${o.mots.map(w => `<div class="mot"><div><b>${w[0]}</b><span class="ph">/${w[1]}/</span>${son(w[0])}<span class="sens" lang="ar" dir="rtl">${w[2]}</span></div><p>${w[3]}</p>${ar(`[[${w[4]}]]`)}</div>`).join("")}</div>`)}
-      ${sec(2, `<p class="intro">Read the text in your book first. Then come back: this is an explanation, not the text.</p><article><h3>The main idea</h3>${md(o.texte.idee)}</article>${o.texte.parties.map(p => `<article><h3>${p[0]}</h3>${md(p[1])}</article>`).join("")}${o.texte.astuce ? md(o.texte.astuce) : ""}`)}
+      ${sec(2, `<p class="intro">${o.texte.intro || "Read the text in your book first. Then come back: this is an explanation, not the text."}</p><article><h3>The main idea</h3>${md(o.texte.idee)}</article>${o.texte.parties.map(p => `<article><h3>${p[0]}</h3>${md(p[1])}</article>`).join("")}${o.texte.astuce ? md(o.texte.astuce) : ""}`)}
       ${sec(3, regle)}
       ${sec(4, `<p class="intro">Do each exercise on paper first. Open it here, read the hint, try again, then show the answer.</p>${rep}`)}
       ${sec(5, `<article><h3>Your topic</h3>${md(o.ecrire.sujet)}<h3>Steps</h3><ol>${o.ecrire.etapes.map(x => `<li>${li(x)}</li>`).join("")}</ol></article><article><h3>Useful sentences</h3><ul class="phr">${o.ecrire.phrases.map(p => `<li>${p[0]}<small lang="ar" dir="rtl">${p[1]}</small></li>`).join("")}</ul></article><article class="rep"><h3>A short model</h3><p>Write your own paragraph first. Then compare.</p><button type="button" class="act voir">Show the model</button><div class="cache modele" hidden>${md(o.ecrire.modele)}</div></article>`)}
