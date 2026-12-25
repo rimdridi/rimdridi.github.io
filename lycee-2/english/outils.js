@@ -87,7 +87,8 @@
     const etapes = [o.texte.avant || "Before you read", o.texte.titre || "Understand the text", "The grammar", "Answers to the exercises", "Write", "Summary and quiz"];
     const sec = (n, h) => `<section id="s${n}"><h2>${n}. ${etapes[n - 1]}</h2>${h}</section>`;
     const regle = o.regle.trim().split(/^# /m).filter(x => x.trim()).map(x => { const k = x.indexOf("\n"); return `<article><h3>${li(x.slice(0, k))}</h3>${md(x.slice(k + 1))}</article>`; }).join("");
-    const rep = o.rep.map(r => r[0] === "=" ? `<h3 class="gp">${r[1]}</h3>` : `<details class="ex" id="ex-${r[0].replace(/\W+/g, "-").toLowerCase()}-p${r[1]}"><summary><b>${r[0]}</b> <em>p. ${r[1]}</em> <span>${li(r[2])}</span></summary><div class="sol"><div class="indice"><b>Hint.</b> ${li(r[3])}</div><div class="rep"><button type="button" class="act voir">I tried. Show the answer</button><div class="cache" hidden>${md(r[4])}</div></div></div></details>`).join("");
+    const vus = {}, cle = r => { const k = `ex-${r[0].replace(/\W+/g, "-").toLowerCase()}-p${r[1]}`; vus[k] = (vus[k] || 0) + 1; return k + (vus[k] > 1 ? "-" + vus[k] : ""); };
+    const rep = o.rep.map(r => r[0] === "=" ? `<h3 class="gp">${r[1]}</h3>` : `<details class="ex" id="${cle(r)}"><summary><b>${r[0]}</b> <em>p. ${r[1]}</em> <span>${li(r[2])}</span></summary><div class="sol"><div class="indice"><b>Hint.</b> ${li(r[3])}</div><div class="rep"><button type="button" class="act voir">I tried. Show the answer</button><div class="cache" hidden>${md(r[4])}</div></div></div></details>`).join("");
     document.documentElement.lang = "en"; document.documentElement.style.setProperty("--bleu", m.c);
     document.title = `${nom}: ${c.titre} – ${prof}`;
     document.head.append(Object.assign(document.createElement("style"), {textContent: css}));
