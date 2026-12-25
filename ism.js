@@ -14,6 +14,7 @@
     .ism-p,.wm{display:none}
     .ism-s::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:url("data:image/svg+xml,${encodeURIComponent(svg(800, 450, [[200, 120], [600, 345]], 'width="800" height="450"')).replace(/'/g, "%27")}") center top}
     .ism-p b{position:absolute;transform:translate(-50%,-50%) rotate(-28deg);white-space:nowrap;font:800 46px/1.2 'Baloo Bhaijaan 2','Baloo 2',Tajawal,Tahoma,sans-serif;color:#5b3fd6;opacity:.1}
+    @media (max-width:640px){.ism-s::after{background-position:-12px 0}}
     @media print{.ism-p{display:block;position:fixed;z-index:2147483000}.ism-s::after{display:none}}</style>`);
   const put = () => {
     const a4 = D.querySelectorAll(".a4,.page:has(>.frame)"); // ورقة A4 واحدة (.frame : أوراق الرياضيات الأولى)
