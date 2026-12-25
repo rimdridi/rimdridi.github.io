@@ -3,7 +3,8 @@
    [[نص]] = explication arabe (visible, l'élève peut la cacher). Chaque phrase anglaise reçoit seule un bouton 🔊 (voix) ; N9.son("phrase") = bouton d'écoute à part (audio/, créé par tools/anglais9-son.py).
    { id, pages, but: [[anglais, arabe]], avant: md, figs: [figures], essai: [choix], mots: [[mot, phonétique, sens, exemple]],
      textes: [[titre, md]], regle: [[titre, md]], machine: [[phrase avec __partie__, mot wh, auxiliaire, question, pourquoi]],
-     rep: [["=", groupe] | [numéro, page, titre, indice, réponse]], trous: [choix], ordre: [[question, sens]],
+     outil: [titre, consigne arabe, question 1, [choix], question 2, [choix]] pour une autre machine que celle des questions (machine : [phrase, choix 1, choix 2, résultat, pourquoi]),
+     rep: [["=", groupe] | [numéro, page, titre, indice, réponse]], trous: [choix], ordre: [[question ou phrase finissant par un point, sens]],
      erreurs: [[faux, juste, pourquoi]], resume: [[titre, md]], quiz: [choix],
      examen: { titre, texte: [paragraphes], q: [["=", partie] | [titre, consigne, indice, réponse]], sujet, etapes, phrases: [[en, ar]], modele } }
    choix = [question, [propositions], n° du bon choix (0…), explication].
@@ -67,19 +68,18 @@
   function ordre(zone, L) {
     const z = $(zone), mel = a => { const b = [...a]; for (let i = b.length - 1; i; i--) { const j = Math.random() * (i + 1) | 0; [b[i], b[j]] = [b[j], b[i]]; } return b.join() === a.join() ? b.reverse() : b; };
     z.innerHTML = L.map((x, k) => `<div class="q"><p>${k + 1}. ${tar(x[1])}</p><div class="ligne ch" aria-label="My question"></div><div class="ch pool"></div><div class="exp" role="status"></div></div>`).join("");
-    $$(".q", z).forEach((d, k) => { const bon = L[k][0].split(" / "), [lig, pool] = [d.querySelector(".ligne"), d.querySelector(".pool")], e = d.querySelector(".exp"), juste = bon.join(" ") + "?";
+    $$(".q", z).forEach((d, k) => { const bon = L[k][0].split(" / "), [lig, pool] = [d.querySelector(".ligne"), d.querySelector(".pool")], e = d.querySelector(".exp"), phrase = /[.!]$/.test(bon[bon.length - 1]), juste = bon.join(" ") + (phrase ? "" : "?");
       mel(bon).forEach(t => { const b = D.createElement("button"); b.type = "button"; b.textContent = t; pool.append(b);
         b.onclick = () => { (b.parentElement === pool ? lig : pool).append(b); lig.classList.remove("ko"); e.textContent = "";
-          if (!pool.children.length) { const ok = $$("button", lig).map(y => y.textContent).join("|") === bon.join("|"); if (ok) { $$("button", lig).forEach(y => { y.disabled = true; y.classList.add("bon"); }); e.innerHTML = `✅ <b>${juste}</b> ${son(juste)}`; } else e.innerHTML = `❌ ${tar("ليس بعد. أضغط على كلمة لأرجعها وأعيد ترتيبها: كلمة السؤال، ثمّ الفعل المساعد، ثمّ الفاعل.")}`; } }; }); });
+          if (!pool.children.length) { const ok = $$("button", lig).map(y => y.textContent).join("|") === bon.join("|"); if (ok) { $$("button", lig).forEach(y => { y.disabled = true; y.classList.add("bon"); }); e.innerHTML = `✅ <b>${juste}</b> ${son(juste)}`; } else e.innerHTML = `❌ ${tar("ليس بعد. أضغط على كلمة لأرجعها وأعيد ترتيبها: " + (phrase ? "الفاعل، ثمّ الفعل، ثمّ بقيّة الجملة." : "كلمة السؤال، ثمّ الفعل المساعد، ثمّ الفاعل."))}`; } }; }); });
   }
 
-  /* la machine à questions : mot wh, auxiliaire, question */
-  function machine(zone, L) {
-    const WH = ["Who", "What", "When", "Where", "How", "Why"], AUX = ["is", "are", "do", "does", "did", "no helper"];
-    $(zone).innerHTML = L.map((x, k) => `<div class="q"><p>${k + 1}. ${x[0].replace(/__(.+?)__/g, "<u>$1</u>")}</p><div class="pas3"><p>1. Which question word? ${tar("أيّ كلمة سؤال؟")}</p><div class="ch" data-n="1">${WH.map(w => `<button type="button">${w}</button>`).join("")}</div></div></div>`).join("");
+  /* la machine en trois étapes : premier choix, second choix, phrase obtenue (par défaut : mot wh, auxiliaire, question) */
+  function machine(zone, L, [q1, WH, q2, AUX]) {
+    $(zone).innerHTML = L.map((x, k) => `<div class="q"><p>${k + 1}. ${x[0].replace(/__(.+?)__/g, "<u>$1</u>")}</p><div class="pas3"><p>1. ${li(q1)}</p><div class="ch" data-n="1">${WH.map(w => `<button type="button">${w}</button>`).join("")}</div></div></div>`).join("");
     $$(".q", $(zone)).forEach((d, k) => { const x = L[k];
       const etape = (n, bon, suite) => { const c = d.querySelector(`[data-n="${n}"]`); $$("button", c).forEach(b => b.onclick = () => { if (b.textContent !== bon) { b.classList.add("faux"); b.disabled = true; return; } b.classList.add("bon"); $$("button", c).forEach(y => y.disabled = true); suite(); }); };
-      etape(1, x[1], () => { d.insertAdjacentHTML("beforeend", `<div class="pas3"><p>2. Which helping verb? ${tar("أيّ فعل مساعد؟")}</p><div class="ch" data-n="2">${AUX.map(w => `<button type="button">${w}</button>`).join("")}</div></div>`);
+      etape(1, x[1], () => { d.insertAdjacentHTML("beforeend", `<div class="pas3"><p>2. ${li(q2)}</p><div class="ch" data-n="2">${AUX.map(w => `<button type="button">${w}</button>`).join("")}</div></div>`);
         etape(2, x[2], () => d.insertAdjacentHTML("beforeend", `<div class="pas3" role="status"><p>3. ✅ <b>${x[3]}</b> ${son(x[3])}</p>${md(`[[${x[4]}]]`)}</div>`)); }); });
   }
 
@@ -92,8 +92,9 @@
     A.play().catch(e => e.name === "AbortError" || secours());
   }
 
+  const QUESTIONS = ["The question machine آلة الأسئلة", "أصنع سؤالا عن الجزء المسطّر، خطوة بخطوة.", "Which question word? أيّ كلمة سؤال؟", ["Who", "What", "When", "Where", "How", "Why"], "Which helping verb? أيّ فعل مساعد؟", ["is", "are", "do", "does", "did", "no helper"]];
   function page(o) {
-    const T = tous().filter(l => N9.prets.includes(l.id)), i = T.findIndex(l => l.id === o.id), c = T[i], lien = (d, t) => d ? `<a href="${d.id}.html">${t(d)}</a>` : "<span></span>", X = o.examen;
+    const T = tous().filter(l => N9.prets.includes(l.id)), i = T.findIndex(l => l.id === o.id), c = T[i], lien = (d, t) => d ? `<a href="${d.id}.html">${t(d)}</a>` : "<span></span>", X = o.examen, U = o.outil || QUESTIONS;
     const etapes = [["Get ready", "أستعدّ"], ["Understand", "أفهم"], ["Try", "أحاول"], ["Be careful", "أنتبه"], ["Sum up", "ألخّص"], ["Exam practice", "أستعدّ للمناظرة"]];
     const sec = (n, h) => `<section id="s${n}"><h2><i>${n}</i> ${etapes[n - 1][0]} ${tar(etapes[n - 1][1])}</h2>${h}</section>`;
     const art = L => L.map(a => `<article><h3>${li(a[0])}</h3>${md(a[1])}</article>`).join("");
@@ -108,7 +109,7 @@
       ${sec(1, md(o.avant) + (o.figs ? `<div class="figs">${o.figs.join("")}</div>` : "") + `<h3 class="gp">Do I remember? ${tar("هل أتذكّر؟")}</h3><div id="essai"></div>`)}
       ${sec(2, `<h3 class="gp">The words ${tar("الكلمات")}</h3><p class="ar" lang="ar">أسمع الكلمة، أعيدها ثلاث مرّات، ثمّ أقرأ المثال.</p><div class="mots">${o.mots.map(w => `<div class="mot"><div><b>${w[0]}</b><span class="ph">/${w[1]}/</span>${son(w[0])}<span class="sens" lang="ar" dir="rtl">${w[2]}</span></div><p>${w[3]} ${son(w[3])}</p></div>`).join("")}</div>
         <h3 class="gp">The texts in the book ${tar("نصوص الكتاب")}</h3>${art(o.textes)}<h3 class="gp">The grammar ${tar("القواعد")}</h3>${art(o.regle)}`)}
-      ${sec(3, `${o.machine ? `<h3 class="gp">The question machine ${tar("آلة الأسئلة")}</h3><p class="ar" lang="ar">أصنع سؤالا عن الجزء المسطّر، خطوة بخطوة.</p><div id="machine"></div>` : ""}<h3 class="gp">Exercises of the book ${tar("تمارين الكتاب")}</h3><p class="ar" lang="ar">أفتح كتابي وأحاول على كرّاسي أوّلا. بعد ذلك أقرأ التلميح، ثمّ الإصلاح.</p>${rep}
+      ${sec(3, `${o.machine ? `<h3 class="gp">${li(U[0])}</h3><p class="ar" lang="ar">${U[1]}</p><div id="machine"></div>` : ""}<h3 class="gp">Exercises of the book ${tar("تمارين الكتاب")}</h3><p class="ar" lang="ar">أفتح كتابي وأحاول على كرّاسي أوّلا. بعد ذلك أقرأ التلميح، ثمّ الإصلاح.</p>${rep}
         <h3 class="gp">Choose the right word ${tar("أختار الكلمة المناسبة")}</h3><div id="trous"></div><h3 class="gp">Put the words in order ${tar("أرتّب الكلمات")}</h3><div id="ordre"></div>`)}
       ${sec(4, `<p class="ar" lang="ar">في كلّ جملة خطأ شائع. أبحث عنه، ثمّ أضغط لأتثبّت.</p><div class="err">${o.erreurs.map((e, k) => `<div><p>${k + 1}. <span class="f">${e[0]}</span></p><button type="button" class="act">Show the correction ${tar("أتثبّت")}</button><div hidden><p class="just">✔ ${li(e[1])} ${son(e[1])}</p>${md(`[[${e[2]}]]`)}</div></div>`).join("")}</div>`)}
       ${sec(5, `<div class="barre"><button type="button" class="act plein" id="imp">🖨 Print this page ${`<span lang="ar">أطبع الملخّص</span>`}</button></div><div class="feuille sheet"><header><h3>${c.titre}</h3><span>${c.nom} · <b>${prof}</b></span></header>${o.resume.map(r => `<h4>${r[0]}</h4>${md(r[1])}`).join("")}</div><h3 class="gp" id="q9">${o.quiz.length} quick questions ${tar("أسئلة سريعة")}</h3><div id="quiz"></div>`)}
@@ -127,7 +128,7 @@
       if (b.dataset.v === "i") b.parentElement.nextElementSibling.hidden = false; else if (b.dataset.v === "r") b.parentElement.parentElement.querySelector(".rep").hidden = false; else if (b.dataset.v === "m") b.nextElementSibling.hidden = false;
       else if (b.closest(".err")) { b.nextElementSibling.hidden = false; const f = b.parentElement.querySelector(".f"); f.innerHTML = `<s>${f.innerHTML}</s>`; } else return;
       b.remove(); });
-    serie("essai", o.essai); if (o.machine) machine("machine", o.machine); serie("trous", o.trous); ordre("ordre", o.ordre); serie("quiz", o.quiz);
+    serie("essai", o.essai); if (o.machine) machine("machine", o.machine, U.slice(2)); serie("trous", o.trous); ordre("ordre", o.ordre); serie("quiz", o.quiz);
     $$("#s2 article,#s3 .ex,#s5 .feuille,#s6 article").forEach(voix); micro($("micro"));
     $("lire").onclick = () => { const L = $$(".passage .son"), va = k => L[k] && (L[k].scrollIntoView({block: "center", behavior: "smooth"}), dire(L[k], () => va(k + 1))); va(0); };
     $("imp").onclick = () => { D.body.classList.add("une"); window.print(); }; addEventListener("afterprint", () => D.body.classList.remove("une"));
