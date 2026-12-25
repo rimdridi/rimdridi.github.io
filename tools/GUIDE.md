@@ -115,3 +115,9 @@ Les 24 leçons du livre « Le français… un pas de plus », en trois étapes s
 
 ## 2e année secondaire
 Section à part, en français, dans `lycee-2/` (une matière par dossier : leçon expliquée et exercices corrigés, rien d'autre). Elle n'utilise ni `data.js` ni les listes de 5e et 6e. Mode d'emploi : `lycee-2/LISEZMOI.md`.
+
+## Maths de 9e année de base (`annee-9/math/`)
+Section à part, en arabe, un chapitre = une page en six étapes (أستعدّ، أفهم، أحاول، أنتبه، ألخّص، أستعدّ للمناظرة). Elle n'utilise pas les listes de `data.js`, seulement la signature et l'en-tête.
+- `plan.js` : les 13 chapitres du manuel ; mettre `1` en fin de ligne quand le chapitre est prêt. `<n>.js` : contenu (`D9.dars({…})`, champs et syntaxe décrits en tête de `dars.js`). `<n>.html` : copier `01.html`, changer le titre, la description et le numéro. Après un changement de `dars.js`, `dars.css`, `plan.js` ou d'un chapitre, augmenter `?v=` dans les pages.
+- Formules entre `$ $`, de gauche à droite comme dans le manuel de 9e (et non de droite à gauche comme au primaire).
+- Exercices du manuel : numéro, page et sujet seulement, puis indice et corrigé rédigés ; jamais l'énoncé. Modèle : `01.js`.
