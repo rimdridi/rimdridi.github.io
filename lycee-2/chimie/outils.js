@@ -14,20 +14,20 @@
     let m = s.match(/^(\d+)\/(\d+)([A-Z][a-z]?)$/); if (m) return `{}^{${m[1]}}_{${m[2]}}\\mathrm{${m[3]}}`;
     m = s.match(/^(\d+|n(?=[A-Z(]))?(.+)$/); let r = m[2];
     r = r.replace(/\((sd|g|liq)\)$/, "\u0002$1").replace(/\^(\d[+-])/g, "\u0003$1\u0004").replace(/([+-])(?=$|\]|\u0002)/g, "\u0003$1\u0004");
-    r = r.replace(/([A-Za-z)\]])(\d+|n(?=$))/g, "$1_{$2}").replace(/-(?![^\u0003]*\u0004)/g, "{-}").replace(/=/g, "{=}").replace(/#/g, "{\\equiv}");
+    r = r.replace(/([A-Za-z)\]])(\d+|(?<=\))n(?=$))/g, "$1_{$2}").replace(/-(?![^\u0003]*\u0004)/g, "{-}").replace(/=/g, "{=}").replace(/#/g, "{\\equiv}");
     r = r.replace(/\u0003([^\u0004]+)\u0004/g, "^{$1}").replace(/\u0002(\w+)/, "\\,\\scriptstyle{($1)}");
     return (m[1] ? m[1] + "\\," : "") + `\\mathrm{${r}}`;
   };
   const chim = t => t.trim().split(/\s+/).map(x => ({"+": "+", "->": "\\longrightarrow", "<->": "\\rightleftharpoons", "=": "=", "<": "<", ">": ">", ";": "\\;;\\;", "et": "\\text{ et }"})[x] || (/^\d+(,\d+)?$/.test(x) ? x : espece(x))).join(" ");
-  const maths = s => s.replace(/@([^@\n]+)@/g, (_, t) => chim(t)).replace(/\\e\{([^}]+)\}/g, "\\cdot 10^{$1}").replace(/\\(molL|gL|gmol|Lmol|mol|gr|kg|Li|mL|cm|Cb)(?![a-zA-Z])/g, (_, u) => `\\ \\mathrm{${unites[u]}}`);
+  const maths = s => s.replace(/@([^@\n]+)@/g, (_, t) => chim(t)).replace(/\\e\{([^}]+)\}/g, "\\mathord{\\,\\cdot\\,}10^{$1}").replace(/\\(molL|gL|gmol|Lmol|mol|gr|kg|Li|mL|cm|Cb)(?![a-zA-Z])/g, (_, u) => `\\ \\mathrm{${unites[u]}}`);
   window.CH = (c, ...v) => {
-    const g = [], src = c.raw.map((x, i) => x + (i < v.length ? `\u0005${g.push(v[i]) - 1}\u0005` : "")).join("");
+    const g = [], src = c.raw.map((x, i) => x.replace(/ (?=[;:?!»])/g, "\u00a0").replace(/« /g, "«\u00a0") + (i < v.length ? `\u0005${g.push(v[i]) - 1}\u0005` : "")).join("");
     return src.replace(/\$\$[\s\S]+?\$\$|\$[^$]+\$|@([^@\n]+)@/g, (m, t) => t ? `$${chim(t)}$` : maths(m)).replace(/\u0005(\d+)\u0005/g, (_, i) => g[i]);
   };
 
   const N = "#2b2350", R = "#d64545", fig = (h, l) => `<figure>${h}${l ? `<figcaption>${l}</figcaption>` : ""}</figure>`;
   const bloc = (w, h, s, t) => `<span style="display:inline-block;margin:4px 14px 8px;max-width:100%;vertical-align:middle"><svg viewBox="0 0 ${w} ${h}" style="width:${w}px;max-width:100%;height:auto" role="img" aria-label="${(t || "Schéma").replace(/<[^>]+>|"/g, "")}">${s}</svg>${t ? `<span style="display:block;font-size:16px;line-height:1.3">${t}</span>` : ""}</span>`;
-  const txt = (x, y, t, o = "") => `<text x="${x}" y="${y}" text-anchor="middle" fill="${N}" style="font:600 ${/taille=(\d+)/.test(o) ? RegExp.$1 : 15}px system-ui" ${o.replace(/taille=\d+/, "")}>${t}</text>`;
+  const txt = (x, y, t, o = "") => `<text x="${x}" y="${y}" text-anchor="middle" fill="${N}" style="font:600 ${/taille=(\d+)/.test(o) ? RegExp.$1 : 15}px system-ui;${/style="([^"]+)"/.test(o) ? RegExp.$1 : ""}" ${o.replace(/taille=\d+|style="[^"]*"/g, "")}>${t}</text>`;
   const li = (a, b, c, d, k = N, w = 2) => `<path d="M${a} ${b}L${c} ${d}" stroke="${k}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`;
   window.SVG = (w, h, s, l) => fig(`<svg viewBox="0 0 ${w} ${h}" style="max-width:${w}px" role="img" aria-label="${(l || "Schéma").replace(/<[^>]+>|"/g, "")}">${s}</svg>`, l);
   Object.assign(window, {TX: txt, LI: li});
@@ -38,12 +38,12 @@
   const semi = src => {
     const [f, nom] = src.split(" | "), G = groupes(f); let bas = 0, haut = 0;
     G.forEach(g => { if (g.br[0]) bas = Math.max(bas, groupes(g.br[0]).length); if (g.br[1]) haut = Math.max(haut, groupes(g.br[1]).length); });
-    const y = 20 + haut * 36, s = []; let x = 6, fin = 0;
+    const y = 20 + haut * 36, s = []; let x = 6, fin = 0, serre = 0;
     for (const g of G) {
-      if (g.l) { s.push(trait(x + 2, y - 5, x + 20, y - 5, g.l)); x += 22; }
+      if (g.l) { s.push(trait(x + 2, y - 5, x + 20 + serre, y - 5, g.l)); x += 22 + serre; }
       const w = larg(g.g), gauche = x; s.push(`<text x="${x}" y="${y}" fill="${N}" style="font:600 16px system-ui" textLength="${w}" lengthAdjust="spacingAndGlyphs">${ind(g.g)}</text>`);
-      g.br.forEach((b, k) => { let Y = y; for (const q of groupes(b)) { const sg = k ? -1 : 1, l = q.l || "-"; s.push(trait(gauche + 6, Y + (k ? -16 : 5), gauche + 6, Y + (k ? -22 : 19), l)); Y += sg * 36; s.push(`<text x="${gauche}" y="${Y}" fill="${N}" style="font:600 16px system-ui" textLength="${larg(q.g)}" lengthAdjust="spacingAndGlyphs">${ind(q.g)}</text>`); fin = Math.max(fin, gauche + larg(q.g)); } });
-      x += w;
+      g.br.forEach((b, k) => { let Y = y; for (const q of groupes(b)) { const sg = k ? -1 : 1, l = q.l || "-"; s.push(trait(gauche + 6, Y + (k ? -15 : 5), gauche + 6, Y + (k ? -31 : 21), l)); Y += sg * 36; s.push(`<text x="${gauche}" y="${Y}" fill="${N}" style="font:600 16px system-ui" textLength="${larg(q.g)}" lengthAdjust="spacingAndGlyphs">${ind(q.g)}</text>`); fin = Math.max(fin, gauche + larg(q.g)); } });
+      x += w; serre = g.g === "C" && g.br[0] ? 12 : 0;
     }
     return bloc(Math.max(x, fin) + 6, y + bas * 36 + 10, s.join(""), nom);
   };

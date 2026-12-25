@@ -109,7 +109,7 @@
     teinte(m); document.title = `${c.titre} – cours et exercices corrigés – ${prof}`;
     document.body.innerHTML = haut("../", `<a href="index.html">${m.nom}</a><a href="#cours">Leçon</a><a href="#exercices">Exercices</a>`) + heros(`${m.nom} · ${c.tome ? c.tome + ", " : ""}chapitre ${c.n}`, c.titre, c.sous) + `
       <main class="w"><section id="cours"><h2>La leçon expliquée</h2><ol class="som">${cours.map(([t], k) => `<li><a href="#c${k + 1}">${enLigne(t)}</a></li>`).join("")}</ol>${cours.map(([t, s], k) => `<article id="c${k + 1}"><h3><i>${k + 1}</i> ${enLigne(t)}</h3>${md(s)}</article>`).join("")}</section>
-      <section id="exercices"><h2>Les exercices corrigés</h2><p class="intro">${n} corrigés. Lis l'énoncé dans ton manuel, à la page indiquée. Cherche d'abord seul, puis ouvre le corrigé pour comparer. <button type="button" id="tout">Tout ouvrir</button></p>${ex.join("")}</section>
+      <section id="exercices"><h2>Les exercices corrigés</h2><p class="intro">${n} corrigé${n > 1 ? "s" : ""}. Lis l'énoncé dans ton manuel, à la page indiquée. Cherche d'abord seul, puis ouvre le corrigé pour comparer. <button type="button" id="tout">Tout ouvrir</button></p>${ex.join("")}</section>
       <nav class="pn">${lien(tous[i - 1], d => "← " + d.titre)}${lien(tous[i + 1], d => d.titre + " →")}</nav></main>` + bas(m);
     const T = document.getElementById("tout"), D = [...document.querySelectorAll(".ex")], maj = v => { D.forEach(d => d.open = v); T.textContent = v ? "Tout fermer" : "Tout ouvrir"; };
     T.addEventListener("click", () => maj(T.textContent === "Tout ouvrir")); addEventListener("beforeprint", () => maj(true));
