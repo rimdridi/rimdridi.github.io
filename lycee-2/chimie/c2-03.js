@@ -76,7 +76,7 @@ Remarque : la deuxième solution S₂ est imprimée « @Ag+ + Cl-@ » dans le ma
 
 - @Fe^2+ + 2OH- -> Fe(OH)2(sd)@
 - @Cu^2+ + 2OH- -> Cu(OH)2(sd)@
-- @2Ag+ + SO4^2- -> Ag2SO4(sd)@, dans les deux premières colonnes
+- @2Ag+ + SO4^2- -> Ag2SO4(sd)@, dans les deux premières colonnes, si les solutions sont assez concentrées
 - @Ag+ + Cl- -> AgCl(sd)@
 - @Ba^2+ + SO4^2- -> BaSO4(sd)@, dans les deux premières colonnes
 

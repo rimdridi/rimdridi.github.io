@@ -71,7 +71,7 @@ Ajouter de l’eau rapproche le pH de 7, dans tous les cas :
 - **d. Faux.** Plus le pH est grand, plus la solution est basique.
 
 # Questions B | 147 | Choix multiples
-- **1 : a.** À 25 °C, le pH des solutions courantes va de 0 à 14, il n’est pas compris entre −14 et 14.
+- **1 : a.** L’affirmation b est fausse, car $10^{-pH}$ donne @[H3O+]@ et non @[OH-]@. Pour c, l’échelle utilisée à 25 °C commence à 0 et pas à −14 : $0 \leq pH \leq 14$.
 - **2 : b.** Les ions métalliques précipitent avec @OH-@. Il y a moins de @OH-@, donc le pH **diminue**.
 
 # = Utiliser ses acquis

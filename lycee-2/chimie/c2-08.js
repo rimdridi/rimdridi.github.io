@@ -59,6 +59,8 @@ Si on dilue 10 fois, C est divisée par 10 :
 
 - acide fort : le pH **augmente de 1** ;
 - base forte : le pH **diminue de 1**.
+
+Cette règle marche tant que le pH reste loin de 7. Il ne dépasse jamais 7.
 `, ex: CH`
 # = Vérifier ses acquis
 

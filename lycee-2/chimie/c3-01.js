@@ -167,6 +167,8 @@ ${SD(["CH3-CH2-CH2-CH2-CH3 | pentane", "CH3-CH(CH3)-CH2-CH3 | 2-méthylbutane", 
 
 ${SD(["CH2=CH-CH2-CH3 | but-1-ène", "CH3-CH=CH-CH3 | but-2-ène", "CH2=C(CH3)-CH3 | 2-méthylpropène"])}
 
+Le manuel écrit aussi 2-méthylprop-1-ène : c’est le même corps.
+
 **c.** Trois isomères pour C :
 
 ${SD(["CH#C-CH2-CH2-CH3 | pent-1-yne", "CH3-C#C-CH2-CH3 | pent-2-yne", "CH#C-CH(CH3)-CH3 | 3-méthylbut-1-yne"])}
