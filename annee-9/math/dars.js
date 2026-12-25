@@ -4,10 +4,11 @@
    كلّ الحساب بين $ $ (من اليسار إلى اليمين، كما في كتاب التاسعة). لا يُنقل نصّ التمرين من الكتاب. كمّ مجموعة : @A∪B@ . */
 window.D9 = (() => {
   const R = String.raw, T = UI.S.teacher, $ = (s, e = document) => e.querySelector(s), $$ = (s, e = document) => [...e.querySelectorAll(s)];
-  const K = (t, d) => katex.renderToString(t.replace(/(\d),(\d)/g, "$1{,}$2"), {displayMode: !!d, throwOnError: true, strict: "ignore"});
+  const par = t => t.replace(/(?<!\\left)\(([^()]*)\)/g, "{($1)}"); // لا ينقطع السطر داخل القوسين
+  const K = (t, d) => katex.renderToString(t.replace(/(\d),(?=\d|\\underline)/g, "$1{,}"), {displayMode: !!d, throwOnError: true, strict: "ignore"});
   const kam = x => `<bdi dir="rtl" style="white-space:nowrap">كمّ<span class="m" dir="ltr">${K("(" + x.replace("∪", "\\cup ").replace("∩", "\\cap ") + ")")}</span></bdi>`;
   // رقم ثمّ نقطتان ثمّ رقم يُقرأ كأنّه نسبة : نضع سهمًا مكانهما
-  const il = s => s.replace(/\$ ?: (?=\$)/g, "$ ← ").replace(/ {3,}/g, " &emsp;").replace(/\$([^$]+)\$/g, (_, t) => `<span class="m${(t.match(/[+\-=]|\\times/g) || []).length < 4 && t.length < 36 ? " nw" : ""}" dir="ltr">${K(t.replace(/\(([^()]*)\)/g, "{($1)}"))}</span>`).replace(/@([^@\s]+)@/g, (_, t) => kam(t)).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  const il = s => s.replace(/\$ ?: (?=\$)/g, "$ ← ").replace(/ {3,}/g, " &emsp;").replace(/\$([^$]+)\$/g, (_, t) => `<span class="m${(t.match(/[+\-=]|\\times/g) || []).length < 4 && t.length < 36 ? " nw" : ""}" dir="ltr">${K(par(t))}</span>`).replace(/@([^@\s]+)@/g, (_, t) => kam(t)).replace(/\*\*([\s\S]+?)\*\*/g, "<b>$1</b>");
   function bloc(L) {
     const o = []; let ul = [], tb = [], p = [];
     const end = () => {
@@ -18,7 +19,7 @@ window.D9 = (() => {
     };
     for (const x of L) {
       if (x[0] === "<") { end(); o.push(x); }
-      else if (/^\$\$.+\$\$$/.test(x)) { end(); o.push(`<div class="mm" dir="ltr">${K(x.slice(2, -2), 1)}</div>`); }
+      else if (/^\$\$.+\$\$$/.test(x)) { end(); o.push(`<div class="mm" dir="ltr">${K("\\displaystyle " + par(x.slice(2, -2)))}</div>`); }
       else if (/^- /.test(x)) { if (p.length || tb.length) end(); ul.push(x.slice(2)); }
       else if (/^\|.*\|$/.test(x)) { if (p.length || ul.length) end(); tb.push(x.slice(1, -1).split("|").map(s => s.trim())); }
       else { if (ul.length || tb.length) end(); p.push(x); }

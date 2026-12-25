@@ -1,7 +1,7 @@
 /* رياضيات السنة التاسعة : يُحمّل بعد style.css و lesson.css */
 .m{direction:ltr;unicode-bidi:isolate}.nw,.tbl .m{white-space:nowrap}
 .katex{font-size:1.14em}
-.mm{direction:ltr;text-align:center;overflow-x:auto;overflow-y:hidden;margin:4px 0 12px;padding:2px 0}.mm .katex-display{margin:0}.mm+.mm{margin-top:-8px}
+.mm{direction:ltr;text-align:center;margin:2px 0 10px;line-height:2.3}.mm+.mm{margin-top:-6px}
 .tw{overflow-x:auto;margin:0 0 14px}.tw .tbl{font-size:17px}.tw .tbl td:first-child{text-align:center}
 figure{margin:4px 0 16px;text-align:center}figure svg{max-width:100%;height:auto;direction:ltr}
 figcaption{color:var(--soft);font-size:17px}
@@ -9,6 +9,7 @@ figcaption{color:var(--soft);font-size:17px}
 .ex[open]{border-color:var(--orange)}
 .ex>summary{cursor:pointer;padding:11px 18px;font-weight:700;line-height:1.5}
 .ex>summary em{font-style:normal;color:var(--soft);font-weight:500;font-size:16px;margin:0 6px}
+.ex p,.ex li{line-height:1.95}.ex p:has(.mfrac),.ex li:has(.mfrac){line-height:2.75}
 .ex>div{padding:4px 22px 8px}.ex p,.ex ul{margin:0 0 10px}
 .chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:12px}
 .chs>*{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:14px 16px;text-decoration:none;border:3px solid transparent}
@@ -17,5 +18,5 @@ figcaption{color:var(--soft);font-size:17px}
 .chs b{display:block;line-height:1.4}.chs small{font-size:16px;color:var(--soft)}
 .nav9{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:800;margin:26px 0 0}
 .pt{display:none!important}
-@media(max-width:600px){.mm{font-size:.86em}.page{padding:18px 13px 50px}.ex>summary{padding:11px 14px}.ex>div{padding:2px 14px 6px}}
+@media(max-width:600px){.mm{font-size:.92em}.page{padding:18px 13px 50px}.ex>summary{padding:11px 14px}.ex>div{padding:2px 14px 6px}}
 @media print{.page .pt{display:block!important;font-size:24px;text-align:center;margin:0 0 10px}.nav9,.tip{display:none}.ex{border:1px solid #bbb;border-radius:8px;margin:0 0 8px}.ex>summary{list-style:none;break-after:avoid}.ex figure,.ex .tw{break-inside:avoid}.page{padding:0}}
