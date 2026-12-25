@@ -1,5 +1,5 @@
 /* رياضيات السنة التاسعة : إصلاح تمارين الكتاب، التي بعد «أحوصل» فقط (طلب الأستاذة ريم).
-   الباب = ملفّ <رقم>.js يستدعي D9.bab("<رقم>", R`…`)، وكلّ تمرين يبدأ بـ «# رقم | الصفحة | العنوان».
+   الباب = ملفّ <رقم>.js يستدعي D9.bab("<رقم>", R`…`)، وكلّ تمرين يبدأ بـ «# رقم | الصفحة | العنوان» (م1، م2… للمسائل).
    النصّ : فقرات، «- » قائمة، **غليظ**، $صيغة$، $$صيغة وسط السطر$$، «| أ | ب |» جدول. السطر الذي يبدأ بـ < يُنقل كما هو (رسم).
    كلّ الحساب بين $ $ (من اليسار إلى اليمين، كما في كتاب التاسعة). لا يُنقل نصّ التمرين من الكتاب. كمّ مجموعة : @A∪B@ . */
 window.D9 = (() => {
@@ -48,7 +48,7 @@ window.D9 = (() => {
   function bab(id, src) {
     const all = flat(), i = all.findIndex(c => c[0] === id), c = all[i];
     const link = (x, f) => x?.[3] ? `<a href="${x[0]}.html">${f(x[1])}</a>` : "<span></span>";
-    const ex = cut(src).map(([t, s]) => { const [n, p, ti] = t.split(" | "); return `<details class="ex" id="t${n}"><summary>تمرين ${n}<em>ص ${p}</em>${il(ti)}</summary><div>${md(s)}</div></details>`; });
+    const ex = cut(src).map(([t, s]) => { const [n, p, ti] = t.split(" | "); return `<details class="ex" id="t${n}"><summary>${n[0] === "م" ? "مسألة " + n.slice(1) : "تمرين " + n}<em>ص ${p}</em>${il(ti)}</summary><div>${md(s)}</div></details>`; });
     document.body.innerHTML = UI.header(`${base} › <a href="index.html">الرياضيات</a> › <span>${c[1]}</span>`) + `
       <div class="l-hero"><span class="kicker">📐 الباب ${i + 1}</span><h1>${c[1]}</h1><p>إصلاح تمارين الكتاب، ص ${c[3]}</p></div>
       <main class="page"><h2 class="pt">${c[1]} : إصلاح التمارين، ص ${c[3]}</h2><p class="tip">${c[4] ? `أراجع «أحوصل» في الكتاب ص ${c[4]}، ` : ""}أحاول التمرين وحدي، ثمّ أفتح الإصلاح.</p>
