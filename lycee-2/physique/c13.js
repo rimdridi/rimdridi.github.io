@@ -90,7 +90,7 @@ $$h=\frac{13\,600}{1000}\times10=136\ \text{cm}=1,36\ \text{m}$$
 # 5 | 209 | La capsule manométrique
 **5.1.** $A$ est $5$ cm plus bas que $B$ dans l'eau du tube :
 
-$$p_A=p_B+\rho gh=10^5+1000\times10\times0,05=100\,500\ \text{Pa}$$
+$$p_A=p_B+\rho gh\qquad p_A=10^5+1000\times10\times0,05=100\,500\ \text{Pa}$$
 
 **5.2.** $M$ et $M'$ sont dans le même plan horizontal, dans le même liquide : $p_{M'}=p_M$.
 
@@ -149,7 +149,7 @@ La pression augmente de **2000 Pa**.
 
 **10.1.** L'air pousse des deux côtés : son effet s'annule. L'obturateur se décolle quand le dynamomètre compense la force due à l'eau :
 
-$$F=\rho gh\,S=1000\times10\times0,30\times S=3000\,S$$
+$$F=\rho gh\,S\qquad F=1000\times10\times0,30\times S=3000\,S$$
 
 Cette force dépend de $h$ et de $S$, mais pas de la quantité d'eau dans le vase.
 

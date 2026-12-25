@@ -138,7 +138,9 @@ Les deux roues dentées ont la même vitesse au bord. Pour un tour de la grande 
 
 **b)** La roue arrière tourne avec le pignon. Vitesse du vélo ($r=0,35$ m) :
 
-$$V=2\pi rN=2\pi\times0,35\times3,25\approx7,1\ \text{m/s}\approx26\ \text{km/h}$$
+$$V=2\pi rN=2\pi\times0,35\times3,25\approx7,1\ \text{m/s}$$
+
+Soit environ $26$ km/h.
 
 # 9 | 197 | Les aiguilles d'une montre
 J'utilise $\omega=\frac{2\pi}T$.

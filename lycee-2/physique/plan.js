@@ -21,11 +21,11 @@ LY.matiere({id: "physique", nom: "Physique", icone: "⚡", c: "#a3440b", section
     {court: "", de: 15, titre: "Partie 3 : l’énergie", ch: [
       ["c15", "Énergie cinétique", "Masse, vitesse et énergie"],
       ["c16", "Énergie potentielle", "Énergie potentielle de pesanteur et élastique"],
-      ["c17", "Énergie thermique", "Transferts thermiques"],
+      ["c17", "Énergie thermique", "Température, chaleur, transferts thermiques"],
       ["c18", "Travail et puissance", "Travail d’une force, puissance mécanique"]]},
     {court: "", de: 19, titre: "Partie 4 : la lumière", ch: [
       ["c19", "Réflexion de la lumière", "Lois de la réflexion, miroir plan"],
-      ["c20", "Réfraction de la lumière", "Lois de Descartes, réflexion totale"]]},
+      ["c20", "Réfraction de la lumière", "Lois de Descartes, réflexion totale, dispersion"]]},
     {court: "", de: 21, titre: "Partie 5 : l’Univers", ch: [
-      ["c21", "Gravitation universelle", "Loi de Newton, poids, satellites"],
-      ["c22", "Pression atmosphérique", "L’atmosphère, mesure de la pression"]]}]});
+      ["c21", "Gravitation universelle", "Loi de Newton, mouvement des astres, marées"],
+      ["c22", "Pression atmosphérique", "Torricelli, baromètres, altitude et météo"]]}]});

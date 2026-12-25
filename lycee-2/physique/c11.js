@@ -43,11 +43,11 @@ La réaction de l'axe passe par l'axe : son moment est nul. Elle n'apparaît don
 
 ! La condition est nécessaire, mais pas suffisante : une roue qui tourne déjà à vitesse constante la vérifie aussi.
 
-? 1) Je choisis le solide et je dessine toutes les forces.
-2) Je choisis un sens positif.
-3) Pour chaque force, je cherche le bras de levier et le signe.
-4) J'écris « somme des moments = 0 ».
-5) Pour trouver la réaction de l'axe, j'utilise ensuite « somme des forces = $\v0$ ».
+? - **1)** Je choisis le solide et je dessine toutes les forces.
+- **2)** Je choisis un sens positif.
+- **3)** Pour chaque force, je cherche le bras de levier et le signe.
+- **4)** J'écris « somme des moments = 0 ».
+- **5)** Pour trouver la réaction de l'axe, j'utilise ensuite « somme des forces = $\v0$ ».
 
 **Exemple.** Une tige homogène de poids $P=4$ N et de longueur $\ell$ est suspendue à un axe par son extrémité $O$. Je tire l'autre extrémité avec une force horizontale $F$. La tige s'écarte de $\alpha=30°$ de la verticale.
 
@@ -80,8 +80,8 @@ $$F=P\cdot\frac rL$$
 La **balance de Roberval** a un fléau à deux bras égaux. À l'équilibre, les deux plateaux portent la même masse.
 
 Si les bras ne sont pas tout à fait égaux, j'utilise la **double pesée** de Borda :
-1) j'équilibre l'objet $X$ avec du sable (la tare) et une masse $m_2$ posée à côté de $X$ ;
-2) j'enlève $X$ et je rétablis l'équilibre avec des masses marquées $m_1$, à la place de $X$ et $m_2$.
+- **1)** j'équilibre l'objet $X$ avec du sable (la tare) et une masse $m_2$ posée à côté de $X$ ;
+- **2)** j'enlève $X$ et je rétablis l'équilibre avec des masses marquées $m_1$, à la place de $X$ et $m_2$.
 
 L'objet a remplacé les masses au même endroit : $X=m_1-m_2$. Le résultat ne dépend plus de la longueur des bras.
 `, ex: LY.R`
@@ -105,11 +105,11 @@ $OH$ est la distance entre l'axe et la droite d'action : c'est le bras de levier
 # 3 | 178 | Le signe du moment
 Je compare le sens de rotation dû à la force avec le sens $+$ de chaque figure.
 
-| Figure | La force fait tourner… | Sens $+$ | Moment |
-| a | sens horaire | antihoraire | **négatif** |
-| b | sens horaire | antihoraire | **négatif** |
-| c | sens antihoraire | horaire | **négatif** |
-| d | sens horaire | horaire | **positif** |
+| Figure | Rotation | Sens $+$ | Moment |
+| a | horaire | antihoraire | **négatif** |
+| b | horaire | antihoraire | **négatif** |
+| c | antihoraire | horaire | **négatif** |
+| d | horaire | horaire | **positif** |
 
 # 4 | 178 | Le moment du couple
 Seule l'expression **d)** convient : $F\cdot A'H$.
@@ -146,7 +146,7 @@ $$F\times20=490\times10\qquad F=245\ \text{N}$$
 
 Le treuil **divise la force par deux**. En échange, je dois tirer deux fois plus de corde.
 
-# 8 | 180 | Trois forces sur le disque
+# 8 | 180 | Trois forces sur la barre
 Le principe : la somme des trois moments est nulle, puis la réaction de l'axe s'obtient avec la somme des forces.
 
 **Moments** (en N·m, sens positif de la figure) : $\mathcal M(\v{F_1})\approx+58,9$ ; $\mathcal M(\v{F_2})\approx+155,9$ ; $\mathcal M(\v{F_3})\approx-0,779\,F_3$.
@@ -178,7 +178,9 @@ $$F\approx2,5\,n\quad\text{(en newtons)}$$
 
 **c)** À l'équilibre, les deux moments ont la même valeur. Le bras de levier est $OA=0,015$ m :
 
-$$\mathcal M=F\cdot OA=2,5\,n\times0,015\approx0,0375\,n\ \text{(N·m)}$$
+$$\mathcal M=F\cdot OA=2,5\,n\times0,015\approx0,0375\,n$$
+
+(en N·m)
 
 **d)** Pour $n=20$ : $\mathcal M=0,75$ N·m. Le boîtier transmet ce couple par son bord, à $5$ cm de l'axe :
 

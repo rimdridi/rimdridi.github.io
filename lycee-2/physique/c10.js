@@ -23,12 +23,12 @@ ${PH.dessin(440, 215, [["v", 115, 105, 45, 60, "b", "F_1", -4, -10], ["v", 115, 
 ! Ces conditions sont **nécessaires**, mais pas suffisantes. Un solide qui avance en ligne droite à vitesse constante les vérifie aussi (1re loi de Newton). Il est en équilibre seulement s'il était immobile au départ.
 
 # Résoudre un problème d'équilibre
-? 1) Je choisis le **système** (le solide étudié).
-2) Je fais le **bilan** des forces extérieures.
-3) Je dessine le solide seul avec ses trois forces.
-4) Je choisis deux axes perpendiculaires $Ox$ et $Oy$.
-5) J'écris les **coordonnées** de chaque force.
-6) La somme des coordonnées est nulle sur chaque axe : j'obtiens deux équations.
+? - **1)** Je choisis le **système** (le solide étudié).
+- **2)** Je fais le **bilan** des forces extérieures.
+- **3)** Je dessine le solide seul avec ses trois forces.
+- **4)** Je choisis deux axes perpendiculaires $Ox$ et $Oy$.
+- **5)** J'écris les **coordonnées** de chaque force.
+- **6)** La somme des coordonnées est nulle sur chaque axe : j'obtiens deux équations.
 
 **Exemple.** Une lampe de poids $P=20$ N est attachée au plafond par un fil. Je la tire à l'horizontale avec un second fil. Le premier fil fait alors un angle $\alpha=30°$ avec la verticale. Quelles sont les deux tensions ?
 

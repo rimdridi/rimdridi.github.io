@@ -62,11 +62,11 @@ Exemple : un cycliste tire une remorque.
 > D'après la 3e loi de Newton, les forces intérieures vont toujours par paires opposées : $\v{F}_{A/B}=-\v{F}_{B/A}$. Leur somme est nulle. Elles ne peuvent donc pas mettre en mouvement le centre d'inertie du système.
 
 # Faire le bilan des forces
-? 1) J'écris le système choisi.
-2) Je dessine tous les corps présents, sans oublier la **Terre**, le **sol** et l'**air**.
-3) Je relie les corps qui agissent l'un sur l'autre : trait plein pour un **contact**, pointillé pour une action **à distance** (le poids).
-4) J'entoure le système : c'est la frontière.
-5) Les flèches qui **traversent** la frontière sont les forces extérieures. Celles qui restent dedans sont les forces intérieures.
+? - **1)** J'écris le système choisi.
+- **2)** Je dessine tous les corps présents, sans oublier la **Terre**, le **sol** et l'**air**.
+- **3)** Je relie les corps qui agissent l'un sur l'autre : trait plein pour un **contact**, pointillé pour une action **à distance** (le poids).
+- **4)** J'entoure le système : c'est la frontière.
+- **5)** Les flèches qui **traversent** la frontière sont les forces extérieures. Celles qui restent dedans sont les forces intérieures.
 
 ${PH.dessin(440, 235, [["p", "M30 20H290V125H30z", "m", "", 1], ["t", 40, 14, "frontière du système", "m", "start"], ["r", 50, 48, 95, 42, "b", "b"], ["t", 97, 74, "remorque"], ["r", 180, 48, 95, 42, "v", "v"], ["t", 227, 74, "cycliste"], ["r", 60, 180, 90, 40, "o", "o"], ["t", 105, 205, "Terre"], ["r", 200, 180, 90, 40, "g", "g"], ["t", 245, 205, "sol"], ["r", 350, 50, 60, 40, "e", "b"], ["t", 380, 75, "air"], ["f", 147, 69, 178, 69, "g"], ["f", 178, 69, 147, 69, "g"], ["l", 88, 92, 98, 178, "r", 1], ["l", 218, 92, 130, 178, "r", 1], ["l", 110, 92, 220, 178, "r"], ["l", 240, 92, 246, 178, "r"], ["l", 277, 69, 348, 69, "r"], ["p", "M100 46Q230 -8 360 48", "r"]], "Système {remorque, cycliste sur son vélo} : les traits rouges traversent la frontière, ce sont les forces extérieures.")}
 `, ex: LY.R`
@@ -189,7 +189,7 @@ $$x_2=\frac{m_2g}{k_2}=\frac{0,030\times10}{150}=0,002\ \text{m}=2\ \text{mm}$$
 
 Le ressort $R_1$ porte les **deux** solides :
 
-$$x_1=\frac{(m_1+m_2)g}{k_1}=\frac{0,050\times10}{100}=0,005\ \text{m}=5\ \text{mm}$$
+$$x_1=\frac{(m_1+m_2)g}{k_1}\qquad x_1=\frac{0,050\times10}{100}=0,005\ \text{m}=5\ \text{mm}$$
 
 # 12 | 148 | L'automobile et la caravane
 **1) Système {caravane}.** Elle est en interaction avec la Terre, la route, l'air et l'automobile. Forces : le poids (vertical, vers le bas), la réaction de la route (vers le haut, inclinée vers l'arrière), la force de l'air (vers l'arrière), la traction de l'automobile (vers l'avant).

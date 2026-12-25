@@ -3,8 +3,8 @@ LY.page({id: "c14", cours: LY.R`
 Dans la mer, je me sens plus léger. Un ballon enfoncé dans l'eau remonte tout seul. Le liquide pousse donc les objets vers le haut : c'est la **poussée d'Archimède**.
 
 Je la mesure avec un dynamomètre :
-1) j'accroche un objet dans l'air : je lis son poids $P$ ;
-2) je le plonge dans l'eau : je lis une valeur plus petite $T$, le **poids apparent**.
+- **1)** j'accroche un objet dans l'air : je lis son poids $P$ ;
+- **2)** je le plonge dans l'eau : je lis une valeur plus petite $T$, le **poids apparent**.
 
 > $$F=P-T$$
 
