@@ -52,7 +52,7 @@ LY.matiere({id: "english", nom: "English", icone: "💬", c: "#b0305c", sections
       ["a06", "Men and women", "Giving your opinion"],
       ["a07", "Pushy parents", "Urging others to do something"],
       ["a08", "Students’ part-time jobs", "Giving your opinion"],
-      ["a09", "Keeping a diary", "Reading a graph"],
+      ["a09", "Keeping a diary", "Past events, opinions and hopes"],
       ["a10", "Save the lofty trees", "Expressing attitudes"]]},
     {court: "Economics", titre: "Extra lessons: Economics", ch: [
       ["e01", "The financial market", "Defining"],
