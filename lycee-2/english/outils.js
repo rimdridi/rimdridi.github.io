@@ -8,6 +8,8 @@
      ecrire: { sujet, etapes: [], phrases: [[anglais, arabe]], modele },
      resume: [[titre, md]],
      quiz: [[question, [choix], n° du bon choix (0…), explication]] }
+   Lecture à voix haute : boutons posés automatiquement par EL.page sur chaque bloc, rien à écrire dans la leçon.
+   La colonne « Wrong » d'un tableau d'erreurs n'est jamais lue.
    Ne jamais recopier un texte ou un énoncé du manuel : numéro, page, explication rédigée. */
 (() => {
   const prof = "Rim Dridi", $$ = s => [...document.querySelectorAll(s)];
@@ -31,9 +33,53 @@
     .q{background:#fff;border:1px solid var(--trait);border-radius:14px;padding:12px 16px;margin:0 0 10px}.q p{margin:0 0 8px;font-weight:700}.q .ch{display:flex;flex-wrap:wrap;gap:8px}.q button{font-family:inherit;font-weight:600;font-size:17px;line-height:1.35;border:1px solid #b9c6dc;background:#fff;color:var(--encre);border-radius:10px;padding:8px 14px;min-height:42px;cursor:pointer;text-align:left}
     .q button:disabled{cursor:default;color:var(--encre);opacity:1}.q .bon{background:#dff5ee;border-color:var(--vert)}.q .faux{background:#fbe3e3;border-color:var(--rouge)}.q .exp{font-weight:400;margin:9px 0 0}
     .score{font-weight:800;font-size:20px}
-    @media print{.bar,.son,.act,.barre{display:none!important}
+    .ecoute{display:inline-block;margin:0 0 10px}.lu{background:#ffe9a8!important;border-radius:6px;box-shadow:0 0 0 4px #ffe9a8}tr.lu>*{background:#ffe9a8}
+    .ar .son{float:left;margin:0 8px 0 0}.mot p .son,.phr .son,.q .son{margin-right:8px}
+    .lecteur{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9;display:flex;gap:8px;align-items:center;background:#fff;border:2px solid var(--bleu);border-radius:14px;padding:8px 10px;box-shadow:0 6px 20px #0003;white-space:nowrap}.lecteur[hidden]{display:none}
+    @media print{.lecteur{display:none!important}.lu{background:none!important;box-shadow:none}.bar,.son,.act,.barre{display:none!important}
       body.une>*:not(main),body.une main>*:not(#s6),body.une #s6>*:not(.feuille):not(h2),body.une #s6 h2{display:none!important}body.une>.ism-p{display:block!important}
       body.une #s6{padding:0}body.une .feuille{border:0;padding:0;font-size:11.5pt;line-height:1.45}@page{size:A4;margin:14mm}}`;
+
+  /* ---------- lecture à voix haute : lit bloc par bloc et surligne ce qui est lu ---------- */
+  const S = window.speechSynthesis; let tour = 0, lent = false, enCours = null, garde, lecteur;
+  const texte = e => { const c = e.cloneNode(true); c.querySelectorAll("button,.aide,.ph,.sens,[lang=ar]").forEach(x => x.remove());
+    if (e.matches("tr")) { const t = [...e.closest("table").rows[0].cells], k = t.findIndex(x => x.textContent.trim() === "Wrong"); if (k >= 0) c.cells[k].remove(); [...c.cells].forEach(x => x.append(/[.!?]\s*$/.test(x.textContent) ? " " : ". ")); }
+    return c.textContent.replace(/[\u0600-\u06ff«»]+/g, " ").replace(/\(\s*\)/g, " ").replace(/_{2,}/g, " blank ").replace(/\s*\+\s*/g, " plus ").replace(/\s*=\s*/g, ", ").replace(/\s+\/\s+/g, " or ").replace(/\s+/g, " ").replace(/\s+([.,;:!?])/g, "$1").trim().replace(/^\d+\. /, ""); };
+  const visible = e => !e.closest("[hidden]") && e.getClientRects().length;
+  const blocs = z => { const q = "h3,h4,p,li,tr,.indice,.mot b,.ch>button"; return (z.matches("p,li,tr") ? [z] : [...z.querySelectorAll(q)]).filter(e => visible(e) && !e.closest(".aide,.som,.score") && !e.querySelector(q)); };
+  const arabe = () => S.getVoices().some(v => /^ar/i.test(v.lang));
+  function stop() { tour++; S.cancel(); if (lecteur) lecteur.hidden = true; document.querySelectorAll(".lu").forEach(e => e.classList.remove("lu")); if (enCours) { enCours.removeAttribute("aria-pressed"); enCours = null; } }
+  function lire(file, b) { /* file : [[élément ou null, texte, langue]] ; chaque phrase est dite à part, car certains navigateurs coupent les longs textes */
+    stop(); const moi = tour; enCours = b; b.setAttribute("aria-pressed", "true"); lecteur.hidden = false;
+    const L = file.flatMap(([e, t, l]) => (t.match(/[^.!?؟]+[.!?؟]*/g) || []).filter(x => /[\p{L}\d]/u.test(x)).map(x => [e, x.trim(), l || "en"]));
+    const suite = i => { if (moi !== tour) return; document.querySelectorAll(".lu").forEach(e => e.classList.remove("lu")); if (i >= L.length) return stop();
+      const [e, t, l] = L[i], u = garde = new SpeechSynthesisUtterance(t), V = S.getVoices(), v = l === "ar" ? V.find(x => /^ar/i.test(x.lang)) : V.find(x => /^en[-_]GB/i.test(x.lang)) || V.find(x => /^en/i.test(x.lang));
+      u.lang = l === "ar" ? "ar-SA" : "en-GB"; if (v) u.voice = v; u.rate = lent ? .6 : .85;
+      if (e) { e.classList.add("lu"); const r = e.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 80) e.scrollIntoView({block: "center", behavior: "smooth"}); }
+      u.onend = () => suite(i + 1); u.onerror = () => { if (moi === tour) stop(); }; S.speak(u); };
+    suite(0);
+  }
+  /* zones() : éléments à lire, choisis au moment du clic (une réponse encore cachée n'est pas lue) */
+  const bouton = (t, nom, zones, cl = "son") => { const b = Object.assign(document.createElement("button"), {type: "button", className: cl, textContent: t}); if (nom) b.setAttribute("aria-label", nom);
+    b.addEventListener("click", () => { if (enCours === b) return stop(); lire(zones().flatMap(blocs).map(e => [e, texte(e)]), b); }); return b; };
+  function voix() {
+    const vite = () => $$(".vite").forEach(b => { b.textContent = lent ? "Voice: slow" : "Voice: normal"; b.setAttribute("aria-pressed", lent); });
+    if (!S) return $$(".son,.vite").forEach(b => b.remove());
+    lecteur = document.createElement("div"); lecteur.className = "lecteur"; lecteur.hidden = true; lecteur.innerHTML = `<button type="button" class="act plein">■ Stop</button><button type="button" class="act vite"></button>`; document.body.append(lecteur);
+    lecteur.firstChild.addEventListener("click", stop); $$(".vite").forEach(b => b.addEventListener("click", () => { lent = !lent; vite(); })); vite(); addEventListener("pagehide", stop);
+    $$(".son[data-dit]").forEach(b => b.addEventListener("click", () => enCours === b ? stop() : lire([[null, b.dataset.dit]], b)));
+    const gros = (t, z) => bouton("🔊 " + t, "", z, "act ecoute");
+    $$("#s0").forEach(e => e.querySelector("ul").after(gros("Listen", () => [e])));
+    $$("#s1 .intro,#s2 .intro").forEach(e => { const s = e.parentElement; e.after(gros(s.id === "s1" ? "Listen to all the words" : "Listen to the whole explanation", s.id === "s1" ? () => $$(".mot") : () => $$("#s2 article,#s2>.bx"))); });
+    $$("#s2 article,#s3 article,#s5 article").forEach(a => a.querySelector("h3").after(gros("Listen", () => [a])));
+    $$("#s2>.bx").forEach(e => e.querySelector(".et").after(gros("Listen", () => [e])));
+    $$(".sol").forEach(e => e.prepend(gros("Listen", () => [e])));
+    $$(".feuille").forEach(e => e.before(gros("Listen to the summary", () => [e])));
+    $$(".mot>p,.phr li").forEach(e => e.prepend(bouton("🔊", "Listen: " + texte(e), () => [e])));
+    /* l'aide arabe n'a un bouton que si l'appareil a une voix arabe */
+    const ajoute = () => arabe() && $$(".ar:not(:has(.son))").forEach(e => { const t = e.textContent, b = Object.assign(document.createElement("button"), {type: "button", className: "son", textContent: "🔊"}); b.setAttribute("aria-label", "استمع"); b.addEventListener("click", () => enCours === b ? stop() : lire([[e, t, "ar"]], b)); e.prepend(b); });
+    ajoute(); S.addEventListener?.("voiceschanged", ajoute);
+  }
 
   function page(o) {
     const [mid, prets] = LY.ici, m = LY.matieres[mid], tous = m.tous.filter(c => prets.includes(c.id)), i = tous.findIndex(c => c.id === o.id), c = tous[i];
@@ -47,9 +93,9 @@
     document.head.append(Object.assign(document.createElement("style"), {textContent: css}));
     document.body.innerHTML = `<header class="top"><div class="w"><a class="marque" href="../index.html"><span>2</span><b>2nd year secondary</b></a><nav><a href="index.html">All lessons</a><a href="#s4">Answers</a><a href="#s6">Summary</a></nav></div></header>
       <div class="hero"><div class="w"><p class="kic">English · ${nom}</p><h1>${c.titre}</h1><p>${c.sous}</p><p class="prof">With <b>${prof}</b></p></div></div>
-      <main class="w"><section><p>Open your book, <b>Perform to Learn</b>, at ${o.pages}. After this lesson you can:</p><ul>${o.but.map(x => `<li>${li(x)}</li>`).join("")}</ul>
+      <main class="w"><section id="s0"><p>Open your book, <b>Perform to Learn</b>, at ${o.pages}. After this lesson you can:</p><ul>${o.but.map(x => `<li>${li(x)}</li>`).join("")}</ul>
         <ol class="som six">${etapes.map((t, k) => `<li><a href="#s${k + 1}">${t}</a></li>`).join("")}</ol>
-        <div class="barre"><button type="button" class="act" id="toutar" lang="ar" dir="rtl" aria-pressed="false">إظهار كلّ الشرح العربي</button></div></section>
+        <div class="barre"><button type="button" class="act vite"></button><button type="button" class="act" id="toutar" lang="ar" dir="rtl" aria-pressed="false">إظهار كلّ الشرح العربي</button></div></section>
       ${sec(1, `<p class="intro">Learn these words first. Listen, repeat, then read the example.</p><div class="mots">${o.mots.map(w => `<div class="mot"><div><b>${w[0]}</b><span class="ph">/${w[1]}/</span>${son(w[0])}<span class="sens" lang="ar" dir="rtl">${w[2]}</span></div><p>${w[3]}</p>${ar(`[[${w[4]}]]`)}</div>`).join("")}</div>`)}
       ${sec(2, `<p class="intro">Read the text in your book first. Then come back: this is an explanation, not the text.</p><article><h3>The main idea</h3>${md(o.texte.idee)}</article>${o.texte.parties.map(p => `<article><h3>${p[0]}</h3>${md(p[1])}</article>`).join("")}${o.texte.astuce ? md(o.texte.astuce) : ""}`)}
       ${sec(3, regle)}
@@ -67,9 +113,7 @@
     tb.addEventListener("click", () => tout(tb.getAttribute("aria-pressed") !== "true"));
     /* réponses cachées */
     $$(".voir").forEach(b => b.addEventListener("click", () => { b.nextElementSibling.hidden = false; b.remove(); }));
-    /* prononciation */
-    const V = window.speechSynthesis;
-    $$(".son").forEach(b => V ? b.addEventListener("click", () => { V.cancel(); const u = new SpeechSynthesisUtterance(b.dataset.dit); u.lang = "en-GB"; u.rate = .85; const v = V.getVoices().find(x => /^en[-_]GB/.test(x.lang)) || V.getVoices().find(x => /^en/.test(x.lang)); if (v) u.voice = v; V.speak(u); }) : b.remove());
+    voix();
     /* impression : le résumé seul */
     document.getElementById("imp").addEventListener("click", () => { document.body.classList.add("une"); window.print(); });
     addEventListener("afterprint", () => document.body.classList.remove("une"));
@@ -78,7 +122,8 @@
     const jouer = () => {
       let faits = 0, bons = 0; score.textContent = "";
       zone.innerHTML = o.quiz.map((q, k) => `<div class="q"><p>${k + 1}. ${li(q[0])}</p><div class="ch">${q[1].map(x => `<button type="button">${x}</button>`).join("")}</div><p class="exp" role="status" hidden></p></div>`).join("");
-      [...zone.children].forEach((d, k) => { const q = o.quiz[k], B = [...d.querySelectorAll("button")], e = d.querySelector(".exp");
+      if (window.speechSynthesis) [...zone.children].forEach(d => d.firstElementChild.prepend(bouton("🔊", "Listen to the question", () => [d])));
+      [...zone.children].forEach((d, k) => { const q = o.quiz[k], B = [...d.querySelectorAll(".ch button")], e = d.querySelector(".exp");
         B.forEach((b, j) => b.addEventListener("click", () => {
           const ok = j === q[2]; faits++; bons += ok; B.forEach(x => x.disabled = true); B[q[2]].classList.add("bon"); if (!ok) b.classList.add("faux");
           e.innerHTML = `<b>${ok ? "Correct." : "Not this one."}</b> ${li(q[3])}`; e.hidden = false;

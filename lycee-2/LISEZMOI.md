@@ -20,6 +20,7 @@ Le nom de l'enseignante, Rim Dridi, est ajouté par le moteur. Aucun énoncé, p
 
 ## Anglais (`english/`)
 Six étapes par leçon, sur le manuel Perform to Learn : la leçon appelle `EL.page({…})` (moteur dans `english/outils.js`, champs décrits en tête, modèle `english/l01.js`) et non `LY.page`. Page en anglais simple ; `[[نص عربي]]` = aide arabe cachée derrière un bouton.
+Lecture à voix haute posée automatiquement sur chaque bloc (voix de l’appareil, phrase surlignée, vitesse lente, arabe si l’appareil a une voix arabe).
 
 ## Français (`francais/`)
 Tout en français, sans arabe (demande de Rim). Une séquence = `<module>-<séquence>.js`, avec `FR.page({id, cours, ex, fiche, test})` au lieu de `LY.page` : `fiche` = résumé d'une page à imprimer, `test` = 9 questions `[question, [choix], numéro du bon choix, explication]` (varier la place du bon choix). `${FR.mots([[mot, sens, exemple], …])}` = vocabulaire avec prononciation. Italique : `<i>…</i>`. Textes du manuel : page, lignes et quelques mots cités seulement. Modèle : `francais/m1-s1.js`.

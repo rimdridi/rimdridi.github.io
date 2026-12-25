@@ -74,7 +74,7 @@ The meaning is the same, but **would like** is more polite. Use it with a teache
 | She would likes to help. | She would **like** to help. |
 | He want to play. | He want**s** to play. |
 
-! In Arabic we say « أريد أن يأتي », so many pupils write “I want that…”. In English there is no **that** here: say **want + person + to + verb**.
+! Many pupils translate from Arabic and write “I want that…”. In English there is no **that** here: say **want + person + to + verb**.
 [[في العربيّة نقول «أريد أن يأتي»، ولذلك يخطئ كثيرون. في الإنجليزيّة لا نضع that بعد want، بل نقول: I want him to come.]]
 
 ! **I like** and **I’d like** are different. **I like** tea = I enjoy it in general. **I’d like** tea = I want some now.
