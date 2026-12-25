@@ -582,7 +582,7 @@ window.SITE = {
     {id: "azma", subject: "history", level: 6, icon: "📉", title: "أزمة البلاد التونسيّة في القرن التاسع عشر", desc: "الحكم المطلق والديون وثورة علي بن غذاهم.", date: "2026-12-23", dir: "history/azma/"},
     {id: "husayniyya", subject: "history", level: 6, icon: "🌟", title: "الدولة الحسينيّة وعهد حمّودة باشا", desc: "من حسين بن علي سنة 1705 إلى ازدهار البلاد في عهد حمّودة باشا.", date: "2026-12-23", dir: "history/husayniyya/"},
     {id: "andalus", subject: "history", level: 6, icon: "🏰", title: "الهجرة الأندلسيّة ونتائجها", desc: "من سقوط غرناطة إلى تستور: الأسباب والمدن والآثار، مع خريطتين.", date: "2026-12-23", dir: "history/andalus/"},
-    {id: "uthmani", subject: "history", level: 6, icon: "⛵", title: "الصراع العثماني الإسباني وانتصاب الأتراك بتونس", desc: "من بربروس سنة 1534 إلى سنان باشا سنة 1574، مع خريطة المتوسّط.", date: "2026-12-23", dir: "history/uthmani/"},
+    {id: "uthmani", subject: "history", level: 6, sawt: true, icon: "⛵", title: "الصراع العثماني الإسباني وانتصاب الأتراك بتونس", desc: "من بربروس سنة 1534 إلى سنان باشا سنة 1574، مع خريطة المتوسّط.", date: "2026-12-23", dir: "history/uthmani/"},
     {id: "muthallath", subject: "math", level: 6, icon: "🔺", title: "مساحة المثلّث", desc: "القاعدة والارتفاع: المثلّث نصف المستطيل.", date: "2026-12-23", dir: "math/muthallath/"},
     {id: "mutawazi", subject: "math", level: 6, icon: "🔷", title: "مساحة متوازي الأضلاع والمعيّن", desc: "أقصّ وألصق، وقطرا المعيّن، والبحث عن بُعد مجهول.", date: "2026-12-23", dir: "math/mutawazi/"},
     {id: "munharif", subject: "math", level: 6, icon: "🔶", title: "مساحة شبه المنحرف", desc: "القاعدتان والارتفاع، ونسخة مقلوبة تفسّر القانون.", date: "2026-12-23", dir: "math/munharif/"},

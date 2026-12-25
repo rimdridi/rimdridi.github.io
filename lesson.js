@@ -153,6 +153,12 @@
     document.getElementById("one").onclick = () => main.querySelectorAll("tr[data-k]").forEach(r => { const n = F[r.dataset.k].length, k = r.dataset.k === "conclude" ? n : n === 6 ? 3 : 1, p = [...Array(n).keys()].sort(() => Math.random() - .5).slice(0, k); for (let i = 0; i < n; i++) tog(r, i, p.includes(i)); });
   }
 
+  // الاستماع إلى الدرس : sawt: true في data.js، والتسجيل في sawt.mp3 و sawt.json (tools/sawt.py)
+  if (part === "cours" && L.sawt) {
+    const bl = [...main.querySelectorAll(":scope>h2")].filter(h => h.querySelector(".n")).map(h => { const els = []; let e = h; while ((e = e.nextElementSibling) && e.tagName !== "H2" && !e.matches(".remember,.actions")) els.push(e); return {head: h, els}; });
+    const f = document.createElement("script"); f.src = root + "istimaa.js"; f.onload = () => fetch("sawt.json").then(r => r.json()).then(marks => ISTIMAA(bl, {src: "sawt.mp3", marks})).catch(() => {}); B.append(f);
+  }
+
   main.insertAdjacentHTML("beforeend", `<div class="actions no-print">${nx ? go(nx) : go("cours")}</div>`);
   B.insertAdjacentHTML("beforeend", UI.footer());
 })();

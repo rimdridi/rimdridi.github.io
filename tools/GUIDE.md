@@ -72,6 +72,12 @@ L'accueil montre les années côte à côte : `annee-6/`, `annee-5/`, `lycee-2/`
 ### Vidéo (facultatif)
 `video: {src, poster, title, note}` dans `content.js` : affichée en tête du cours. Modèle : `history/himaya/` (`hikaya.mp4`, H.264, moins de 20 Mo, sous-titres incrustés). Personnages inventés signalés comme tels, aucune parole prêtée à un personnage historique.
 
+### Écouter la leçon (`istimaa.js`)
+Bouton commun « أستمع » : par partie ou pour toute la leçon, avec partie surlignée et vitesse lente. Mode d'emploi en tête du fichier.
+- Leçon enregistrée (modèle : `history/uthmani/`) : écrire `sawt.txt` (texte pour l'oreille, **entièrement vocalisé**, nombres en lettres, une phrase par ligne, `# n` = partie n du cours en partant de 0), puis `python3 tools/sawt.py history/<id>` et `sawt: true` dans `data.js`. Relire les phrases signalées « ? ». Un cours modifié = `sawt.txt` à modifier et à réenregistrer.
+- Page qui a son propre moteur : charger `istimaa.js` puis appeler `ISTIMAA([{head, els}, …])`, voix de l'appareil. `data-say` donne le texte à dire à la place du contenu (formules) ; KaTeX, dessins, boutons et `details` fermés ne sont pas lus. Sans voix arabe sur l'appareil, aucun bouton n'apparaît.
+- Ne pas l'ajouter aux pages qui ont déjà leur lecture (`reading/sawt.js`, `lycee-2/english`, `annee-9/english`).
+
 ### Types d'exercices
 `fill [avant, réponse, après]` · `tf [phrase, bool, pourquoi]` · `mcq {q, opts, a, why}` · `match [gauche, réponse]` (+ `opts`) · `num [question, nombre, unité, comment]` · `order` : `items` dans le bon ordre + `notes` · `open [question, réponse]`. Les feuilles A4 impriment tous les types sauf `mcq`. `{3/4}` s'affiche en fraction.
 
