@@ -8,6 +8,7 @@ h2{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;border-bottom:3px
 .act,.son{font:700 16px/1.3 "Baloo 2","Baloo Bhaijaan 2",sans-serif;border:1px solid var(--bleu);background:#fff;color:var(--bleu);border-radius:10px;padding:7px 13px;cursor:pointer;min-height:42px}.act.plein{background:var(--bleu);color:#fff}
 .son{padding:4px 9px;border-color:var(--trait);flex:none}.son.on{background:#fbe3ef;border-color:var(--bleu)}
 .gp{display:block}.gp .t-ar{display:inline-block}
+.lu{margin:6px 0 2px;font-weight:700}#micro audio{width:100%;margin:0 0 10px}.msg:empty{display:none}li>.son,p>.son{min-height:34px;padding:2px 7px;font-size:14px;vertical-align:middle}
 .barre{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
 [hidden]{display:none!important}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:0 0 14px}.figs figure{margin:0;background:#fff;border:1px solid var(--trait);border-radius:14px;padding:10px}.figs figcaption{color:var(--encre);font-size:17px}.figs .ar{text-align:center;margin:4px 0 0}
@@ -31,3 +32,4 @@ td .t-ar,th .t-ar{margin:0 .3em;color:#8a4b00;font-weight:600}
 @media print{.son,.act,.barre,.pas{display:none!important}
   body.une>*:not(main):not(.ism-p),body.une main>*:not(#s5),body.une #s5>*:not(.feuille){display:none!important}
   body.une #s5{padding:0}body.une .w{max-width:none;padding:0}body.une .feuille{border:0;padding:0;font-size:13pt;line-height:1.5}body.une .feuille td,body.une .feuille th{padding:4px 10px;font-size:12.5pt}body.une .feuille .tw{margin:0 0 10px}@page{size:A4;margin:12mm}}
+.plein .t-ar{color:#fff}

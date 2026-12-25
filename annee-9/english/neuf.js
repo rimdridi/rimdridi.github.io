@@ -1,6 +1,6 @@
 /* Anglais 9e : une leçon en six étapes (أستعدّ، أفهم، أحاول، أنتبه، ألخّص، أستعدّ للمناظرة).
    Une leçon = <id>.js qui appelle N9.page({...}) ; modèle : m1-l1.js. Textes en Markdown de lycee-2/lycee.js.
-   [[نص]] = explication arabe (visible, l'élève peut la cacher). N9.son("phrase") = bouton d'écoute (audio/, créé par tools/anglais9-son.py).
+   [[نص]] = explication arabe (visible, l'élève peut la cacher). Chaque phrase anglaise reçoit seule un bouton 🔊 (voix) ; N9.son("phrase") = bouton d'écoute à part (audio/, créé par tools/anglais9-son.py).
    { id, pages, but: [[anglais, arabe]], avant: md, figs: [figures], essai: [choix], mots: [[mot, phonétique, sens, exemple]],
      textes: [[titre, md]], regle: [[titre, md]], machine: [[phrase avec __partie__, mot wh, auxiliaire, question, pourquoi]],
      rep: [["=", groupe] | [numéro, page, titre, indice, réponse]], trous: [choix], ordre: [[question, sens]],
@@ -20,6 +20,25 @@
   const li = t => md(t).replace(/^<p>([\s\S]*)<\/p>$/, "$1");
   const cle = t => { let h = 5381; for (const c of t) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); }; // nom du fichier audio
   const son = t => `<button type="button" class="son" data-dit="${esc(t)}" aria-label="Listen: ${esc(t).slice(0, 60)}">🔊</button>`;
+  /* lecture à voix haute partout : ajoute 🔊 à chaque phrase anglaise des blocs choisis (l'arabe, les phrases fausses et les blancs ne sont pas lus) */
+  function voix(zone) {
+    $$("p,li", zone).forEach(e => {
+      if (e.querySelector(".son,p,li,button") || e.closest(".ar,.exp,.q,.barre,.score,header")) return;
+      const c = e.cloneNode(true); $$(".ar,.t-ar,s,.et", c).forEach(x => x.replaceWith(""));
+      const t = c.textContent.replace(/\s+/g, " ").trim().replace(/^(\d\. |[a-c]\. |\(\d\) )/, "").replace(/([.?!])? → /g, (_, x) => (x || ".") + " ");
+      if (t.split(" ").length < 3 || /\.\.|\(\d|___|\/|=|\+|…|\(paragraph|[ء-ي]/.test(t)) return;
+      const b = " " + son(t), a = e.querySelector(".ar"); a ? a.insertAdjacentHTML("beforebegin", b) : e.insertAdjacentHTML("beforeend", b); });
+  }
+  /* l'élève lit le texte et s'enregistre : tout reste sur son appareil, rien n'est envoyé */
+  function micro(z) {
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { z.hidden = true; return; }
+    const [b, a, m] = ["button", "audio", ".msg"].map(x => z.querySelector(x)), nom = v => b.innerHTML = v ? `⏹ Stop ${tar("أوقف التسجيل")}` : `🎙 Record my voice ${tar("أسجّل صوتي")}`; let R; nom(0);
+    b.onclick = async () => { if (R?.state === "recording") return R.stop();
+      A?.pause(); a.pause(); m.textContent = "";
+      try { const f = await navigator.mediaDevices.getUserMedia({audio: true}), L = []; R = new MediaRecorder(f); R.ondataavailable = e => L.push(e.data);
+        R.onstop = () => { f.getTracks().forEach(t => t.stop()); a.src = URL.createObjectURL(new Blob(L, {type: R.mimeType})); a.hidden = false; nom(0); m.textContent = "أسمع قراءتي وأقارنها بالتسجيل، ثمّ أعيد إن أردت."; }; R.start(); nom(1); }
+      catch { m.textContent = "لم أتمكّن من استعمال الميكروفون. أسمح به في المتصفّح ثمّ أعيد."; } };
+  }
   const tar = t => `<span class="t-ar" lang="ar" dir="rtl">${t}</span>`;
   const haut = (r, nav) => `<header class="top"><div class="w"><a class="marque" href="${r}"><span>9</span><b>${tar("السنة التاسعة")}</b></a><nav>${nav}</nav></div></header>`;
   const bas = `<footer><b>${prof}</b> ${tar("الأستاذة ريم الدريدي")}<br>English, 9th year basic education<br><small>Explanations, examples and answers written for this page. The texts and exercises are in the official textbook, Proceed with English.</small></footer>`;
@@ -32,13 +51,15 @@
       `<main class="w">${PLAN9.map(m => `<section><h2><i>${m[0]}</i> ${m[1]} ${tar(m[2])}</h2><div class="grille">${m[3].map((l, j) => { const b = prets.includes(l[0]) ? "a" : "div"; return `<${b} class="carte${b === "a" ? "" : " non"}"${b === "a" ? ` href="${l[0]}.html"` : ""}><i>${j + 1}</i><span><b>${l[1]}</b><small>${b === "a" ? "Book, page " + l[2] : tar("قريبًا")}</small></span></${b}>`; }).join("")}</div></section>`).join("")}</main>` + bas;
   }
 
+  const dit = q => { const r = q[1][q[2]], t = q[0].includes("___") ? q[0].replace("___", r) : / /.test(r) ? r : ""; return t ? `<p class="lu">${son(t)} ${t.replace(/\*\*/g, "")}</p>` : ""; }; // la phrase complète, à écouter
+
   /* une série de questions à choix, avec score */
   function serie(zone, Q, fin) {
     const z = $(zone); let faits = 0, bons = 0;
     z.innerHTML = Q.map((q, k) => `<div class="q"><p>${k + 1}. ${li(q[0])}</p><div class="ch">${q[1].map(x => `<button type="button">${x}</button>`).join("")}</div><div class="exp" role="status" hidden></div></div>`).join("") + `<p class="score" role="status"></p>`;
     $$(".q", z).forEach((d, k) => { const q = Q[k], B = $$("button", d), e = d.querySelector(".exp");
       B.forEach((b, j) => b.onclick = () => { const ok = j === q[2]; faits++; bons += ok; B.forEach(x => x.disabled = true); B[q[2]].classList.add("bon"); if (!ok) b.classList.add("faux");
-        e.innerHTML = `<b>${ok ? "✅ Correct!" : "❌ Not this one."}</b> ${li(q[3])}`; e.hidden = false;
+        e.innerHTML = `<b>${ok ? "✅ Correct!" : "❌ Not this one."}</b> ${li(q[3])}${dit(q)}`; e.hidden = false;
         if (faits === Q.length) { const s = z.querySelector(".score"); s.innerHTML = `Score: ${bons} / ${faits} ${tar(bons === faits ? "ممتاز!" : bons >= faits * 2 / 3 ? "أحسنت، راجع أخطاءك." : "أراجع الدرس ثمّ أعيد.")} <button type="button" class="act">Try again ${tar("أعيد")}</button>`; s.querySelector("button").onclick = () => { serie(zone, Q); z.scrollIntoView({block: "start"}); }; } }); });
   }
 
@@ -63,8 +84,8 @@
   }
 
   let A; // lecture : fichier audio, sinon la voix de l'appareil
-  function dire(b) {
-    const t = b.textContent && b.dataset.dit, fini = () => b.classList.remove("on"), etait = b.classList.contains("on");
+  function dire(b, suite) {
+    const t = b.textContent && b.dataset.dit, fini = () => { b.classList.remove("on"); suite?.(); }, etait = b.classList.contains("on");
     A?.pause(); window.speechSynthesis?.cancel(); $$(".son.on").forEach(x => x.classList.remove("on")); if (etait) return;
     b.classList.add("on"); A = new Audio(`audio/${cle(t)}.mp3`); A.onended = fini;
     const secours = () => { const V = window.speechSynthesis; if (!V) return fini(); const u = new SpeechSynthesisUtterance(t); u.lang = "en-GB"; u.rate = .85; u.onend = u.onerror = fini; V.speak(u); };
@@ -89,10 +110,11 @@
         <h3 class="gp">The texts in the book ${tar("نصوص الكتاب")}</h3>${art(o.textes)}<h3 class="gp">The grammar ${tar("القواعد")}</h3>${art(o.regle)}`)}
       ${sec(3, `${o.machine ? `<h3 class="gp">The question machine ${tar("آلة الأسئلة")}</h3><p class="ar" lang="ar">أصنع سؤالا عن الجزء المسطّر، خطوة بخطوة.</p><div id="machine"></div>` : ""}<h3 class="gp">Exercises of the book ${tar("تمارين الكتاب")}</h3><p class="ar" lang="ar">أفتح كتابي وأحاول على كرّاسي أوّلا. بعد ذلك أقرأ التلميح، ثمّ الإصلاح.</p>${rep}
         <h3 class="gp">Choose the right word ${tar("أختار الكلمة المناسبة")}</h3><div id="trous"></div><h3 class="gp">Put the words in order ${tar("أرتّب الكلمات")}</h3><div id="ordre"></div>`)}
-      ${sec(4, `<p class="ar" lang="ar">في كلّ جملة خطأ شائع. أبحث عنه، ثمّ أضغط لأتثبّت.</p><div class="err">${o.erreurs.map((e, k) => `<div><p>${k + 1}. <span class="f">${e[0]}</span></p><button type="button" class="act">Show the correction ${tar("أتثبّت")}</button><div hidden><p class="just">✔ ${li(e[1])}</p>${md(`[[${e[2]}]]`)}</div></div>`).join("")}</div>`)}
+      ${sec(4, `<p class="ar" lang="ar">في كلّ جملة خطأ شائع. أبحث عنه، ثمّ أضغط لأتثبّت.</p><div class="err">${o.erreurs.map((e, k) => `<div><p>${k + 1}. <span class="f">${e[0]}</span></p><button type="button" class="act">Show the correction ${tar("أتثبّت")}</button><div hidden><p class="just">✔ ${li(e[1])} ${son(e[1])}</p>${md(`[[${e[2]}]]`)}</div></div>`).join("")}</div>`)}
       ${sec(5, `<div class="barre"><button type="button" class="act plein" id="imp">🖨 Print this page ${`<span lang="ar">أطبع الملخّص</span>`}</button></div><div class="feuille sheet"><header><h3>${c.titre}</h3><span>${c.nom} · <b>${prof}</b></span></header>${o.resume.map(r => `<h4>${r[0]}</h4>${md(r[1])}`).join("")}</div><h3 class="gp" id="q9">${o.quiz.length} quick questions ${tar("أسئلة سريعة")}</h3><div id="quiz"></div>`)}
       ${sec(6, `<p class="ar" lang="ar">تمرين تدريبي على شكل امتحان: فهم نصّ، ثمّ اللغة، ثمّ الإنتاج الكتابي. النصّ والأسئلة من تأليف هذا الموقع.</p>
-        <div class="passage"><h3>${X.titre}</h3>${X.texte.map(p => `<div>${son(p)}<p>${p}</p></div>`).join("")}</div>${exam}
+        <div class="passage"><h3>${X.titre}</h3>${X.texte.map(p => `<div>${son(p)}<p>${p}</p></div>`).join("")}<div class="barre"><button type="button" class="act" id="lire">▶ Listen to the whole text ${tar("أسمع النصّ كاملا")}</button></div></div>
+        <article id="micro"><h3>I read aloud ${tar("أقرأ بصوت عال")}</h3><p class="ar" lang="ar">أسمع فقرة، أعيد قراءتها بصوت عال، ثمّ أسجّل صوتي وأقارن. التسجيل يبقى في جهازي ولا يُرسل إلى أحد.</p><div class="barre"><button type="button" class="act plein"></button></div><audio controls hidden></audio><p class="ar msg" role="status" lang="ar"></p></article>${exam}
         <h3 class="gp">Writing ${tar("الإنتاج الكتابي")}</h3><article><h3>My topic</h3>${md(X.sujet)}<h3>My plan ${tar("خطّتي")}</h3><ol>${X.etapes.map(x => `<li>${li(x)}</li>`).join("")}</ol></article>
         <article><h3>Useful sentences ${tar("جمل تساعدني")}</h3><ul class="lignes">${X.phrases.map(p => `<li>${p[0]} ${son(p[0])}<span class="ar x" lang="ar">${p[1]}</span></li>`).join("")}</ul></article>
         <article><h3>A model ${tar("مثال")}</h3><p class="ar" lang="ar">أكتب فقرتي أوّلا، ثمّ أقارن.</p><button type="button" class="act" data-v="m">Show the model ${tar("أرى المثال")}</button><div class="modele" hidden>${md(X.modele)}</div></article>`)}
@@ -106,6 +128,8 @@
       else if (b.closest(".err")) { b.nextElementSibling.hidden = false; const f = b.parentElement.querySelector(".f"); f.innerHTML = `<s>${f.innerHTML}</s>`; } else return;
       b.remove(); });
     serie("essai", o.essai); if (o.machine) machine("machine", o.machine); serie("trous", o.trous); ordre("ordre", o.ordre); serie("quiz", o.quiz);
+    $$("#s2 article,#s3 .ex,#s5 .feuille,#s6 article").forEach(voix); micro($("micro"));
+    $("lire").onclick = () => { const L = $$(".passage .son"), va = k => L[k] && (L[k].scrollIntoView({block: "center", behavior: "smooth"}), dire(L[k], () => va(k + 1))); va(0); };
     $("imp").onclick = () => { D.body.classList.add("une"); window.print(); }; addEventListener("afterprint", () => D.body.classList.remove("une"));
     if (location.hash.length > 1) $(location.hash.slice(1))?.scrollIntoView();
   }

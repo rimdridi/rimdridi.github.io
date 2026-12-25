@@ -4,7 +4,7 @@
 const {chromium} = require("playwright"), fs = require("fs"), a = process.argv, opt = k => a.includes(k) ? a[a.indexOf(k) + 1] : "", dir = opt("--shots"), dits = opt("--dits");
 const D = __dirname + "/../annee-9/english/", U = "http://localhost:8123/annee-9/english/"; if (dir) fs.mkdirSync(dir, {recursive: true});
 const cle = t => { let h = 5381; for (const c of t) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); };
-(async () => { const b = await chromium.launch(), tous = {};
+(async () => { const b = await chromium.launch({args: ["--use-fake-device-for-media-stream", "--use-fake-ui-for-media-stream"]}), tous = {};
   for (const f of ["../index.html", ...fs.readdirSync(D).filter(f => f.endsWith(".html"))]) { const er = [], id = f.replace(/\W/g, "");
     for (const w of [375, 1200]) { const p = await b.newPage({viewport: {width: w, height: 900}}); p.on("pageerror", e => er.push(e.message)); p.on("response", r => r.status() >= 400 && er.push(r.status() + " " + r.url()));
       await p.route(u => !/localhost|fonts\.g/.test(u.href), r => r.abort()); await p.goto(U + f); await p.waitForTimeout(400);
