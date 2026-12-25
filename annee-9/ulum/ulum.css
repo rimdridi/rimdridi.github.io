@@ -1,0 +1,28 @@
+/* علوم التاسعة : يُحمّل بعد style.css و lesson.css */
+.ul9{--th2:color-mix(in srgb,var(--th,#2467d1) 12%,#fff)}
+.ul9 section{padding:0}
+.ul9 h2 .n{background:var(--th)}
+.ul9 .part{scroll-margin-top:84px}.ul9 .part>h2{flex-wrap:wrap}
+.ul9 .box{padding:20px 24px 10px}
+.ul9 p,.ul9 li{line-height:1.9}.ul9 .box p,.ul9 .sol p{margin:0 0 12px}
+.ul9 .box ul,.ul9 .box ol,.sol ul,.sol ol{margin:0 0 14px;padding-inline-start:28px}
+.som{background:#fff;border-radius:18px;padding:14px 18px}.som ol{margin:0;padding-inline-start:28px;columns:2;column-gap:30px}.som a{text-decoration:none;font-weight:700}.som a:hover{text-decoration:underline}
+.bx{border-radius:16px;padding:12px 18px 2px;margin:0 0 16px;border:2px solid}.bx .et{display:block}
+.ret{background:#fff6d8;border-color:#ffd86b}.att{background:#fdeeee;border-color:#f0c6c6}.meth{background:#eef0ff;border-color:#cfd3f7}.mis{background:#e9f7f3;border-color:#b5e0d5}
+.m{direction:ltr;unicode-bidi:isolate;white-space:nowrap}
+.tw{overflow-x:auto;margin:0 0 16px}.tw .tbl{font-size:17px}.ul9 .tbl td{line-height:1.6}
+figure{margin:6px 0 18px;text-align:center}figure svg{width:100%;height:auto;direction:ltr;font-family:"Baloo Bhaijaan 2","Baloo 2",Tahoma,sans-serif}
+figcaption{color:var(--soft);font-size:17px}
+.gp{margin:26px 0 10px!important;color:var(--th)}
+.ex{background:#fff;border-radius:18px;margin:0 0 10px;border:3px solid transparent;scroll-margin-top:84px}.ex[open]{border-color:var(--th)}
+.ex>summary{cursor:pointer;padding:12px 18px;line-height:1.5}.ex>summary em{font-style:normal;color:var(--soft);font-size:16px;margin:0 8px}
+.sol{padding:4px 22px 8px}.sol .h{margin:0 0 6px}.sol .h .ist-b{margin:0}
+.chs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:12px}
+.chs>*{display:flex;gap:14px;align-items:center;background:#fff;border-radius:18px;padding:14px 16px;text-decoration:none;border:3px solid transparent}
+.chs>a{border-color:var(--th)}.chs>div{color:var(--soft)}
+.chs i{font:800 22px/46px "Baloo 2",sans-serif;width:46px;height:46px;flex:none;border-radius:50%;text-align:center;background:var(--th);color:#fff}.chs div i{background:#e5e1f3;color:var(--soft)}
+.chs b{display:block;line-height:1.4}.chs small{font-size:16px;color:var(--soft);display:block;line-height:1.5}
+.nav9{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:800;margin:26px 0 0}
+.pt{display:none!important}
+@media(max-width:600px){.page{padding:18px 13px 50px}.som ol{columns:1}.ul9 .box{padding:15px 14px 6px}.sol{padding:2px 14px 6px}.tw .tbl{font-size:16px}.tw .tbl td,.tw .tbl th{padding:6px}}
+@media print{.page .pt{display:block!important;font-size:18px;text-align:center;margin:0 0 8px}.nav9,.tip,.som,.actions,.topbar,.crumbs{display:none!important}.l-hero{padding:0}.l-hero h1{font-size:28px;margin:0}.ul9{padding:0;font-size:12.5pt}.ul9 h2{font-size:20px;margin:14px 0 6px;break-after:avoid}.ul9 .box{padding:0;box-shadow:none;margin:0}.ex{border:1px solid #bbb;border-radius:8px}.ex>summary{list-style:none;break-after:avoid}figure,.bx,tr{break-inside:avoid}figure svg{max-height:75mm}}
