@@ -25,6 +25,7 @@
     <nav class="menu" aria-label="القائمة">
       <a href="annee-6/">6️⃣ السنة السادسة</a>
       <a href="annee-5/">5️⃣ السنة الخامسة</a>
+      <a href="annee-9/">9️⃣ السنة التاسعة</a>
       <a href="lycee-2/">🎓 الثانية ثانوي</a>
       <a href="#lessons">🔍 بحث</a>
       <a href="#discover">ركن الفضوليّين</a>
@@ -131,7 +132,7 @@ const subs = Object.entries(S.subjects);
 $("years").innerHTML = [[6, "6️⃣", "#ff6b6b"], [5, "5️⃣", "#7c5cff"]].map(([n, e, c]) => {
   const ls = S.lessons.filter(l => UI.has(l, n)), ks = subs.filter(([k]) => ls.some(l => l.subject === k));
   return `<a class="subj reveal" href="annee-${n}/" style="background:${c}"><span class="e" aria-hidden="true">${e}</span><span class="fr">${level(n)}</span><span class="ar">${ks.map(([, s]) => s.name).join("، ")}</span><span class="nb">${nb(ls.length)}</span></a>`;
-}).join("") + `<a class="subj reveal" href="lycee-2/" style="background:#0a7c86"><span class="e" aria-hidden="true">🎓</span><span class="fr">الثانية ثانوي</span><span class="ar">الرياضيات، الفيزياء، علوم الحياة والأرض</span><span class="nb">بالفرنسيّة</span></a>`;
+}).join("") + `<a class="subj reveal" href="annee-9/" style="background:#a8326e"><span class="e" aria-hidden="true">9️⃣</span><span class="fr">السنة التاسعة</span><span class="ar">الرياضيات، الإنجليزيّة</span><span class="nb">قسم جديد</span></a>` + `<a class="subj reveal" href="lycee-2/" style="background:#0a7c86"><span class="e" aria-hidden="true">🎓</span><span class="fr">الثانية ثانوي</span><span class="ar">الرياضيات، الفيزياء، علوم الحياة والأرض</span><span class="nb">بالفرنسيّة</span></a>`;
 $("how").textContent = `في كلّ درس ${Object.keys(S.parts).length === 6 ? "ستّة" : "خمسة"} أجزاء: ` + Object.values(S.parts).map(p => p.e + " " + p.name).join(" · ");
 
 const F = {subject: "", level: "6"};

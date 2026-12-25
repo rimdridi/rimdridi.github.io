@@ -1,0 +1,33 @@
+/* Anglais 9e : à charger après ../../lycee-2/lycee.css */
+:root{--bleu:#a8326e;--fond:#fbf6f9;--trait:#ecdbe4}
+.ar{display:block;direction:rtl;text-align:right;font:500 17px/1.85 "Baloo Bhaijaan 2",Tahoma,sans-serif;color:#5a3b10;background:#fff7e8;border-radius:10px;padding:6px 14px;margin:6px 0 11px}
+body.sansar .ar.x{display:none}
+.t-ar{font-family:"Baloo Bhaijaan 2",Tahoma,sans-serif;color:var(--bleu);margin-inline-start:.35em}
+h2{display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;border-bottom:3px solid var(--bleu);padding-bottom:6px}h2 i{font-style:normal;color:var(--bleu)}
+.pas{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:14px 0;list-style:none}.pas a{display:block;background:#fff;border:1px solid var(--bleu);border-radius:99px;padding:5px 15px;text-decoration:none;font-weight:700}
+.act,.son{font:700 16px/1.3 "Baloo 2","Baloo Bhaijaan 2",sans-serif;border:1px solid var(--bleu);background:#fff;color:var(--bleu);border-radius:10px;padding:7px 13px;cursor:pointer;min-height:42px}.act.plein{background:var(--bleu);color:#fff}
+.son{padding:4px 9px;border-color:var(--trait);flex:none}.son.on{background:#fbe3ef;border-color:var(--bleu)}
+.gp{display:block}.gp .t-ar{display:inline-block}
+.barre{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+[hidden]{display:none!important}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px;margin:0 0 14px}.figs figure{margin:0;background:#fff;border:1px solid var(--trait);border-radius:14px;padding:10px}.figs figcaption{color:var(--encre);font-size:17px}.figs .ar{text-align:center;margin:4px 0 0}
+.mots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,390px),1fr));gap:10px;margin:0 0 16px}
+.mot{background:#fff;border:1px solid var(--trait);border-radius:14px;padding:11px 15px}.mot>div{display:flex;flex-wrap:wrap;gap:2px 10px;align-items:center}.mot b{font-size:20px}.ph{color:var(--doux);font:16px "Segoe UI",system-ui,sans-serif}.mot .sens{margin-inline-start:auto;font:700 18px "Baloo Bhaijaan 2",Tahoma,sans-serif;color:#8a4b00}.mot p{margin:4px 0 0}
+.indice{background:#fff5e6;border-radius:10px;padding:8px 14px;margin:0 0 10px}.indice p,.indice .ar{margin-bottom:4px}
+.q{background:#fff;border:1px solid var(--trait);border-radius:14px;padding:12px 16px;margin:0 0 10px}.q>p{margin:0 0 8px;font-weight:700}.ch{display:flex;flex-wrap:wrap;gap:8px}
+.ch button{font:600 17px/1.35 "Baloo 2","Baloo Bhaijaan 2",sans-serif;border:1px solid #cdb6c3;background:#fff;color:var(--encre);border-radius:10px;padding:8px 14px;min-height:44px;cursor:pointer;text-align:left}.ch button:disabled{cursor:default;color:var(--encre)}
+.ch .bon{background:#dff5ee;border-color:var(--vert)}.ch .faux{background:#fbe3e3;border-color:var(--rouge)}.exp{margin:9px 0 0!important;font-weight:500!important}
+.ligne{min-height:52px;border:2px dashed #d9b9ca;border-radius:12px;padding:6px 8px;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:8px}
+.score{font-weight:800;font-size:20px}
+.pas3{margin:10px 0 0;padding:10px 0 0;border-top:1px dashed var(--trait)}.pas3 p{margin:0 0 8px}u{text-decoration-color:var(--bleu);text-decoration-thickness:3px;text-underline-offset:4px}
+.err{display:grid;gap:10px}.err>div{background:#fff;border:1px solid var(--trait);border-radius:14px;padding:12px 16px}.err p{margin:0 0 8px}.err s{color:var(--rouge);text-decoration-thickness:2px}.err .just{color:var(--vert);font-weight:800}
+.passage{background:#fff;border:1px solid var(--trait);border-left:6px solid var(--bleu);border-radius:14px;padding:16px 20px 8px;margin:0 0 16px}.passage>div{display:flex;gap:10px;align-items:flex-start}.passage p{font-size:19px}
+.lignes{list-style:none;padding:0}.lignes li{border-bottom:1px solid var(--trait);padding:6px 0}.lignes .ar{margin:0;background:none;padding:0}
+.modele{border:1px solid var(--trait);border-radius:12px;padding:12px 16px 2px;margin:12px 0;background:#fdfafc}
+.feuille{position:relative;background:#fff;border:2px solid var(--bleu);border-radius:16px;padding:18px 22px;margin:0 0 16px}.feuille header{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;border-bottom:2px solid var(--bleu);padding:0 0 8px;margin:0 0 10px}.feuille h3{margin:0}.feuille h4{margin:10px 0 4px;font-size:18px;color:var(--bleu)}.feuille table{width:100%}.feuille td,.feuille th{text-align:left;background:none;font-weight:500}.feuille td .t-ar,.feuille th .t-ar{white-space:normal}
+td .t-ar,th .t-ar{margin:0 .3em;color:#8a4b00;font-weight:600}
+.carte .t-ar{font-weight:700;margin:0}
+@media(max-width:600px){.mot .sens{font-size:17px}.passage{padding:14px 12px 4px}}
+@media print{.son,.act,.barre,.pas{display:none!important}
+  body.une>*:not(main):not(.ism-p),body.une main>*:not(#s5),body.une #s5>*:not(.feuille){display:none!important}
+  body.une #s5{padding:0}body.une .w{max-width:none;padding:0}body.une .feuille{border:0;padding:0;font-size:13pt;line-height:1.5}body.une .feuille td,body.une .feuille th{padding:4px 10px;font-size:12.5pt}body.une .feuille .tw{margin:0 0 10px}@page{size:A4;margin:12mm}}

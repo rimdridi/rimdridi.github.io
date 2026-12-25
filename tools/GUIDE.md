@@ -121,3 +121,7 @@ Section à part, en arabe, un chapitre = une page en six étapes (أستعدّ،
 - `plan.js` : les 13 chapitres du manuel ; mettre `1` en fin de ligne quand le chapitre est prêt. `<n>.js` : contenu (`D9.dars({…})`, champs et syntaxe décrits en tête de `dars.js`). `<n>.html` : copier `01.html`, changer le titre, la description et le numéro. Après un changement de `dars.js`, `dars.css`, `plan.js` ou d'un chapitre, augmenter `?v=` dans les pages.
 - Formules entre `$ $`, de gauche à droite comme dans le manuel de 9e (et non de droite à gauche comme au primaire).
 - Exercices du manuel : numéro, page et sujet seulement, puis indice et corrigé rédigés ; jamais l'énoncé. Modèle : `01.js`.
+
+## 9e année de base
+Section `annee-9/` : l'accueil est `annee-9/index.html` (une ligne par matière dans `MAWAD`). Comme la 2e secondaire, elle n'utilise ni `data.js` ni les listes de 5e et 6e.
+- Anglais (`annee-9/english/`, livre « Proceed with English ») : programme dans `plan.js`, une leçon = `<id>.js` en six étapes (champs décrits en tête de `neuf.js`, modèle `m1-l1.js`). Puis `node tools/anglais9.js` (pages), `node tools/anglais9-check.js --dits dits.json` (contrôle et liste des phrases), `python3 tools/anglais9-son.py` (audios manquants). Textes du livre protégés : numéro et page seulement.
