@@ -40,8 +40,8 @@ window.UL = (() => {
   /* ---------- رسوم (الاتّجاه من اليسار إلى اليمين : text-anchor=start يعني اليسار) ----------
      fig(عرض, علوّ, محتوى SVG, "تعليق")   سهم على خطّ : marker-end="url(#fl)" (يأخذ لون الخطّ)
      t(x, y, "نصّ", {c: لون, a: "start|middle|end", s: حجم, b: 0 غير غليظ})   lb(x, y, "بيان", X, Y, a) : بيان يصل بخطّ إلى النقطة X,Y */
-  const fig = (w, h, s, cap = "") => `<figure><svg viewBox="0 0 ${w} ${h}" style="max-width:${w}px" role="img" aria-label="${cap.replace(/["*]/g, "")}">${s}</svg>${cap ? `<figcaption>${il(cap)}</figcaption>` : ""}</figure>`;
-  const t = (x, y, s, o = {}) => `<text x="${x}" y="${y}" text-anchor="${o.a || "middle"}" font-size="${o.s || 15}" fill="${o.c || "#2b2350"}"${o.b === 0 ? "" : ' font-weight="700"'}>${s}</text>`;
+  const fig = (w, h, s, cap = "") => `<figure${w > 500 ? ' class="lg"' : ""}><div class="fs"><svg viewBox="0 0 ${w} ${h}" style="max-width:${w}px;--w:${w}px" role="img" aria-label="${cap.replace(/["*]/g, "")}">${s}</svg></div>${cap ? `<figcaption>${il(cap)}</figcaption>` : ""}</figure>`;
+  const t = (x, y, s, o = {}) => `<text x="${x}" y="${y}" direction="rtl" text-anchor="${{start: "end", end: "start"}[o.a] || "middle"}" font-size="${o.s || 15}" fill="${o.c || "#2b2350"}"${o.b === 0 ? "" : ' font-weight="700"'}>${s}</text>`;
   const lb = (x, y, s, X, Y, a = "middle", o = {}) => { const w = a === "start" ? -5 : a === "end" ? 5 : 0, d = w ? -5 : Y > y ? 5 : -16; return `<path d="M${x + w} ${y + d}L${X} ${Y}" stroke="#5d557e" stroke-width="1.4" fill="none"/><circle cx="${X}" cy="${Y}" r="2.8" fill="#2b2350"/>` + t(x, y, s, {...o, a}); };
   const defs = `<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="fl" viewBox="0 0 8 8" refX="6" refY="4" markerWidth="5.5" markerHeight="5.5" orient="auto"><path d="M0 0L8 4L0 8z" fill="context-stroke"/></marker></defs></svg>`;
 
@@ -60,11 +60,11 @@ window.UL = (() => {
     col(c.m.c);
     document.body.innerHTML = defs + UI.header(`${base} › <a href="index.html">علوم الحياة والأرض</a> › <span>${c.t}</span>`) + `
       <div class="l-hero"><span class="kicker">${c.m.e} ${c.m.t}</span><h1>${c.t}</h1><p>${c.s}</p><span class="by">مع الأستاذة ${UI.S.teacher.name}</span></div>
-      <main class="page ul9"><h2 class="pt">علوم الحياة والأرض، السنة التاسعة</h2>
+      <main class="page ul9"><h2 class="pt">${c.t} : علوم الحياة والأرض، السنة التاسعة</h2>
       <div class="actions">${cours.length ? `<a class="btn small blue" href="#c1">📖 الشرح</a>` : ""}${n ? `<a class="btn small" href="#ex">✍️ إصلاح التمارين</a>` : ""}<button class="btn small mint" type="button" id="pr">🖨️ أطبع</button></div>
       ${cours.length > 2 ? `<nav class="som" aria-label="أجزاء الدرس"><ol>${cours.map(([h], k) => `<li><a href="#c${k + 1}">${il(h)}</a></li>`).join("")}</ol></nav>` : ""}
-      ${cours.map(([h, s], k) => `<section class="part" id="c${k + 1}"><h2><span class="n">${k + 1}</span>${il(h)}</h2><div class="box">${md(s)}</div></section>`).join("")}
-      ${n ? `<section class="part" id="ex"><h2><span class="n">✍️</span>إصلاح التمارين</h2><p class="tip">أقرأ نصّ التمرين في الكتاب، أحاول وحدي، ثمّ أفتح الإصلاح وأقارن. <button class="btn small blue" type="button" id="all">أفتح الكلّ</button></p>${ex.join("")}</section>` : ""}
+      ${cours.map(([h, s], k) => `<section class="part" id="c${k + 1}"><h2><span class="n" aria-hidden="true">${k + 1}</span><span>${il(h)}</span></h2><div class="box">${md(s)}</div></section>`).join("")}
+      ${n ? `<section class="part" id="ex"><h2><span class="n" aria-hidden="true">✍️</span>إصلاح التمارين</h2><p class="tip">أقرأ نصّ التمرين في الكتاب، أحاول وحدي، ثمّ أفتح الإصلاح وأقارن. <button class="btn small blue" type="button" id="all">أفتح الكلّ</button></p>${ex.join("")}</section>` : ""}
       <nav class="nav9">${link(ok[j - 1], x => "→ " + x)}${link(ok[j + 1], x => x + " ←")}</nav></main>` + UI.footer();
     const D = $$(".ex"), B = $("#all"), open = v => { D.forEach(d => d.open = v); if (B) B.textContent = v ? "أغلق الكلّ" : "أفتح الكلّ"; };
     if (B) B.onclick = () => open(B.textContent === "أفتح الكلّ"); $("#pr").onclick = () => print(); addEventListener("beforeprint", () => open(true));

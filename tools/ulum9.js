@@ -1,6 +1,8 @@
 /* node tools/ulum9.js : crée les pages HTML de annee-9/ulum/ à partir de plan.js et des leçons <id>.js présentes.
    Facultatif : t<n>-rusum.js = dessins communs aux leçons du thème n, chargé avant chaque leçon. */
-const fs = require("fs"), path = require("path"), D = path.join(__dirname, "../annee-9/ulum/"), v = Date.now().toString(36);
+const fs = require("fs"), path = require("path"), D = path.join(__dirname, "../annee-9/ulum/");
+// version = empreinte du contenu : relancer sans rien changer ne modifie aucune page
+const v = require("crypto").createHash("md5").update(fs.readdirSync(D).filter(f => /\.(js|css)$/.test(f)).sort().map(f => fs.readFileSync(D + f, "utf8")).join("\n")).digest("hex").slice(0, 7);
 global.window = global; eval(fs.readFileSync(D + "ulum.js", "utf8")); eval(fs.readFileSync(D + "plan.js", "utf8"));
 const prets = UL.tous().filter(c => fs.existsSync(`${D}${c.id}.js`)), ids = JSON.stringify(prets.map(c => c.id));
 const page = (titre, desc, corps, k) => `<!DOCTYPE html>
