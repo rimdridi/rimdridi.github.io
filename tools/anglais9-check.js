@@ -21,6 +21,13 @@ const cle = t => { let h = 5381; for (const c of t) h = (h * 33 ^ c.codePointAt(
           return [o, [...document.querySelectorAll(".son")].map(e => e.dataset.dit)]; });
         er.push(...r[0].map(x => w + " " + x)); r[1].forEach(t => tous[cle(t)] = t);
         if (w > 1000) { await p.evaluate(() => document.body.classList.add("une")); const pdf = await p.pdf({preferCSSPageSize: true, path: dir ? `${dir}/${id}.pdf` : undefined}), n = (pdf.toString("latin1").match(/\/Type\s*\/Page\b/g) || []).length; if (n !== 1) er.push("FEUILLE " + n + " pages"); await p.evaluate(() => document.body.classList.remove("une")); }
+      } else if (/^act-/.test(f)) { // corrigé de l'Activity Book
+        const r = await p.evaluate(() => { const o = []; document.querySelectorAll("details").forEach(d => d.open = true); document.querySelectorAll(".act[data-v]").forEach(b => b.click());
+          if (document.querySelector(".rep[hidden],.indice[hidden]")) o.push("CACHÉ"); if (document.documentElement.scrollWidth > document.documentElement.clientWidth + 1) o.push("LARGE " + document.documentElement.scrollWidth);
+          document.querySelectorAll("p,li,button,h3").forEach(e => { if (e.scrollWidth > e.clientWidth + 2 && e.clientWidth) o.push("DEPASSE " + e.textContent.slice(0, 40)); });
+          const c = document.body.cloneNode(true); c.querySelectorAll("script,style").forEach(e => e.replaceWith("")); for (const m of c.textContent.matchAll(/.{0,30}(\*\*|undefined|NaN|\[\[|\]\]|~~).{0,30}/g)) o.push("TEXTE " + m[0]); if (!c.textContent.includes("Rim Dridi")) o.push("NOM");
+          return [o, [...document.querySelectorAll(".son")].map(e => e.dataset.dit)]; });
+        er.push(...r[0].map(x => w + " " + x)); r[1].forEach(t => tous[cle(t)] = t);
       } else if (await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1)) er.push(w + " LARGE");
       if (dir) await p.screenshot({path: `${dir}/${id}-${w}.png`, fullPage: true}); await p.close(); }
     console.log(er.length ? "✗" : "•", f, er.join("\n   ")); if (er.length) process.exitCode = 1; }

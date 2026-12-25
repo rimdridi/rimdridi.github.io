@@ -45,10 +45,10 @@
   const heros = (k, t, s) => `<div class="hero"><div class="w"><p class="kic">${k}</p><h1>${t}</h1><p>${s}</p><p class="prof">With <b>${prof}</b></p></div></div>`;
   const tous = () => PLAN9.flatMap((m, i) => m[3].map((l, j) => ({id: l[0], titre: l[1], p: l[2], nom: `${m[0]}, lesson ${j + 1}`, mod: m[1]})));
 
-  function accueil(prets) {
+  function accueil(prets, actes = []) {
     D.title = `English, 9th year – ${prof}`;
     D.body.innerHTML = haut("../", `<a href="../">${tar("كلّ المواد")}</a>`) + heros("9th year basic education", "English", `<span class="ar" lang="ar">دروس كتاب <bdi dir="ltr">Proceed with English</bdi>: أستعدّ، أفهم، أحاول، أنتبه، ألخّص، ثمّ أستعدّ للمناظرة.</span>`) +
-      `<main class="w">${PLAN9.map(m => `<section><h2><i>${m[0]}</i> ${m[1]} ${tar(m[2])}</h2><div class="grille">${m[3].map((l, j) => { const b = prets.includes(l[0]) ? "a" : "div"; return `<${b} class="carte${b === "a" ? "" : " non"}"${b === "a" ? ` href="${l[0]}.html"` : ""}><i>${j + 1}</i><span><b>${l[1]}</b><small>${b === "a" ? "Book, page " + l[2] : tar("قريبًا")}</small></span></${b}>`; }).join("")}</div></section>`).join("")}</main>` + bas;
+      `<main class="w">${PLAN9.map(m => `<section><h2><i>${m[0]}</i> ${m[1]} ${tar(m[2])}</h2><div class="grille">${m[3].map((l, j) => { const b = prets.includes(l[0]) ? "a" : "div"; return `<${b} class="carte${b === "a" ? "" : " non"}"${b === "a" ? ` href="${l[0]}.html"` : ""}><i>${j + 1}</i><span><b>${l[1]}</b><small>${b === "a" ? "Book, page " + l[2] : tar("قريبًا")}</small></span></${b}>`; }).join("")}</div></section>`).join("")}${actes.length ? `<section id="activity"><h2><i>Activity Book</i> ${tar("إصلاح كتاب الأنشطة")}</h2><div class="grille">${actes.map(n => { const m = PLAN9[n - 1]; return `<a class="carte" href="act-m${n}.html"><i>${n}</i><span><b>${m[1]}</b><small>${tar(m[2])}</small></span></a>`; }).join("")}</div></section>` : ""}</main>` + bas;
   }
 
   const dit = q => { const r = q[1][q[2]], t = q[0].includes("___") ? q[0].replace("___", r) : / /.test(r) ? r : ""; return t ? `<p class="lu">${son(t)} ${t.replace(/\*\*/g, "")}</p>` : ""; }; // la phrase complète, à écouter
@@ -142,5 +142,5 @@
       return `${sx ? `<path d="M${x - r} ${tete}a${r * 1.25} ${r * 1.3} 0 0 1 ${2 * r} 0l${r * .35} ${r * (sx === 2 ? 1.5 : 1.7)}h${-2.7 * r}z" fill="${ch}" stroke="${sx === 2 ? "#cbbfae" : ch}"/>` : ""}<path d="M${x - 5} ${mi - 2}V${bas}M${x + 5} ${mi - 2}V${bas}" stroke="${sx ? "#d9a47c" : "#39415f"}" stroke-width="6" stroke-linecap="round"/><path d="${sx ? `M${x - 8} ${cou}h16l7 ${mi - cou}h-30z` : `M${x - 10} ${cou + 3}q0 -3 3 -3h14q3 0 3 3V${mi}h-20z`}" fill="${c}"/><circle cx="${x}" cy="${tete}" r="${r}" fill="#e8b48f"/>${sx !== 2 ? `<path d="M${x - r} ${tete - 1}a${r} ${r} 0 0 1 ${2 * r} 0q${-r} ${-r * .7} ${-2 * r} 0z" fill="${ch}"/>` : `<path d="M${x - r} ${tete}a${r} ${r} 0 0 1 ${2 * r} 0q${-r} ${-r * .9} ${-2 * r} 0z" fill="${ch}"/>`}<circle cx="${x - r * .35}" cy="${tete + 1}" r="1.1"/><circle cx="${x + r * .35}" cy="${tete + 1}" r="1.1"/><path d="M${x - r * .35} ${tete + r * .4}q${r * .35} ${r * .35} ${r * .7} 0" fill="none" stroke="#8a3b2b" stroke-width="1.3"/>`; };
     return `<figure><svg viewBox="0 0 ${W} 126" style="max-width:${W}px;max-height:150px" role="img" aria-label="${l.replace(/<[^>]+>|\[\[[\s\S]*?\]\]|\*/g, "")}"><path d="M4 119H${W - 4}" stroke="#d9c6cf" stroke-width="3" stroke-linecap="round"/>${L.map(q).join("")}</svg><figcaption>${li(l)}</figcaption></figure>`;
   }
-  window.N9 = {page, accueil, famille, son, R: String.raw, prets: []};
+  window.N9 = {page, accueil, famille, son, R: String.raw, prets: [], actes: [], o: {prof, md, li, tar, haut, bas, heros, voix, dire, $, $$}}; // o : outils pour act.js
 })();
