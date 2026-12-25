@@ -62,6 +62,14 @@ window.D9 = (() => {
     (o.t || []).forEach(([x, y, t]) => s.push(`<text x="${X(x)}" y="${Y(y) + 5}" text-anchor="middle" font-size="13" fill="#a03030" stroke="#fff" stroke-width="3" paint-order="stroke">${t}</text>`));
     return `<figure><svg viewBox="0 0 ${n(W)} ${n(H)}" width="${n(W)}" style="direction:ltr;max-width:100%;height:auto" role="img" aria-label="رسم التمرين">${s.join("")}</svg>${o.k ? `<figcaption>${il(o.k)}</figcaption>` : ""}</figure>`;
   }
+  // نقاط محسوبة : at(p, q, t) على (pq)، mid المنتصف، inter تقاطع (ab) و(cd)، foot المسقط العموديّ لـ p على (ab)، tri(AB, AC, BC) مثلّث بأطواله و[AB] أفقيّ
+  const at2 = (p, q, t) => [p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])];
+  const geo = {
+    at: at2, mid: (p, q) => at2(p, q, .5),
+    inter: (a, b, c, d) => { const u = [b[0] - a[0], b[1] - a[1]], v = [d[0] - c[0], d[1] - c[1]]; return at2(a, b, ((c[0] - a[0]) * v[1] - (c[1] - a[1]) * v[0]) / (u[0] * v[1] - u[1] * v[0])); },
+    foot: (p, a, b) => { const u = [b[0] - a[0], b[1] - a[1]]; return at2(a, b, ((p[0] - a[0]) * u[0] + (p[1] - a[1]) * u[1]) / (u[0] ** 2 + u[1] ** 2)); },
+    tri: (c, b, a) => { const x = (c * c + b * b - a * a) / 2 / c; return [[0, 0], [c, 0], [x, Math.sqrt(b * b - x * x)]]; }
+  };
   const base = `<a href="../">السنة التاسعة</a>`;
   const flat = () => PLAN9.flatMap(g => g[1]);
 
@@ -84,5 +92,5 @@ window.D9 = (() => {
     document.body.innerHTML = UI.header(`${base} › <span>الرياضيات</span>`) + `<div class="l-hero"><span class="kicker">📐 السنة التاسعة أساسي</span><h1>الرياضيات</h1><p>إصلاح تمارين الكتاب المدرسي، بابًا بابًا</p></div>
       <main class="page">${PLAN9.map(([g, l]) => `<h2>${g}</h2><div class="chs">${l.map(c => { const h = `<i>${+c[0]}</i><span><b>${c[1]}</b><small>${c[3] ? `إصلاح التمارين، ص ${c[3]}` : `الكتاب ص ${c[2]} · قريبًا`}</small></span>`; return c[3] ? `<a href="${c[0]}.html">${h}</a>` : `<div>${h}</div>`; }).join("")}</div>`).join("")}</main>` + UI.footer();
   }
-  return {R, bab, index, tree, fig};
+  return {R, bab, index, tree, fig, geo};
 })();
