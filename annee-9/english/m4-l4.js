@@ -57,7 +57,7 @@ How often? From more to less:
 
 - **If** it rains, I **will take** the bus. [[إن نزل المطر فسأركب الحافلة.]]
 
-The **if** part is the **condition** [[الشرط]]. The other part is the **result** [[النتيجة]]. We use it for something that is **possible** in the future.`],
+The **if** part is the **condition** الشرط. The other part is the **result** النتيجة. We use it for something that is **possible** in the future.`],
     ["2. The two orders", N9.R`- **If** the train is late, we **will wait**. (comma) [[بفاصلة]]
 - We **will wait if** the train is late. (no comma) [[دون فاصلة]]
 
