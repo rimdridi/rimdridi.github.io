@@ -17,10 +17,10 @@
   const bidi = h => h.split(/(<[^>]+>)/).map(x => x[0] === "<" ? x : x.replace(/\/[^\/\s]{1,4}\/|-?[A-Za-z][A-Za-z0-9'’ ,+/-]*[A-Za-z0-9](?:\s?[?!…])?|\b[A-Za-z]\b/g, m => `<bdi dir="ltr"${m[0] === "/" ? ' style="white-space:nowrap"' : ""}>${m}</bdi>`)).join("");
   const ar = h => h.replace(/\[\[([\s\S]+?)\]\]/g, (_, t) => `<span class="ar x" lang="ar">${bidi(t)}</span>`);
   const mots = h => h.split(/(\[\[[\s\S]+?\]\]|<[^>]+>)/).map(x => /^(<|\[\[)/.test(x) ? x : x.replace(/[\u0621-\u0652]+(?:[ ،]+[\u0621-\u0652]+)*/g, m => tar(m))).join(""); // mots arabes isolés dans une phrase anglaise
-  const md = t => ar(mots(LY.md(t))).replace(/<b class="et">([^<]+)<\/b>/g, (_, n) => `<b class="et">${noms[n] || n}</b>`);
+  const sonore = /\/(m1-l1|act-m\d)(\.html)?$/.test(location.pathname); // seules pages avec lecture à voix haute (demande de l'enseignante : ne pas en ajouter)
+  const md = t => ar(mots(LY.md(sonore ? t : t.replace(/ +(?=,)/g, "")))).replace(/<b class="et">([^<]+)<\/b>/g, (_, n) => `<b class="et">${noms[n] || n}</b>`);
   const li = t => md(t).replace(/^<p>([\s\S]*)<\/p>$/, "$1");
   const cle = t => { let h = 5381; for (const c of t) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); }; // nom du fichier audio
-  const sonore = /\/(m1-l1|act-m\d)(\.html)?$/.test(location.pathname); // seules pages avec lecture à voix haute (demande de l'enseignante : ne pas en ajouter)
   const son = t => !sonore ? "" : `<button type="button" class="son" data-dit="${esc(t)}" aria-label="Listen: ${esc(t).slice(0, 60)}">🔊</button>`;
   /* lecture à voix haute partout : ajoute 🔊 à chaque phrase anglaise des blocs choisis (l'arabe, les phrases fausses et les blancs ne sont pas lus) */
   function voix(zone) {

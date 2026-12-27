@@ -87,7 +87,7 @@ I bought a bag **which** is made of cloth. [[اشتريت كيسا مصنوعا 
 
 [[‏/θ/ مثل الثاء و /ð/ مثل الذال: هذان الصوتان سهلان على من يتكلّم العربية!]]`]],
 
-  outil: ["The joining machine آلة ربط الجمل", "أنظر إلى الاسم الملوّن: هل هو إنسان أم شيء؟ ثمّ أختار الرابط.", "Is the noun a person or a thing? إنسان أم شيء؟", ["a person", "a thing or an animal"], "Which word joins the sentences? أيّ كلمة تربط؟", ["who", "which"]],
+  outil: ["The joining machine آلة ربط الجمل", "أنظر إلى الاسم المسطّر: هل هو إنسان أم شيء؟ ثمّ أختار الرابط.", "Is the noun a person or a thing? إنسان أم شيء؟", ["a person", "a thing or an animal"], "Which word joins the sentences? أيّ كلمة تربط؟", ["who", "which"]],
   machine: [
     ["I know __a boy__. He collects old batteries.", "a person", "who", "I know a boy who collects old batteries.", "‏a boy إنسان: who، ونحذف he."],
     ["This is __the factory__. It pollutes the river.", "a thing or an animal", "which", "This is the factory which pollutes the river.", "المصنع شيء: which، ونحذف it."],
