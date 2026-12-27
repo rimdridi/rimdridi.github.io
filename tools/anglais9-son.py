@@ -20,5 +20,5 @@ for nom, t in json.load(open(dits, encoding="utf-8")).items():
     s, sr = k.create(p, voice="bf_emma", speed=.88 if phrase else 1, is_phonemes=True, trim=False)
     fort = np.flatnonzero(np.abs(s) > .004); s = s[max(0, fort[0] - sr // 8):fort[-1] + sr // 5]
     with tempfile.NamedTemporaryFile(suffix=".wav") as w:
-        sf.write(w.name, s, sr); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w.name, "-ac", "1", "-b:a", "48k", f], check=True)
+        sf.write(w.name, s, sr); subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w.name, "-ac", "1", "-b:a", "32k", f], check=True)
 print(len(os.listdir(A)), "audios")

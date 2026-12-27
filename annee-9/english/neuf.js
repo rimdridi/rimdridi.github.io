@@ -1,6 +1,6 @@
 /* Anglais 9e : une leçon en six étapes (أستعدّ، أفهم، أحاول، أنتبه، ألخّص، أستعدّ للمناظرة).
    Une leçon = <id>.js qui appelle N9.page({...}) ; modèle : m1-l1.js. Textes en Markdown de lycee-2/lycee.js.
-   [[نص]] = explication arabe (visible, l'élève peut la cacher). Chaque phrase anglaise reçoit seule un bouton 🔊 (voix) ; N9.son("phrase") = bouton d'écoute à part (audio/, créé par tools/anglais9-son.py).
+   [[نص]] = explication arabe (visible, l'élève peut la cacher). Dans les pages « sonores » (m1-l1 et act-m*), chaque phrase anglaise reçoit seule un bouton 🔊 (voix) ; N9.son("phrase") = bouton d'écoute à part (audio/, créé par tools/anglais9-son.py).
    { id, pages, but: [[anglais, arabe]], avant: md, figs: [figures], essai: [choix], mots: [[mot, phonétique, sens, exemple]],
      textes: [[titre, md]], regle: [[titre, md]], machine: [[phrase avec __partie__, mot wh, auxiliaire, question, pourquoi]],
      outil: [titre, consigne arabe, question 1, [choix], question 2, [choix]] pour une autre machine que celle des questions (machine : [phrase, choix 1, choix 2, résultat, pourquoi]),
@@ -20,9 +20,11 @@
   const md = t => ar(mots(LY.md(t))).replace(/<b class="et">([^<]+)<\/b>/g, (_, n) => `<b class="et">${noms[n] || n}</b>`);
   const li = t => md(t).replace(/^<p>([\s\S]*)<\/p>$/, "$1");
   const cle = t => { let h = 5381; for (const c of t) h = (h * 33 ^ c.codePointAt(0)) >>> 0; return h.toString(36); }; // nom du fichier audio
-  const son = t => `<button type="button" class="son" data-dit="${esc(t)}" aria-label="Listen: ${esc(t).slice(0, 60)}">🔊</button>`;
+  const sonore = /\/(m1-l1|act-m\d)(\.html)?$/.test(location.pathname); // seules pages avec lecture à voix haute (demande de l'enseignante : ne pas en ajouter)
+  const son = t => !sonore ? "" : `<button type="button" class="son" data-dit="${esc(t)}" aria-label="Listen: ${esc(t).slice(0, 60)}">🔊</button>`;
   /* lecture à voix haute partout : ajoute 🔊 à chaque phrase anglaise des blocs choisis (l'arabe, les phrases fausses et les blancs ne sont pas lus) */
   function voix(zone) {
+    if (!sonore) return;
     $$("p,li", zone).forEach(e => {
       if (e.querySelector(".son,p,li,button") || e.closest(".ar,.exp,.q,.barre,.score,header")) return;
       const c = e.cloneNode(true); $$(".ar,.t-ar,s,.et", c).forEach(x => x.replaceWith(""));
@@ -107,15 +109,15 @@
         <ol class="pas">${etapes.map((t, k) => `<li><a href="#s${k + 1}">${k + 1}. ${t[0]} ${tar(t[1])}</a></li>`).join("")}</ol>
         <div class="barre"><button type="button" class="act" id="sansar" aria-pressed="false"></button></div></section>
       ${sec(1, md(o.avant) + (o.figs ? `<div class="figs">${o.figs.join("")}</div>` : "") + `<h3 class="gp">Do I remember? ${tar("هل أتذكّر؟")}</h3><div id="essai"></div>`)}
-      ${sec(2, `<h3 class="gp">The words ${tar("الكلمات")}</h3><p class="ar" lang="ar">أسمع الكلمة، أعيدها ثلاث مرّات، ثمّ أقرأ المثال.</p><div class="mots">${o.mots.map(w => `<div class="mot"><div><b>${w[0]}</b><span class="ph">/${w[1]}/</span>${son(w[0])}<span class="sens" lang="ar" dir="rtl">${w[2]}</span></div><p>${w[3]} ${son(w[3])}</p></div>`).join("")}</div>
+      ${sec(2, `<h3 class="gp">The words ${tar("الكلمات")}</h3><p class="ar" lang="ar">${sonore ? "أسمع الكلمة، أعيدها ثلاث مرّات، ثمّ أقرأ المثال." : "أقرأ الكلمة ومعناها، ثمّ أقرأ المثال وأكتب جملة مثله."}</p><div class="mots">${o.mots.map(w => `<div class="mot"><div><b>${w[0]}</b><span class="ph">/${w[1]}/</span>${son(w[0])}<span class="sens" lang="ar" dir="rtl">${w[2]}</span></div><p>${w[3]} ${son(w[3])}</p></div>`).join("")}</div>
         <h3 class="gp">The texts in the book ${tar("نصوص الكتاب")}</h3>${art(o.textes)}<h3 class="gp">The grammar ${tar("القواعد")}</h3>${art(o.regle)}`)}
       ${sec(3, `${o.machine ? `<h3 class="gp">${li(U[0])}</h3><p class="ar" lang="ar">${U[1]}</p><div id="machine"></div>` : ""}<h3 class="gp">Exercises of the book ${tar("تمارين الكتاب")}</h3><p class="ar" lang="ar">أفتح كتابي وأحاول على كرّاسي أوّلا. بعد ذلك أقرأ التلميح، ثمّ الإصلاح.</p>${rep}
         <h3 class="gp">Choose the right word ${tar("أختار الكلمة المناسبة")}</h3><div id="trous"></div><h3 class="gp">Put the words in order ${tar("أرتّب الكلمات")}</h3><div id="ordre"></div>`)}
       ${sec(4, `<p class="ar" lang="ar">في كلّ جملة خطأ شائع. أبحث عنه، ثمّ أضغط لأتثبّت.</p><div class="err">${o.erreurs.map((e, k) => `<div><p>${k + 1}. <span class="f">${e[0]}</span></p><button type="button" class="act">Show the correction ${tar("أتثبّت")}</button><div hidden><p class="just">✔ ${li(e[1])} ${son(e[1])}</p>${md(`[[${e[2]}]]`)}</div></div>`).join("")}</div>`)}
       ${sec(5, `<div class="barre"><button type="button" class="act plein" id="imp">🖨 Print this page ${`<span lang="ar">أطبع الملخّص</span>`}</button></div><div class="feuille sheet"><header><h3>${c.titre}</h3><span>${c.nom} · <b>${prof}</b></span></header>${o.resume.map(r => `<h4>${r[0]}</h4>${md(r[1])}`).join("")}</div><h3 class="gp" id="q9">${o.quiz.length} quick questions ${tar("أسئلة سريعة")}</h3><div id="quiz"></div>`)}
       ${sec(6, `<p class="ar" lang="ar">تمرين تدريبي على شكل امتحان: فهم نصّ، ثمّ اللغة، ثمّ الإنتاج الكتابي. النصّ والأسئلة من تأليف هذا الموقع.</p>
-        <div class="passage"><h3>${X.titre}</h3>${X.texte.map(p => `<div>${son(p)}<p>${p}</p></div>`).join("")}<div class="barre"><button type="button" class="act" id="lire">▶ Listen to the whole text ${tar("أسمع النصّ كاملا")}</button></div></div>
-        <article id="micro"><h3>I read aloud ${tar("أقرأ بصوت عال")}</h3><p class="ar" lang="ar">أسمع فقرة، أعيد قراءتها بصوت عال، ثمّ أسجّل صوتي وأقارن. التسجيل يبقى في جهازي ولا يُرسل إلى أحد.</p><div class="barre"><button type="button" class="act plein"></button></div><audio controls hidden></audio><p class="ar msg" role="status" lang="ar"></p></article>${exam}
+        <div class="passage"><h3>${X.titre}</h3>${X.texte.map(p => `<div>${son(p)}<p>${p}</p></div>`).join("")}${!sonore ? "</div>" : `<div class="barre"><button type="button" class="act" id="lire">▶ Listen to the whole text ${tar("أسمع النصّ كاملا")}</button></div></div>
+        <article id="micro"><h3>I read aloud ${tar("أقرأ بصوت عال")}</h3><p class="ar" lang="ar">أسمع فقرة، أعيد قراءتها بصوت عال، ثمّ أسجّل صوتي وأقارن. التسجيل يبقى في جهازي ولا يُرسل إلى أحد.</p><div class="barre"><button type="button" class="act plein"></button></div><audio controls hidden></audio><p class="ar msg" role="status" lang="ar"></p></article>`}${exam}
         <h3 class="gp">Writing ${tar("الإنتاج الكتابي")}</h3><article><h3>My topic</h3>${md(X.sujet)}<h3>My plan ${tar("خطّتي")}</h3><ol>${X.etapes.map(x => `<li>${li(x)}</li>`).join("")}</ol></article>
         <article><h3>Useful sentences ${tar("جمل تساعدني")}</h3><ul class="lignes">${X.phrases.map(p => `<li>${p[0]} ${son(p[0])}<span class="ar x" lang="ar">${p[1]}</span></li>`).join("")}</ul></article>
         <article><h3>A model ${tar("مثال")}</h3><p class="ar" lang="ar">أكتب فقرتي أوّلا، ثمّ أقارن.</p><button type="button" class="act" data-v="m">Show the model ${tar("أرى المثال")}</button><div class="modele" hidden>${md(X.modele)}</div></article>`)}
@@ -129,8 +131,8 @@
       else if (b.closest(".err")) { b.nextElementSibling.hidden = false; const f = b.parentElement.querySelector(".f"); f.innerHTML = `<s>${f.innerHTML}</s>`; } else return;
       b.remove(); });
     serie("essai", o.essai); if (o.machine) machine("machine", o.machine, U.slice(2)); serie("trous", o.trous); ordre("ordre", o.ordre); serie("quiz", o.quiz);
-    $$("#s2 article,#s3 .ex,#s5 .feuille,#s6 article").forEach(voix); micro($("micro"));
-    $("lire").onclick = () => { const L = $$(".passage .son"), va = k => L[k] && (L[k].scrollIntoView({block: "center", behavior: "smooth"}), dire(L[k], () => va(k + 1))); va(0); };
+    $$("#s2 article,#s3 .ex,#s5 .feuille,#s6 article").forEach(voix); if (sonore) micro($("micro"));
+    if (sonore) $("lire").onclick = () => { const L = $$(".passage .son"), va = k => L[k] && (L[k].scrollIntoView({block: "center", behavior: "smooth"}), dire(L[k], () => va(k + 1))); va(0); };
     $("imp").onclick = () => { D.body.classList.add("une"); window.print(); }; addEventListener("afterprint", () => D.body.classList.remove("une"));
     if (location.hash.length > 1) $(location.hash.slice(1))?.scrollIntoView();
   }
