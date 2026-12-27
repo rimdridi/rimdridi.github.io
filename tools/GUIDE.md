@@ -84,6 +84,9 @@ Bouton commun « أستمع » : par partie ou pour toute la leçon, avec partie
 ### Types d'exercices
 `fill [avant, réponse, après]` · `tf [phrase, bool, pourquoi]` · `mcq {q, opts, a, why}` · `match [gauche, réponse]` (+ `opts`) · `num [question, nombre, unité, comment]` · `order` : `items` dans le bon ordre + `notes` · `open [question, réponse]`. Les feuilles A4 impriment tous les types sauf `mcq`. `{3/4}` s'affiche en fraction.
 
+### Histoires des lettres (`qisas/`)
+44 histoires originales, héroïne : la petite ريم. `hikayat1.js` (une par lettre) et `hikayat2.js` (lettres qui se ressemblent) contiennent tout : `Q(id, [lettres], titre, valeur, couleur, 8 × [scène, texte vocalisé], [question, bonne réponse, 2 fausses])`. Une scène est une ligne de mots (`garden; rim.happy.wave 200 450 1.2; batta.sad 540 430`) dessinée par `rusum.js` (mode d'emploi en tête). `adawat.js` : index, lecteur, jeux, version A4 (`tibaa.html?q=<id>`). Pas de lecture à voix haute (demande de Rim). Aucune page à générer.
+
 ## 4. Outils partagés
 - `derasat.js` : `DR.sim()` (voyage animé, tri, questions rapides), `DR.sheet1()` (résumé A4), `DR.sheet2()` (exercices A4), tous construits depuis `content.js`. Décors `bg` : sea city palace land desert office school factory lab garden body clinic. Titre du voyage : `simT`. Sans dates, laisser `d: ""`.
 - `kharaet.js` : `KH.draw("mag" | "tun" | "med", {fill, labels, marks, arrows})`, `KH.key`, `KH.bars` (mode d'emploi en tête du fichier). Limites simplifiées, contour du Sahara occidental en pointillés. Dans `"tun"`, l'Ariana est fusionnée avec la Manouba (`14`).
