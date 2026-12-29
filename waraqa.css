@@ -31,3 +31,4 @@ table{width:100%;border-collapse:collapse}td,th{border:1.5px solid #a98bc4;paddi
 .fr.ans .d{min-width:44px;border-bottom:0}.fr.ans i{padding:0}.fr.ans .d i{padding:0 4px;border:0}
 .rg{padding:3px 12px;border:3px solid transparent;border-radius:50%}.sol .rg.y{border-color:#14735f}
 .tall td{padding:9px}
+.a4+.a4{margin-top:18px}@media print{.a4+.a4{margin-top:0;break-before:page}}
